@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PlanVisitV2, planVisitCrumbs } from '../v2/templates/PlanVisitV2';
+import { breadcrumbSchema } from '../lib/seo';
+
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout
+  title="Plan Your Visit in Lynnfield & Newburyport"
+  description="Before your Meraki Spa visit: what to expect, policies, FAQs, gift cards, and hours and directions for Lynnfield and Newburyport."
+  jsonLd={[breadcrumbSchema(planVisitCrumbs, origin)]}
+>
+  <PlanVisitV2 />
+</BaseLayout>

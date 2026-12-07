@@ -1,0 +1,94 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DocTable, More, Page, StatusTag } from '../components';
+import { InFlight, Marketing, NextUp, ProcessHero, RoundSteps, Rounds, TodoList, todoCount } from './process-sections';
+
+<Meta title="Project record/Process & roadmap" />
+
+<Page>
+
+<ProcessHero />
+
+## How a round works
+
+Four steps, repeated for each round. Round 5 is published and waiting on Meraki’s last approvals.
+
+<RoundSteps />
+
+<Callout title="Why everything is agreed here first">
+  A change made in Storybook is one change. The same change made after launch touches the live site, the booking links, the ads that quote a price and the printed cards. Reviewing here, on real pages with real data, is the cheap place to change your mind.
+</Callout>
+
+## The rounds so far
+
+Rounds are named by the date of the review. The same date appears on the round’s page and its Edits folder.
+
+<Rounds />
+
+## In flight
+
+What is being built or reviewed right now.
+
+<InFlight />
+
+## What is next
+
+<NextUp />
+
+### Launch checklist
+
+Nothing here is hard, but every line needs an owner and a yes.
+
+<DocTable plain>
+
+| Before launch | Who | Status |
+| --- | --- | --- |
+| Confirm every service price, time and where it is offered. The data is the Oct 28, 2026 menu snapshot. | Meraki | <StatusTag status="client" /> |
+| Replace generated images with approved photography, including exteriors of both salons. | Meraki supplies, design edits | <StatusTag status="client" /> |
+| Get the original files and permission for the salon photos now taken from public listings. | Meraki | <StatusTag status="client" /> |
+| Replace sample team profiles with real people who agree to be shown, or leave the team section out. | Meraki | <StatusTag status="client" /> |
+| Confirm hours at both salons, and the policy wording on the Spa policies page. | Meraki | <StatusTag status="client" /> |
+| Approve the draft service descriptions, care guidance and FAQ answers. | Meraki | <StatusTag status="draft">Drafts written</StatusTag> |
+| Review the Journal articles and publish them (they are hidden from search while marked draft). | Meraki, then design | <StatusTag status="draft">Drafts written</StatusTag> |
+| Add the massage menu and prices once confirmed, then switch massage on for Lynnfield. | Meraki, then design | <StatusTag status="hold">January 2027</StatusTag> |
+| Decide how booking hands off to Meevo: same tab or new tab, and whether the salon and service can be passed across. | Meraki with Meevo | <StatusTag status="open" /> |
+| Turn the review snapshot into a scheduled sync, signed in as the owner of both Google Business Profiles. | Design, with Meraki's access | <StatusTag status="next" /> |
+| Check current Google attribution terms for showing reviews. | Design | <StatusTag status="next" /> |
+| Set `SITE_ENV=production` in Vercel (domain, indexing and GA4 follow), then submit the sitemap. | Design | <StatusTag status="next" /> |
+| Confirm the policy on AI crawlers in `public/robots.txt`. | Meraki decides | <StatusTag status="open" /> |
+| Redirect the old Wix addresses to their new pages. | Design | <StatusTag status="next" /> |
+
+</DocTable>
+
+## What we need from Meraki
+
+Seven groups. Each one unblocks something a guest will see.
+
+<DocTable>
+
+| What | The questions | Unblocks |
+| --- | --- | --- |
+| The menu | Are prices the same at both salons? Which printed-menu options are current? How long does each result usually last? What do basic bikini, deep bikini and Brazilian cover? What ages are Junior and Mini services for? | Family pages, the booking chooser, FAQs |
+| Add-ons and packages | Where is each add-on and package offered? Are facial and HydraFacial add-ons Lynnfield only? | Booking chooser, Newburyport page |
+| Massage | Is January 2027 still the date? Which massage types return, at what prices and lengths? | Massage page, Journal massage topic |
+| Each salon | The plaza or building name, the entrance, where guests park and whether it is free. More interior photos, an exterior of each, and permission to publish them. | Location pages, About page |
+| People and story | A short founding story. A 40 to 80 word note from the owner with a name, title and portrait. Real team members, their roles and salons. Open roles and how to apply. | About, Team, Journal bylines |
+| Gift cards | Do they expire or carry fees? How is a balance checked? Are physical cards sold or mailed? Which amounts, and email or text delivery? | Gift cards page, FAQs |
+| Bookings and visits | Is a patch test offered or required for lashes and brows? How are group bookings arranged? Can Meevo open with a salon and service chosen? | Booking step, FAQs, policies |
+
+</DocTable>
+
+<More title={`The same list as it stands in the code today (${todoCount} notes)`}>
+
+Each note below is a `TODO(client)` comment sitting next to the copy it affects. The list is read from the source files every time this Storybook is built, so it shrinks as answers arrive.
+
+<TodoList />
+
+</More>
+
+## How marketing plugs in
+
+Campaigns, ads, landing pages, email and print are not a separate project. They are built from this system, so they stay in step with the site without anyone copying anything across.
+
+<Marketing />
+
+</Page>

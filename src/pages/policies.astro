@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PoliciesV2, policiesCrumbs } from '../v2/templates/PoliciesV2';
+import { breadcrumbSchema } from '../lib/seo';
+
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout
+  title="Booking, Cancellation & Salon Policies"
+  description="Meraki Spa booking, lateness, cancellation, payment, gratuity, refund and nail-care policies, plus the sanitation standards at both salons."
+  jsonLd={[breadcrumbSchema(policiesCrumbs, origin)]}
+>
+  <PoliciesV2 />
+</BaseLayout>

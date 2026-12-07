@@ -1,0 +1,94 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, NOV13, Page, PageHeader, StatusTag, docs, published, story } from '../components';
+
+<Meta title="Project record/Nov 13 · Client feedback" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Review · Nov 13, 2026"
+  title={<>Meraki's first review, <em>and what we changed</em></>}
+  lead="Round 2. Meraki reviewed the first prototype on Nov 13, 2026, side by side with today's site, merakispainc.com. The feedback was applied and the result was frozen as its own prototype, dated Nov 13."
+  chips={['Round 2', 'Nov 13, 2026', 'Applied and frozen']}
+  actions={
+    <CtaRow>
+      <Cta kind="secondary" href={docs('Archive/Nov 13 prototype/About this prototype')}>Its pages in Storybook</Cta>
+    </CtaRow>
+  }
+/>
+
+## What was shown
+
+The Oct 29 prototype: home, services, a page per salon, team, booking, before you book and the Journal, compared with merakispainc.com.
+
+<DocTable>
+
+| | merakispainc.com (Wix) | The prototype after this round |
+| --- | --- | --- |
+| Opening message | "Self care is a necessity to your well-being", "me time" | Leads with the same self-care idea |
+| Services | Three pages (Nails, Massage, Beauty), mostly text | 43 services with a photo, a one-line description, price and time, plus search and filters |
+| Locations | Addresses and phone numbers in the footer | A page per salon showing what is offered there |
+| Gift cards | A section on the home page | A header button on every page, plus a home page section with the real gift card image |
+| Policies | A long section on the About page | A dedicated Spa policies page |
+| Booking prep | None | A Before you book page and Journal guides |
+| Hours | Published | The same hours, on each salon's card |
+| Newsletter, feedback form, Yelp | Yes | Not yet |
+
+</DocTable>
+
+## Decisions
+
+Each piece of feedback and what was done about it.
+
+<DocTable plain>
+
+| Feedback | Change | Status |
+| --- | --- | --- |
+| Open with a self-care and relaxation hook | The home hero became "Time *for you.*" with a self-care line and a relaxing image. The old intro moved down to the menu section | <StatusTag status="done" /> |
+| Replace "More than nails" with an intro to the menu | The menu heading became "Find the right *service for you.*" | <StatusTag status="done" /> |
+| "Skin reset" should be "Skin rejuvenate" | The facials headline became "Skin, *rejuvenated.*" | <StatusTag status="done" /> |
+| People in images should reflect our clientele | 53 new images: one per service, one per family and the home hero, with a natural mix of backgrounds and ages, and a few men | <StatusTag status="done">Done, with placeholders</StatusTag> |
+| Store photos should match the real salons | Location pages lead with real photos of each salon, and Lynnfield has a gallery | <StatusTag status="client">Originals needed</StatusTag> |
+| A photo and a short description for each service | Every service card and page has both | <StatusTag status="draft">Copy to approve</StatusTag> |
+| Gift cards should be more noticeable | A header button, and a full section with Meraki's gift card image moved up the home page | <StatusTag status="done" /> |
+| The team is shy about photos | Team cards no longer show photos | <StatusTag status="done" /> |
+| Policies need a clear home | A new Spa policies page with the policies and sanitation standards from merakispainc.com, lightly edited | <StatusTag status="draft">Wording to approve</StatusTag> |
+| Facials and massage are Lynnfield; no massage in Newburyport | Massage reads "resumes at our Lynnfield location in January 2027, not offered in Newburyport" everywhere | <StatusTag status="done" /> |
+| Hours (follow-up) | Both salons show the hours published on merakispainc.com | <StatusTag status="client">To confirm</StatusTag> |
+| Requested in the session | The hero's swan watermark was enlarged, the old hero image removed, and five gift card photo options added for choosing | <StatusTag status="done" /> |
+| Requested in the session | "Concept image" labels are no longer shown on images. Generated images are still marked in the data | <StatusTag status="done" /> |
+
+</DocTable>
+
+Kept as they were, because Meraki liked them: the location layout, the Journal and Before you book.
+
+## What to look at
+
+- [Home](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--home): the self-care opening and the gift card section.
+- [Services](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--services): a photo and description on every card.
+- [Lynnfield](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--location-lynnfield) and [Newburyport](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--location-newburyport): real photos, hours, and how massage is described.
+- [Team](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--team): cards without photos.
+- [Policies](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--policies): the new page.
+- [Gift card options](?path=/story/design-system-components-gift-card-section--compare-all): the five photo options side by side.
+
+## Left open
+
+These carried into the Nov 15 round and are tracked on [Process & roadmap](?path=/docs/project-record-process-roadmap--docs).
+
+<DocTable>
+
+| Item | What is needed | Status |
+| --- | --- | --- |
+| Massage menu | The services and prices, once Meraki confirms them for January 2027 | <StatusTag status="hold">January 2027</StatusTag> |
+| Store photos | Original files and permission, especially exteriors. Newburyport has one interior photo and no exterior | <StatusTag status="client" /> |
+| Hours | Confirmation that they are current and the same at both salons | <StatusTag status="client" /> |
+| Draft copy | Approval of the service descriptions and the policy edits | <StatusTag status="client" /> |
+| Gift card photo | A pick from the five options, or keep the product shot now in use | <StatusTag status="open" /> |
+
+</DocTable>
+
+<Callout title="What happened next">
+  Two days later the site was rebuilt on a new model. See the [Nov 15 review](?path=/docs/project-record-nov-15-·-new-site--docs). Everything decided here that concerns facts (menu, hours, policies, massage, photos) carried straight over.
+</Callout>
+
+</Page>

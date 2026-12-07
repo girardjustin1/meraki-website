@@ -1,0 +1,57 @@
+# Publishes to GitHub Pages:
+#   https://girardjustin1.github.io/meraki-website/                     website (latest main)
+#   https://girardjustin1.github.io/meraki-website/storybook/           Storybook (latest main)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  SITE_URL: https://girardjustin1.github.io
+  # GitHub Pages is staging: SITE_ENV is never set here, so every page stays
+  # noindex (see src/config/launch.mjs). Frozen prototypes built from older tags
+  # still read PUBLIC_NOINDEX, so it stays for them.
+  PUBLIC_NOINDEX: 'true'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build website
+        run: npm run build
+        env:
+          BASE_PATH: /meraki-website
+      - name: Build Storybook into the site
+        run: |
+          npm run build-storybook
+          cp -R storybook-static dist/storybook
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

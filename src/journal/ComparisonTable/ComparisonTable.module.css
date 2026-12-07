@@ -1,0 +1,40 @@
+.wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.caption {
+  text-align: left;
+  padding-bottom: var(--space-4);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.02em;
+}
+
+.table th,
+.table td {
+  padding: var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.table thead th {
+  background: var(--surface-tint);
+  font-size: 1.0625rem;
+}
+
+.table thead a {
+  color: var(--text-link);
+}
+
+.table tbody th {
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}

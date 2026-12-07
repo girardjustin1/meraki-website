@@ -1,0 +1,63 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getService, isPublishedService, type Service } from '../../data/services';
+import { serviceLocations, serviceTitle } from '../../v2/data/familyContent';
+import { locationsV2 } from '../../v2/data/site';
+import { ProseLink } from '../../journal/ProseLink';
+import { stripAccent } from '../../lib/Accent';
+import { getArticles, toSummary } from '../../lib/journal';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/seo';
+import { planForSlug, topicForCategory } from '../../v2/data/journalPlan';
+import { ArticleV2 } from '../../v2/templates/ArticleV2';
+
+export async function getStaticPaths() {
+  const entries = await getArticles();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: entries.map(toSummary) } }));
+}
+
+const { entry, all } = Astro.props;
+const { Content, headings } = await render(entry);
+const article = toSummary(entry);
+const title = stripAccent(article.title);
+const origin = Astro.site!.origin;
+const topic = topicForCategory(article.category);
+// Same topic only: an unrelated "latest three" is worse than showing fewer.
+const related = all.filter((a) => a.category === article.category && a.slug !== article.slug).slice(0, 3);
+// Book now pre-selects the family of the first service the article is about, and Lynnfield for skin.
+const family = entry.data.relatedServices.map(getService).find((s) => s !== undefined)?.family;
+const book = { ...topic?.book, ...(family && family !== 'massage' ? { service: family } : {}) };
+// Links under the body: the services the article is about, and the salons that offer them.
+const aboutServices = entry.data.relatedServices.map(getService).filter((s): s is Service => !!s && isPublishedService(s));
+const salons = locationsV2.filter((l) => aboutServices.some((s) => serviceLocations(s).includes(l)));
+const jsonLd = [
+  // BlogPosting is the Article subtype the content plan asks for (audit 4, section 7d).
+  { ...articleSchema({ ...article, title, image: article.image.src }, origin), '@type': 'BlogPosting' },
+  breadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Journal', href: '/journal/' },
+      ...(topic ? [{ label: topic.name, href: `/journal/topic/${topic.slug}/` }] : []),
+      { label: title, href: `/journal/${article.slug}/` },
+    ],
+    origin,
+  ),
+  ...(entry.data.faq.length ? [faqSchema(entry.data.faq)] : []),
+];
+---
+
+<BaseLayout title={title} description={article.description} image={article.image.src} preloadImage={article.image.src} type="article" jsonLd={jsonLd} noindex={article.draft}>
+  <ArticleV2
+    article={article}
+    headings={headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text }))}
+    takeaways={entry.data.takeaways}
+    faq={entry.data.faq}
+    related={related}
+    format={planForSlug(article.slug)?.format}
+    book={book}
+    services={aboutServices.map((s) => ({ slug: s.slug, title: serviceTitle(s) }))}
+    salons={salons.length ? salons : locationsV2}
+  >
+    <Content components={{ a: ProseLink }} />
+  </ArticleV2>
+</BaseLayout>

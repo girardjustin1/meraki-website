@@ -1,0 +1,397 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { painted } from '../../data/painted';
+import { Callout, Card, CardGrid, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, docs, site, story } from '../components';
+import { LaunchSettings, NapTable, PhotoSlotTable, RedirectTable } from './launch-sections';
+
+<Meta title="Project record/Nov 23 · Launch readiness" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Nov 23, 2026"
+  title={<>Ready to launch, <em>without losing search</em></>}
+  lead="The site as it should go live on www.merakispainc.com: old Wix links redirected, one launch switch for indexing and analytics, location pages built for local search, the first service hub, and the owner's Nov 15 feedback applied. Nothing is deployed, and DNS and the Wix site are untouched. The painted site as it stood on Nov 16 is frozen as its own prototype for comparison."
+  chips={['Nov 23, 2026', 'Audit fixes added', 'Third pass Nov 24', 'Meraki answers Nov 24', 'Owner call Nov 24', 'Label standard Nov 29', 'Owner answers Nov 30', 'Not deployed to Vercel']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Services`, 'Service Hub Nails')}>The Nails hub</Cta>
+      <Cta href={docs('Project record/Nov 23 · Launch readiness/Service hub proposal')}>Service hub proposal</Cta>
+      <Cta href={story(`${NOV15}/Locations`, 'Newburyport')}>A location page</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why this round
+
+Search Console for Oct 26 to Nov 23, 2026: about 700 Google clicks, roughly 85% of them for the Meraki name, and 542 through the two Google Business Profiles, which link to the home page. Growth is in searches without the name: "nail salon near me" (position 6.9), "nail salon newburyport" (3.5), "pedicure newburyport", "nail salon lynnfield ma". People also search "meraki saugus", and misspell the name ("maraki", "merika"), which Cisco's networking brand shares. Over the last 16 months Google has shown only twelve Wix URLs, and every one is handled below.
+
+## What changed on the site
+
+<CardGrid min={260}>
+  <Card image={painted('service-scenes/nails-polish')} eyebrow="Services" title="The first service hub: Nails" href={story(`${NOV15}/Services`, 'Service Hub Nails')} cta="Open the hub" links={[['On the site', site('/services/nails-and-pedicures/')], ['Mobile', story(`${NOV15}/Services`, 'Service Hub Nails Mobile')]]}>
+    One H1, what it is and who it is for, price from, time and which salon. Two groups as the owner asked, Natural nail care and Enhancements, with an anchored section per treatment, visible FAQs, a photo slot and a Book button per salon.
+  </Card>
+  <Card image={painted('locations/newburyport-harbour')} eyebrow="Locations" title="Location pages for local search" href={story(`${NOV15}/Locations`, 'Newburyport')} cta="Newburyport" links={[['Lynnfield', story(`${NOV15}/Locations`, 'Lynnfield')]]}>
+    "Nail Salon in Newburyport, MA" as title and H1 ("& Day Spa" dropped on Nov 24 at the owner's request). Name, address and phone exactly as on Google. Nearby towns in sentences, parking, hours, map, reviews, core services and the salon's own booking link. NailSalon schema.
+  </Card>
+  <Card image={painted('elements/clock')} eyebrow="Launch" title="One launch switch" href="#the-launch-switch" cta="The settings">
+    Staging stays noindex everywhere; only a production build on the real domain is indexable and loads GA4. `npm run check:launch` proves both.
+  </Card>
+  <Card image={painted('elements/pin')} eyebrow="Launch" title="Old Wix links redirected" href="#redirect-map" cta="The redirect map">
+    Every Wix URL with search history goes to its closest new page with a 301. The spam forum page returns 410 Gone.
+  </Card>
+  <Card image={painted('elements/book')} eyebrow="Analytics" title="Booking and call events" href={story('Design System/Site components · Nov 15/Analytics events', 'Events')} cta="Try the events">
+    `book_click` on every link to Meevo, with salon and service, and `phone_click` on every phone number. GA4 G-DZWX8424F7, the same property as today.
+  </Card>
+  <Card image={painted('elements/towel-roll')} eyebrow="Owner feedback" title="The owner's Nov 15 notes, applied" href="#owner-feedback-nov-15" cta="What changed">
+    No packages, no team section, nails split in two, booking per salon, massage held back until it is confirmed.
+  </Card>
+</CardGrid>
+
+## The requests, and what was done
+
+<DocTable>
+
+| Asked for | Done | Where |
+| --- | --- | --- |
+| A new prototype forked from the current one | The painted site as of Nov 16 is frozen as git tag `prototype-2026-11-16` (the frozen working sites were retired in Dec 2026). This round is on branch `nov23-edits`. | Branch preview, Prototypes |
+| Hosting on Vercel, not GitHub Pages | `vercel.json` (Astro static, trailing slashes, redirects, cache headers) and `api/gone.js` for the 410. Not deployed. | Repo root |
+| 301 redirects for the old Wix URLs, plus http to https and non-www to www | See the [redirect map](#redirect-map). Every destination is checked against the build. | `vercel.json` |
+| One launch switch for SITE and noindex | `SITE_ENV`, explained in `src/config/launch.mjs`. Staging (the default) is noindex on every page; `SITE_ENV=production` sets www.merakispainc.com and indexes. | [Settings](#the-launch-switch) |
+| GA4 with booking and phone events, and a Clarity placeholder | `src/lib/analytics.ts`: one click listener. GA4 and Clarity load on production only; staging logs events to the console. | [Analytics events](?path=/story/design-system-site-components-·-nov-15-analytics-events--events) |
+| robots.txt with the AI crawler policy as one setting | Built from `AI_CRAWLER_POLICY` (default allow, awaiting Meraki), with the right sitemap for each build. | `src/pages/robots.txt.ts` |
+| A helpful 404 | Popular services, both salons with phone and Book buttons, and help links. | [404](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--not-found) |
+| NailSalon schema per salon, NAP matched to Google | `nailSalonSchema` in `src/lib/seo.ts`: Google-profile name, address, phone, geo, hours, `sameAs` to the profile, `ReserveAction` to the salon's booking link. | Location pages |
+| Location H1 and title with the service and town | "Nail Salon in Lynnfield, MA" and "… in Newburyport, MA" ("& Day Spa" dropped on Nov 24 at the owner's request). | Location pages |
+| Nearby towns in sentences | Lynnfield: Saugus, Wakefield, Reading, Peabody, Lynn. Newburyport: Amesbury, Newbury, Salisbury, West Newbury, Seabrook NH. Drive times checked on Mapbox. A Lynnfield FAQ answers "Is there a Meraki Spa in Saugus?" | Location pages |
+| Map, directions, parking, hours, reviews, the salon's own booking link | Parking and the per-salon Meevo links are clearly marked placeholders until Meraki sends them. | Location pages |
+| Location pages link to core services; service pages link to both salons | A "Book a service in …" list per salon (placeholder list until Meevo's most-booked report); every service page names the salons that offer it. | Location and service pages |
+| A merge plan for the ~50 service pages, a hub template, one example | Hub template and the Nails hub; the plan for 12 to 15 hubs, with the 301 each folded page would get. No page deleted. | [Proposal](?path=/docs/project-record-nov-23-·-launch-readiness-service-hub-proposal--docs) |
+| Hide packages; keep massage unpublished | One switch, `unpublishedFamilies` in `src/data/services.ts`. No pages, links, menu entries or sitemap entries for either. | Site-wide |
+| On-page SEO standard on every page | `npm run check:seo` audits titles (60 characters or less), descriptions (under 160; 150 until Nov 24), one H1, heading order, alt text, image sizes, breadcrumbs and FAQ schema. Every indexable page passes (59 while the Journal is held back). | `scripts/check-seo.mjs` |
+| Decorative illustrations, modern image formats | Painted pictures are `alt=""` on the site (their descriptions stay for Storybook captions). All 174 painted JPGs now ship as WebP: 36 MB down to 5.4 MB. First-screen images are preloaded. | `src/data/painted.ts` |
+| Journal posts with author, dates and related links | Published and updated dates on every post; a "Book what you read about" box links the services and the salons that offer them. The author is "the Meraki Spa team" until Meraki names a writer. | Journal articles |
+| An FAQ for the name and the Cisco confusion | "Is Meraki Spa the same as Meraki Nails in Newburyport?" on the FAQ page; `alternateName` in the Organization schema; a line in llms.txt. | [FAQs](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs) |
+| Every edit mirrored in Storybook | This page, stories for the hub, `ClientTodo` and the analytics events, and the proposal page. | Here |
+
+</DocTable>
+
+## Audit fixes, second pass (Nov 23)
+
+An audit of the branch preview against the SEO research found a few things to fix before launch and a few design changes worth making. What was done, and where to see it:
+
+<DocTable>
+
+| Audit item | Done | Where |
+| --- | --- | --- |
+| 1. Booking flow took four steps, then sent everyone to the central Meevo page | While the salons have no Meevo links of their own, /book/ is now "choose a salon, then Meevo": each salon card is the Book link. A salon in the link (`/book/?location=newburyport`) opens a one-click hand-off. The longer flow is now its own setting, `BOOK_FLOW` (see Nov 24). | [Hand-off (now)](?path=/story/prototypes-nov-15-2026-·-new-site-booking--start), [salon pre-selected](?path=/story/prototypes-nov-15-2026-·-new-site-booking--location-pre-selected), [full flow (later)](?path=/story/prototypes-nov-15-2026-·-new-site-booking--full-flow) |
+| 1. An event for each booking step | `book_step` with `step` (salon, handoff, family, service, option, review) plus salon and service when known, once per step. The Meevo click still sends one `book_click`. | [Analytics events](?path=/story/design-system-site-components-·-nov-15-analytics-events--events) |
+| 2. Broken link to /services/signature-hydrafacial-packages/ | The link was to a package, and packages are off the menu, so the article now points to the HydraFacial menu instead. `npm run check:launch` now also checks every internal link in the production build. | First HydraFacial article |
+| 3. Journal: seven drafts, still linked from the home page and services | One setting, `JOURNAL_LAUNCH`. The default is option (b), hidden: no article rows, no Journal links in the menu, footer, 404, Plan your visit or sitemap, and /journal/ stays noindex. Option (a), `homepage-three`, publishes the three newest articles and brings the rows back. | [Home as it launches](?path=/story/prototypes-nov-15-2026-·-new-site-home--desktop), [option (a)](?path=/story/prototypes-nov-15-2026-·-new-site-home--journal-option-a) |
+| 4. Wix member spam pages and the old menu PDF | `/profile/*` and `/account/*` return 410, like `/forum`. Wix PDFs (`/_files/ugd/*.pdf`) go to /services/. `/massage` is now an explicit 302 to /services/ while massage is paused. | [Redirect map](#redirect-map) |
+| 6. The home H1 never says what or where | A line above it, "Nail salon · Lynnfield & Newburyport, MA" (Nov 24: "& day spa" dropped at the owner's request), and under the buttons "★ 4.7 · 196 Google reviews in Lynnfield". It names the salon because Newburyport's profile is 4.2 (131); both are in the section below. | [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--desktop), [the two pieces](?path=/story/design-system-site-components-·-nov-15-sections--hero-eyebrow-rating) |
+| 6. Text-only service buttons | Each tile now has a small picture and "from $X". Nails reads "from $5" because polish changes and trims are on that menu; say if it should quote the manicure instead. | [FamilyTiles with prices](?path=/story/design-system-site-components-·-nov-15-sections--tiles-with-prices) |
+| 7. Three Book buttons and two menu controls at 390 px | On phones the top location-and-booking band is gone (the bottom bar does that job), the bottom bar is Book now and Call, and there is one labeled Menu button, with a Close button inside the menu. Content starts 81 px higher. Desktop is unchanged. | [Header · Mobile](?path=/story/design-system-site-components-·-nov-15-page-shell--header-mobile-nov-23) |
+| 8. Nearby towns | Lynnfield: "On Route 1, close to Saugus, Danvers and Peabody", with Danvers and Lynn in the copy (the salon is on Route 1, which runs along Broadway). Newburyport adds Haverhill, about 25 minutes. Drive times from Mapbox. Both towns also go into each salon's `areaServed`. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield), [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport) |
+| 9. Acrylics | Not added as a service. The old Wix menu does list an acrylic full set ($65) and refill ($50) inside "Additional nail enhancements", so the Nails hub now carries a note asking Meraki to confirm. | [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails) |
+| 11. Real photography | Five slots for real photos (below). Empty, each shows what it needs on staging and nothing in production. | [Empty slot](?path=/story/design-system-site-components-·-nov-15-sections--real-photos), [filled layout](?path=/story/design-system-site-components-·-nov-15-sections--real-photos-filled) |
+| 11b. Illustrated stand-ins until real photos arrive (asked for later on Nov 23, to find a direction) | 12 painted stand-ins in the site's style (Higgsfield, GPT Image 2.6, with the existing stills as style references): six nail looks, three lash looks, three brow looks. Hands and faces only, no team. Each is labeled "Illustration" under a "looks to ask for" title, never "Recent work", and real photos replace them automatically. Staging and Storybook only for now: `STAND_INS_IN_PRODUCTION` in `src/data/realPhotos.ts` puts them on the live site once Meraki approves. None for the HydraFacial machine or the Newburyport salon, which must be real. | [Nails](?path=/story/design-system-site-components-·-nov-15-sections--real-photos-stand-ins), [lashes](?path=/story/design-system-site-components-·-nov-15-sections--real-photos-stand-ins-lashes), [gallery](?path=/docs/brand-illustration-system--docs) |
+| 12. Salon nodes on the home page | The home page JSON-LD now has both salons as NailSalon nodes, the same nodes and `@id` as the location pages (`src/v2/data/salonSchema.ts`). | Home page source |
+
+</DocTable>
+
+### Real photo slots
+
+Photos from the salon's Instagram are fine with Meraki's permission. Add each to `src/data/realPhotos.ts` and it appears on its page.
+
+<DocTable>
+<PhotoSlotTable />
+</DocTable>
+
+### Proposals, not built
+
+**Give waxing and facials more weight (item 10).** They cost advertisers the most per click ($5 to $7), so ranking for them for free is worth the most. Proposed:
+
+- Order the home page tiles Nails, Facials, Waxing, Lashes, HydraFacials, Brows.
+- Build the Waxing hub next after Nails, with a Brazilian section and its own FAQs, then a Facials hub.
+- Facials and HydraFacial peak from October through May. Give the home page a facials and HydraFacial band for those months, Lynnfield only.
+
+**A December launch with gift cards up front.** Gift-card searches rise about three times in December. If the site launches in December:
+
+- Move the gift-card band up to sit straight under the service tiles.
+- Title the gift card page "Gift Cards in Lynnfield & Newburyport, MA".
+- Post the same message on both Google profiles.
+
+No discount or offer is implied; that is Meraki's call.
+
+### Questions for Meraki from this pass
+
+- Parking: Lynnfield answered Nov 30 (free for guests). Still open: Newburyport details, and accessible spaces at both.
+- ~~Whether Newburyport is Suite #6~~ Answered Nov 24: it is **Ste 5** (see Answers from Meraki).
+- Each salon's most-booked services, from Meevo's reports. They drive the "Book a service in Lynnfield / Newburyport" lists.
+- Who wrote or checked the journal articles, and whether to launch with option (a) or (b).
+- Acrylics: both salons, full set $65, refill $50, gel polish finish +$15 (answered Nov 30).
+- Photos: answered Nov 30. The owner is sending Meraki's own photos, and team photos may be used.
+
+### Reminders for launch day
+
+- Mark `book_click` as a key event in GA4 (Admin → Events), so bookings show as conversions. `phone_click` is worth marking too.
+- Retest the home page on mobile in PageSpeed Insights on the Vercel preview. LCP was 4.7 s and CLS 0.118 on the old staging build; the local dev server cannot measure either fairly.
+
+## The owner's answers (Nov 30)
+
+From the owner's Nov 30, 2026 meetings, checked against the meeting transcripts. Copy wording comes from the copywriter; data and prices from the meetings.
+
+<DocTable>
+
+| Answer | Done | Where |
+| --- | --- | --- |
+| Acrylics at both salons: full set $65, refill $50; a gel polish finish adds $15 ($80 and $65). | Acrylic Nails is now its own service with its own page, `/services/acrylic-nails/`, with four priced options. The nails hub's Acrylic nails section lists it with prices and says "at both salons"; the staging note is gone. Builder gel and the other sets keep `/services/additional-nail-enhancements/`. | [Acrylic nails](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-acrylic-nov-30), [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-nov-30) |
+| Acrylic nails page copy (the copywriter's draft, `reference/copy/SERVICE_PAGE_COPY.md`). | Three paragraphs under "About Acrylic Nails", **on staging and in Storybook only** (`servicePageCopyDraft`), with a note. They go live when the owner approves them: how acrylics are applied and "your technician can help you decide" go beyond what she confirmed. "Chips or lifts within 5 days" is hers (Nov 30), and the nail-care policy now says "chips or lifts" too. | [Acrylic nails, draft](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-acrylic-draft-nov-30) |
+| Touch-ups cover chipping and lifting: gels within 3 days, enhancements within 5, no charge. | "Chips" is now "chips or lifts" wherever the site describes the touch-up policy: the policy itself, Lynnfield's bullet "Free touch-ups if a nail chips or lifts" (one line at 390 px) and its FAQ question, and on the nails page the aftercare tip, the touch-up promise and the gel FAQ. The nails hero bullet now reads "Chips or lifts fixed at no charge in our nail-care window", and the gel aftercare journal draft says "chips or lifts" too. Not changed: the Google profile copy (narrower, already passed SEO). | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-parking-nov-30), [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-nov-30), [Policies](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--policies) |
+| Draft "About" copy for eight more copy-first pages (copywriter, SEO-checked; `reference/copy/SERVICE_PAGE_COPY.md`). | Staged like acrylics: staging and Storybook only (`servicePageCopyDraft`), each with a note listing what the owner is asked to check (`servicePageCopyChecks`). The three HydraFacial pages are held: "HydraFacial" and its tier names are trademarks, so they wait until the owner confirms a genuine HydraFacial device. "You might also like" on Light volume now leads with Classic and Russian volume, and on Russian volume with Classic. | [Brazilian](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-brazilian-nov-30), [Gel X](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-gel-x-nov-30), [Dip](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-dip-nov-30), [Classic](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-classic-lash-nov-30), [Light volume](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-light-volume-nov-30), [Russian volume](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-russian-volume-nov-30), [Lash lift](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-lash-lift-nov-30), [Brow lamination](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-brow-lamination-nov-30) |
+| Gel X and structured gel take 45 minutes to 1 hour, depending on the technician. | Both show "45 min to 1 hr" as their time, the way Meevo shows a range; refills stay "Ask". The service FAQ and the nails hub's time note say the same. | [Gel X](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-gel-x-time-nov-30), [Structured gel](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-structured-gel-time-nov-30) |
+| Gel pedicure $65. Brazilian wax $70. Gel X full set $90, refill $80 (the owner's comment on the SEO deck). | Gel Pedicure $65 (was $63, the PDF said $65). Brazilian was already $70 and Gel X already $90 and $80; both now recorded as confirmed. | [Gel manicure & pedicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-gel-manicure-nov-30) |
+| A gel application and a gel manicure are different services. | Still two menu rows. Their descriptions (copywriter, draft 3) say what each includes: application is shaping, filing, buffing and gel polish; a gel manicure adds a soak, cuticle care, a hot towel and a massage. The hub's gel section says the same. | [Gel application](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-gel-application-nov-30), [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-nov-30) |
+| Add-ons are their own category, apart from core nail services: their low prices made the home menu look odd. | French finish and nail art moved to the Add-ons family, beside the nail and spa upgrades (paraffin, hot stones, Dazzle Dry, gel polish finish). On the nails hub they are a separate "Nail add-ons" group after the enhancements (anchor `#nail-art` kept). The Nails home tile, and the Nails card on other pages, now quote the express manicure, "from $25" (`TILE_FROM_SERVICE`). **Pending the owner's tick** on the Approve item in approvals card 5; her Nov 30 comment points the same way, so it stays on. | [Add-ons](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-add-ons-nov-30), [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--nails-tile-nov-30) |
+| Both salons offer Gel X, structured gel, lash extensions, acrylics and every nail service; facials and HydraFacials are Lynnfield only. | Already true in the data; the setup checklist now records it as confirmed. | [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport) |
+| Lynnfield parking is free for guests. Directions: Route 1 South, next to Starbucks. It is not the Nova Adventure Park lot, so Nova is never mentioned. | The copywriter's draft 3: parking "Parking is free for guests."; directions "We are on Route 1 South at 28 Broadway, next to Starbucks. …"; parking FAQ "Yes, parking is free for guests. …". Nova is gone from the site. The staging note now asks only about accessible spaces. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-parking-nov-30) |
+| Newburyport is a shopping plaza with plenty of parking. | Parking block: "We're in a shopping plaza with plenty of parking." It does not say free. | [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-parking-nov-30) |
+| If a technician runs late, the guest is told as soon as possible and still gets the full service time. Lynnfield guests don't feel rushed; Newburyport technicians work fast. | Lynnfield's rushed FAQ (draft 3): "Your time is reserved just for you. If your technician runs behind, we'll tell you early, and you still get your full appointment time." Lynnfield only; Newburyport gets no such promise. The touch-up FAQ now reads "Tell us within the window, with a photo, …". | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-parking-nov-30) |
+| The Duo, the Pair and the Package are Meraki's own names for combinations. | A line under each in the combinations options table says what it includes (copywriter, draft 3). | [Combinations](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-combinations-nov-30) |
+| Hours at both salons: Monday to Friday 9:30 to 7, Saturday 9 to 6, Sunday 10 to 5. | The site already said this. Lynnfield's Monday hours are now recorded as confirmed; holiday closures are still open. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-parking-nov-30) |
+| Massage: no service names or prices until the therapist returns in January, only the note that it returns. | The massage page had no menu, but quoted the nail add-on massages' prices; those are gone. It now says massage returns in January and points to the add-on menu. | [Massage](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-massage-nov-30) |
+| Photos: a set of photos is coming; team photos and review quotes are OK. | `src/data/realPhotos.ts` is ready: a permission line for Nov 30 photos, acrylics added to the nails brief, a new team slot, and a note that the original Lynnfield photos replace the three salon files. | [Real photo slots](#real-photo-slots) |
+| Articles are valuable at launch. | Recorded beside `JOURNAL_LAUNCH` in `src/config/launch.mjs`. The setting is unchanged until that is decided. | [The launch switch](#the-launch-switch) |
+
+</DocTable>
+
+### Review cards that name staff (Nov 30)
+
+<DocTable>
+
+| Decision | Done | Where |
+| --- | --- | --- |
+| No review that names a team member is shown anywhere on the site. Every star-rating line stays. The owner OK'd quoting Google reviews; naming a technician is still unconfirmed (approvals card 8, item 4). First decided for Lynnfield, then site-wide the same day, with a refresh of the reviews. | **Refresh:** every review on both Google profiles (327, via Localo, read on Nov 30); the 233 five-star reviews with text are stored in `src/v2/data/reviews.json` (authors as "First L."). **Tags:** 145 name a team member (`namesTeamMember`, the owner included); the 88 that name no one were read in full, and 15 of them are never quoted (`notShown`, with the reason: Covid-era rules, the closed Christmas Tree Shop, "the sisters (owners)", lip blushing and massage as if offered, the old PDF menu, Lynnfield called "Saugus", or out of context). **Shown now:** 73 (40 Lynnfield, 33 Newburyport). Cards: Lynnfield 12, Newburyport 12, Home and Locations 10, About, Plan your visit and the family pages 8, single-service pages 6; none empty. The marketing kit's six picks are kept under their old IDs. **Switch:** `HIDE_STAFF_NAMED_REVIEWS` in `src/v2/data/reviews.ts`; set it to `false` when the owner OKs named reviews, after reading the 145 tagged ones in full (they were tagged by name and only keyword-checked). Also: the booking flow's browser bundle no longer carries the review text (`site.ts` imports only the ratings). | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-reviews-no-staff-nov-30), [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-reviews-no-staff-nov-30), [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--home-reviews-no-staff-nov-30) |
+
+</DocTable>
+
+
+
+## Label standard and confirmed facts (Nov 29)
+
+Design decisions made on Nov 29, 2026, recorded in `reference/copy/BUSINESS_BRIEF.md`.
+
+<DocTable>
+
+| Decision | Done | Where |
+| --- | --- | --- |
+| Booking buttons say "Book now" everywhere. "Book Lynnfield" / "Book Newburyport" only where a page offers both salons. | `Book in {Salon}`, `Book {service} in {Salon}`, `Book online in {Salon}`, "Book online" and a bare "Book" are gone. The salon chooser on family, hub and service pages labels itself: `Book {Salon}` when both salons offer the service, "Book now" when one does. The hub hero, the /book/ chooser and the 404 page use `Book {Salon}` side by side; the one-salon hand-off and its phone bar say "Book now". The /book/ heading "Book in Lynnfield" stays: it is a heading, not a button. | [BookButton labels](?path=/story/design-system-site-components-·-nov-15-ui-primitives--book-label-standard), [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-acrylic), [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield) |
+| Lynnfield offers acrylics. | The Acrylic nails section says "at our Lynnfield salon"; the note now asks only about Newburyport and the prices. | [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-acrylic) |
+| Lynnfield parking is in the shared lot. Don't say free. | Superseded on Nov 30: parking is free for guests and it is not a shared lot (see the owner's answers above). | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield) |
+| The four hygiene points (autoclave, single-use files and liners, pipeless basins, EPA-guided cleaning) hold at both salons, and the touch-up windows are offered exactly as written. | No copy change. `src/data/policies.ts` now records both as confirmed; fees and grace periods still wait on Meraki. | [Policies](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--policies) |
+
+</DocTable>
+
+The copywriter's layout map for the Lynnfield page (every text slot, its current copy and a character limit measured at 390 and 1440 px) is in `reference/copy/LYNNFIELD_LAYOUT.md`.
+
+### Lynnfield page copy (Nov 29)
+
+The copywriter's draft, checked for search, placed slot by slot from `reference/copy/LYNNFIELD_COPY.md`. See it in [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield) and [mobile](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-mobile).
+
+<DocTable>
+
+| Slot | Now | Why |
+| --- | --- | --- |
+| Meta description | "Nail salon at 28 Broadway on Route 1 in Lynnfield, near Saugus. …" (152 characters), written for Lynnfield; Newburyport keeps the generated one | Keyword and town up front |
+| Hero intro and bullets | Names the nail services, acrylics included; "Free touch-ups if a nail chips" and "Facials and HydraFacials, Lynnfield only" | Acrylics, touch-ups (Nov 29); facials line can't be read as "only on the North Shore" |
+| Reviews heading | "What guests say *in Lynnfield*" | Fits one line at 1440; promises less than "love" |
+| Services lead | "Choose a family to see its services and base prices. …" (both salons) | Not every service publishes a time |
+| Not at this salon | "Massage: returns here in January 2027." Newburyport: "Not offered in Newburyport. It resumes at our Lynnfield salon in January 2027." The locations index shows Lynnfield massage as "From January 2027" | Fact fix: it said "Not offered in Lynnfield" (the owner, Nov 24) |
+| Difference band | Lead "sterilized tools, clear prices and time reserved for you" (both salons); chip "Menu prices listed online" (every page with the chips, home included) | "Times up front" overstated |
+| Nearby towns | Next to Starbucks; Saugus about 12 minutes, Peabody 15, Danvers or Lynn about 20 | Drive times checked on a map, Nov 29 |
+| Find us | H2 "Find our Lynnfield *nail salon*"; directions and parking replaced on Nov 30 (free parking, Route 1 South, no Nova: see the owner's answers above) | Keyword in an H2 |
+| FAQs | Three new: feeling rushed, parking, touch-ups. They are in the page's FAQPage schema. The parking answer reads the parking line in `src/data/locations.ts` | The worry the brief answers |
+| Closing | "Time set aside for you, *in Lynnfield.*" | Fits two lines at 390 |
+
+</DocTable>
+
+Review cards: decided on Nov 30 (see "Review cards that name staff" above).
+
+## The owner's call (Nov 24)
+
+Feedback from a call with Meraki's owner on Nov 24, 2026.
+
+<DocTable>
+
+| She asked for | Done | Where |
+| --- | --- | --- |
+| Drop "day spa": it suggests robes and full-service days, and Meraki is mostly a nail salon. Keep "Meraki Spa" and service names such as "spa pedicure"; lead with "nail salon". | Gone from every page and file that ships. The home description now reads "Nail salon in Lynnfield and Newburyport, MA: manicures, pedicures, gel, lashes, brows and waxing, plus facials and HydraFacials in Lynnfield. Book online." The line above the home headline is "Nail salon · Lynnfield & Newburyport, MA". Location pages are "Nail Salon in Lynnfield, MA" (H1 and title), and About is "About Meraki: North Shore Nail Salon". The illustrated marketing piece, llms.txt and the docs say the same. `npm run check:launch` now fails if "day spa" appears in any file of the production build (pages, scripts, sitemap, llms.txt). | [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--desktop), [hero line](?path=/story/design-system-site-components-·-nov-15-sections--hero-eyebrow-rating), [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield), [About](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about) |
+| Acrylics on the nails page: confirmed offered; about 2,400 searches a month in Massachusetts, peaking in December. | An "Acrylic nails" section in Nail enhancements, with no price (a note says to ask when booking) and a note for Meraki: which salons, and the price of a full set and a refill. The old Wix menu's acrylic prices ($65, $50) now show as "Ask". The section after it is now "Builder gel and other sets" (its old anchor still works for old links). The old "Do you still do acrylics?" note is gone. | [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-acrylic), [mobile](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-mobile-folded) |
+| Review shortcuts for Meevo texts and QR cards: reviews are the top priority for the next 30 days. | `/review/lynnfield/` and `/review/newburyport/` are 302 redirects in `vercel.json` to each salon's Google review form (place IDs checked against the site's own data). Not pages, so never in the sitemap; `check:launch` checks both rules and the sitemap. They work on Vercel only, not on staging or GitHub Pages. Each location page carries a note on staging: test the link on a phone before printing. | [Lynnfield note](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-review-shortcut), [redirect map](#redirect-map) |
+| A first-time offer slot for higher-margin services (facials, waxing, lashes); no amount yet. | `OfferBand`: under the home tiles and after the menu on the facials, waxing and lashes pages. Off by default (`OFFER_ENABLED` in `src/v2/data/offer.ts`), no text, only a note for Meraki. It always has a Book link and the line "After your visit, a Google review that names your service helps the next guest find it", linked to each salon's review form. The live site never shows it without a title. No offer or discount is stated anywhere. | [Empty slot](?path=/story/design-system-site-components-·-nov-15-sections--offer-band-empty), [layout](?path=/story/design-system-site-components-·-nov-15-sections--offer-band-layout), [mobile](?path=/story/design-system-site-components-·-nov-15-sections--offer-band-mobile), [home](?path=/story/prototypes-nov-15-2026-·-new-site-home--offer-band-preview), [facials page](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-facials-offer) |
+
+</DocTable>
+
+### Waiting on Meraki from the call
+
+- **Acrylics:** which salons offer them, and the price of a full set and a refill.
+- **First-time offer:** which services, the amount, the dates and the terms. Then set `OFFER_ENABLED = true`.
+- **Review shortcuts:** test both on a phone once the site is on Vercel, before printing QR cards or adding them to Meevo texts.
+
+## Answers from Meraki (Nov 24)
+
+Meraki answered the open questions from the SEO review. What each answer changed:
+
+<DocTable>
+
+| Question | Meraki's answer | What changed |
+| --- | --- | --- |
+| Does massage return in January 2027, and only in Lynnfield? | Yes: January, Lynnfield only. | Massage is published again, as "returning to Lynnfield in January 2027" and not bookable: in the menu, footer and home tiles ("Lynnfield, from January"), with its own page at /services/massage/. Old `/massage` links now go there with a 301. The booking chooser and the FAQs say it returns in January. Its placeholder record gets no page of its own. |
+| Is the classic lash set really from $65? | The classic lash set is $175; $65 is the fill. | A "from" price now leaves out refills and fills when a service has a full option, so classic reads from $175, light volume from $225 and Russian volume from $275, everywhere (menus, hub, search descriptions). The acrylic section moves from $50 to $65 for the same reason. |
+| What does a full gel manicure cost? | $45. | Gel Manicure is $45 (the old web page said $43; the PDF said $45), changed in the menu spreadsheet and regenerated. The gel article's table says $45. |
+| Are acrylics still offered, and where? | Still offered. | The Nails hub note now only asks which salon. "Acrylic" stays in the hub intro. |
+| Is Newburyport Suite #6? | No: **Ste 5**. | "25 Storey Ave Ste 5" everywhere, live too: pages, booking, NailSalon schema, the first-visit article and llms.txt. `check:launch` fails if any page prints another suite. Google's profile ("#6") and Meevo ("Suite 6") still need correcting. |
+| A budget for Google Maps ads? | Yes, within a set budget. | No site change. Next: agree the monthly amount and set up a Lynnfield test. |
+
+</DocTable>
+
+Still open from that list: whether Meevo supports Reserve with Google. Manager access to both Google profiles is granted (confirmed Nov 24). Per-salon Meevo links were answered by Meevo itself (Lynnfield 201081, Newburyport 200831).
+
+New questions these answers raise:
+
+- **Gel section "from $35".** The Nails hub's gel section starts at $35 because of "Gel Application On Nails". Is that a separate service (gel color without the manicure), or should it come off the menu?
+- **Gel pedicure.** The web page said $63, the PDF $65. Which is right?
+- **Acrylics.** At which salon?
+- **Massage booking.** When does it open, and at what prices?
+
+[Massage page](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-massage) · [Massage, mobile](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-massage-mobile) · [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport) · [Lashes](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes) · [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--desktop)
+
+## Audit fixes, third pass (Nov 24)
+
+A second audit of the branch preview at 390 px and 1440 px, plus requests made during the day. Desktop is unchanged except where a row says so. Every setting below defaults to today's behavior, and those waiting on Meraki are marked.
+
+<DocTable>
+
+| Asked for | Done | Where |
+| --- | --- | --- |
+| 1. Mobile hand-off: the Meevo button was below the fold, and the bottom bar on /book/ was Call only | On phones the Book link sits straight under "Book in Lynnfield", above the salon card (at 390 × 844 it is 458 px from the top, was below the fold), and the card's own link is hidden. The bottom bar on the hand-off shows "Book in [salon]" next to Call, to the same Meevo link. Wider screens keep the link on the card. `book_step` (handoff) and `book_click` (salon, service, link) both log in the staging console. | [Mobile hand-off](?path=/story/prototypes-nov-15-2026-·-new-site-booking--mobile-handoff-nov-24), [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-booking--mobile-handoff-newburyport-nov-24) |
+| 1. "pre-selects Lynnfield" on single-service pages | Now "takes you to booking for our Lynnfield salon" (and the same on the family pages), since Meevo asks for the salon again. | Facials, HydraFacial and other Lynnfield-only pages |
+| Booking buttons sent guests to a "Welcome to Central Office" sign-in (reported during the day) | The central link `login.meevo.com/merakispainc/ob` resolves to Meevo's Central Office location (201082). Meevo's own salon list gives Lynnfield 201081 and Newburyport 200831, and each opens "Welcome to Meraki Spa [salon]". Both are now in `site.salonBookingUrls`; with no salon chosen, Book goes to Meevo's list of both salons. All 118 /book/ deep links on the site were opened in a browser: Lynnfield links reach only 201081, Newburyport only 200831, none reach Central Office. Meevo asks for a login first because the account has "login required" on in its Online Booking settings; that is Meraki's setting in Meevo, not the site. Adding the links no longer switches on the longer chooser: its length is its own setting, `BOOK_FLOW` (short). | [Booking stories](?path=/story/prototypes-nov-15-2026-·-new-site-booking--start) |
+| A screen that explains Meevo before guests land on its sign-in box (asked during the day) | Every Book link now opens a short screen first: "You’re heading to our booking page". It says Meraki books through Meevo, that the page opens with "Welcome to Meraki Spa [salon]" and that it is Meraki, then the three things the guest will do: sign in or get started with an email, Google or Facebook; pick a service and time; hold it with a card (the sentence from the published policies). It continues on its own after 8 seconds, with Continue to booking and Stay on this page always there, and a "Rather call?" line with the salon's number. A sheet from the bottom on phones. Escape or a click outside stays. Without JavaScript, links go straight to Meevo. Events: `book_interstitial` (shown, continue, auto, stay); `book_click` now fires when the guest actually leaves for Meevo, so it still counts real hand-offs. Setting `BOOK_INTERSTITIAL` ('timed', 'manual', 'off'). | [Lynnfield](?path=/story/design-system-site-components-·-nov-15-booking-hand-off-screen--lynnfield), [Newburyport · mobile](?path=/story/design-system-site-components-·-nov-15-booking-hand-off-screen--newburyport-mobile), [no salon yet](?path=/story/design-system-site-components-·-nov-15-booking-hand-off-screen--no-salon-yet), [try it](?path=/story/design-system-site-components-·-nov-15-booking-hand-off-screen--on-the-booking-page) |
+| 2. Suite "#6" is live but unconfirmed | `NEWBURYPORT_SUITE_CONFIRMED = false` in `src/data/locations.ts`. Production prints "25 Storey Ave" everywhere: pages, booking cards, the home salon card, NailSalon schema, the first-visit article and llms.txt (now built, not copied). Staging keeps "#6" with the note. One change turns it back on everywhere, and `check:launch` fails if any production page disagrees with the setting. Worth knowing: Meevo's own salon list writes "25 Storey Avenue Suite 6". | [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport) (staging shows #6) |
+| 3. Nails tile says "from $5" | A setting, `TILE_FROM_SERVICE` (`src/v2/data/homeSettings.ts`). The default keeps $5; the proposal quotes the express manicure, $25. A note on staging asks Meraki. | [Home now](?path=/story/prototypes-nov-15-2026-·-new-site-home--desktop), [from $25](?path=/story/prototypes-nov-15-2026-·-new-site-home--tile-price-manicure), [tiles alone](?path=/story/design-system-site-components-·-nov-15-sections--tiles-with-prices-manicure) |
+| 4. The Nails hub is about 20 screens on a phone | On phones each treatment's summary and each service's description start folded behind a Details toggle; names, prices, times and Book stay. On the family pages each multi-option service shows its options count, from price and time, with "Show prices" opening the table. The text stays in the HTML; wider screens fold nothing. Heights at 390 px: Nails 18,739 → 17,607, Lashes 17,503 → 16,809, Waxing 16,195 → 15,227. Most of the rest is other sections (see below). | [Nails · mobile](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-mobile-folded), [Lashes · mobile](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes-mobile-folded) |
+| 5. The ticker cuts words in half on phones | Phones show one still message, "Two North Shore salons", and the Gift cards link. Wider screens keep the ticker, and `prefers-reduced-motion` stops it at every width. | [Header · mobile](?path=/story/design-system-site-components-·-nov-15-page-shell--utility-bar-mobile-nov-24) |
+| 6. Eight stacked "Meraki difference" chips on phones | Four, then View more for the other eight. Desktop still shows eight, then View more. | [Chips · mobile](?path=/story/design-system-site-components-·-nov-15-sections--chips-mobile), [Home · mobile](?path=/story/prototypes-nov-15-2026-·-new-site-home--mobile) |
+| 7. Gap above the closing landscape; footer columns uneven | When the home page ends on "Care in every detail", the landscape follows it without a second section gap (desktop). The second Services column in the footer now starts level with the first (it was 5 px low). | [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--desktop) |
+| 8. Lashes search description was 85 characters | 147: "Classic, light volume and Russian volume lash extensions, refills, lash lifts and tinting at Meraki Spa in Lynnfield and Newburyport, MA. From $30." Every service named is on the menu. | /services/lashes/ |
+| 9. Proposal: weight for facials and waxing, gift cards for December | Two settings, both off: `HOME_TILE_ORDER` ('value': Nails, Facials, Waxing, Lashes, HydraFacials, Brows) and `HOME_GIFT_POSITION` ('after-tiles'). | [Tile order](?path=/story/prototypes-nov-15-2026-·-new-site-home--tile-order-value), [gift cards up](?path=/story/prototypes-nov-15-2026-·-new-site-home--gift-after-tiles), [all three](?path=/story/prototypes-nov-15-2026-·-new-site-home--december-all-options), [mobile](?path=/story/prototypes-nov-15-2026-·-new-site-home--december-all-options-mobile) |
+| 10. Single-service pages read alike | (a) `servicePageCopy` in `src/data/servicePageCopy.mjs`: Meraki's own paragraphs appear under "About [service]" once added. (b) `SERVICE_PAGES_WITHOUT_COPY`: 'index' (default, as today) or 'hold' (noindex, out of the sitemap, canonical on the family page until copy arrives). (c) The pages that need copy first are listed below. Nothing was written on Meraki's behalf. | [Needs copy](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-gel-x-needs-copy), [with copy (layout)](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-gel-x-with-copy) |
+| Family cards on the Nails hub cropped badly (asked during the day) | The 4:3 cards now use the wide version of each painted scene, so the figures sit centered with nothing cut off; the tall versions stay on the family pages. Higgsfield outpainting was tried and not used: it invented full rooms, which broke the plain-backdrop style and suggested interiors that are not Meraki's. | [FamilyCardV2](?path=/story/design-system-site-components-·-nov-15-sections--family-cards), [Nails hub](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails) |
+| A quote in "A word from our owner" (asked during the day) | A draft quote under the owner's name and her portrait, built only from what the site already says (the meaning of meraki, a calm and clean room, providers who listen, time that is yours). Tagged Draft with a note on staging; the whole block is left out of production until she approves it (`draft: true` in `src/v2/data/aboutContent.ts`). The photo goes at `public/images/about/owner.jpg`. | [Draft](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-draft), [mobile](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-draft-mobile), [live site](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-production) |
+| Map pins on /locations/ off-center (asked during the day) | The map fits both salons with room scaled to its size, and refits once loaded and on resize. On phones the map credit starts folded to its (i) button. | [Locations](?path=/story/prototypes-nov-15-2026-·-new-site-locations--index-map-nov-24) |
+
+</DocTable>
+
+### Single-service pages that need their own copy first
+
+Brazilian wax, Gel X, acrylic nails (added Nov 30), dip powder, classic, light volume and Russian volume lash extensions, the lash lift, brow lamination, and the three HydraFacials (12 pages). For each, a few sentences from Meraki: what happens, who it suits, how it differs from the options beside it. Signature, Clarifying and Platinum HydraFacial most need telling apart.
+
+<DocTable>
+
+| Page | URL |
+| --- | --- |
+| Basic bikini, deep bikini or Brazilian | /services/bikini-brazilian-waxing/ |
+| Gel X full set | /services/gel-x-full-set/ |
+| Acrylic nails | /services/acrylic-nails/ |
+| Dip powder | /services/dip-powder/ |
+| Classic lash set | /services/classic-lash-extensions/ |
+| Light volume lash set | /services/light-volume-lash-extensions/ |
+| Russian volume lash set | /services/russian-volume-lash-extensions/ |
+| Elleebana lash lift | /services/elleebana-lash-lift/ |
+| Brow lamination | /services/brow-lamination/ |
+| Signature HydraFacial | /services/signature-hydrafacial/ |
+| Clarifying HydraFacial | /services/clarifying-hydrafacial/ |
+| Platinum HydraFacial | /services/platinum-hydrafacial/ |
+
+</DocTable>
+
+### Waiting on Meraki from this pass
+
+- **Suite.** Answered: Ste 5, now on the site. Still to do: correct the Google profile ("#6") and Meevo ("Suite 6").
+- **Nails starting price.** Answered Nov 30: the Nails tile quotes the manicure, "from $25", and add-ons are their own category.
+- **Tile order and gift card position.** Keep today's, or the facials-and-waxing order and gift cards under the tiles for December.
+- **Service descriptions.** Copy for the 12 pages above, and whether pages without copy stay indexed (`SERVICE_PAGES_WITHOUT_COPY`).
+- **Owner note.** The owner rewrites or approves the draft quote, confirms her title, and OKs the photo.
+- **Meevo login first.** Whether guests should sign in before choosing a service. That is the "login required" option in Meevo's Online Booking settings. Until it changes, the hand-off screen tells guests to expect the sign-in.
+- **Hand-off screen.** Keep it timed (8 seconds), make it wait for a click, or turn it off (`BOOK_INTERSTITIAL`).
+
+### Still long on phones
+
+The service pages are 15,000 to 17,600 px at 390 px even with the menus folded. The largest remaining blocks on the Nails hub: Other services (5 large cards, about 2,550 px), Questions (about 2,000 px) and the hero (about 1,600 px). A smaller card layout for Other services on phones would save the most; not done without a go-ahead.
+
+## The launch switch
+
+<DocTable>
+<LaunchSettings />
+</DocTable>
+
+Check it at any time with `npm run check:launch`: it builds staging and production side by side and fails if any staging page can be indexed or loads GA4, if a production page has the wrong canonical, Open Graph or sitemap URL, or if a redirect points at a page that does not exist. Placeholders marked "To confirm with Meraki" show on staging and in Storybook, and are left out of the production build.
+
+## Redirect map
+
+<DocTable>
+<RedirectTable />
+</DocTable>
+
+Each rule above also matches the same URL with a trailing slash, so there is one hop, not two.
+
+## Salon details, as Google has them
+
+Checked against both Google Business Profiles on Nov 23, 2026. The site and the schema use exactly these.
+
+<DocTable>
+<NapTable />
+</DocTable>
+
+Two things on the profiles themselves, for Meraki (we have not touched them): Newburyport's primary category is "Beauty salon" while Lynnfield's is "Nail salon", and Newburyport's website link is `http://merakispainc.com/`. The redirect handles that link; changing it to the location page, and the category to Nail salon, would help local search.
+
+## Owner feedback (Nov 15)
+
+<DocTable>
+
+| The owner said | Done |
+| --- | --- |
+| Split nails into natural nail care and enhancements | The Nails hub has those two groups. Whether they become two hubs waits on keyword data (see the proposal). |
+| No packages | Packages are unpublished everywhere. One combination option on the menu is literally called "The Package"; ask whether to rename it. |
+| Staff are shy: no team sections or staff photos | The team page is no longer built, the team links are gone from the menu, footer, About and sitemap, and the team sections on the home and location pages are replaced. The painted service scenes still show an invented team member at work; say if those should go too. |
+| Remove misleading imagery; HydraFacial must show their machine | The painted look is on, so the bowl-and-petals and mismatched lash photos are not used anywhere. No painted nail picture shows a bowl, petals or citrus. HydraFacial is shown as a consultation, never as a machine. |
+| Booking to each salon, not the central office | Every booking carries the salon and goes to that salon's own Meevo page (Lynnfield 201081, Newburyport 200831, from Nov 24). |
+| Newburyport needs better photos | Not something we can make. The page still uses the one real Newburyport photo. |
+
+</DocTable>
+
+## Still open: decisions for Meraki
+
+<DocTable plain>
+
+| Decision | Why it matters |
+| --- | --- |
+| When does massage booking open in January? | Massage is published as "returning to Lynnfield in January 2027", not bookable. Booking opens with one change once Meevo has it. |
+| Correct Newburyport's suite on Google and Meevo | Meraki confirmed Ste 5. The site uses it; the Google profile still says #6 and Meevo Suite 6, and local search compares them. |
+| Whether Meevo asks guests to log in first | The salons' own Meevo links are in (Nov 24). The login-first screen is Meevo's "login required" setting. |
+| The AI crawler policy | One setting; allow is the default. |
+| The final service-page list | The hub proposal waits on keyword research. |
+| Hosting account and launch date | Vercel is set up in the repo; nothing is deployed. |
+| Newburyport parking, the most-booked services per salon, article authors | Placeholders on the pages until Meraki sends them. Lynnfield parking answered Nov 30. |
+| Journal at launch: option (a) or (b) | One setting, `JOURNAL_LAUNCH`; hidden (b) until the articles are checked. The owner thinks articles are valuable at launch (Nov 30); still to be decided. |
+| The photos themselves | Acrylics and photo permission were answered on Nov 30. Six empty photo slots stay hidden in production until the photos arrive. |
+
+</DocTable>
+
+<Callout tone="caution" title="What this is not">
+  Not deployed, not reviewed by Meraki, and no change to DNS, Google Business Profiles or the Wix site. The launch checklist is in the branch notes for the person doing the launch.
+</Callout>
+
+</Page>

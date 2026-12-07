@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/SEO & Agents" />
+
+# SEO & agent readiness
+
+Guests increasingly find spas through Google, Maps and AI assistants (ChatGPT, Perplexity, Google AI Overviews, Siri). All of them reward the same thing: **clear facts in plain HTML.**
+
+## Every page ships
+
+- Unique `<title>` (≤ 60 chars) and meta description (≤ 155 chars)
+- `<link rel="canonical">` with trailing slash
+- Open Graph and Twitter card tags with an image
+- `lang="en"`, a single `<h1>`, logical headings
+- JSON-LD structured data matching the visible content
+- Inclusion in `sitemap-index.xml`
+
+## Structured data by page
+
+| Page | Schema.org types |
+| --- | --- |
+| Home | `Organization` + `WebSite` |
+| Location | `NailSalon` (address, phone, `parentOrganization`, `sameAs`) + `BreadcrumbList` |
+| Service detail | `Service` with `Offer` prices + `FAQPage` + `BreadcrumbList` |
+| Before you book | `FAQPage` |
+| Journal article | `Article` (author, dates) + `BreadcrumbList` (+ `FAQPage` when it has one) |
+
+Builders are in `src/lib/seo.ts`. **Only publish structured data the owner has confirmed**: prices, hours and phone must match the page and Google Business Profile.
+
+## For AI agents and crawlers
+
+- **No content behind JavaScript.** The service finder renders every service as HTML first.
+- **`/llms.txt`** gives agents a plain-language summary of locations, services and key URLs.
+- **`robots.txt`** currently allows all crawlers, including AI search bots. Confirm the policy with Meraki before launch.
+- **Facts in tables:** price and time live in real `<table>` and `<dl>` markup, not images.
+- **Consistent NAP:** name, address and phone are identical in the footer, location pages, JSON-LD and Google Business Profile.
+- **Question-shaped content:** FAQs and Journal comparisons ("Lash lift or extensions?") match how people ask assistants.
+
+## URL structure
+
+```
+/                              Home
+/services/                     All services (finder)
+/services/{service}/           43 service pages
+/locations/lynnfield/          Location pages
+/locations/newburyport/
+/team/                         Team (after real bios)
+/before-you-book/              Visit guide + FAQ
+/journal/                      Journal index
+/journal/{article}/            Articles
+/journal/topic/{topic}/        Topic pages
+```
+
+## What not to do
+
+Don't promise rankings or AI citations. Don't publish generated images as real work. Don't let the menu, PDF, site and Google profile disagree. Reconcile them with the owner first.

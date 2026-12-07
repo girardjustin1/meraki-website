@@ -1,0 +1,27 @@
+/* A scaled, live story on a docs page (StoryFrame.tsx). */
+
+.figure {
+  margin: var(--space-4) 0 var(--space-5);
+  font-family: var(--font-sans);
+}
+
+.box {
+  border: 1.5px solid var(--color-line-200);
+  border-radius: 25px;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.frame {
+  display: block;
+  max-width: none;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.caption {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-slate-600);
+}

@@ -1,0 +1,99 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, docs, story } from '../components';
+
+<Meta title="Research/Tend audit/Locations & maps" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Tend audit · Report 3 of 4"
+  title={<>Locations, maps, reviews <em>and people</em></>}
+  lead="How Tend helps someone find a studio, what each studio page contains, how its maps and reviews really work, and how it presents its people. This report set Meraki's locations pages, the map, the review feed, and the About and Team pages."
+  chips={['7 studio pages parsed in full', '33 studios', 'Audited Nov 15, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Locations`, 'Lynnfield')}>Meraki's Lynnfield page</Cta>
+      <Cta kind="secondary" href={docs('Research/Reviews & maps')}>How our reviews and map work</Cta>
+    </CtaRow>
+  }
+/>
+
+## The finder
+
+Tend's studio finder is a searchable list of 33 cards beside one branded map. Open studios come first, then the nearest. Each card shows opening status, stars with the review count, the neighbourhood as its name, the address, the phone number and a Book Now pill. There is no photo on the card and no visible directions link.
+
+With exactly two salons, search, filters and distance sorting have nothing to do. We kept the card language and the rounded map, and dropped the rest.
+
+## The studio page
+
+Seven studio pages were compared and the order never changed. About 2,100 words each.
+
+<DocTable compact>
+
+| # | Tend's section | Meraki's location page |
+| --- | --- | --- |
+| 1 | Hero: breadcrumb, two-line name, 110 to 155 word intro, bullets, three interior photos | Same, with real salon photos and Book \{Town\} |
+| 2 | Three quick pills: hours, address, insurance | Today's hours, address, and a real Directions link |
+| 3 | Reviews for that studio beside a brand video | That salon's own Google reviews with its rating |
+| 4 | Services at this studio, 17 to 21 cards | Only the families that salon offers, each booking link scoped to it |
+| 5 | Twelve "difference" chips and team photos | Benefit chips Meraki has confirmed |
+| 6 | Providers (many with placeholder headshots) | Only when real photos exist |
+| 7 | Insurance | Left out |
+| 8 | Find us: address, how to get here, hours, amenities | Visit us: address, wayfinding, parking, hours, map, directions for Google and Apple |
+| 9 | Six or seven FAQs | Six questions written for that salon |
+| 10 | Nearby studios | The other salon, as one card |
+| 11 | Closing band | Closing band |
+
+</DocTable>
+
+Only about 15 to 25 percent of a Tend studio page is specific to that studio. At least 28 percent of the sentences are word-for-word identical across studios, and some FAQ answers are near copies. With two salons there is no excuse for that, so each of Meraki's location pages is written separately.
+
+## Maps
+
+<DocTable>
+
+| | Tend's finder | Tend's studio page | Meraki |
+| --- | --- | --- | --- |
+| Provider | Google Maps with a key | A plain Google embed | MapLibre with OpenFreeMap tiles: no key, no bill |
+| Look | Custom pale style, brand pins | Google's default, red pin | Pale style, swan pins |
+| Loading | With the page | Lazy, small, below the fold | Only when scrolled near |
+| Directions | In the data, never shown | None | A Directions link on every salon, for Google and Apple Maps |
+| Without JavaScript | Nothing | An iframe | A list of addresses with directions links |
+
+</DocTable>
+
+The audit recommended a static map image as the default, because Google's interactive map needs a key, billing and a heavy script for a job two pins do not justify. The build uses an interactive map that avoids all three: OpenFreeMap needs no key and has no bill, and the script loads only when the map is about to be seen. Without JavaScript the page still shows both addresses with directions links.
+
+## Reviews
+
+Tend's reviews are not a live widget. They are written into the page, and every review shown on every page sampled is five stars: 42 of 42 across seven studios, including one whose displayed average is 3.7. The average and count are shown unfiltered; the quotes are curated. Cards carry no date, no Google mark and no link to the source.
+
+<DocTable>
+
+| | Tend | Meraki |
+| --- | --- | --- |
+| Source | Unstated | Google, named on every card |
+| Selection | Five stars only | Five stars with text, shown exactly as written |
+| Date | None | Month and year |
+| Rating shown | Stars and a count; the number is hidden text | The number, the stars and the count |
+| Link out | None | "Read all reviews on Google" |
+| Refresh | Unknown | A dated snapshot now, a scheduled sync next |
+| Structured data | None | None, on purpose: marking up ratings sourced from Google is against its guidelines |
+
+</DocTable>
+
+## People and About
+
+Tend's dentist directory has 107 cards, many with placeholder silhouettes, and no way to filter by city. Its About page works better: it names the common bad experience first, then makes its promise, then shows six value cards, a quote from a named leader, the locations and reviews.
+
+For Meraki: the About page takes that empathy-first shape and adds what Tend lacks and a local business needs, a founding story and what "Meraki" means. The team page publishes only people with real photos, with a role above each name and the salon they work at. Both are waiting on content from Meraki.
+
+## Things on Tend not to copy
+
+A finder page with a generic title and no description. No directions link on a location page. Placeholder headshots. Phone links without a country code. FAQ answers pasted across locations. A maps script loaded on a page whose content is a list.
+
+<Callout tone="caution" title="Not verified">
+  The studio-page map never rendered in a capture; it is confirmed from the HTML. How often Tend refreshes its ratings could not be observed.
+</Callout>
+
+</Page>

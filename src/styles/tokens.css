@@ -1,0 +1,104 @@
+/*
+ * Meraki design tokens — the single source of truth for values.
+ * Storybook's Foundations pages read these at runtime, so edit here only.
+ *
+ * Tier 1 (palette) holds raw values. Tier 2 (semantic) says what a value is for.
+ * Components should use semantic tokens; reach for palette tokens only when
+ * no semantic token fits, and consider adding one instead.
+ */
+:root {
+  /* ── Palette ─────────────────────────────────────────── */
+  --color-aqua-500: #65c5c3; /* Brand / logo / swan. Fill only — 2.0:1 on white. */
+  --color-aqua-300: #91d7d2; /* Hover fill */
+  --color-aqua-100: #d8f1f1; /* Selected fill */
+  --color-mint-50: #e7f7f7; /* Tinted surface */
+  --color-mist-50: #f1f7f8; /* Subtle surface */
+  --color-deep-700: #245b59; /* Teal text, links, focus — 7.7:1 on white */
+  --color-ink-900: #17262e; /* Primary text, inverse surfaces */
+  --color-slate-600: #536970; /* Secondary text — 5.8:1 white, 5.2:1 mint */
+  --color-slate-400: #6e8c92; /* Control borders — 3.6:1 (non-text minimum 3:1) */
+  --color-line-200: #d0e0e4; /* Decorative dividers */
+  --color-white: #ffffff;
+  --color-cobalt-600: #345cff; /* Proposed expressive accent — use sparingly */
+
+  /* ── Semantic color ──────────────────────────────────── */
+  --surface: var(--color-white);
+  --surface-tint: var(--color-mint-50);
+  --surface-subtle: var(--color-mist-50);
+  --surface-inverse: var(--color-ink-900);
+  --surface-brand: var(--color-aqua-500);
+  --surface-brand-hover: var(--color-aqua-300);
+  --surface-selected: var(--color-aqua-100);
+
+  --text: var(--color-ink-900);
+  --text-muted: var(--color-slate-600);
+  --text-inverse: var(--color-white);
+  --text-on-brand: var(--color-ink-900);
+  --text-link: var(--color-deep-700);
+  --text-accent-inverse: var(--color-aqua-500); /* Aqua text only on ink */
+
+  --border: var(--color-line-200);
+  --border-control: var(--color-slate-400);
+  --border-strong: var(--color-deep-700);
+  --focus-ring: var(--color-deep-700);
+
+  /* ── Typography ──────────────────────────────────────── */
+  --font-sans: 'Figtree Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  --text-display: clamp(3.5rem, 2.2rem + 5.6vw, 6.4rem);
+  --text-h1: clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem);
+  --text-h2: clamp(2rem, 1.55rem + 1.9vw, 3.1rem);
+  --text-h3: clamp(1.5rem, 1.35rem + 0.6vw, 1.85rem);
+  --text-h4: 1.25rem;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  --leading-tight: 0.96;
+  --leading-heading: 1.05;
+  --leading-body: 1.6;
+  --tracking-display: -0.055em;
+  --tracking-heading: -0.04em;
+  --tracking-eyebrow: 0.14em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── Space (4px base) ────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-gap: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  /* ── Layout ──────────────────────────────────────────── */
+  --container: 82.5rem; /* 1320px */
+  --container-prose: 42rem;
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+
+  /* ── Shape ───────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --accent-bar: 4px;
+
+  /* ── Motion ──────────────────────────────────────────── */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ── Touch ───────────────────────────────────────────── */
+  --target-min: 44px;
+}

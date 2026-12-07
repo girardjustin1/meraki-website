@@ -1,0 +1,121 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Facts, Page, PageHeader, docs } from '../components';
+
+<Meta title="Research/Tend audit/Content & SEO" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Tend audit · Report 4 of 4"
+  title={<>Sitemap, content <em>and search</em></>}
+  lead="How Tend's site is organized, how its blog works as a content engine, how its pages link to each other, and what its technical SEO gets right and wrong. This report produced Meraki's sitemap, the Journal plan, the internal-link rules and the title formulas."
+  chips={['About 525 indexable pages', '137 blog posts', '94 pages parsed', 'Audited Nov 15, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Research/Sitemap')}>Meraki's sitemap</Cta>
+      <Cta kind="secondary" href={docs('Research/Content strategy')}>Content strategy</Cta>
+      <Cta href={docs('Research/Internal-link rules')}>Internal-link rules</Cta>
+    </CtaRow>
+  }
+/>
+
+## How the site is organized
+
+<Facts
+  items={[
+    ['17', 'Service pages, all in the main nav'],
+    ['33', 'Studio pages'],
+    ['~200', 'Programmatic local pages (city and service, city and insurer)'],
+    ['137', 'Blog posts'],
+  ]}
+/>
+
+URLs are flat and literal: one level for services, studios keyed by neighbourhood, and the blog with the publish date in the address. Every page type has one job: acquire, route, reassure or convert.
+
+The main nav holds 44 links in five dropdowns. The footer holds 279 on every page, which puts everything within two clicks and makes every page heavy. Booking has one entry point, and the link carries whatever the page already knows.
+
+<DocTable>
+
+| Take | Leave |
+| --- | --- |
+| Flat service URLs, with hierarchy carried by breadcrumbs | The `/site/` prefix, which means the home address is never the canonical one |
+| A page per location | City hubs and city-by-service pages at a scale two salons cannot fill with unique content |
+| A reassurance hub for pre-visit questions | Two competing services indexes |
+| Booking links that pre-select what the page knows | Dates in article URLs: a refreshed post changed address and needed a redirect |
+| A sitemap page in the footer | A 279-link footer, and sitemap files that list redirects |
+
+</DocTable>
+
+## The blog is an aftercare library and a search engine
+
+All 137 posts were classified into one cluster each.
+
+<DocTable compact>
+
+| Cluster | Posts | Share |
+| --- | --- | --- |
+| Aftercare, pre-visit and instruction sheets | 26 | 19% |
+| Treatment explainers (what to expect, how long) | 24 | 18% |
+| Symptoms and conditions ("why does...", "what is...") | 24 | 18% |
+| Brand, studio news and launches | 13 | 9% |
+| Comparisons (X vs Y) | 11 | 8% |
+| Parents of kids and teens | 11 | 8% |
+| Everyday-habit myth checks | 10 | 7% |
+| Careers | 8 | 6% |
+| Candidacy and decision | 7 | 5% |
+| Local, city-targeted | 2 | 1% |
+| Cost and insurance | 1 | 1% |
+
+</DocTable>
+
+Three things stand out. Cost is almost never a headline. Local search is left to location pages, not the blog. And the blog doubles as the instruction library: short care sheets of 150 to 250 words that service pages link to, so the service page stays short and the detail has its own address.
+
+Investment follows value. High-ticket services get a full set of formats (explainer, comparison, decision, aftercare); routine care gets symptom and myth pieces.
+
+**Cadence.** A new service is launched with a burst (13 sleep apnea posts in about eight weeks, beside the new service page), then the calendar settles to two posts a month, around the 15th and 30th.
+
+**Titles.** Of 137 titles, 46 contain a question and 58 use a colon subtitle. The working formulas are the question the searcher types, the question plus a payoff clause, "X vs. Y: which is better?", "what to expect", and the care sheet.
+
+**The article template.** A headline and lead-in beside a hero image, reading time, a list of sections, eight to ten sections of which about a third are questions, an FAQ block on most recent posts, and one closing card with a single Book Now. Modern posts run about 1,400 words. There is no author bio, no reviewer, no updated date, no related posts and no breadcrumb: 126 of 137 posts are signed "By Tend". Expertise signals are the weakest part of the blog, and the cheapest place for Meraki to do better.
+
+## How pages link to each other
+
+<DocTable>
+
+| From an article to | Links in a 24-post sample | Pattern |
+| --- | --- | --- |
+| Service pages | 38, in 18 posts | The first mention of the main service is linked. Median two per post, six at most |
+| Other articles | 26, in 10 posts | Where a sub-topic gets one sentence |
+| Booking | 22, in 21 posts | Almost always the single closing button |
+| Studio pages | 5, in 2 posts | Only in local posts |
+
+</DocTable>
+
+Anchor text is short and natural: 47 of 74 links are one or two words. Service pages link back to care articles in their "before" and "after" copy, which is Tend's strongest pattern. Its weakest is the "latest three posts" module, which shows unrelated articles on pages that have a dozen relevant ones. Tend has no breadcrumbs anywhere.
+
+These observations became the eighteen [internal-link rules](?path=/docs/research-internal-link-rules--docs).
+
+## Technical SEO
+
+<DocTable>
+
+| Area | Tend | Meraki's default |
+| --- | --- | --- |
+| Titles | "\{Service\} at Tend", short, no place name; suffix inconsistent | Towns in every service and location title, one suffix: `| Meraki Spa` |
+| Canonical | Self-referencing, but under `/site/` | Self-referencing, home at `/` |
+| Structured data | FAQ markup widely; a business entry per studio; nothing for articles, breadcrumbs or services | Organization, a local business per salon, Service, FAQ, article and breadcrumb markup |
+| Share previews | Missing on most page types | Title, description and image on every page |
+| Pagination | Past the last page returns an empty page, not "not found" | A real 404 past the end |
+| Robots | App paths disallowed, three bots blocked, no `llms.txt` | Only the booking hand-off disallowed; the AI-crawler stance decided on purpose |
+
+</DocTable>
+
+## Conversion
+
+Every page type hands off to booking in its own way: an article answers the question and closes with one booking card; a service page explains and repeats Book Now with the service chosen; a studio page proves the place and books with the studio chosen. See [Booking flow](?path=/docs/research-booking-flow--docs).
+
+<Callout tone="caution" title="Not measured">
+  Rankings, traffic and field speed were not checked, and the booking app was not fetched. Link, length and template figures come from a 24-post sample; cluster and cadence figures cover all 137 posts.
+</Callout>
+
+</Page>

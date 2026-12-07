@@ -1,0 +1,36 @@
+.band {
+  padding-block: var(--space-8);
+}
+
+.ink {
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+}
+
+.brand {
+  background: var(--surface-brand);
+  color: var(--text-on-brand);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.title {
+  max-width: 16em;
+}
+
+.body {
+  margin-top: var(--space-3);
+  max-width: 36em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

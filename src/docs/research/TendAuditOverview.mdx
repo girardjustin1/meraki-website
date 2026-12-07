@@ -1,0 +1,90 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, docs, story } from '../components';
+
+<Meta title="Research/Tend audit/Overview" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Research · Tend audit"
+  title={<>What we learned from <em>hellotend.com</em></>}
+  lead="Tend is a dental brand with 33 studios whose website has one job: help someone choose a service, choose a place and book. That is Meraki's job too. On Nov 15, 2026 we audited the site in four parts and translated each part for a two-salon spa. The Nov 15 prototype is built from those translations."
+  chips={['Audited Nov 15, 2026', '4 reports', '94 pages fetched', '137 articles classified']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Home`, 'Desktop')}>See the result</Cta>
+      <Cta kind="secondary" href={docs('Research/Sitemap')}>The sitemap it produced</Cta>
+    </CtaRow>
+  }
+/>
+
+## Three findings that changed the brief
+
+<CardGrid min={280}>
+  <Card eyebrow="1 · Reviews" title="The review carousel is not a live feed" tone="mint">
+    Tend shows ten hand-picked five-star reviews written into the page, with no date and no source. Only the star rating and count for each studio look synced. So "live reviews" is something we had to design ourselves.
+  </Card>
+  <Card eyebrow="2 · Maps" title="The map is branded and loads late" tone="mint">
+    A Google map with custom pins and a muted style, loaded only when it scrolls into view. The look can be reproduced with any provider, which let us choose one with no key and no bill.
+  </Card>
+  <Card eyebrow="3 · Color" title="Blue is reserved for booking" tone="mint">
+    The palette is sage, deep green, warm gray and off-white. One saturated blue appears only on booking controls. That single rule is most of why the buttons read so clearly.
+  </Card>
+</CardGrid>
+
+## The four reports
+
+Each report ends with a "Meraki translation". The pages below are digests of 400 to 700 words with the key tables. The full reports are kept in the project at `reference/tend-audit/` and are not published.
+
+<CardGrid min={220}>
+  <Card eyebrow="Report 1" title="Home & brand" href={docs('Research/Tend audit/Home & brand')} cta="Read the digest">
+    Header, home page section by section, buttons, color, type, photography and voice.
+  </Card>
+  <Card eyebrow="Report 2" title="Services" href={docs('Research/Tend audit/Services')} cta="Read the digest">
+    The services index, the service page template, prices, FAQs and the practical pages.
+  </Card>
+  <Card eyebrow="Report 3" title="Locations & maps" href={docs('Research/Tend audit/Locations & maps')} cta="Read the digest">
+    The studio finder, the studio page, maps, reviews, local search, people and About.
+  </Card>
+  <Card eyebrow="Report 4" title="Content & SEO" href={docs('Research/Tend audit/Content & SEO')} cta="Read the digest">
+    Sitemap, the blog as a content engine, internal links, titles and structured data, and booking paths.
+  </Card>
+</CardGrid>
+
+## What we took, and what we left
+
+<DocTable>
+
+| Area | Taken from Tend | Left behind, or done differently |
+| --- | --- | --- |
+| Structure | One page per service category, a page per location, a reassurance hub, a journal, one booking entry | Two competing services indexes, city pages, hundreds of programmatic local pages |
+| Header | Value-prop ticker, nav pill, location chooser fused to Book now, sticky bar on phones | Location autocomplete (two salons need a two-item chooser), patient login, the accessibility toggle |
+| Home | The section order and rhythm: hero, service tiles, difference, reviews, locations, one dark band, team, blog, closing band | Insurance band (it became gift cards), press strip, app download |
+| Reviews | The card: one large quote, stars, first name and initial, the location | Hand-picked undated quotes. Ours are real Google reviews with the month, the source and a link to all reviews |
+| Maps | Branded pins, muted style, loading only when needed | Google Maps with a key and billing. Ours is MapLibre with OpenFreeMap tiles |
+| Prices | Nothing. Tend shows no prices in page bodies | A spa is paid in cash, so every family page carries its full menu with prices and times |
+| Content | Question-led articles, aftercare sheets linked from service pages, a closing booking card on every article, two a month | Dates in article URLs, three tags per post, "latest three" modules that ignore the topic |
+| SEO | Flat service URLs, FAQ structured data, booking links that carry what the page knows | The `/site/` prefix, missing breadcrumbs and Open Graph tags, a 279-link footer |
+| Words | The voice: warm, plain, "we" and "you", one label for booking | Their sentences. All copy is Meraki's own |
+
+</DocTable>
+
+## How it was done
+
+<DocTable>
+
+| Method | What it covered |
+| --- | --- |
+| Full-page captures at 1440px and 390px | Home, services index, two service pages, the studio finder, studio pages, the blog index and a post |
+| Raw HTML, the stylesheet and the site script, read directly | Colors, sizes, radii, dropdowns, carousels and map behavior that screenshots cannot show |
+| 94 pages fetched and parsed by script | Titles, descriptions, headings, structured data, word counts and links, by page type |
+| All 137 blog posts classified | Topic clusters, formats, cadence and title patterns |
+| A 24-post sample read for links | Where articles link, how often, and with what anchor text |
+
+</DocTable>
+
+<Callout tone="caution" title="Limits of the audit">
+  Nothing was clicked, so hover states, open menus and the map's pop-up are described from code. The booking app was not fetched, because Tend's robots.txt disallows it. Rankings, traffic and speed in the field were not measured. Anything the reports mark "uncertain" is treated as unknown, not as a fact. See [Booking flow](?path=/docs/research-booking-flow--docs) for what that means for booking.
+</Callout>
+
+</Page>

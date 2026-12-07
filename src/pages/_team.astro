@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TeamV2, teamCrumbs } from '../v2/templates/TeamV2';
+import { breadcrumbSchema } from '../lib/seo';
+
+const origin = Astro.site!.origin;
+---
+
+<!-- Sample profiles only: kept out of search until real bios are approved. -->
+<BaseLayout
+  title="Meet the Team in Lynnfield & Newburyport"
+  description="Meet the Meraki Spa nail technicians, lash and brow specialists and estheticians in Lynnfield and Newburyport, MA, with their specialties and salons."
+  jsonLd={[breadcrumbSchema(teamCrumbs, origin)]}
+  noindex
+>
+  <TeamV2 />
+</BaseLayout>

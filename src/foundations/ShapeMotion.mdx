@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { RadiusScale } from './FoundationBlocks';
+
+<Meta title="Foundations/Shape & Motion" />
+
+# Shape & motion
+
+## Radius
+
+The look is mostly square-edged and editorial. Rounding is for things you touch.
+
+<RadiusScale />
+
+| Token | Use |
+| --- | --- |
+| `--radius-sm` 6px | Inputs, small labels |
+| `--radius-md` 8px | Buttons (from the "Make it yours" direction) |
+| `--radius-lg` 16px | Dialogs, large panels |
+| `--radius-pill` | Chips, tags, menu button |
+
+Cards and images stay **square**. That is part of the fashion/editorial feel.
+
+## Borders and accents
+
+- `1px` hairlines in `--border` divide content.
+- A `4px` aqua **accent bar** marks notices, numbered steps and quotes. It is a recurring brand detail.
+
+## Elevation
+
+None by default. The system uses color blocks (mint, ink) and hairlines instead of shadows.
+
+## Motion
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--duration-fast` | 150ms | Hover color changes |
+| `--duration-base` | 250ms | Accordion icon, small state changes |
+| `--ease-out` | cubic-bezier(.2,.7,.2,1) | All transitions |
+
+Motion is subtle: a slow image zoom on card hover, color fades. Everything turns off under `prefers-reduced-motion`.

@@ -1,0 +1,17 @@
+/*
+ * Docs pages on a phone.
+ *
+ * A table that is wider than the screen scrolls sideways inside itself, so the
+ * page never does. This covers the tables written straight into a docs page
+ * (Markdown tables and the marketing kit's own). Tables inside <DocTable>, and
+ * inside our own components (marked `.sb-unstyled`), already have a frame that
+ * scrolls and are left alone. Above 40rem nothing changes.
+ */
+@media (max-width: 40rem) {
+  .sbdocs-content table:not([class*='tableScroll'] table, .sb-unstyled table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

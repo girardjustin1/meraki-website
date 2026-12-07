@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DocTable, Page } from '../components';
+import { Feedback, OnPurpose, ReviewHero, ReviewPages, SetUp, WhatToLookAt, WorkingSite } from './review-sections';
+
+<Meta title="Project record/How to review" />
+
+<Page>
+
+<ReviewHero />
+
+## Set up
+
+<SetUp />
+
+## The pages, most important first
+
+Six pages cover the whole site. Each card says what to look at and opens the page.
+
+<ReviewPages />
+
+## What to look at on each page
+
+Five questions, the same on every page.
+
+<WhatToLookAt />
+
+## Desktop, tablet and phone
+
+Every page under Site pages has three views with fixed sizes, so everyone is looking at the same thing, and a fourth that shows all three side by side.
+
+<DocTable>
+
+| View | Width | What it stands for | When to use it |
+| --- | --- | --- | --- |
+| Desktop | 1440px | A laptop or desktop browser | The first look at every page |
+| Tablet | 768px | An iPad held upright | The in-between look: where the layout changes from the phone's to the desktop's. |
+| Mobile | 390px | A phone held upright, about the width of an iPhone | Check the sticky bar at the bottom with Book now and Call. |
+| Side by side | All three | The same page at the three widths, scrolling together | To compare the widths at a glance. |
+| Tablet 834 | 834px | A larger iPad held upright | Optional. Choose it from the screen-size button in the toolbar above the page. |
+
+</DocTable>
+
+To see a page on your own phone instead, open the working prototype on it.
+
+<WorkingSite />
+
+The latest working prototype shows whatever was merged most recently.
+
+## Different on purpose
+
+Things that will look unfinished and are meant to be, for now.
+
+<OnPurpose />
+
+## Leaving feedback
+
+Name the page the way the sidebar does, add "desktop" or "mobile", then say one of three things.
+
+<Feedback />
+
+A screenshot or a photo of your phone with one sentence is perfect. Send notes the way you already reach us, or bring them to the review call.
+
+<Callout tone="client" title="What happens next">
+  Every note is answered on the round's Reviews page as done, changed differently (with the reason) or still open, so nothing is lost between rounds.
+</Callout>
+
+## How rounds are named
+
+A round takes the date of its review, and that date ties everything together.
+
+<DocTable>
+
+| You see | Where | Example |
+| --- | --- | --- |
+| Every page of the site, at three widths | Site pages in the sidebar | Site pages › Locations › Lynnfield |
+| A round's page (what was asked, changed and left open) and its Edits folder | Reviews in the sidebar | Nov 23 · Launch readiness |
+| The working preview | A link outside Storybook | Always the newest merged round |
+
+</DocTable>
+
+Older rounds are never deleted. To compare, open the same page in two rounds side by side: [Nov 15 home](?path=/story/prototypes-nov-15-2026-·-new-site-home--desktop) and [Nov 13 home](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--home).
+
+</Page>

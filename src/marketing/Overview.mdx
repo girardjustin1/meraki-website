@@ -1,0 +1,135 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { FormatsTable, UtmTable } from './OverviewBlocks';
+
+<Meta title="Marketing/Overview" />
+
+# Marketing kit
+
+Campaigns, ads, social posts, landing pages, email and print for Meraki Spa, built from the same design system and the same data as the website.
+
+Every piece here is a React component with props. The defaults are read from the site's own files (services, prices, times, hours, addresses, phones and Google reviews), so an untouched story is already true, and a price that changes in `src/data/services.ts` changes in every ad that shows it.
+
+Code lives in `src/marketing/`.
+
+## How a campaign flows
+
+Work through the kit in this order. Each step links to its stories.
+
+| Step | What you make | Where |
+| --- | --- | --- |
+| 1. Brief | One page: objective, audience, key message, channels, dates, landing page, measures, checklist | [Campaigns](?path=/story/marketing-campaigns--gift-cards) |
+| 2. Landing page | One promise and one action, with the real menu excerpt, reviews, locations and questions | [Landing pages](?path=/story/marketing-landing-pages--gift-cards) |
+| 3. Ads | Static creatives in three layouts at six placement sizes | [Ads](?path=/story/marketing-ads--feed-square) |
+| 4. Social | Organic posts: spotlight, review, hours, gift cards, a carousel, highlight covers | [Social](?path=/story/marketing-social--service-spotlight-post) |
+| 5. Email | A 600 px single-column layout with three example emails | [Email](?path=/story/marketing-email--newsletter) |
+| 6. Print | A Letter flyer and a 4 × 6 in table card, each with a real QR code | [Print](?path=/story/marketing-print--flyer-letter) |
+| 7. Measurement | Tagged links on everything, so results can be read by channel and by creative | [Links and UTM tags](#links-and-utm-tags) below |
+
+The three example campaigns (Gift cards, HydraFacial in Lynnfield, New guests: nails) each live in one object in `src/marketing/data/campaigns.ts`. That object feeds the brief, the landing page and the copy on the creatives, so they cannot drift apart.
+
+## Sizes
+
+All artboards are fixed-pixel frames drawn at their true size and scaled down to fit the canvas. The label above each board shows its size and the scale you are looking at. Turn on **guides** in a story's controls to see the margin and any platform safe areas; guides are never part of an export.
+
+<FormatsTable />
+
+Safe areas follow the platforms' published advice and change from time to time. Check the current spec before a paid launch.
+
+## Copy rules for ads
+
+These are the site's copy rules, applied to paid and organic creative.
+
+1. **Only state what the data supports.** Prices, times, hours, addresses, phones, ratings and policies come from `src/data/` and `src/v2/data/`. Do not add years in business, awards, product claims, staff names, parking or statistics the data does not hold.
+2. **The booking label is always "Book now"** (or "Book Lynnfield", "Book Newburyport"). Cobalt is the booking color and is used for nothing else, so any other label, such as "Buy a gift card", is drawn in teal. The components do this for you.
+3. **No superlatives and no promises about results.** Not "the best", "#1", "flawless" or "guaranteed". Say what the service is, what it costs and how long it takes.
+4. **Prices say "From".** Menu prices are base prices, so an ad shows "From $30", never a flat "$30". The `MenuPriceAd` and `priceLine()` helper write it this way.
+5. **Say where.** Facials and HydraFacials are Lynnfield only, and the components label them so. Massage is not offered now and resumes in Lynnfield in January 2027: it may be announced, never advertised as bookable.
+6. **No invented offers.** There are no discounts in this kit. An offer exists only once Meraki has confirmed its terms and end date, and the brief has an "Offer (optional)" slot for it.
+7. **Reviews are shown exactly as written,** credited as "Google review" with the reviewer's first name and the salon. Do not trim, correct or combine them. The picks in `data/picks.ts` do not name staff, so a creative stays true if the team changes. Ask the reviewer before using a review in a paid ad.
+8. **Voice.** Warm, plain and short. "We" and "you". Sentence case. No exclamation marks, no em dashes, no jargon in headlines. Wrap the closing words of a headline in `*asterisks*` for the italic accent.
+9. **Text on flat color, never over a photograph,** and always at AA contrast. Where a photo fills the frame, as on the 9:16 Menu price boards and the seasonal gift card post, the copy sits on a solid panel laid over a quiet part of it. Aqua is a fill, not a text color. The tones in the components (white, mint, blush, aqua, deep) each pair a ground with text colors that pass.
+10. **Generated images are placeholders.** They are never evidence of a result, a room or a member of staff. Replace them with real photography before a campaign runs.
+
+## Links and UTM tags
+
+Every creative points to a landing page or to a booking deep link, and every link is tagged.
+
+### Where a creative points
+
+- **A landing page** for a campaign with something to explain. The three in this kit are Storybook templates for now; until one has a route, the brief names the page to use instead (for example `/gift-cards/`).
+- **A booking deep link** when the creative already says everything: `/book/?location=&service=`. `location` is `lynnfield` or `newburyport`. `service` is a family slug (`hydrafacials`, `nails-and-pedicures`) or a service slug (`signature-manicure`). Leave either out and the guest chooses.
+
+```
+/book/?location=lynnfield&service=hydrafacials
+/book/?service=nails-and-pedicures
+/book/?location=newburyport
+```
+
+### Naming convention
+
+| Tag | What it says | Rule | Examples |
+| --- | --- | --- | --- |
+| `utm_source` | Where the click came from | The platform or the list | `instagram`, `facebook`, `tiktok`, `google`, `newsletter`, `print` |
+| `utm_medium` | The kind of traffic | One of five words | `paid-social`, `social`, `organic`, `email`, `qr` |
+| `utm_campaign` | The campaign | One slug shared by every creative in it. Prefix a dated campaign with its year | `hydrafacial-lynnfield`, `new-guests-nails`, `2026-holiday-gift-cards`, `in-salon` |
+| `utm_content` | The creative | Format, then layout, then anything that tells two versions apart | `feed-1080x1350-portrait-capsule`, `story-1080x1920-review-card`, `table-card` |
+
+Lowercase, hyphens, no spaces. Use `utmUrl()` and `utmBookUrl()` in `src/marketing/data/utm.ts` to build links; they enforce the format.
+
+Two rules that protect the numbers:
+
+- **Tag the way in, never links inside the site.** A tagged internal link overwrites where the visit really came from. The landing page buttons are plain deep links for this reason.
+- **Printed pieces show a short URL and carry the tags in the QR code.** Nobody types a query string.
+
+### One example per channel
+
+<UtmTable />
+
+Each brief lists the tagged links for its own campaign, ready to paste.
+
+## Exporting a creative
+
+The board you see is the file you export: it is laid out at full size and only scaled for display.
+
+1. Open the story and, where there is a **view** control, set it to **Actual size**. For ads, **Single creative (controls)** has every prop on a control.
+2. Open the canvas in its own tab (the "open in new tab" button in the toolbar).
+3. In the browser's developer tools, select the element with the `data-artboard` attribute and choose **Capture node screenshot**. With the device pixel ratio at 1 the PNG is exactly the size on the label; at 2 it is double, which most platforms accept.
+4. For print, either capture at a device pixel ratio of 3 (about 290 dpi), or use the browser's Print dialog and save as PDF: the page is set to the sheet size and prints only the board, with the type and the QR code as vectors.
+
+For email, the **Copy HTML** button puts the complete document on the clipboard. Before sending, set `imageBase` to the live site so image URLs are absolute, and replace `{{merge_fields}}` with your email platform's own syntax. The header uses the PNG logo, because most mail clients do not draw SVG.
+
+## The QR code
+
+The code is generated in the browser by `src/marketing/print/qr.ts`, a small encoder written for this kit (byte mode, versions 1 to 10, no library). It was checked by rendering codes for every version and error-correction level and decoding them with the macOS Vision scanner, and again from the finished flyer and table card. Scan a printed proof with a phone before a print run all the same.
+
+Shorter URLs make coarser, easier codes. The default points at the booking page, tagged `print` / `qr` / `in-salon`. If a URL is too long to encode, the component draws a labeled placeholder with the URL in it, never a pattern that only looks like a code.
+
+## Imagery
+
+Creatives use the image sets the site already has. People go in capsules; spaces and products go in rounded rectangles.
+
+| Set | Where | Used for |
+| --- | --- | --- |
+| `portraits` | `src/v2/data/images.ts` | Studio portraits on pastel backdrops, for capsule masks. Eleven faces: use a different one on each creative in a set |
+| `verticals` | `src/v2/data/images.ts` | 9:16 service photos for Story, Reel and TikTok. `MenuPriceAd` picks one automatically on a 1080 × 1920 board when it shows that service |
+| `stills` | `src/v2/data/images.ts` | The gift card still life and the winter still life, for gifting and seasonal creative |
+| Service photos | `src/data/generatedImages.ts` | One 4:3 photo per service |
+| Salon photos | `locations[..].photos` | Real photos of each salon |
+| `images.giftCards` | `src/data/images.ts` | Meraki's real gift card photo |
+
+The gift card in the still life and in the gift card portrait is blank, so the real card art can be added. Meraki's own card photo reads "Nails | Massage | Beauty"; massage is not offered now, so gift card creative defaults to the still life.
+
+All portraits and service photos are generated placeholders marked `concept: true`. See [Brand › Image inventory](?path=/docs/brand-image-inventory--docs) for the rules.
+
+## What is where
+
+| Folder | Holds |
+| --- | --- |
+| `data/` | Artboard sizes, UTM helpers, the facts creatives print, and the three campaigns |
+| `components/` | `Artboard` (the scaling frame) and the pieces every creative shares: logo, button, stars, photo, tones |
+| `campaigns/` | `CampaignBrief` |
+| `landing/` | `CampaignLandingPage` |
+| `ads/` | `PortraitCapsuleAd`, `ReviewCardAd`, `MenuPriceAd` |
+| `social/` | `ServiceSpotlight`, `ReviewQuote`, `HoursCard`, `GiftCardPost`, `CarouselFrames`, `HighlightCover` |
+| `email/` | Email blocks and the three example emails |
+| `print/` | `QrFlyer`, `QrCode` and the encoder |

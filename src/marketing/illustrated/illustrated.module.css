@@ -1,0 +1,401 @@
+/*
+ * Illustrated collateral. Sizes are multiples of the artboard unit (--u), and
+ * layouts change by board shape (data-shape), as in the rest of the kit.
+ */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 1.6) calc(var(--u) * 2.6);
+}
+
+/* ── Bleed ad: copy in the clear space painted above the scene ── */
+
+.bleed {
+  align-content: start;
+  gap: calc(var(--u) * 2.6);
+  --h: 6.6;
+}
+
+.bleedArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.bleedTop,
+.bleed .foot {
+  position: relative;
+}
+
+.bleedTop {
+  display: grid;
+  gap: calc(var(--u) * 2.6);
+  justify-items: start;
+}
+
+/* Story: headline above the scene, button below it, both clear of platform chrome. */
+:global([data-shape='tall']) .bleed {
+  align-content: space-between;
+  --h: 7;
+}
+
+:global([data-shape='tall']) .bleedStack {
+  align-content: start;
+}
+
+/* Wide: the picture keeps one side clear, and the copy stays on that side. */
+:global([data-shape='wide']) .bleed {
+  align-content: center;
+  --h: 5.6;
+}
+
+:global([data-shape='wide']) .bleedTop,
+:global([data-shape='wide']) .bleed .foot {
+  max-width: 52%;
+}
+
+/* ── Card ad: copy on a flat tone, scene in a rounded card ── */
+
+.cardAd {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    'brand foot'
+    'head head'
+    'art art';
+  gap: calc(var(--u) * 3);
+  --h: 6.2;
+}
+
+.cardBrand {
+  grid-area: brand;
+  align-self: center;
+}
+
+.cardHead {
+  grid-area: head;
+}
+
+.cardFoot {
+  grid-area: foot;
+  justify-content: flex-end;
+}
+
+.cardFoot p {
+  display: none;
+}
+
+.cardArt {
+  grid-area: art;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: calc(var(--u) * 5);
+}
+
+:global([data-shape='wide']) .cardAd {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'brand art'
+    'head art'
+    'foot art';
+  gap: calc(var(--u) * 3) calc(var(--u) * 5);
+  --h: 6;
+}
+
+:global([data-shape='wide']) .cardHead {
+  align-self: center;
+}
+
+:global([data-shape='wide']) .cardFoot {
+  justify-content: flex-start;
+}
+
+:global([data-shape='wide']) .cardFoot p {
+  display: block;
+}
+
+/* ── Slides ─────────────────────────────────────────────── */
+
+.slide {
+  --pad: calc(var(--u) * 6.5);
+  font-size: calc(var(--u) * 2.3);
+}
+
+.h1 {
+  --h: 7.4;
+}
+
+.h2 {
+  --h: 6;
+}
+
+.col {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: calc(var(--u) * 2.4);
+}
+
+.bigLogo {
+  --logo: calc(var(--u) * 4.4);
+  margin-bottom: calc(var(--u) * 2);
+}
+
+.split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: calc(var(--u) * 6);
+}
+
+.art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: calc(var(--u) * 4.2);
+}
+
+.section {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+}
+
+.sectionArt {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+}
+
+.stack {
+  align-content: center;
+  gap: calc(var(--u) * 4);
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(var(--u) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services li,
+.team li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: calc(var(--u) * 0.7);
+  font-size: calc(var(--u) * 2.05);
+  line-height: 1.35;
+}
+
+.services b,
+.team b {
+  font-size: calc(var(--u) * 2.7);
+  line-height: 1.2;
+  color: var(--c-head);
+}
+
+.spot {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 16);
+  aspect-ratio: 1;
+  margin-bottom: calc(var(--u) * 1);
+  padding: calc(var(--u) * 2.2);
+  border-radius: 50%;
+  background: var(--color-mint-50);
+}
+
+.spot img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.bullets {
+  display: grid;
+  gap: calc(var(--u) * 1.4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(var(--u) * 2.6);
+}
+
+.bullets li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--u) * 1.4);
+  align-items: baseline;
+}
+
+.bullets li::before {
+  content: '';
+  width: calc(var(--u) * 1.1);
+  height: calc(var(--u) * 1.1);
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+}
+
+.proof {
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--u) * 2.6);
+  text-align: center;
+}
+
+.quote {
+  --h: 5.6;
+  max-width: 22em;
+}
+
+.ratings {
+  display: flex;
+  gap: calc(var(--u) * 7);
+  margin-top: calc(var(--u) * 3);
+  padding-top: calc(var(--u) * 3);
+  border-top: calc(var(--u) * 0.15) solid var(--color-aqua-300);
+}
+
+.ratings p,
+.addresses p {
+  display: grid;
+  gap: calc(var(--u) * 0.4);
+  margin: 0;
+}
+
+.ratings b {
+  font-family: var(--v2-font-display);
+  font-size: calc(var(--u) * 5);
+  line-height: 1;
+  color: var(--c-head);
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: calc(var(--u) * 2.2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team li {
+  justify-items: center;
+  text-align: center;
+}
+
+.team img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: calc(var(--u) * 1);
+  border-radius: 50%;
+}
+
+.closing {
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--u) * 3);
+  text-align: center;
+  overflow: hidden;
+}
+
+.stacked {
+  display: block;
+  aspect-ratio: 840 / 746;
+  background: var(--c-logo);
+}
+
+.closingLogo {
+  height: calc(var(--u) * 18);
+}
+
+.addresses {
+  display: flex;
+  gap: calc(var(--u) * 7);
+  margin-top: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 2);
+}
+
+.addresses b {
+  color: var(--c-head);
+}
+
+/* ── Logo tiles ─────────────────────────────────────────── */
+
+.tile {
+  place-items: center;
+  align-content: center;
+  gap: calc(var(--u) * 5);
+  overflow: hidden;
+}
+
+.tileLogo {
+  position: relative;
+  height: calc(var(--u) * 34);
+}
+
+/* One person, the logo, nothing else. */
+.person {
+  padding: 0;
+  overflow: hidden;
+}
+
+.personArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.personLogo {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  height: 29%;
+  transform: translateX(-50%);
+}
+
+.person-wide .personLogo {
+  top: 50%;
+  left: 31%;
+  height: 44%;
+  transform: translate(-50%, -50%);
+}
+
+.person-tall .personLogo {
+  top: 11%;
+  height: 16%;
+}
+
+.swanOnly {
+  --logo: calc(var(--u) * 46);
+}
+
+/* ── Painted swan treatments ────────────────────────────── */
+
+.lockupSwan {
+  width: calc(var(--u) * 46);
+  height: auto;
+}
+
+.lockupWord {
+  --logo: calc(var(--u) * 13);
+  color: var(--color-deep-700);
+}

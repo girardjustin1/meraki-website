@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import { LOOK } from '../data/look';
+import { site } from '../data/site';
+import { asset } from '../lib/asset';
+import { CLARITY_ID, GA4_ID } from '../config/launch.mjs';
+
+export interface Props {
+  title: string;
+  /** Complete <title>, for pages whose formula does not end in the brand suffix. */
+  fullTitle?: string;
+  description: string;
+  /** Social share image path. */
+  image?: string;
+  /** JSON-LD objects for this page. */
+  jsonLd?: Record<string, unknown>[];
+  /** Keep drafts and sample pages out of search until approved. */
+  noindex?: boolean;
+  /** Point the canonical (and og:url) at another page, e.g. a service page held back for its family page. A path such as /services/lashes/. */
+  canonicalPath?: string;
+  type?: 'website' | 'article';
+  /** The page's main (first-screen) image, preloaded so it paints sooner. */
+  preloadImage?: string;
+}
+
+// The picture a link shows when shared, when a page does not name its own. It follows the look, like the pages do.
+const defaultShare = LOOK === 'painted' ? '/images/system/swan/with-customer.jpg' : '/images/generated/home/self-care-hero.jpg';
+const { title, fullTitle: titleOverride, description, image = defaultShare, jsonLd = [], noindex = false, type = 'website', preloadImage, canonicalPath } = Astro.props;
+const canonical = new URL(canonicalPath ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${canonicalPath}` : Astro.url.pathname, Astro.site);
+// The home page names the service and both towns: it is the landing page of both Google Business Profiles.
+const fullTitle = titleOverride ?? (title === site.name ? `${site.name} | Nail Salon in Lynnfield & Newburyport, MA` : `${title} | ${site.name}`);
+const ogImage = new URL(asset(image), Astro.site);
+// The launch switch (src/config/launch.mjs): every page is noindex unless this is the production build.
+const production = import.meta.env.PUBLIC_SITE_ENV === 'production';
+const robotsNoindex = noindex || !production;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {robotsNoindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
+    <link rel="sitemap" href={asset('/sitemap-index.xml')} />
+    <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#65C5C3" />
+    {preloadImage && <link rel="preload" as="image" href={asset(preloadImage)} fetchpriority="high" />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Browser-native link prefetching (no JavaScript download). -->
+    <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
+
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+
+    <!-- GA4 (production only): the same property as the Wix site, so reporting history continues. Events are sent by src/lib/analytics.ts. -->
+    {
+      production && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />
+          <script is:inline define:vars={{ GA4_ID }}>
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag('js', new Date());
+            window.gtag('config', GA4_ID);
+          </script>
+        </>
+      )
+    }
+    <!-- Microsoft Clarity (production only): loads once CLARITY_ID is set in src/config/launch.mjs. -->
+    {
+      production && CLARITY_ID && (
+        <script is:inline define:vars={{ CLARITY_ID }}>
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          })(window, document, 'clarity', 'script', CLARITY_ID);
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <slot />
+    <!-- Carousel buttons and the lazy map; every page works without it. -->
+    <script>
+      import { enhance } from '../v2/enhance';
+      enhance();
+    </script>
+  </body>
+</html>

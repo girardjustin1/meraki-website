@@ -1,0 +1,118 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { portraits } from '../data/images';
+import { HeroV2 } from './sections';
+import { ShellV2 } from './ShellV2';
+import { BookButton, Pill } from './ui';
+
+/**
+ * The wrapper around every Nov 15 page: the value-prop ticker, the header with
+ * its salon chooser fused to Book now, the closing booking band, the footer,
+ * and on phones the sticky bar, which takes over from the header's chooser.
+ * Pages only supply what goes in between.
+ */
+const meta = {
+  title: 'Components/Site components/Page shell',
+  // Pinned to the old sidebar path, so every link to these stories still works.
+  id: 'design-system-site-components-·-nov-15-page-shell',
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const mobile = { viewport: { value: 'mobile', isRotated: false } };
+
+/** A stand-in page body, so the shell is seen around something. */
+const body = (location?: 'lynnfield' | 'newburyport') => (
+  <HeroV2
+    title="Self-care you’ll *look forward to*"
+    lead="Whether it’s a quick manicure or a slow afternoon, we make it easy to step away."
+    left={portraits.nails}
+    right={portraits.glow}
+    strip={[portraits.silver, portraits.lashes]}
+    actions={
+      <>
+        <BookButton location={location} label={location === 'lynnfield' ? 'Book Lynnfield' : undefined} />
+        <Pill href="/services/" variant="outline">
+          See the menu
+        </Pill>
+      </>
+    }
+  />
+);
+
+/** As on the home page: no salon chosen yet, and the default closing band. */
+export const Default: Story = { render: () => <ShellV2 currentPath="/">{body()}</ShellV2> };
+
+/** On a location page the header's chooser and every Book now start with that salon selected. */
+export const OnALocationPage: Story = {
+  name: 'On a location page',
+  render: () => (
+    <ShellV2 currentPath="/locations/lynnfield/" location="lynnfield" closing="See you in *Lynnfield*">
+      {body('lynnfield')}
+    </ShellV2>
+  ),
+};
+
+/** The closing band's button can be swapped, here for the gift card page. */
+export const WithAClosingAction: Story = {
+  name: 'Closing band with another action',
+  render: () => (
+    <ShellV2
+      currentPath="/gift-cards/"
+      closing="Give the gift of *time off*"
+      closingAction={
+        <Pill href="/gift-cards/" variant="solid">
+          Buy a gift card
+        </Pill>
+      }
+    >
+      {body()}
+    </ShellV2>
+  ),
+};
+
+/** `closing={null}` leaves the band out, as the booking page does: the page is already the booking step. */
+export const WithoutClosingBand: Story = {
+  name: 'Without the closing band',
+  render: () => (
+    <ShellV2 currentPath="/book/" closing={null}>
+      {body()}
+    </ShellV2>
+  ),
+};
+
+/** On a phone the nav becomes a menu and a sticky bar keeps Book now and Call in reach. */
+export const Mobile: Story = { globals: mobile, render: () => <ShellV2 currentPath="/">{body()}</ShellV2> };
+
+/**
+ * Nov 23 audit fix. At 390px the first screen used to show three Book now
+ * buttons and two menu controls, and the header took about a third of it.
+ * On phones (up to 48rem, where the fixed bottom bar appears) the header now
+ * drops its location-and-booking band, since the bottom bar carries Book now
+ * and Call for both salons, and tightens the ticker and logo row. The menu
+ * is one labeled button in the header; the bottom bar no longer repeats it.
+ * All of it is CSS media queries, so nothing moves after the page loads.
+ * Tablets keep the band, and desktop is unchanged.
+ */
+export const HeaderMobileNov23: Story = {
+  name: 'Header · Mobile (Nov 23)',
+  globals: mobile,
+  render: () => (
+    <ShellV2 currentPath="/locations/lynnfield/" location="lynnfield" closing="See you in *Lynnfield*">
+      {body('lynnfield')}
+    </ShellV2>
+  ),
+};
+
+/**
+ * Nov 24 audit fix. The scrolling ticker cut words in half on phones ("rth
+ * Shore salons"), so phones show one still message and the Gift cards link.
+ * Wider screens keep the ticker; under prefers-reduced-motion it stands still
+ * at every width.
+ */
+export const UtilityBarMobileNov24: Story = {
+  name: 'Header · Mobile, still message (Nov 24)',
+  globals: mobile,
+  render: () => <ShellV2 currentPath="/">{body()}</ShellV2>,
+};

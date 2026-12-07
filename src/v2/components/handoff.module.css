@@ -1,0 +1,179 @@
+/* The screen between a Book link and Meevo (HandoffDialog.tsx). */
+.dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+  color: var(--v2-body);
+  box-shadow: 0 1.5rem 4rem rgb(16 42 42 / 0.28);
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(16 42 42 / 0.55);
+}
+
+/* Storybook: open in place rather than as a modal. */
+.preview {
+  position: static;
+  margin: 2rem auto;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v2-heading);
+}
+
+.dialog .title {
+  font-size: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.lead {
+  margin: 0;
+}
+
+.steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1rem 1.1rem 1rem 2.4rem;
+  border-radius: 1.1rem;
+  background: var(--v2-soft);
+}
+
+.steps li::marker {
+  font-weight: var(--weight-bold);
+  color: var(--v2-heading);
+}
+
+.steps strong {
+  color: var(--color-ink-900);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.6rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-book);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.stay {
+  min-height: var(--target-min);
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--v2-heading);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.timer {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.timerText {
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+.bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--v2-soft);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--v2-book);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* The bar only runs while the dialog counts down (handoff.ts sets data-running). */
+.dialog[data-running] .barFill {
+  animation: handoff-fill linear forwards;
+}
+
+@keyframes handoff-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Still counts down in words; the bar does not move. */
+@media (prefers-reduced-motion: reduce) {
+  .dialog[data-running] .barFill {
+    animation: none;
+  }
+}
+
+.call {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.call[hidden] {
+  display: none;
+}
+
+.call svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--v2-heading);
+}
+
+/* Phones: a sheet from the bottom, with the buttons full width. */
+@media (max-width: 48rem) {
+  .dialog:not(.preview) {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: var(--v2-radius-card) var(--v2-radius-card) 0 0;
+  }
+
+  .continue {
+    flex: 1 1 100%;
+  }
+
+  .stay {
+    margin-inline: auto;
+  }
+}

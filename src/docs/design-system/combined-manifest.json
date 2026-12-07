@@ -1,0 +1,706 @@
+{
+ "services/classic-lash-extensions": {
+  "src": "/images/combined/services/classic-lash-extensions.jpg",
+  "alt": "A painted guest, eyes closed, beside cut-paper tweezers and a tray of single lashes.",
+  "width": 1200,
+  "height": 896,
+  "kind": "both",
+  "reused": false
+ },
+ "services/light-volume-lash-extensions": {
+  "src": "/images/combined/services/light-volume-lash-extensions.jpg",
+  "alt": "Cut-paper tweezers, straight and angled, above a tray of three small lash fans.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/russian-volume-lash-extensions": {
+  "src": "/images/combined/services/russian-volume-lash-extensions.jpg",
+  "alt": "A painted guest with braids looks down, beside cut-paper tweezers and a tray of full lash fans.",
+  "width": 1200,
+  "height": 896,
+  "kind": "both",
+  "reused": false
+ },
+ "services/lash-tinting": {
+  "src": "/images/combined/services/lash-tinting.jpg",
+  "alt": "Cut-paper tint dish, a fine brush and two cotton pads on a deep teal tray.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/elleebana-lash-lift": {
+  "src": "/images/combined/services/elleebana-lash-lift.jpg",
+  "alt": "Cut-paper lash wand, a small tube and two curved lift pads.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/brow-tinting": {
+  "src": "/images/combined/services/brow-tinting.jpg",
+  "alt": "Cut-paper open tint pot, an angled brow brush and a spoolie wand.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/brow-lamination": {
+  "src": "/images/combined/services/brow-lamination.jpg",
+  "alt": "A painted guest with full brows, eyes closed, beside a cut-paper wand, brow brush and pot.",
+  "width": 1200,
+  "height": 896,
+  "kind": "both",
+  "reused": false
+ },
+ "services/express-facial": {
+  "src": "/images/combined/services/express-facial.jpg",
+  "alt": "Cut-paper pump bottle, two cotton pads and a folded face cloth.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/signature-facial": {
+  "src": "/images/combined/services/signature-facial.jpg",
+  "alt": "Cut-paper jar of cream mask, a fan brush and a rolled towel.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/ultimate-hydrating-facial": {
+  "src": "/images/combined/services/ultimate-hydrating-facial.jpg",
+  "alt": "A painted guest in a headband tilts her face up, beside a cut-paper dropper bottle, jar and water droplets.",
+  "width": 1200,
+  "height": 896,
+  "kind": "both",
+  "reused": false
+ },
+ "services/ageless-glow-facial": {
+  "src": "/images/combined/services/ageless-glow-facial.jpg",
+  "alt": "A painted older guest with silver curls smiles, eyes closed, beside a cut-paper jar and dropper bottle.",
+  "width": 1200,
+  "height": 896,
+  "kind": "both",
+  "reused": false
+ },
+ "services/meraki-purifying-facial": {
+  "src": "/images/combined/services/meraki-purifying-facial.jpg",
+  "alt": "Cut-paper jar of clay mask, a fan brush and a spatula.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/meraki-luminous-facial": {
+  "src": "/images/combined/services/meraki-luminous-facial.jpg",
+  "alt": "Cut-paper serum bottles with a dropper and three drops.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/signature-hydrafacial": {
+  "src": "/images/combined/services/signature-hydrafacial.jpg",
+  "alt": "Three cut-paper serum vials beside falling water droplets.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/clarifying-hydrafacial": {
+  "src": "/images/combined/services/clarifying-hydrafacial.jpg",
+  "alt": "Cut-paper tray with a folded towel, two serum vials and water droplets.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/platinum-hydrafacial": {
+  "src": "/images/combined/services/platinum-hydrafacial.jpg",
+  "alt": "A painted guest in a headband, eyes closed, beside cut-paper serum vials and water droplets.",
+  "width": 1200,
+  "height": 896,
+  "kind": "both",
+  "reused": false
+ },
+ "services/facial-waxing": {
+  "src": "/images/combined/services/facial-waxing.jpg",
+  "alt": "Cut-paper wax pot seen from above with two small spatulas.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/body-waxing": {
+  "src": "/images/combined/services/body-waxing.jpg",
+  "alt": "Cut-paper wax warmer, cloth strips, a rolled towel and a spatula.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/bikini-brazilian-waxing": {
+  "src": "/images/combined/services/bikini-brazilian-waxing.jpg",
+  "alt": "Cut-paper stack of folded towels, a bottle and a wax pot with a spatula.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/express-manicure": {
+  "src": "/images/combined/services/express-manicure.jpg",
+  "alt": "Cut-paper nail file, one polish bottle and a cuticle stick.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/signature-manicure": {
+  "src": "/images/combined/services/signature-manicure.jpg",
+  "alt": "Cut-paper polish bottles, a buffer, a folded towel and five colour chips.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/seasonal-spa-manicure": {
+  "src": "/images/combined/services/seasonal-spa-manicure.jpg",
+  "alt": "Cut-paper jar of scrub, a hand cream tube, a polish bottle and a rolled towel.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/gel-application-on-nails": {
+  "src": "/images/combined/services/gel-application-on-nails.jpg",
+  "alt": "Cut-paper curing lamp, a gel polish bottle and five colour chips.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/signature-pedicure": {
+  "src": "/images/combined/services/signature-pedicure.jpg",
+  "alt": "Cut-paper slide sandals, a polish bottle, a rolled towel and a foot file.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/express-pedicure": {
+  "src": "/images/combined/services/express-pedicure.jpg",
+  "alt": "Cut-paper toe separators, a polish bottle and a foot file.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/seasonal-spa-pedicure": {
+  "src": "/images/combined/services/seasonal-spa-pedicure.jpg",
+  "alt": "Cut-paper jar of scrub, slide sandals, a folded towel and a foot file.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/structured-gel": {
+  "src": "/images/combined/services/structured-gel.jpg",
+  "alt": "Cut-paper curing lamp, an open gel bottle with its brush and three sheer nail shapes.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/gel-x-full-set": {
+  "src": "/images/combined/services/gel-x-full-set.jpg",
+  "alt": "Cut-paper fan of seven long nail tips above a curing lamp and a gel bottle.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/dip-powder": {
+  "src": "/images/combined/services/dip-powder.jpg",
+  "alt": "Cut-paper powder jars, one open, with a dusting brush and a small bottle.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/french-polish-finish": {
+  "src": "/images/combined/services/french-polish-finish.jpg",
+  "alt": "Five cut-paper nail shapes with white tips beside a white polish bottle.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/nail-design-or-repair": {
+  "src": "/images/combined/services/nail-design-or-repair.jpg",
+  "alt": "Cut-paper detail brush and dotting tool above three nail shapes with simple designs.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/junior-mini-nail-care": {
+  "src": "/images/combined/services/junior-mini-nail-care.jpg",
+  "alt": "Two small cut-paper polish bottles, a short nail file and five small colour chips.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/manicure-pedicure-combinations": {
+  "src": "/images/combined/services/manicure-pedicure-combinations.jpg",
+  "alt": "Two painted friends lean together smiling, above cut-paper polish bottles and slide sandals.",
+  "width": 1200,
+  "height": 896,
+  "kind": "both",
+  "reused": false
+ },
+ "services/meraki-works-treatments": {
+  "src": "/images/combined/services/meraki-works-treatments.jpg",
+  "alt": "Cut-paper rolled towel, a jar of treatment cream and a pair of treatment mitts.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/additional-nail-enhancements": {
+  "src": "/images/combined/services/additional-nail-enhancements.jpg",
+  "alt": "Cut-paper nail tips, a jar of powder, a sculpting brush and a nail file.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/polish-trims-removals": {
+  "src": "/images/combined/services/polish-trims-removals.jpg",
+  "alt": "A row of seven cut-paper nail polish bottles on a shelf.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/gel-manicure-pedicure": {
+  "src": "/images/combined/services/gel-manicure-pedicure.jpg",
+  "alt": "Cut-paper curing lamp, a gel bottle, toe separators and five matching colour chips.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/skin-care-add-ons": {
+  "src": "/images/combined/services/skin-care-add-ons.jpg",
+  "alt": "Two cut-paper jars, one open, above three sealed ampoules.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/hydrafacial-add-ons": {
+  "src": "/images/combined/services/hydrafacial-add-ons.jpg",
+  "alt": "Four small cut-paper booster vials on a deep teal tray.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/nail-spa-upgrades": {
+  "src": "/images/combined/services/nail-spa-upgrades.jpg",
+  "alt": "Cut-paper pump bottle of oil, a top coat bottle and a rolled towel.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/signature-facial-packages": {
+  "src": "/images/combined/services/signature-facial-packages.jpg",
+  "alt": "Cut-paper folded towels tied with a ribbon beside a pump bottle and a jar.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/signature-hydrafacial-packages": {
+  "src": "/images/combined/services/signature-hydrafacial-packages.jpg",
+  "alt": "Three cut-paper serum vials behind a folded towel tied with a ribbon.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "services/massage-availability": {
+  "src": "/images/combined/services/massage-availability.jpg",
+  "alt": "Cut-paper rolled towels, an oil bottle and a blank calendar page.",
+  "width": 1200,
+  "height": 896,
+  "kind": "paper",
+  "reused": false
+ },
+ "families/nails-and-pedicures": {
+  "src": "/images/combined/families/nails-and-pedicures.jpg",
+  "alt": "A painted guest with short curls, eyes closed, above cut-paper nail polish bottles and a file.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "families/lashes": {
+  "src": "/images/combined/families/lashes.jpg",
+  "alt": "A painted guest with long dark hair, eyes closed, above a cut-paper lash wand and tweezers.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "families/brows": {
+  "src": "/images/combined/families/brows.jpg",
+  "alt": "A painted guest with a dark bob, eyes closed, above a cut-paper brow brush, wand and pot.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "families/facials": {
+  "src": "/images/combined/families/facials.jpg",
+  "alt": "A painted guest in a white headband, eyes closed, above a cut-paper towel, dropper bottle and jar.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "families/hydrafacials": {
+  "src": "/images/combined/families/hydrafacials.jpg",
+  "alt": "A painted guest in a headband tilts her face up, above cut-paper serum vials and water droplets.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "families/waxing": {
+  "src": "/images/combined/families/waxing.jpg",
+  "alt": "Cut-paper tray with a folded towel, a wax pot with a spatula and cloth strips.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "families/add-ons": {
+  "src": "/images/combined/families/add-ons.jpg",
+  "alt": "Cut-paper tray holding a dropper bottle, a small jar and a top coat bottle.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "families/packages": {
+  "src": "/images/combined/families/packages.jpg",
+  "alt": "Cut-paper folded towels tied with a ribbon beside a pump bottle.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "families/massage": {
+  "src": "/images/combined/families/massage.jpg",
+  "alt": "A painted guest relaxes with his eyes closed, above cut-paper rolled towels and an oil bottle.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "home/self-care-hero": {
+  "src": "/images/combined/home/self-care-hero.jpg",
+  "alt": "A painted guest rests with her eyes closed beside cut-paper towels and bottles.",
+  "width": 1200,
+  "height": 797,
+  "kind": "both",
+  "reused": false
+ },
+ "pitch/beauty-consult": {
+  "src": "/images/combined/pitch/beauty-consult.jpg",
+  "alt": "A painted team member in a dark apron, eyes lowered, beside a cut-paper clipboard and pen.",
+  "width": 1200,
+  "height": 797,
+  "kind": "both",
+  "reused": false
+ },
+ "pitch/beauty-provider": {
+  "src": "/images/combined/pitch/beauty-provider.jpg",
+  "alt": "A painted team member in a dark apron smiles, eyes closed, above cut-paper folded towels.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "pitch/brow-editorial": {
+  "src": "/images/combined/pitch/brow-editorial.jpg",
+  "alt": "Painted portrait of a guest with a side braid and softly defined brows, eyes closed.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "pitch/eyes-and-brows": {
+  "src": "/images/combined/pitch/eyes-and-brows.jpg",
+  "alt": "A painted guest with a sleek bob, eyes closed, beside a cut-paper hand mirror and lash wand.",
+  "width": 1200,
+  "height": 797,
+  "kind": "both",
+  "reused": false
+ },
+ "pitch/facial-preparation": {
+  "src": "/images/combined/pitch/facial-preparation.jpg",
+  "alt": "Cut-paper folded blanket, two rolled towels, a pump bottle and a fan brush.",
+  "width": 1200,
+  "height": 797,
+  "kind": "paper",
+  "reused": false
+ },
+ "pitch/facial-ritual": {
+  "src": "/images/combined/pitch/facial-ritual.jpg",
+  "alt": "Cut-paper mixing dish of cream mask with a fan brush and a spatula.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "pitch/gift-moment": {
+  "src": "/images/combined/pitch/gift-moment.jpg",
+  "alt": "A cut-paper blank gift card sliding out of a deep teal envelope with a ribbon bow.",
+  "width": 1200,
+  "height": 797,
+  "kind": "paper",
+  "reused": false
+ },
+ "pitch/hydra-still": {
+  "src": "/images/combined/pitch/hydra-still.jpg",
+  "alt": "Two cut-paper serum bottles surrounded by droplets.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "pitch/lash-detail": {
+  "src": "/images/combined/pitch/lash-detail.jpg",
+  "alt": "A painted guest with a copper bob, eyes closed, above a cut-paper hand mirror.",
+  "width": 960,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "pitch/lash-editorial": {
+  "src": "/images/combined/pitch/lash-editorial.jpg",
+  "alt": "Painted close portrait of a guest with long dark hair, eyes closed.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "pitch/skin-editorial": {
+  "src": "/images/combined/pitch/skin-editorial.jpg",
+  "alt": "Painted portrait of a guest with short silver hair, head back, smiling with her eyes closed.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "pitch/wax-leg": {
+  "src": "/images/combined/pitch/wax-leg.jpg",
+  "alt": "Cut-paper spatula, a wax pot and three cloth strips.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "pitch/wax-still": {
+  "src": "/images/combined/pitch/wax-still.jpg",
+  "alt": "Cut-paper wax warmer, spatulas in a cup and a folded towel.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "pitch/waxing-still-life": {
+  "src": "/images/combined/pitch/waxing-still-life.jpg",
+  "alt": "Three cut-paper rolled towels, two spatulas and a wax pot in a row.",
+  "width": 1200,
+  "height": 797,
+  "kind": "paper",
+  "reused": false
+ },
+ "portraits/nails": {
+  "src": "/images/combined/portraits/nails.jpg",
+  "alt": "A painted guest with long wavy hair smiles with her eyes closed, above two cut-paper polish bottles.",
+  "width": 797,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "portraits/gift-card": {
+  "src": "/images/combined/portraits/gift-card.jpg",
+  "alt": "A painted guest with grey-blonde hair smiles with her eyes closed, above a cut-paper gift card.",
+  "width": 797,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "portraits/brows": {
+  "src": "/images/combined/portraits/brows.jpg",
+  "alt": "Painted portrait of a guest with a wavy bob turned to one side, smiling with her eyes closed.",
+  "width": 797,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "portraits/hydra-glow": {
+  "src": "/images/combined/portraits/hydra-glow.jpg",
+  "alt": "Painted portrait of a guest in a white headband, face tilted up, eyes closed.",
+  "width": 797,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "portraits/grey-sand": {
+  "src": "/images/combined/portraits/grey-sand.jpg",
+  "alt": "Painted portrait of a guest with short grey hair, chin lifted, smiling with her eyes closed.",
+  "width": 797,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "portraits/man-mint": {
+  "src": "/images/combined/portraits/man-mint.jpg",
+  "alt": "Painted portrait of a guest in a deep teal sweater grinning with his eyes closed.",
+  "width": 797,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "portraits/lash-profile": {
+  "src": "/images/combined/portraits/lash-profile.jpg",
+  "alt": "Painted portrait of a guest in profile looking down, hair in a low bun.",
+  "width": 797,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "verticals/manicure": {
+  "src": "/images/combined/verticals/manicure.jpg",
+  "alt": "Cut-paper polish bottles, a nail file and five colour chips, centred in a tall frame.",
+  "width": 678,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "verticals/pedicure": {
+  "src": "/images/combined/verticals/pedicure.jpg",
+  "alt": "Cut-paper slide sandals, a rolled towel, a foot file and a polish bottle, centred in a tall frame.",
+  "width": 678,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "verticals/hydrafacial": {
+  "src": "/images/combined/verticals/hydrafacial.jpg",
+  "alt": "Cut-paper serum vials, a folded towel and water droplets, centred in a tall frame.",
+  "width": 678,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "stills/winter": {
+  "src": "/images/combined/stills/winter.jpg",
+  "alt": "Cut-paper winter ornaments, a small gift box and a curl of ribbon.",
+  "width": 960,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "journal/cuticle-oil": {
+  "src": "/images/combined/journal/cuticle-oil.jpg",
+  "alt": "Cut-paper cuticle oil bottle with its dropper, a cuticle stick and five nail shapes.",
+  "width": 1200,
+  "height": 797,
+  "kind": "paper",
+  "reused": false
+ },
+ "journal/reception": {
+  "src": "/images/combined/journal/reception.jpg",
+  "alt": "A painted receptionist in a dark apron smiles, beside a cut-paper appointment card, pen and clock.",
+  "width": 1200,
+  "height": 797,
+  "kind": "both",
+  "reused": false
+ },
+ "team/nail-tech": {
+  "src": "/images/combined/team/nail-tech.jpg",
+  "alt": "Painted portrait of a team member in a dark apron, head turned, smiling with her eyes closed.",
+  "width": 1200,
+  "height": 1200,
+  "kind": "paint",
+  "reused": false
+ },
+ "team/esthetician": {
+  "src": "/images/combined/team/esthetician.jpg",
+  "alt": "A painted team member in a dark apron smiles, eyes closed, above a cut-paper folded towel.",
+  "width": 1200,
+  "height": 1200,
+  "kind": "both",
+  "reused": false
+ },
+ "team/hands": {
+  "src": "/images/combined/team/hands.jpg",
+  "alt": "A cut-paper polish bottle with its brush above five nail shapes, three of them painted.",
+  "width": 1200,
+  "height": 1200,
+  "kind": "paper",
+  "reused": false
+ },
+ "portraits/silver": {
+  "src": "/images/combined/portraits/silver.jpg",
+  "alt": "Painted portrait of a guest with a silver bob, eyes closed and smiling.",
+  "width": 796,
+  "height": 1200,
+  "kind": "paint",
+  "reused": true
+ },
+ "portraits/glow": {
+  "src": "/images/combined/portraits/glow.jpg",
+  "alt": "Painted portrait of a guest with dark coiled hair, chin lifted and eyes closed.",
+  "width": 796,
+  "height": 1200,
+  "kind": "paint",
+  "reused": true
+ },
+ "portraits/relaxed": {
+  "src": "/images/combined/portraits/relaxed.jpg",
+  "alt": "Painted portrait of a guest with a short beard, eyes lowered and smiling.",
+  "width": 796,
+  "height": 1200,
+  "kind": "paint",
+  "reused": true
+ },
+ "portraits/lashes": {
+  "src": "/images/combined/portraits/lashes.jpg",
+  "alt": "Painted portrait of a guest with a low ponytail, eyes closed, her head tilted back.",
+  "width": 796,
+  "height": 1200,
+  "kind": "paint",
+  "reused": true
+ },
+ "stills/gift-card": {
+  "src": "/images/combined/stills/gift-card.jpg",
+  "alt": "A cut-paper aqua gift card in a white envelope with a ribbon, on dark teal.",
+  "width": 1200,
+  "height": 796,
+  "kind": "paper",
+  "reused": true
+ }
+}

@@ -1,0 +1,73 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+import { statusNames } from '../status';
+import { StatusCounts, StatusGroup } from './status-sections';
+
+<Meta title="Project record/Status board" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Project record"
+  title={<>Where everything stands, <em>on one page</em></>}
+  lead="Every piece of work on the site, sorted by what it is waiting for. Each card links to the stories that show it. Nothing moves in the sidebar when a status changes, so links to them keep working."
+  chips={['Updated Dec 6, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>The current round</Cta>
+      <Cta href={docs('Project record/How to review')}>How to review</Cta>
+    </CtaRow>
+  }
+/>
+
+<StatusCounts />
+
+## In review
+
+{statusNames['in-review'].means}
+
+<StatusGroup status="in-review" />
+
+## Waiting on the client
+
+{statusNames['waiting-on-client'].means}
+
+<StatusGroup status="waiting-on-client" />
+
+## On hold
+
+{statusNames['on-hold'].means}
+
+<StatusGroup status="on-hold" />
+
+## In progress
+
+{statusNames['in-progress'].means}
+
+<StatusGroup status="in-progress" />
+
+## Completed
+
+{statusNames.completed.means}
+
+<StatusGroup status="completed" />
+
+## Seeing one status in the sidebar
+
+The stories carry the same five statuses as tags. Use the filter button beside the sidebar's search box to show only the stories with one tag.
+
+<DocTable>
+
+| Tag | On |
+| --- | --- |
+| `waiting-on-client` | The nine draft-copy stories |
+| `on-hold` | The HydraFacials and Massage pages |
+| `completed` | The Edits folders of every finished round |
+
+</DocTable>
+
+<Callout title="Keeping this page right">
+  The cards come from one file, `src/docs/status.ts`. When an item moves, change its status there and change the tag on its stories. After adding story links to a Reviews page, run `npm run review:edits` to rebuild that round's Edits folder.
+</Callout>
+
+</Page>

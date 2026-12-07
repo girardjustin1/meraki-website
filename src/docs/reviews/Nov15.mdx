@@ -1,0 +1,113 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, StatusTag, docs, story } from '../components';
+import { ReviewPages } from '../project-record/review-sections';
+
+<Meta title="Project record/Nov 15 · New site" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Review · Nov 15, 2026"
+  title={<>A new site, <em>built from the Tend audit</em></>}
+  lead="Round 3. Instead of more edits to the first design, this round rebuilds the site on a proven model: the structure, layouts and content plan of hellotend.com, in Meraki's brand and words. It is ready for Meraki to review. Nothing here has been approved yet."
+  chips={['Round 3', 'Nov 15, 2026', 'Awaiting Meraki’s review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Home`, 'Desktop')}>Open the new home page</Cta>
+      <Cta href={docs('Project record/How to review')}>How to review</Cta>
+      <Cta href={docs('Site pages/About this site')}>Every page</Cta>
+      <Cta href={docs('Research/Tend audit/Overview')}>The audit</Cta>
+    </CtaRow>
+  }
+/>
+
+## What is being shown
+
+<CardGrid min={240}>
+  <Card eyebrow="The site" title="Six areas, about 80 pages" status="now" statusLabel="In review" href={docs('Site pages/About this site')} cta="Every page">
+    Home, services, locations, the about and visit pages, the Journal and the booking step, each at desktop and phone size.
+  </Card>
+  <Card eyebrow="Real data" title="Google reviews and a map" status="done" statusLabel="In" href={docs('Research/Reviews & maps')} cta="How they work">
+    Both salons' real reviews with ratings, and an interactive map of both, loading only when needed.
+  </Card>
+  <Card eyebrow="The plan" title="Sitemap and content strategy" status="now" statusLabel="In review" href={docs('Research/Sitemap')} cta="Sitemap" links={[['Content', docs('Research/Content strategy')]]}>
+    Every page with its job, and a Journal plan of six topics and 14 launch articles.
+  </Card>
+  <Card eyebrow="Beyond the site" title="A marketing kit" status="now" href={docs('Marketing/Overview')} cta="Open the kit">
+    Ads, social posts, landing pages, email and print from the same components and data.
+  </Card>
+  <Card eyebrow="This library" title="Storybook, reorganised" status="done" href={docs('Start Here/Overview')} cta="Overview">
+    Seven folders, a page per review round, the research written up, and a style guide on one page.
+  </Card>
+</CardGrid>
+
+## What changed since Nov 13
+
+<DocTable>
+
+| Area | Change | Why |
+| --- | --- | --- |
+| Direction | A new design language: serif headlines in deep teal, flat mint and teal blocks, rounded everything, capsule portraits | To follow a model that is proven for a booking-led, multi-location brand |
+| Booking | Cobalt is used for booking buttons and nothing else. One label, "Book now", on every page, always on screen | The audit's clearest finding: one color with one job makes the button unmissable |
+| Header | A salon chooser sits beside Book now, and phones get a sticky bar with Book now and Call | A guest picks a salon once and every link remembers it |
+| Services | Seven family pages hold the whole menu, with what to expect, care before and after, and questions | People search for "lash extensions", not for one option on a list |
+| Proof | Real Google reviews with the rating and count for each salon | The brief asked for a live review feed, and Tend's own turned out to be ten hand-picked quotes |
+| Locations | A locations index with a map, and directions on every salon | Tend's studio pages have no directions link. With two salons, each can have one |
+| New pages | About, FAQs, Gift cards, Plan your visit, Sitemap | Each answers a question that otherwise becomes a phone call |
+| Booking step | One chooser that knows the salon and service already | So no guest answers the same question twice before Meevo |
+| Journal | A content plan, topic pages and a fuller article layout | So the Journal earns visits instead of sitting still |
+
+</DocTable>
+
+Kept from Nov 13: the service menu and its descriptions, the policies wording, the real salon photos, the hours, the gift card image, and massage shown as returning to Lynnfield in January 2027.
+
+## What to look at
+
+In this order. Each card opens the page.
+
+<ReviewPages />
+
+## Open questions for Meraki
+
+The first three are about direction. The rest are facts only Meraki has.
+
+<DocTable plain>
+
+| # | Question | Where it shows |
+| --- | --- | --- |
+| 1 | Does the new look feel like Meraki? Compare it with the [Nov 13 home page](?path=/story/prototypes-nov-13-2026-·-client-edits-pages--home). What should come across from the earlier version? | Everywhere |
+| 2 | Is the menu grouped the way you think of it: seven families, with add-ons and packages kept out of the main menu? | [Services](?path=/story/prototypes-nov-15-2026-·-new-site-services--index) |
+| 3 | We show five-star Google reviews beside the true rating and count. Are you comfortable with that, or would you rather include four stars? | [Reviews & maps](?path=/docs/research-reviews-maps--docs) |
+| 4 | Are prices the same at both salons, and is every price and time on the menu current? | Family pages |
+| 5 | Is January 2027 still right for massage in Lynnfield? Which treatments and prices? | [Massage page](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-massage) |
+| 6 | What is Meraki's story: who started it, when and why? Will the owner write a short note and be photographed? | [About](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about) |
+| 7 | Should the team be shown? If so, who, with which role and salon? | [Team](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--team) |
+| 8 | How does a guest find and park at each salon? | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield), [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport) |
+| 9 | Gift cards: do they expire, are there fees, how is a balance checked, are physical cards sold? | [Gift cards](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--gift-cards) |
+| 10 | Can Meevo open with a salon and service already chosen? Same tab or new tab? | [Booking flow](?path=/docs/research-booking-flow--docs) |
+| 11 | Can we plan a photo shoot in the three styles, and do we have permission for the salon photos in use? | [Imagery](?path=/docs/brand-image-inventory--docs) |
+| 12 | Which questions do guests ask most? Who should sign the Journal articles? | [Content strategy](?path=/docs/research-content-strategy--docs) |
+
+</DocTable>
+
+The complete, detailed list is on [Process & roadmap](?path=/docs/project-record-process-roadmap--docs).
+
+## Status
+
+<DocTable>
+
+| Item | Status |
+| --- | --- |
+| Pages built and checked at desktop and phone size | <StatusTag status="done" /> |
+| Reviewed by Meraki | <StatusTag status="next">Not yet</StatusTag> |
+| Decisions recorded on this page | <StatusTag status="next">After the review</StatusTag> |
+| Frozen as its own working site (retired Dec 2026) | <StatusTag status="done" /> |
+| Merged, so "Latest" shows this version | <StatusTag status="done" /> |
+
+</DocTable>
+
+<Callout tone="client" title="After the review">
+  This page gains a Decisions table: each piece of feedback, what was done about it, and anything deliberately left open, in the same format as the [Nov 13 review](?path=/docs/project-record-nov-13-·-client-feedback--docs).
+</Callout>
+
+</Page>

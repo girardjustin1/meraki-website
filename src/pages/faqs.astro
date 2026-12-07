@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FaqsV2, faqsCrumbs } from '../v2/templates/FaqsV2';
+import { allFaqs } from '../v2/data/faqs';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Answers about booking and cancelling, your visit, prices, payment and gratuity, gift cards and the Meraki Spa salons in Lynnfield and Newburyport, MA."
+  jsonLd={[faqSchema(allFaqs), breadcrumbSchema(faqsCrumbs, origin)]}
+>
+  <FaqsV2 />
+</BaseLayout>

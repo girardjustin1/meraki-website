@@ -1,0 +1,303 @@
+/*
+ * Ad layouts. Each is written for five shapes (square, portrait, tall,
+ * landscape, wide); Artboard sets data-shape and the --u unit on the board.
+ * Text sits on flat colour only, never over a photograph.
+ */
+
+/* ── Portrait capsule ──────────────────────────────────── */
+.capsule {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'brand figure'
+    'text figure'
+    'foot figure';
+  gap: calc(var(--u) * 3) calc(var(--u) * 4);
+  /* Sized so a two-line headline keeps its italic phrase on one line beside the capsule. */
+  --h: 6.4;
+}
+
+.brand {
+  grid-area: brand;
+  justify-self: start;
+}
+
+.text {
+  grid-area: text;
+  align-self: center;
+  display: grid;
+  gap: calc(var(--u) * 2.2);
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 1.6) calc(var(--u) * 2.6);
+}
+
+.figure {
+  grid-area: figure;
+  align-self: center;
+  width: calc(var(--u) * 39);
+  height: calc(var(--u) * 65);
+}
+
+:global([data-shape='landscape']) .capsule {
+  --h: 6.8;
+}
+
+:global([data-shape='landscape']) .figure {
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 70);
+}
+
+:global([data-shape='wide']) .capsule {
+  --h: 6.6;
+  row-gap: calc(var(--u) * 2);
+}
+
+:global([data-shape='wide']) .figure {
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 58);
+}
+
+/* Portrait: the headline runs the full width, the capsule sits low on the right. */
+:global([data-shape='portrait']) .capsule {
+  --h: 7.4;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    'brand brand'
+    'text text'
+    'foot figure';
+}
+
+:global([data-shape='portrait']) .foot {
+  align-self: end;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+:global([data-shape='portrait']) .figure {
+  align-self: stretch;
+  width: calc(var(--u) * 37);
+  height: auto;
+}
+
+/*
+ * Tall: one centred column. Copy and the button stay inside the safe area; the
+ * capsule runs on below them into the caption zone, where a photo may sit.
+ */
+:global([data-shape='tall']) .capsule {
+  --h: 7.6;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    'brand'
+    'text'
+    'foot'
+    'figure';
+  padding-bottom: var(--pad);
+  text-align: center;
+}
+
+:global([data-shape='tall']) .capsule .brand {
+  justify-self: center;
+}
+
+:global([data-shape='tall']) .capsule .text {
+  justify-items: center;
+}
+
+:global([data-shape='tall']) .capsule .figure {
+  justify-self: center;
+  align-self: stretch;
+  width: calc(var(--u) * 46);
+  height: auto;
+  margin-top: calc(var(--u) * 1.5);
+}
+
+:global([data-shape='tall']) .capsule .foot {
+  flex-direction: column;
+}
+
+/* ── Review card ───────────────────────────────────────── */
+.review {
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: calc(var(--u) * 3.4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+  min-height: 0;
+  margin: 0;
+  padding: calc(var(--u) * 6) calc(var(--u) * 6.5) calc(var(--u) * 5.2);
+  border-radius: calc(var(--u) * 5.5);
+  background: var(--color-deep-700);
+  color: var(--color-white);
+}
+
+/* Shown exactly as written, so the type size flexes to fit (see quoteSize). */
+.quote {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  line-height: 1.36;
+  color: var(--color-white);
+  text-wrap: pretty;
+}
+
+.by {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--u) * 3);
+  font-size: calc(var(--u) * 2.5);
+  line-height: 1.25;
+}
+
+.author {
+  display: grid;
+  gap: calc(var(--u) * 0.4);
+}
+
+.author strong {
+  font-size: calc(var(--u) * 3.3);
+  font-weight: var(--weight-semibold);
+  color: var(--color-white);
+}
+
+.source {
+  font-size: calc(var(--u) * 2.2);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 3);
+}
+
+.proof {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+:global([data-shape='wide']) .review {
+  row-gap: calc(var(--u) * 2.6);
+}
+
+:global([data-shape='wide']) .card {
+  gap: calc(var(--u) * 1.8);
+  padding: calc(var(--u) * 4.2) calc(var(--u) * 5.5) calc(var(--u) * 3.8);
+}
+
+/* ── Menu price ────────────────────────────────────────── */
+.menu {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  grid-template-areas:
+    'photo'
+    'head'
+    'text'
+    'foot';
+  row-gap: calc(var(--u) * 2.4);
+}
+
+.photo {
+  grid-area: photo;
+}
+
+.menuHead {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 1);
+}
+
+.menuLogo {
+  --logo: calc(var(--u) * 3.8);
+}
+
+/* A wrapper only on full-bleed boards; elsewhere its children join the grid. */
+.menuCopy {
+  display: contents;
+}
+
+.menu .text {
+  align-self: start;
+  gap: calc(var(--u) * 1.6);
+}
+
+.menuFoot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 1.6) calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 0.6);
+}
+
+:global([data-shape='portrait']) .menu {
+  --h: 7.4;
+}
+
+/* Tall: the photo may run up under the platform bar; the copy may not. */
+:global([data-shape='tall']) .menu {
+  --h: 7.6;
+  padding-top: var(--pad);
+}
+
+/* Tall with a 9:16 photo: the photo fills the board, the copy sits in a panel inside the safe area. */
+:global([data-shape='tall']) .menu.menuBleed {
+  --h: 7;
+  display: block;
+  padding-top: var(--pad-t);
+}
+
+.menuBleed .menuCopy {
+  display: grid;
+}
+
+/* The panel is its own grid: its rows stack in order, not in the board's named areas. */
+.menuBleed .menuHead,
+.menuBleed .text,
+.menuBleed .menuFoot {
+  grid-area: auto;
+  margin-top: 0;
+}
+
+/* Landscape and wide: copy on the left, the photo fills the right. */
+:global([data-shape='landscape']) .menu,
+:global([data-shape='wide']) .menu {
+  --h: 6.4;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 46);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head photo'
+    'text photo'
+    'foot photo';
+  column-gap: calc(var(--u) * 4.5);
+}
+
+:global([data-shape='landscape']) .menu .text,
+:global([data-shape='wide']) .menu .text {
+  align-self: center;
+}
+
+:global([data-shape='landscape']) .menuHead,
+:global([data-shape='wide']) .menuHead {
+  margin-top: 0;
+}

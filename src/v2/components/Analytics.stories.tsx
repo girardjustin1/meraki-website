@@ -1,0 +1,143 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { v2Decorator } from '../../docs/components/v2Decorator';
+import { bookStepEvent, eventFor, type BookStep } from '../../lib/analytics';
+import { locationsV2 } from '../data/site';
+import { Pill } from './ui';
+
+/**
+ * The GA4 events the site sends (src/lib/analytics.ts), added Nov 23, 2026.
+ * One click listener covers every link, so a new button needs no tracking code:
+ * a link to Meevo sends `book_click`, a tel: link sends `phone_click`. On site pages
+ * a Meevo link first opens the hand-off screen (book_interstitial), and
+ * `book_click` follows when the guest leaves for Meevo. Salon and
+ * service come from `data-salon` / `data-service` on the link or a parent.
+ *
+ * The booking chooser (/book/) also sends `book_step` each time one of its steps
+ * is shown, so GA4 shows where guests drop off before they reach Meevo.
+ *
+ * Click a link below to see the event it would send. On the real site (production
+ * build only) the same event goes to GA4 property G-DZWX8424F7; on staging it is
+ * written to the browser console as "[analytics] …".
+ */
+const meta = {
+  title: 'Components/Site components/Analytics events',
+  // Pinned to the old sidebar path, so every link to these stories still works.
+  id: 'design-system-site-components-·-nov-15-analytics-events',
+  decorators: [v2Decorator],
+  parameters: { layout: 'padded' },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const [lynnfield, newburyport] = locationsV2;
+const row: CSSProperties = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', marginBottom: '1rem' };
+const table: CSSProperties = { width: '100%', borderCollapse: 'collapse', margin: '0.5rem 0 1rem', fontSize: 15 };
+const cell: CSSProperties = { padding: '0.5rem 0.75rem', borderTop: '1px solid #d5e3e2', textAlign: 'left', verticalAlign: 'top' };
+const stepButton: CSSProperties = { minHeight: 44, padding: '0 1rem', border: '2px solid #12343b', borderRadius: 999, background: 'transparent', color: '#12343b', font: 'inherit', fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' };
+
+/** The book_step views in order, with an example of each. */
+const bookSteps: { step: BookStep; when: string; params: { salon?: string; service?: string } }[] = [
+  { step: 'salon', when: 'Choose a salon. While a salon has no Meevo link of its own (today: both), its card books straight from here.', params: { service: 'lashes' } },
+  { step: 'handoff', when: 'One salon chosen without its own Meevo link, e.g. /book/?location=lynnfield: one Book button to Meevo.', params: { salon: 'lynnfield', service: 'lashes' } },
+  { step: 'family', when: 'Type of service. Only once the salon has its own Meevo link.', params: { salon: 'lynnfield' } },
+  { step: 'service', when: 'A service within that type. service is the type (family) slug.', params: { salon: 'lynnfield', service: 'lashes' } },
+  { step: 'option', when: 'One of the service options, when there are several.', params: { salon: 'lynnfield', service: 'classic-lash-extensions' } },
+  { step: 'review', when: 'Summary and hand-off to the salon Meevo link.', params: { salon: 'newburyport', service: 'signature-manicure' } },
+];
+const gtagLine = (name: string, params: Record<string, string | undefined>) =>
+  `gtag('event', '${name}', ${JSON.stringify(Object.fromEntries(Object.entries(params).filter(([, v]) => v)), null, 2)})`;
+
+const log: CSSProperties = { margin: '1.5rem 0 0', padding: '1rem', borderRadius: 12, background: '#12343b', color: '#d8f3f1', font: '13px/1.5 ui-monospace, monospace', minHeight: '4.5em', whiteSpace: 'pre-wrap' };
+
+function EventsDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [last, setLast] = useState('Click a link to see its event.');
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('a[href]') as HTMLAnchorElement | null;
+      if (!link) return;
+      e.preventDefault();
+      const event = eventFor(link);
+      setLast(event ? gtagLine(event.name, event.params) : 'No event: this link is not a booking or phone link.');
+    };
+    el.addEventListener('click', onClick);
+    return () => el.removeEventListener('click', onClick);
+  }, []);
+  return (
+    <div ref={ref} style={{ maxWidth: 760 }}>
+      <h3 style={{ margin: '0 0 0.75rem' }}>book_click</h3>
+      <div style={row} data-salon="newburyport" data-service="gel-x-full-set">
+        <Pill href={newburyport.bookingUrl} variant="book">
+          Book Gel X in Newburyport
+        </Pill>
+        <span>salon and service from the booking chooser</span>
+      </div>
+      <div style={row} data-salon="lynnfield">
+        <Pill href={lynnfield.bookingUrl} variant="book">
+          Book online in Lynnfield
+        </Pill>
+        <span>a location page: salon only</span>
+      </div>
+      <h3 style={{ margin: '1.5rem 0 0.75rem' }}>phone_click</h3>
+      <div style={row}>
+        <Pill href={lynnfield.tel} variant="outline">
+          {lynnfield.phone}
+        </Pill>
+        <Pill href={newburyport.tel} variant="outline">
+          {newburyport.phone}
+        </Pill>
+        <span>the salon is worked out from the number</span>
+      </div>
+      <h3 style={{ margin: '1.5rem 0 0.75rem' }}>No event</h3>
+      <div style={row}>
+        <Pill href="/book/?location=lynnfield" variant="outline">
+          The booking chooser (/book/)
+        </Pill>
+        <Pill href="https://na1.meevo.com/EgiftApp/home?tenantId=200179" variant="outline">
+          Gift card shop
+        </Pill>
+      </div>
+      <h3 style={{ margin: '1.5rem 0 0.75rem' }}>book_step</h3>
+      <p style={{ margin: '0 0 0.5rem' }}>
+        Sent by the booking chooser once each time a step is shown (not a click). Params: <code>step</code>, plus <code>salon</code> and <code>service</code> when
+        known. The Meevo click that follows still sends <code>book_click</code>.
+      </p>
+      <table style={table}>
+        <thead>
+          <tr>
+            <th style={cell}>step</th>
+            <th style={cell}>Shown when</th>
+            <th style={cell}>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bookSteps.map(({ step, when, params }) => (
+            <tr key={step}>
+              <th scope="row" style={cell}>
+                <code>{step}</code>
+              </th>
+              <td style={cell}>{when}</td>
+              <td style={cell}>
+                <button type="button" style={stepButton} onClick={() => {
+                    const event = bookStepEvent(step, params);
+                    setLast(gtagLine(event.name, event.params));
+                  }}>
+                  Show event<span className="visually-hidden"> for {step}</span>
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <pre style={log} aria-live="polite">
+        {last}
+      </pre>
+    </div>
+  );
+}
+
+export const Events: Story = { render: () => <EventsDemo /> };

@@ -1,0 +1,44 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--min, 220px), 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.gallery figure {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  margin: 0;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.gallery figcaption {
+  display: grid;
+  gap: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #3d5158;
+}
+
+.gallery b {
+  font-size: 0.875rem;
+  color: var(--color-deep-700);
+}
+
+.gallery b::first-letter {
+  text-transform: uppercase;
+}
+
+.gallery code {
+  font-size: 0.75rem;
+  color: #5b6f76;
+}

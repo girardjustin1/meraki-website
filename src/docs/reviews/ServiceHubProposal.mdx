@@ -1,0 +1,124 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, site, story } from '../components';
+
+<Meta title="Project record/Nov 23 · Launch readiness/Service hub proposal" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Proposal · Nov 23, 2026"
+  title={<>From about 50 service pages to <em>12 strong hubs</em></>}
+  lead="A proposal to fold the small service pages into a dozen hub pages, each with its treatments as anchored sections. Nothing is merged or redirected yet: the final list waits on keyword research and Meraki's sign-off. Nails is built as the worked example."
+  chips={['Proposal', 'Pending keyword research', 'Pending Meraki sign-off']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Services`, 'Service Hub Nails')}>The Nails hub</Cta>
+      <Cta href={story(`${NOV15}/Services`, 'Family Hub Nails')}>Nails before the hub</Cta>
+      <Cta href={site('/services/nails-and-pedicures/')}>On the site</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why fewer, stronger pages
+
+Today the menu has a page per family and a page per service: 7 family pages and 40 service pages are published, and 5 more (packages and massage) are now unpublished. Many service pages are thin (one price, one sentence) and compete with their own family page for the same searches, such as "gel nails Newburyport". A hub puts everything about one kind of treatment on one page: what it is, who it suits, prices, times, both salons, FAQs and booking. Search engines and guests get one clear answer instead of five half-answers.
+
+## What a hub page holds
+
+<DocTable>
+
+| Part | Rule |
+| --- | --- |
+| One H1 | Says the treatment in plain words |
+| Intro facts | What it is, who it's for, price from, time, which salon offers it |
+| Treatment list | Two groups at most, then one section per smaller treatment, each with a stable anchor (for example `#gel-x`) and a jump list at the top |
+| Prices and times | Read from the menu data, never typed into copy |
+| Real photos | Before and after or finished work from the salons. A clearly marked placeholder on staging until Meraki sends them; hidden in production |
+| Booking | A booking button for each salon that offers it, plus one per section |
+| FAQs | Shown in full on the page. Only the FAQs shown feed the FAQ structured data |
+| Links | Both location pages, each treatment's detailed page (until merged), related hubs |
+
+</DocTable>
+
+The Nails example follows the owner's Nov 15 feedback: nails are split into **natural nail care** and **enhancements**.
+
+## Proposed hubs
+
+Two shapes for nails are possible. **Option A** keeps one Nails hub, as built, with the five nail kinds as sections. **Option B** gives the bigger nail kinds their own hubs, and the Nails page becomes a short overview that links to them. Keyword volumes decide: a kind earns its own hub when people search for it by name in Lynnfield or Newburyport. The table shows option B, since it is the longer list.
+
+<DocTable>
+
+| Hub | Proposed URL | Folds in as sections | Status |
+| --- | --- | --- | --- |
+| Nails (overview) | `/services/nails-and-pedicures/` | Links to the five nail hubs below (option B), or holds them all (option A) | Built as the example |
+| Natural nail care | `/services/manicures/` | Express, Signature and Seasonal Spa Manicure; polish changes, trims and removal; junior and mini nail care; French tips; nail art and repair; nail and spa upgrades; manicure and pedicure combinations; Meraki Works | Proposed |
+| Pedicures | `/services/pedicures/` | Express, Signature and Seasonal Spa Pedicure (combinations cross-linked) | Proposed |
+| Gel | `/services/gel-nails/` | Gel manicure and pedicure; gel polish on nails; structured gel | Proposed |
+| Dip powder | `/services/dip-powder-nails/` | Dip powder (overlay, full set, fill) | Proposed |
+| Gel X and enhancements | `/services/gel-x-nails/` | Gel X full set and refill; acrylic, builder gel, hybrid gel, liquid gel and pink and white | Proposed |
+| Lash extensions | `/services/lashes/` | Classic, light volume and Russian volume sets, with refills | Proposed (keeps today's URL) |
+| Lash lift and tint | `/services/lash-lift-and-tint/` | ElleeBana lash lift; lash tinting | Proposed |
+| Brows | `/services/brows/` | Brow tinting; brow lamination | Proposed (keeps today's URL) |
+| Waxing | `/services/waxing/` | Facial waxing; body waxing; bikini and Brazilian | Proposed (keeps today's URL) |
+| Facials | `/services/facials/` | Six facials; skin-care add-ons | Proposed (keeps today's URL), Lynnfield only |
+| HydraFacial | `/services/hydrafacials/` | Signature, Clarifying and Platinum; HydraFacial add-ons | Proposed (keeps today's URL), Lynnfield only |
+| Massage | `/services/massage/` | Whatever menu returns | Only if massage comes back; unpublished today |
+
+</DocTable>
+
+Principle: where a hub matches a page that exists today, it keeps that URL, so fewer redirects are needed and the links on Google Business Profiles and in the old-site redirect map stay valid.
+
+## The redirects each merge would need
+
+None of these are live. When a hub is approved and built, each page it folds in gets a permanent (301) redirect to its section on the hub, added to the same host config as the old-site redirects. Search engines ignore the part after `#`, so the signals go to the hub page itself; guests land on the right section.
+
+<DocTable>
+
+| Page today | Would redirect to (option B) |
+| --- | --- |
+| `/services/express-manicure/`, `/services/signature-manicure/`, `/services/seasonal-spa-manicure/` | `/services/manicures/#manicures` |
+| `/services/polish-trims-removals/` | `/services/manicures/#polish-change` |
+| `/services/junior-mini-nail-care/` | `/services/manicures/#kids` |
+| `/services/french-polish-finish/`, `/services/nail-design-or-repair/`, `/services/nail-spa-upgrades/` | `/services/manicures/#nail-art` |
+| `/services/manicure-pedicure-combinations/`, `/services/meraki-works-treatments/` | `/services/manicures/#mani-pedi` |
+| `/services/express-pedicure/`, `/services/signature-pedicure/`, `/services/seasonal-spa-pedicure/` | `/services/pedicures/` |
+| `/services/gel-manicure-pedicure/`, `/services/gel-application-on-nails/` | `/services/gel-nails/#gel` |
+| `/services/structured-gel/` | `/services/gel-nails/#structured-gel` |
+| `/services/dip-powder/` | `/services/dip-powder-nails/` |
+| `/services/gel-x-full-set/` | `/services/gel-x-nails/#gel-x` |
+| `/services/additional-nail-enhancements/` | `/services/gel-x-nails/#acrylic-builder-gel` |
+| `/services/classic-lash-extensions/`, `/services/light-volume-lash-extensions/`, `/services/russian-volume-lash-extensions/` | `/services/lashes/#classic`, `#light-volume`, `#russian-volume` |
+| `/services/elleebana-lash-lift/`, `/services/lash-tinting/` | `/services/lash-lift-and-tint/#lash-lift`, `#lash-tint` |
+| `/services/brow-tinting/`, `/services/brow-lamination/` | `/services/brows/#tint`, `#lamination` |
+| `/services/facial-waxing/`, `/services/body-waxing/`, `/services/bikini-brazilian-waxing/` | `/services/waxing/#face`, `#body`, `#bikini-brazilian` |
+| `/services/express-facial/` and the five other facials | `/services/facials/#` + the facial's name |
+| `/services/skin-care-add-ons/` | `/services/facials/#add-ons` |
+| `/services/signature-hydrafacial/`, `/services/clarifying-hydrafacial/`, `/services/platinum-hydrafacial/` | `/services/hydrafacials/#signature`, `#clarifying`, `#platinum` |
+| `/services/hydrafacial-add-ons/` | `/services/hydrafacials/#add-ons` |
+| `/services/add-ons/` | `/services/` (each add-on lives on its hub) |
+
+</DocTable>
+
+With option A, every nail page above redirects to `/services/nails-and-pedicures/` and the anchors already built there (`#manicures`, `#pedicures`, `#mani-pedi`, `#polish-change`, `#kids`, `#gel`, `#structured-gel`, `#dip`, `#gel-x`, `#acrylic-builder-gel`, `#nail-art`).
+
+Packages and massage were never published on the old Wix site under these URLs, and the staging site is kept out of search, so they need no redirect. The old Wix `/massage` URL is handled in the launch redirect map.
+
+## Before this is final
+
+<DocTable plain>
+
+| Needed | From |
+| --- | --- |
+| Search volumes for each proposed hub name in Lynnfield, Newburyport and the towns around them, to choose option A or B and the URL wording | Keyword research (next step) |
+| Sign-off on the hub list and the merge order | Meraki |
+| Real photos of nail, lash and brow work, with permission | Meraki |
+| Whether massage returns, and when | Meraki |
+| Confirmation of the PDF-only items (Meraki Works, some junior and combination options, brow lamination) before they get sections | Meraki |
+
+</DocTable>
+
+<Callout tone="caution" title="Nothing is removed yet">
+  Every service page still exists and is linked from its section on the hub. Merging, and the redirects above, happen only after keyword research and Meraki's approval.
+</Callout>
+
+</Page>

@@ -1,0 +1,1364 @@
+{
+ "customers/curls": {
+  "src": "/images/system/customers/curls.webp",
+  "alt": "Painted customer with dark curly hair, glancing to one side with a small, soft smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/silver-pixie": {
+  "src": "/images/system/customers/silver-pixie.webp",
+  "alt": "Painted customer with a short silver pixie cut, head back and eyes closed, serenely smiling.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/grey-beard": {
+  "src": "/images/system/customers/grey-beard.webp",
+  "alt": "Painted customer with grey hair and a trimmed beard, looking at you with a small, soft smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/fringe": {
+  "src": "/images/system/customers/fringe.webp",
+  "alt": "Painted customer with dark hair and a fringe, looking at you with a small, content smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/braid": {
+  "src": "/images/system/customers/braid.webp",
+  "alt": "Painted customer with a long braid over her shoulder, glancing to one side with a small, soft smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/copper-waves": {
+  "src": "/images/system/customers/copper-waves.webp",
+  "alt": "Painted customer with wavy copper hair, looking at you with a small, soft smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/white-curls": {
+  "src": "/images/system/customers/white-curls.webp",
+  "alt": "Painted customer with white curly hair, looking at you with a small, soft smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/blond": {
+  "src": "/images/system/customers/blond.webp",
+  "alt": "Painted customer with blond hair, looking at you with a friendly closed-mouth smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/grey-streak": {
+  "src": "/images/system/customers/grey-streak.webp",
+  "alt": "Painted customer with dark curls and a grey streak, eyes peacefully closed.",
+  "width": 797,
+  "height": 1200
+ },
+ "team/ponytail": {
+  "src": "/images/system/team/ponytail.webp",
+  "alt": "Painted team member in a dark apron with a black ponytail, looking at the viewer and smiling.",
+  "width": 900,
+  "height": 900
+ },
+ "team/short-hair": {
+  "src": "/images/system/team/short-hair.webp",
+  "alt": "Painted team member in a dark apron with short black hair, looking at the viewer and smiling.",
+  "width": 900,
+  "height": 900
+ },
+ "team/top-bun": {
+  "src": "/images/system/team/top-bun.webp",
+  "alt": "Painted team member in a dark apron with strawberry-blonde hair in a top bun, looking at the viewer and smiling.",
+  "width": 900,
+  "height": 900
+ },
+ "team/braids": {
+  "src": "/images/system/team/braids.webp",
+  "alt": "Painted team member in a dark apron with braids in a low bun, looking at the viewer and smiling.",
+  "width": 900,
+  "height": 900
+ },
+ "team/silver-bob": {
+  "src": "/images/system/team/silver-bob.webp",
+  "alt": "Painted team member in a dark apron with a silver bob, looking at the viewer and smiling.",
+  "width": 900,
+  "height": 900
+ },
+ "team/waves": {
+  "src": "/images/system/team/waves.webp",
+  "alt": "Painted team member in a dark apron with long dark wavy hair, looking at the viewer and smiling.",
+  "width": 900,
+  "height": 900
+ },
+ "keystone/objects": {
+  "src": "/images/system/keystone/objects.webp",
+  "alt": "Painted nail polish bottles, a nail file and five colour swatches.",
+  "width": 1200,
+  "height": 896
+ },
+ "elements/towel-roll": {
+  "src": "/images/system/elements/towel-roll.webp",
+  "alt": "A rolled white towel with an aqua band.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/towel-stack": {
+  "src": "/images/system/elements/towel-stack.webp",
+  "alt": "A stack of three folded towels.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/sandals": {
+  "src": "/images/system/elements/sandals.webp",
+  "alt": "A pair of spa slide sandals.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/polish-trio": {
+  "src": "/images/system/elements/polish-trio.webp",
+  "alt": "Three nail polish bottles.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/pump-bottle": {
+  "src": "/images/system/elements/pump-bottle.webp",
+  "alt": "A tall pump bottle.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/gift-card": {
+  "src": "/images/system/elements/gift-card.webp",
+  "alt": "A gift card with a ribbon bow.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/hand-mirror": {
+  "src": "/images/system/elements/hand-mirror.webp",
+  "alt": "A round hand mirror.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/clock": {
+  "src": "/images/system/elements/clock.webp",
+  "alt": "A round clock with no numerals.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/droplets": {
+  "src": "/images/system/elements/droplets.webp",
+  "alt": "A cluster of five water droplets.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/nail-lamp": {
+  "src": "/images/system/elements/nail-lamp.webp",
+  "alt": "A nail curing lamp.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/toe-separators": {
+  "src": "/images/system/elements/toe-separators.webp",
+  "alt": "A pair of foam toe separators.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/ribbon-bow": {
+  "src": "/images/system/elements/ribbon-bow.webp",
+  "alt": "A ribbon bow.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/swatch-row": {
+  "src": "/images/system/elements/swatch-row.webp",
+  "alt": "A row of five nail colour swatches.",
+  "width": 720,
+  "height": 478
+ },
+ "steps/nails-colour": {
+  "src": "/images/system/steps/nails-colour.webp",
+  "alt": "A fan of nail colour swatches on a ring.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/nails-shape": {
+  "src": "/images/system/steps/nails-shape.webp",
+  "alt": "A nail file across one nail shape.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/nails-cuticle": {
+  "src": "/images/system/steps/nails-cuticle.webp",
+  "alt": "A dropper bottle of cuticle oil and a cuticle stick.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/nails-soak": {
+  "src": "/images/system/steps/nails-soak.webp",
+  "alt": "A plain foot tub of warm water with steam.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/nails-massage": {
+  "src": "/images/system/steps/nails-massage.webp",
+  "alt": "A pump bottle of lotion beside a swirl of lotion.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/nails-polish": {
+  "src": "/images/system/steps/nails-polish.webp",
+  "alt": "An open polish bottle with its brush above a freshly painted nail shape.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/lashes-cleanse": {
+  "src": "/images/system/steps/lashes-cleanse.webp",
+  "alt": "A foaming cleanser bottle, foam bubbles and a small cleansing brush.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/lashes-pads": {
+  "src": "/images/system/steps/lashes-pads.webp",
+  "alt": "Two curved under-eye gel pads on a tray.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/lashes-apply": {
+  "src": "/images/system/steps/lashes-apply.webp",
+  "alt": "Tweezers holding one lash above a tray of lashes.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/lashes-check": {
+  "src": "/images/system/steps/lashes-check.webp",
+  "alt": "A lash wand crossed over a hand mirror.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/lashes-refill": {
+  "src": "/images/system/steps/lashes-refill.webp",
+  "alt": "A blank calendar page with one day marked.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/brows-shade": {
+  "src": "/images/system/steps/brows-shade.webp",
+  "alt": "A tint tube above three brow shade swatches.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/brows-prep": {
+  "src": "/images/system/steps/brows-prep.webp",
+  "alt": "Two cotton pads and a spoolie wand.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/brows-tint": {
+  "src": "/images/system/steps/brows-tint.webp",
+  "alt": "An open tint pot with an angled brow brush.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/brows-shape": {
+  "src": "/images/system/steps/brows-shape.webp",
+  "alt": "Tweezers crossed with small brow scissors.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/facial-cleanse": {
+  "src": "/images/system/steps/facial-cleanse.webp",
+  "alt": "A pump bottle of cleanser, foam bubbles and a folded face cloth.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/facial-exfoliate": {
+  "src": "/images/system/steps/facial-exfoliate.webp",
+  "alt": "An open jar of scrub with its lid and a spatula.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/facial-mask": {
+  "src": "/images/system/steps/facial-mask.webp",
+  "alt": "A fan brush resting on a dish of mask.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/facial-moisturize": {
+  "src": "/images/system/steps/facial-moisturize.webp",
+  "alt": "A jar of cream with a swirl on top and its lid beside it.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/hydra-cleanse": {
+  "src": "/images/system/steps/hydra-cleanse.webp",
+  "alt": "A ribbon of water curling into a ring with droplets.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/hydra-extract": {
+  "src": "/images/system/steps/hydra-extract.webp",
+  "alt": "A spiral whirl of water with two droplets.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/hydra-hydrate": {
+  "src": "/images/system/steps/hydra-hydrate.webp",
+  "alt": "A serum vial beside three water droplets.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/hydra-boosters": {
+  "src": "/images/system/steps/hydra-boosters.webp",
+  "alt": "Three small booster vials in a row.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/wax-prep": {
+  "src": "/images/system/steps/wax-prep.webp",
+  "alt": "A small bottle of skin cleanser and a cotton pad.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/wax-apply": {
+  "src": "/images/system/steps/wax-apply.webp",
+  "alt": "A wax pot with a spatula lifting warm wax.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/wax-remove": {
+  "src": "/images/system/steps/wax-remove.webp",
+  "alt": "Two cloth waxing strips, one curling at the end.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/wax-soothe": {
+  "src": "/images/system/steps/wax-soothe.webp",
+  "alt": "A tube of soothing lotion and a pair of tweezers.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/consult": {
+  "src": "/images/system/steps/consult.webp",
+  "alt": "Two overlapping empty speech bubbles.",
+  "width": 560,
+  "height": 560
+ },
+ "steps/aftercare": {
+  "src": "/images/system/steps/aftercare.webp",
+  "alt": "An aftercare card with three check marks and a heart.",
+  "width": 560,
+  "height": 560
+ },
+ "scenes/manicure": {
+  "src": "/images/system/scenes/manicure.webp",
+  "alt": "A painted manicure: a nail technician paints a customer's nails as she watches her hand with a small smile.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/pedicure": {
+  "src": "/images/system/scenes/pedicure.webp",
+  "alt": "A painted nail technician paints a customer’s toenails as she rests back in a pedicure chair, eyes closed.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/lashes": {
+  "src": "/images/system/scenes/lashes.webp",
+  "alt": "A painted lash artist works with tweezers on a customer lying with her eyes closed.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/brows": {
+  "src": "/images/system/scenes/brows.webp",
+  "alt": "A painted brow appointment: a team member tints a customer's brow as he lies back with his eyes peacefully closed.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/facial": {
+  "src": "/images/system/scenes/facial.webp",
+  "alt": "A painted esthetician brushes a mask onto a customer lying in a headband.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/consultation": {
+  "src": "/images/system/scenes/consultation.webp",
+  "alt": "A painted skin consultation: a team member holds up a small bottle while a seated customer in a headband looks on.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/waxing": {
+  "src": "/images/system/scenes/waxing.webp",
+  "alt": "A painted leg waxing appointment: a team member works while the customer lies back with her eyes peacefully closed.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/front-desk": {
+  "src": "/images/system/scenes/front-desk.webp",
+  "alt": "A painted front desk team member hands an appointment card to a smiling customer.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/gift": {
+  "src": "/images/system/scenes/gift.webp",
+  "alt": "A painted customer hands a teal gift card with the Meraki swan and a blush bow to a friend, who reaches for it with a small, pleased smile.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/friends": {
+  "src": "/images/system/scenes/friends.webp",
+  "alt": "Two painted friends sit side by side in pedicure chairs, calm and content, while a nail technician paints a toenail.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/reveal": {
+  "src": "/images/system/scenes/reveal.webp",
+  "alt": "A painted customer looks down at her finished aqua nails with a quiet smile as her nail technician looks on.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/tall-manicure": {
+  "src": "/images/system/scenes/tall-manicure.webp",
+  "alt": "A painted manicure scene in the lower part of a tall frame, with empty space above.",
+  "width": 1200,
+  "height": 1500
+ },
+ "scenes/tall-pedicure": {
+  "src": "/images/system/scenes/tall-pedicure.webp",
+  "alt": "A painted pedicure scene with empty space above for a headline.",
+  "width": 1200,
+  "height": 1500
+ },
+ "scenes/tall-lashes": {
+  "src": "/images/system/scenes/tall-lashes.webp",
+  "alt": "A painted lash appointment scene with empty space above for a headline.",
+  "width": 1200,
+  "height": 1500
+ },
+ "scenes/tall-facial": {
+  "src": "/images/system/scenes/tall-facial.webp",
+  "alt": "A painted facial scene with empty space above for a headline.",
+  "width": 1200,
+  "height": 1500
+ },
+ "scenes/story-manicure": {
+  "src": "/images/system/scenes/story-manicure.webp",
+  "alt": "A painted manicure scene in the middle of a tall frame, with empty space above and below.",
+  "width": 1085,
+  "height": 1920
+ },
+ "scenes/story-gift": {
+  "src": "/images/system/scenes/story-gift.webp",
+  "alt": "A painted gift card scene in the middle of a tall frame, with empty space above and below.",
+  "width": 1085,
+  "height": 1920
+ },
+ "swan/glide": {
+  "src": "/images/system/swan/glide.webp",
+  "alt": "A painted white swan gliding on calm aqua water.",
+  "width": 1600,
+  "height": 1062
+ },
+ "swan/portrait": {
+  "src": "/images/system/swan/portrait.webp",
+  "alt": "A painted portrait of a swan’s head and curved neck on blush.",
+  "width": 797,
+  "height": 1200
+ },
+ "swan/pair": {
+  "src": "/images/system/swan/pair.webp",
+  "alt": "Two painted swans gliding side by side on calm water.",
+  "width": 1600,
+  "height": 1062
+ },
+ "swan/story": {
+  "src": "/images/system/swan/story.webp",
+  "alt": "A painted swan gliding on water at the bottom of a tall frame, with empty space above.",
+  "width": 1085,
+  "height": 1920
+ },
+ "swan/evening": {
+  "src": "/images/system/swan/evening.webp",
+  "alt": "A painted white swan gliding on dark teal, with empty space to the left.",
+  "width": 1600,
+  "height": 904
+ },
+ "swan/with-customer": {
+  "src": "/images/system/swan/with-customer.webp",
+  "alt": "A painted customer stands with her eyes closed, at ease, as a swan glides toward her on calm water.",
+  "width": 1600,
+  "height": 1062
+ },
+ "swan/float": {
+  "src": "/images/system/swan/float.webp",
+  "alt": "A painted swan floating in profile.",
+  "width": 900,
+  "height": 900
+ },
+ "swan/resting": {
+  "src": "/images/system/swan/resting.webp",
+  "alt": "A painted swan asleep, its head tucked onto its wing.",
+  "width": 900,
+  "height": 900
+ },
+ "swan/ribbon": {
+  "src": "/images/system/swan/ribbon.webp",
+  "alt": "A painted swan wearing an aqua ribbon bow.",
+  "width": 900,
+  "height": 900
+ },
+ "swan/feather": {
+  "src": "/images/system/swan/feather.webp",
+  "alt": "A painted white swan feather.",
+  "width": 900,
+  "height": 900
+ },
+ "customers/silver-bob": {
+  "src": "/images/system/customers/silver-bob.webp",
+  "alt": "Painted customer with a silver bob, eyes closed and smiling, in a deep teal roll-neck.",
+  "width": 796,
+  "height": 1200
+ },
+ "customers/coils": {
+  "src": "/images/system/customers/coils.webp",
+  "alt": "Painted customer with dark coiled hair, chin lifted and eyes closed.",
+  "width": 796,
+  "height": 1200
+ },
+ "customers/beard": {
+  "src": "/images/system/customers/beard.webp",
+  "alt": "Painted customer with a short beard, eyes lowered and smiling.",
+  "width": 796,
+  "height": 1200
+ },
+ "customers/ponytail": {
+  "src": "/images/system/customers/ponytail.webp",
+  "alt": "Painted customer with a low ponytail, eyes closed, her head tilted back.",
+  "width": 796,
+  "height": 1200
+ },
+ "lockups/customer-mint": {
+  "src": "/images/system/lockups/customer-mint.webp",
+  "alt": "A painted customer with a long braid, small at the bottom of an empty mint square, looking at you with a small smile.",
+  "width": 1600,
+  "height": 1600
+ },
+ "lockups/team-deep": {
+  "src": "/images/system/lockups/team-deep.webp",
+  "alt": "A painted team member in a dark apron, small at the bottom of an empty dark teal square, looking at you with a warm closed-mouth smile.",
+  "width": 1600,
+  "height": 1600
+ },
+ "lockups/customer-sand": {
+  "src": "/images/system/lockups/customer-sand.webp",
+  "alt": "A painted customer with grey hair and a trimmed beard, small at the bottom of an empty sand square, looking at you with a small smile.",
+  "width": 1600,
+  "height": 1600
+ },
+ "lockups/pair-wide": {
+  "src": "/images/system/lockups/pair-wide.webp",
+  "alt": "A painted team member and a customer stand side by side at the right of a wide, empty pale aqua frame.",
+  "width": 2000,
+  "height": 1131
+ },
+ "lockups/team-tall": {
+  "src": "/images/system/lockups/team-tall.webp",
+  "alt": "A painted team member in a dark apron stands with her hands clasped in the lower half of a tall, empty aqua frame.",
+  "width": 1085,
+  "height": 1920
+ },
+ "stills/classic-lash-extensions": {
+  "src": "/images/system/stills/classic-lash-extensions.webp",
+  "alt": "Painted fine-point tweezers above a tray of five single lashes.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/light-volume-lash-extensions": {
+  "src": "/images/system/stills/light-volume-lash-extensions.webp",
+  "alt": "Painted tweezers, straight and angled, above a tray of three small lash fans.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/russian-volume-lash-extensions": {
+  "src": "/images/system/stills/russian-volume-lash-extensions.webp",
+  "alt": "Painted angled tweezers above a tray of four full lash fans.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/lash-tinting": {
+  "src": "/images/system/stills/lash-tinting.webp",
+  "alt": "Painted tint dish, a fine brush and two cotton pads on a deep teal tray.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/elleebana-lash-lift": {
+  "src": "/images/system/stills/elleebana-lash-lift.webp",
+  "alt": "Painted lash wand, a small tube and two curved lift pads.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/brow-tinting": {
+  "src": "/images/system/stills/brow-tinting.webp",
+  "alt": "Painted open tint pot, an angled brow brush and a spoolie wand.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/brow-lamination": {
+  "src": "/images/system/stills/brow-lamination.webp",
+  "alt": "A painted pot of brow product with its lid, a spoolie wand and a small brow comb.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/express-facial": {
+  "src": "/images/system/stills/express-facial.webp",
+  "alt": "Painted pump bottle, two cotton pads and a folded face cloth.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/signature-facial": {
+  "src": "/images/system/stills/signature-facial.webp",
+  "alt": "Painted jar of cream mask, a fan brush and a rolled towel.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/ultimate-hydrating-facial": {
+  "src": "/images/system/stills/ultimate-hydrating-facial.webp",
+  "alt": "A painted dropper bottle and an open jar with water droplets.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/ageless-glow-facial": {
+  "src": "/images/system/stills/ageless-glow-facial.webp",
+  "alt": "A painted jar of cream with a soft peak, its blush lid and a dropper bottle.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/meraki-purifying-facial": {
+  "src": "/images/system/stills/meraki-purifying-facial.webp",
+  "alt": "Painted jar of clay mask, a fan brush and a spatula.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/meraki-luminous-facial": {
+  "src": "/images/system/stills/meraki-luminous-facial.webp",
+  "alt": "Painted serum bottles with a dropper and three drops.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/signature-hydrafacial": {
+  "src": "/images/system/stills/signature-hydrafacial.webp",
+  "alt": "Three painted serum vials beside falling water droplets.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/clarifying-hydrafacial": {
+  "src": "/images/system/stills/clarifying-hydrafacial.webp",
+  "alt": "Painted tray with a folded towel, two serum vials and water droplets.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/platinum-hydrafacial": {
+  "src": "/images/system/stills/platinum-hydrafacial.webp",
+  "alt": "Four painted serum vials on a deep teal tray with a line of water droplets.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/facial-waxing": {
+  "src": "/images/system/stills/facial-waxing.webp",
+  "alt": "Painted wax pot seen from above with two small spatulas.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/body-waxing": {
+  "src": "/images/system/stills/body-waxing.webp",
+  "alt": "Painted wax warmer, cloth strips, a rolled towel and a spatula.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/bikini-brazilian-waxing": {
+  "src": "/images/system/stills/bikini-brazilian-waxing.webp",
+  "alt": "Painted stack of folded towels, a bottle and a wax pot with a spatula.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/express-manicure": {
+  "src": "/images/system/stills/express-manicure.webp",
+  "alt": "Painted nail file, one polish bottle and a cuticle stick.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/signature-manicure": {
+  "src": "/images/system/stills/signature-manicure.webp",
+  "alt": "Painted polish bottles, a buffer, a folded towel and five colour chips.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/seasonal-spa-manicure": {
+  "src": "/images/system/stills/seasonal-spa-manicure.webp",
+  "alt": "Painted jar of scrub, a hand cream tube, a polish bottle and a rolled towel.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/gel-application-on-nails": {
+  "src": "/images/system/stills/gel-application-on-nails.webp",
+  "alt": "Painted curing lamp, a gel polish bottle and five colour chips.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/signature-pedicure": {
+  "src": "/images/system/stills/signature-pedicure.webp",
+  "alt": "Painted slide sandals, a polish bottle, a rolled towel and a foot file.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/express-pedicure": {
+  "src": "/images/system/stills/express-pedicure.webp",
+  "alt": "Painted toe separators, a polish bottle and a foot file.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/seasonal-spa-pedicure": {
+  "src": "/images/system/stills/seasonal-spa-pedicure.webp",
+  "alt": "Painted jar of scrub, slide sandals, a folded towel and a foot file.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/structured-gel": {
+  "src": "/images/system/stills/structured-gel.webp",
+  "alt": "Painted curing lamp, an open gel bottle with its brush and three sheer nail shapes.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/gel-x-full-set": {
+  "src": "/images/system/stills/gel-x-full-set.webp",
+  "alt": "Painted fan of seven long nail tips above a curing lamp and a gel bottle.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/dip-powder": {
+  "src": "/images/system/stills/dip-powder.webp",
+  "alt": "Painted powder jars, one open, with a dusting brush and a small bottle.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/french-polish-finish": {
+  "src": "/images/system/stills/french-polish-finish.webp",
+  "alt": "Five painted nail shapes with white tips beside a white polish bottle.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/nail-design-or-repair": {
+  "src": "/images/system/stills/nail-design-or-repair.webp",
+  "alt": "Painted detail brush and dotting tool above three nail shapes with simple designs.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/junior-mini-nail-care": {
+  "src": "/images/system/stills/junior-mini-nail-care.webp",
+  "alt": "Two small painted polish bottles, a short nail file and five small colour chips.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/meraki-works-treatments": {
+  "src": "/images/system/stills/meraki-works-treatments.webp",
+  "alt": "Painted rolled towel, a jar of treatment cream and a pair of treatment mitts.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/additional-nail-enhancements": {
+  "src": "/images/system/stills/additional-nail-enhancements.webp",
+  "alt": "Painted nail tips, a jar of powder, a sculpting brush and a nail file.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/polish-trims-removals": {
+  "src": "/images/system/stills/polish-trims-removals.webp",
+  "alt": "A row of seven painted nail polish bottles on a shelf.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/gel-manicure-pedicure": {
+  "src": "/images/system/stills/gel-manicure-pedicure.webp",
+  "alt": "Painted curing lamp, a gel bottle, toe separators and five matching colour chips.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/skin-care-add-ons": {
+  "src": "/images/system/stills/skin-care-add-ons.webp",
+  "alt": "Two painted jars, one open, above three sealed ampoules.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/hydrafacial-add-ons": {
+  "src": "/images/system/stills/hydrafacial-add-ons.webp",
+  "alt": "Four small painted booster vials on a deep teal tray.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/nail-spa-upgrades": {
+  "src": "/images/system/stills/nail-spa-upgrades.webp",
+  "alt": "Painted pump bottle of oil, a top coat bottle and a rolled towel.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/signature-facial-packages": {
+  "src": "/images/system/stills/signature-facial-packages.webp",
+  "alt": "Painted folded towels tied with a ribbon beside a pump bottle and a jar.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/signature-hydrafacial-packages": {
+  "src": "/images/system/stills/signature-hydrafacial-packages.webp",
+  "alt": "Three painted serum vials behind a folded towel tied with a ribbon.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/massage-availability": {
+  "src": "/images/system/stills/massage-availability.webp",
+  "alt": "Painted rolled towels, an oil bottle and a blank calendar page.",
+  "width": 1400,
+  "height": 1045
+ },
+ "stills/facial-preparation": {
+  "src": "/images/system/stills/facial-preparation.webp",
+  "alt": "Painted folded blanket, two rolled towels, a pump bottle and a fan brush.",
+  "width": 1600,
+  "height": 1062
+ },
+ "stills/facial-ritual": {
+  "src": "/images/system/stills/facial-ritual.webp",
+  "alt": "Painted mixing dish of cream mask with a fan brush and a spatula.",
+  "width": 1200,
+  "height": 1500
+ },
+ "stills/gift-envelope": {
+  "src": "/images/system/stills/gift-envelope.webp",
+  "alt": "A painted blank gift card sliding out of a deep teal envelope with a ribbon bow.",
+  "width": 1600,
+  "height": 1062
+ },
+ "stills/hydra": {
+  "src": "/images/system/stills/hydra.webp",
+  "alt": "Two painted serum bottles surrounded by droplets.",
+  "width": 1200,
+  "height": 1500
+ },
+ "stills/wax-warmer": {
+  "src": "/images/system/stills/wax-warmer.webp",
+  "alt": "Painted wax warmer, spatulas in a cup and a folded towel.",
+  "width": 1200,
+  "height": 1500
+ },
+ "stills/waxing-row": {
+  "src": "/images/system/stills/waxing-row.webp",
+  "alt": "Three painted rolled towels, two spatulas and a wax pot in a row.",
+  "width": 1600,
+  "height": 1062
+ },
+ "stills/vertical-pedicure": {
+  "src": "/images/system/stills/vertical-pedicure.webp",
+  "alt": "Painted slide sandals, a rolled towel, a foot file and a polish bottle, centred in a tall frame.",
+  "width": 1085,
+  "height": 1920
+ },
+ "stills/vertical-hydrafacial": {
+  "src": "/images/system/stills/vertical-hydrafacial.webp",
+  "alt": "Painted serum vials, a folded towel and water droplets, centred in a tall frame.",
+  "width": 1085,
+  "height": 1920
+ },
+ "stills/winter": {
+  "src": "/images/system/stills/winter.webp",
+  "alt": "Painted winter ornaments, a small gift box and a curl of ribbon.",
+  "width": 1200,
+  "height": 1500
+ },
+ "stills/cuticle-oil": {
+  "src": "/images/system/stills/cuticle-oil.webp",
+  "alt": "Painted cuticle oil bottle with its dropper, a cuticle stick and five nail shapes.",
+  "width": 1600,
+  "height": 1062
+ },
+ "scenes/tall-brows": {
+  "src": "/images/system/scenes/tall-brows.webp",
+  "alt": "A painted brow appointment in a tall frame: a team member tints a customer's brow as he lies back with his eyes closed.",
+  "width": 1200,
+  "height": 1500
+ },
+ "scenes/tall-consultation": {
+  "src": "/images/system/scenes/tall-consultation.webp",
+  "alt": "A painted skin consultation in a tall frame: a team member holds up a small bottle while a seated customer looks on.",
+  "width": 1200,
+  "height": 1500
+ },
+ "scenes/tall-waxing": {
+  "src": "/images/system/scenes/tall-waxing.webp",
+  "alt": "A painted leg waxing appointment in a tall frame: a team member works while the customer lies back with her eyes closed.",
+  "width": 1200,
+  "height": 1500
+ },
+ "stills/tall-add-ons": {
+  "src": "/images/system/stills/tall-add-ons.webp",
+  "alt": "Two painted jars, one open, above three sealed ampoules.",
+  "width": 1200,
+  "height": 1500
+ },
+ "stills/tall-packages": {
+  "src": "/images/system/stills/tall-packages.webp",
+  "alt": "Painted folded towels tied with a ribbon beside a pump bottle and a jar.",
+  "width": 1200,
+  "height": 1500
+ },
+ "stills/tall-massage": {
+  "src": "/images/system/stills/tall-massage.webp",
+  "alt": "A painted oil bottle, a blank calendar page and two rolled towels.",
+  "width": 1200,
+  "height": 1500
+ },
+ "elements/pin": {
+  "src": "/images/system/elements/pin.webp",
+  "alt": "A map pin with a blank white circle.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/star": {
+  "src": "/images/system/elements/star.webp",
+  "alt": "A five-pointed star.",
+  "width": 720,
+  "height": 720
+ },
+ "elements/book": {
+  "src": "/images/system/elements/book.webp",
+  "alt": "An open book with a ribbon bookmark.",
+  "width": 720,
+  "height": 720
+ },
+ "people/gift-recipient": {
+  "src": "/images/system/people/gift-recipient.webp",
+  "alt": "A painted customer in a blush hijab holds a teal gift card with the Meraki swan and a small bow up beside her cheek, smiling.",
+  "width": 797,
+  "height": 1200
+ },
+ "people/team-gift": {
+  "src": "/images/system/people/team-gift.webp",
+  "alt": "A painted team member with braids in a high bun, in a dark apron, holds out a teal gift card with the Meraki swan in the middle and a small bow on top.",
+  "width": 797,
+  "height": 1200
+ },
+ "people/gift-opened": {
+  "src": "/images/system/people/gift-opened.webp",
+  "alt": "A painted customer with greying hair and round glasses slides a teal gift card with the Meraki swan and a bow out of a white envelope, looking pleased.",
+  "width": 1400,
+  "height": 1045
+ },
+ "people/gift-at-desk": {
+  "src": "/images/system/people/gift-at-desk.webp",
+  "alt": "A painted team member with a short beard hands a teal gift card with the Meraki swan and a bow across the front desk to a customer with white curly hair.",
+  "width": 1400,
+  "height": 1045
+ },
+ "people/gift-by-phone": {
+  "src": "/images/system/people/gift-by-phone.webp",
+  "alt": "A painted customer taps her phone, which shows a gift card with a bow.",
+  "width": 1400,
+  "height": 1045
+ },
+ "people/nails-show": {
+  "src": "/images/system/people/nails-show.webp",
+  "alt": "A painted customer with curly hair holds up her hand to show freshly painted aqua nails.",
+  "width": 797,
+  "height": 1200
+ },
+ "people/team-polish": {
+  "src": "/images/system/people/team-polish.webp",
+  "alt": "A painted nail technician with a black bob, in a dark apron, holds up a small bottle of aqua polish.",
+  "width": 797,
+  "height": 1200
+ },
+ "people/facial-glow": {
+  "src": "/images/system/people/facial-glow.webp",
+  "alt": "A painted customer with long black hair under a headband rests her fingertips on her cheek, her skin glowing.",
+  "width": 797,
+  "height": 1200
+ },
+ "people/team-serum": {
+  "src": "/images/system/people/team-serum.webp",
+  "alt": "A painted esthetician in a dark apron holds up a small dropper bottle of serum.",
+  "width": 797,
+  "height": 1200
+ },
+ "posters/facial-duo": {
+  "src": "/images/system/posters/facial-duo.webp",
+  "alt": "A painted customer in a headband touches her glowing cheek, smiling, as her esthetician leans in beside her holding a jar of cream.",
+  "width": 1195,
+  "height": 1800
+ },
+ "posters/manicure-duo": {
+  "src": "/images/system/posters/manicure-duo.webp",
+  "alt": "A painted customer admires her freshly painted aqua nails as her nail technician, who has a black bob, leans in beside her.",
+  "width": 1195,
+  "height": 1800
+ },
+ "posters/gift-duo": {
+  "src": "/images/system/posters/gift-duo.webp",
+  "alt": "A painted team member with braids in a high bun hands a teal gift card with the Meraki swan and a blush bow to a delighted customer.",
+  "width": 1195,
+  "height": 1800
+ },
+ "customers/hijab": {
+  "src": "/images/system/customers/hijab.webp",
+  "alt": "Painted customer in a soft aqua hijab, looking at you with a small, warm smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "customers/glasses": {
+  "src": "/images/system/customers/glasses.webp",
+  "alt": "Painted customer with silver hair and round glasses, looking at you with a relaxed smile.",
+  "width": 797,
+  "height": 1200
+ },
+ "team/hijab": {
+  "src": "/images/system/team/hijab.webp",
+  "alt": "Painted team member in a deep teal hijab and a dark apron, smiling warmly.",
+  "width": 900,
+  "height": 900
+ },
+ "team/plait": {
+  "src": "/images/system/team/plait.webp",
+  "alt": "Painted team member with a long plait over one shoulder, in a dark apron, smiling warmly.",
+  "width": 900,
+  "height": 900
+ },
+ "posters/manicure-wide": {
+  "src": "/images/system/posters/manicure-wide.webp",
+  "alt": "A painted nail technician leans in beside a customer who admires her freshly painted aqua nails, with open space to the left.",
+  "width": 2000,
+  "height": 1600
+ },
+ "posters/manicure-cutout": {
+  "src": "/images/system/posters/manicure-cutout.webp",
+  "alt": "A painted nail technician leans in beside a customer who admires her freshly painted aqua nails.",
+  "width": 1400,
+  "height": 1750
+ },
+ "posters/lines-blush": {
+  "src": "/images/system/posters/lines-blush.webp",
+  "alt": "An aqua line looping across a blush ground.",
+  "width": 2000,
+  "height": 1600
+ },
+ "posters/lines-teal": {
+  "src": "/images/system/posters/lines-teal.webp",
+  "alt": "A blush ribbon looping across a deep teal ground.",
+  "width": 2000,
+  "height": 1600
+ },
+ "swan-lines/01-one-loop": {
+  "src": "/images/system/swan-lines/01-one-loop.webp",
+  "alt": "A swan drawn as one thick aqua line on blush.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/02-loop-neck": {
+  "src": "/images/system/swan-lines/02-loop-neck.webp",
+  "alt": "A swan drawn as one thick blush line on deep teal, its neck looping once.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/03-fine-line": {
+  "src": "/images/system/swan-lines/03-fine-line.webp",
+  "alt": "A swan drawn as one fine deep teal line on mint.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/04-wing-and-water": {
+  "src": "/images/system/swan-lines/04-wing-and-water.webp",
+  "alt": "A swan with a raised wing drawn as one white line on aqua, the line running on as water.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/05-spiral": {
+  "src": "/images/system/swan-lines/05-spiral.webp",
+  "alt": "A swan whose body is a spiral, drawn as one deep teal line on sand.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/06-out-of-the-water": {
+  "src": "/images/system/swan-lines/06-out-of-the-water.webp",
+  "alt": "One aqua line on deep teal that rises from a wave into a swan and returns to a wave.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/07-with-a-ripple": {
+  "src": "/images/system/swan-lines/07-with-a-ripple.webp",
+  "alt": "A swan drawn as one deep teal line on blush, above a thin aqua ripple.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/08-fewest-strokes": {
+  "src": "/images/system/swan-lines/08-fewest-strokes.webp",
+  "alt": "A swan reduced to a single thick aqua stroke on white.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/09-a-pair": {
+  "src": "/images/system/swan-lines/09-a-pair.webp",
+  "alt": "Two swans facing each other, their necks forming a heart, in deep teal on light aqua.",
+  "width": 1200,
+  "height": 1200
+ },
+ "swan-lines/10-curly-wing": {
+  "src": "/images/system/swan-lines/10-curly-wing.webp",
+  "alt": "A swan with a wing of three curls, drawn as one white line on deep teal.",
+  "width": 1200,
+  "height": 1200
+ },
+ "scenery/lake-band": {
+  "src": "/images/system/scenery/lake-band.webp",
+  "alt": "A still lake at dusk with low hills and two swans far off.",
+  "width": 2400,
+  "height": 658
+ },
+ "gift/cards": {
+  "src": "/images/system/gift/cards.webp",
+  "alt": "A painted teal gift card with the Meraki swan in the middle and a blush bow on top, in front of two paler cards and a white envelope.",
+  "width": 1600,
+  "height": 1062
+ },
+ "gift/envelope": {
+  "src": "/images/system/gift/envelope.webp",
+  "alt": "Painted gift cards tumbling out of a white envelope, the front one teal with the Meraki swan and a blush bow, with a looping aqua ribbon line around them.",
+  "width": 1600,
+  "height": 1062
+ },
+ "gift/friends": {
+  "src": "/images/system/gift/friends.webp",
+  "alt": "A painted team member in a blush hijab holds up a teal gift card with the Meraki swan and a bow; the customer beside her raises both hands, delighted.",
+  "width": 1600,
+  "height": 1062
+ },
+ "locations/welcome": {
+  "src": "/images/system/locations/welcome.webp",
+  "alt": "A painted team member in a teal hijab and dark apron welcomes a silver-haired customer with round glasses at the front desk.",
+  "width": 1600,
+  "height": 1062
+ },
+ "locations/newburyport-harbour": {
+  "src": "/images/system/locations/newburyport-harbour.webp",
+  "alt": "A painted harbour at dawn: sailboats on calm teal water, a small lighthouse on a far point and a boardwalk rail in front.",
+  "width": 1600,
+  "height": 1062
+ },
+ "locations/lynnfield-pond": {
+  "src": "/images/system/locations/lynnfield-pond.webp",
+  "alt": "A painted pond at dawn with two swans, a bench under a tree and a path along the water.",
+  "width": 1600,
+  "height": 1062
+ },
+ "journal/first-facial": {
+  "src": "/images/system/journal/first-facial.webp",
+  "alt": "A painted esthetician with a long braid gently cleanses the face of a customer lying back with her eyes closed and a towelling headband on.",
+  "width": 1600,
+  "height": 1062
+ },
+ "service-scenes/lash-extensions": {
+  "src": "/images/system/service-scenes/lash-extensions.webp",
+  "alt": "A painted lash artist applies lash extensions with tweezers to a customer lying back with her eyes closed.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/lash-lift-tint": {
+  "src": "/images/system/service-scenes/lash-lift-tint.webp",
+  "alt": "A painted lash artist brushes tint onto the lashes of a customer lying back with eye pads under her closed eyes.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/brow-tint": {
+  "src": "/images/system/service-scenes/brow-tint.webp",
+  "alt": "A painted brow artist brushes tint onto the brows of a customer with a grey beard, who lies back with his eyes closed.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/brow-lamination": {
+  "src": "/images/system/service-scenes/brow-lamination.webp",
+  "alt": "A painted brow artist in a teal hijab brushes a seated customer's brows upward with a small brush.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/facial-cleanse": {
+  "src": "/images/system/service-scenes/facial-cleanse.webp",
+  "alt": "A painted esthetician cleanses the face of a customer lying back in a towelling headband, eyes closed.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/facial-mask": {
+  "src": "/images/system/service-scenes/facial-mask.webp",
+  "alt": "A painted esthetician brushes a pale aqua mask onto the cheek of a customer lying back in a headband.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/facial-hydrate": {
+  "src": "/images/system/service-scenes/facial-hydrate.webp",
+  "alt": "A painted esthetician lays a white sheet mask over the face of a silver-haired customer lying back.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/facial-massage": {
+  "src": "/images/system/service-scenes/facial-massage.webp",
+  "alt": "A painted esthetician with silver hair massages the face of a customer lying back with her eyes closed.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/facial-clay": {
+  "src": "/images/system/service-scenes/facial-clay.webp",
+  "alt": "A painted esthetician brushes a deep teal clay mask onto the face of a bearded customer lying back in a headband.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/facial-serum": {
+  "src": "/images/system/service-scenes/facial-serum.webp",
+  "alt": "A painted esthetician in a teal hijab presses serum into the cheeks of a customer lying back in a headband.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/skin-consultation": {
+  "src": "/images/system/service-scenes/skin-consultation.webp",
+  "alt": "A painted esthetician holds up a small bottle of serum and talks it through with a customer in a blush hijab, both seated.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/skin-reveal": {
+  "src": "/images/system/service-scenes/skin-reveal.webp",
+  "alt": "A painted customer with round glasses looks at his skin in a hand mirror while the esthetician beside him holds a bottle of serum.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/wax-face": {
+  "src": "/images/system/service-scenes/wax-face.webp",
+  "alt": "A painted esthetician shapes the brow of a customer lying back in a headband, a pot of wax on the table beside them.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/wax-leg": {
+  "src": "/images/system/service-scenes/wax-leg.webp",
+  "alt": "A painted esthetician in a teal hijab smooths a wax strip along the lower leg of a customer resting on a treatment bed.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/wax-private": {
+  "src": "/images/system/service-scenes/wax-private.webp",
+  "alt": "A painted esthetician stirs a pot of warm wax at a side table while a customer rests under a white sheet.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/nails-file": {
+  "src": "/images/system/service-scenes/nails-file.webp",
+  "alt": "A painted nail technician files the nails of a silver-haired customer across a small white table.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/nails-polish": {
+  "src": "/images/system/service-scenes/nails-polish.webp",
+  "alt": "A painted nail technician brushes aqua polish onto a customer's nails across a small white table.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/hand-massage": {
+  "src": "/images/system/service-scenes/hand-massage.webp",
+  "alt": "A painted nail technician massages cream into the hand and forearm of a bearded customer across a small table.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/gel-lamp": {
+  "src": "/images/system/service-scenes/gel-lamp.webp",
+  "alt": "A painted nail technician holds a bottle of gel polish while a customer in a blush hijab cures her nails under a small lamp.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/pedicure-soak": {
+  "src": "/images/system/service-scenes/pedicure-soak.webp",
+  "alt": "A painted nail technician dries the foot of a customer seated in an armchair, with a plain basin of water on the floor.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/pedicure-polish": {
+  "src": "/images/system/service-scenes/pedicure-polish.webp",
+  "alt": "A painted nail technician brushes polish onto the toes of a customer relaxing in an armchair.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/foot-massage": {
+  "src": "/images/system/service-scenes/foot-massage.webp",
+  "alt": "A painted nail technician in a teal hijab massages the foot of a bearded customer relaxing in an armchair.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/gel-build": {
+  "src": "/images/system/service-scenes/gel-build.webp",
+  "alt": "A painted nail technician builds a gel overlay on a customer's nail with a fine brush.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/gel-x-tips": {
+  "src": "/images/system/service-scenes/gel-x-tips.webp",
+  "alt": "A painted nail technician fits a soft gel tip to a customer's nail, a row of clear tips laid out on the table.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/dip-powder": {
+  "src": "/images/system/service-scenes/dip-powder.webp",
+  "alt": "A painted nail technician in a teal hijab dips a customer's fingertip into a small pot of coloured powder.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/nail-art": {
+  "src": "/images/system/service-scenes/nail-art.webp",
+  "alt": "A painted nail technician paints a fine detail on a customer's nail with a thin brush.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/mani-pedi": {
+  "src": "/images/system/service-scenes/mani-pedi.webp",
+  "alt": "Two painted nail technicians work together, one on the hands and one on the feet of a customer seated in an armchair.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/treatment-mitts": {
+  "src": "/images/system/service-scenes/treatment-mitts.webp",
+  "alt": "A painted nail technician wraps a customer's hands in warm aqua mitts and a soft towel.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/polish-removal": {
+  "src": "/images/system/service-scenes/polish-removal.webp",
+  "alt": "A painted nail technician wipes old polish from the nails of a customer with round glasses, who points at a row of new colours.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/eye-patches": {
+  "src": "/images/system/service-scenes/eye-patches.webp",
+  "alt": "A painted esthetician sets cooling eye patches under the eyes of a customer in a blush hijab lying back.",
+  "width": 1600,
+  "height": 1194
+ },
+ "service-scenes/forearm-massage": {
+  "src": "/images/system/service-scenes/forearm-massage.webp",
+  "alt": "A painted nail technician massages warm oil into a customer's forearm across a small table; the customer's eyes are closed.",
+  "width": 1600,
+  "height": 1194
+ },
+ "posters/manicure-cutout-a": {
+  "src": "/images/system/posters/manicure-cutout-a.webp",
+  "alt": "A painted nail technician paints the last nail of a customer sitting beside her at a small white table.",
+  "width": 1440,
+  "height": 1800
+ },
+ "posters/manicure-cutout-b": {
+  "src": "/images/system/posters/manicure-cutout-b.webp",
+  "alt": "A painted nail technician holding a bottle of polish stands beside a customer who shows her freshly painted aqua nails.",
+  "width": 1440,
+  "height": 1800
+ },
+ "posters/manicure-cutout-c": {
+  "src": "/images/system/posters/manicure-cutout-c.webp",
+  "alt": "A painted nail technician holds up two bottles of polish across a small table while the customer points to the one she wants.",
+  "width": 1440,
+  "height": 1800
+ }
+}

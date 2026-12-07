@@ -1,0 +1,101 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, site, story } from '../components';
+
+<Meta title="Research/Tend audit/Services" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Tend audit · Report 2 of 4"
+  title={<>Services, FAQs and <em>the practical pages</em></>}
+  lead="How Tend lists its services, the one template every service page follows, how it handles price, and how its FAQs are written. This report set the shape of Meraki's seven family pages, the FAQ hub, the gift card page and the policies page."
+  chips={['11 service pages checked', '6 read in full', 'Audited Nov 15, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story('Prototypes/Nov 15, 2026 · New site/Services', 'Family Hub Lashes')}>Meraki's lashes page</Cta>
+      <Cta kind="secondary" href={site('/services/')}>The live services index</Cta>
+    </CtaRow>
+  }
+/>
+
+## The index is a signpost, not a brochure
+
+Tend's services index is a flat grid of cards under a short hero: no filters, no search, no prices and about 200 words in total. Each card is an icon, the service name and one benefit-led sentence of 10 to 16 words, with a link to the page and a booking link that already carries the service. Cards are ordered by how often people need the service, not alphabetically.
+
+The unit is the **category**, not the individual item. Tend has one long page for "Teeth whitening", not a page for each whitening product.
+
+## One template for every service page
+
+All eleven pages checked share one skeleton, in the same order. Roughly half of each page is FAQ text; the body copy outside the FAQ is a steady 620 to 980 words.
+
+<DocTable compact>
+
+| # | Tend's section | What it holds | Meraki's family page |
+| --- | --- | --- | --- |
+| 1 | Hero | Breadcrumb, "\{Service\} at Tend", a 35 to 45 word intro, four or five check bullets, review count, Book Now | Same, with the towns in the title and real Google numbers |
+| 2 | Nearby studios | A carousel of studios, each with its own booking link | Two fixed salon cards, flagging anything offered at only one |
+| 3 | Why it matters | Photo beside 150 to 200 words, linking to sibling services | Same |
+| 4 | Insurance block | Carriers and a checker form, in place of prices | **Menu and pricing**: every service in the family with its time and price |
+| 5 | What is included, or the process | Six expandable rows of 25 to 50 words | Same: "included" for routine services, numbered steps for lashes, HydraFacial and waxing |
+| 6 | The differentiator | One or two paragraphs and "Bold label: sentence" bullets | "The Meraki touch": hygiene, comfort and products Meraki confirms |
+| 7 | (buried in FAQs) | Preparation and aftercare | Brought up into its own block, linking to the Journal guide |
+| 8 | FAQ | 8 to 28 questions, answers that open with the direct answer | 8 to 12 per family, with FAQ structured data from the same text |
+| 9 | Reviews | Six to ten reviews, curated per service on some pages | Real reviews that mention the family |
+| 10 | Related services | Cards for the other services | The other six families, natural pairings first |
+| 11 | Blog, then the closing band | Three topic-matched posts, one booking prompt | Same, never "latest three" |
+
+</DocTable>
+
+## Price: hidden where someone else pays, shown where the guest does
+
+Tend shows no price in any hero and no price table. Where insurance pays, price is replaced by a coverage checker. Where the customer pays cash (whitening, veneers), a number appears, but only inside an FAQ answer. Deposits and late-cancel fees are stated plainly, also as FAQ items.
+
+A spa is paid entirely by the guest. Following Tend's own logic, that argues for showing prices openly in the body of the page, which is why the menu takes the slot Tend gives to insurance.
+
+## How the FAQs are written
+
+Questions are in the first person and repeat the service name, the way people type them. Answers open with the answer ("Yes.", "In most cases, yes.", "Most people benefit from...") and add a sentence or two of reassurance, typically 30 to 110 words. Every answer is in the HTML and marked up as FAQ structured data.
+
+<DocTable>
+
+| Pattern | For Meraki |
+| --- | --- |
+| Cost | "How much does \{service\} cost at Meraki Spa?" Number first, then what is included |
+| Duration | "How long does a \{service\} appointment take?" |
+| How long it lasts | Gel manicure, lash extensions, a brow tint, a wax |
+| Comfort | "Does \{service\} hurt?" for waxing, lash lifts, extractions |
+| Before | "What should I do before my \{service\} appointment?" |
+| After | "What should I avoid after \{service\}?" Linking to the full guide |
+| How often | Fills and maintenance |
+| A or B | Gel or dip, classic or volume, HydraFacial or a classic facial |
+| Where | "Is \{service\} available at both Lynnfield and Newburyport?" |
+| Policy, always last | Cancellation and no-shows, reworded for each page and linking to the policies page |
+
+</DocTable>
+
+Tend keeps treatment questions on the service pages and uses its FAQ hub for the practical ones: booking, the visit, billing. Meraki's hub does the same, in six groups.
+
+## The practical pages
+
+<DocTable>
+
+| Tend page | Verdict for Meraki |
+| --- | --- |
+| Patient information (a hub of four cards) | Kept, as **Plan your visit**: policies, gift cards, FAQs, before you book |
+| Insurance | Dropped. The open price menu answers "what will this cost me?" |
+| Payment and financing | Became **Gift cards**, plus a payment and gratuity section in the policies |
+| Dental plans (memberships) | Only if Meraki sells one. Unknown, so not built |
+| FAQ hub | Kept, with category chips |
+| Late-cancel, deposit and arrival rules scattered through FAQs | One **Spa policies** page, with each family's FAQ linking to it |
+
+</DocTable>
+
+## Improvements over the reference
+
+Tend's service pages carry FAQ structured data only. Meraki's add Service and breadcrumb markup, put the towns in titles, add share-preview tags, keep exactly one main heading, and never use the same FAQ answer on two pages.
+
+<Callout tone="client" title="Needed before these pages are final">
+  Whether prices differ between the salons, what happens with massage, and whether Meraki sells memberships or packages beyond the two on the menu. The full list is on [Process & roadmap](?path=/docs/project-record-process-roadmap--docs).
+</Callout>
+
+</Page>

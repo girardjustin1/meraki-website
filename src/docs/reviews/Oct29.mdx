@@ -1,0 +1,84 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Cta, CtaRow, DocTable, Page, PageHeader, StatusTag, docs, published } from '../components';
+
+<Meta title="Project record/Oct 29 · First prototype" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Review · Oct 29, 2026"
+  title={<>The first prototype, <em>as first shown</em></>}
+  lead="Round 1. The first working version of the new Meraki website and its design system, published on Oct 29, 2026. It was frozen exactly as it was, so there is a record of where the project started."
+  chips={['Round 1', 'Oct 29, 2026', 'Closed']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Nov 13 · Client feedback')}>The review that followed</Cta>
+    </CtaRow>
+  }
+/>
+
+## What was shown
+
+<CardGrid min={220}>
+  <Card eyebrow="A working site" title="Real pages, not pictures" tone="mint">
+    Home, services, a page for each service, a page for each salon, team, booking, before you book and the Journal, built as fast static HTML.
+  </Card>
+  <Card eyebrow="The menu" title="43 services in one data file" tone="mint">
+    Every service with its options, prices and times, captured from Meraki's published menus on Oct 28, 2026. Every page reads from it.
+  </Card>
+  <Card eyebrow="The system" title="Foundations and components" tone="mint" href={docs('Foundations/Introduction')} cta="Foundations">
+    Color, type, spacing, accessibility and SEO rules, and the components the pages are built from.
+  </Card>
+  <Card eyebrow="Getting started" title="The kickoff checklist" tone="mint" href={docs('Archive/About the archive')} cta="Now in the archive">
+    The step-by-step list for access, content and launch.
+  </Card>
+</CardGrid>
+
+## How it differed from what followed
+
+The Nov 13 review changed these. They describe the Oct 29 version only.
+
+<DocTable>
+
+| Area | On Oct 29 | Changed on Nov 13 to |
+| --- | --- | --- |
+| Opening | An earlier hero, with an intro that later moved down the page | A self-care opening |
+| Menu heading | "More than nails" | An introduction to the service menu |
+| Facials headline | "Skin reset" | "Skin, rejuvenated." |
+| Images | Concept images carried over from the pitch, each labeled "Concept image" | A photo per service and family reflecting Meraki's clientele, labels removed |
+| Salon photos | Concept images, not the real salons | Real photos of both salons |
+| Service cards | Name, price and time | Plus a photo and a one-line description |
+| Gift cards | Present, but easy to miss | A header button and a home page section |
+| Team | Cards with photos | Cards without photos |
+| Policies | No dedicated page | A Spa policies page |
+| Massage | Shown as paused at both salons | Returning to Lynnfield in January 2027, not offered in Newburyport |
+| Hours | Not shown | Shown on both salons |
+
+</DocTable>
+
+## What Meraki liked
+
+The location layout, the Journal and the Before you book page. All three were kept as they were on Nov 13.
+
+## Status
+
+<DocTable>
+
+| Item | Status |
+| --- | --- |
+| Reviewed by Meraki on Nov 13, 2026 | <StatusTag status="done" /> |
+| Feedback applied in the Nov 13 round | <StatusTag status="done" /> |
+| Frozen as its own working site (retired Dec 2026) | <StatusTag status="done" /> |
+| Open questions | <StatusTag status="done">None. All carried to Nov 13</StatusTag> |
+
+</DocTable>
+
+<Callout title="Where its pages are in Storybook">
+  The Oct 29 pages were edited in place to become the Nov 13 version, so Storybook shows them as [Nov 13, 2026 · Client edits](?path=/docs/archive-nov-13-prototype-about-this-prototype--docs). Oct 29 exactly as it was is kept in the project’s private archive.
+</Callout>
+
+<Callout title="Why this round has no Edits folder">
+  The other rounds each have an Edits folder that shows the stories the round changed. This one does not: its screens were built from the first-design components and then edited in place for Nov 13, so none of them exists as its own story today. The frozen prototype above is the record.
+</Callout>
+
+</Page>

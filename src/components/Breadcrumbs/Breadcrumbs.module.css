@@ -1,0 +1,29 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.item + .item::before {
+  content: '/';
+  color: var(--border-control);
+}
+
+.item a {
+  color: var(--text-muted);
+}
+
+.item [aria-current] {
+  color: var(--text);
+}

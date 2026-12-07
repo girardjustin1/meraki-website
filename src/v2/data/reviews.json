@@ -1,0 +1,618 @@
+{
+ "fetched": "2026-11-30",
+ "source": "Google, via Localo (read Nov 30, 2026)",
+ "locations": {
+  "lynnfield": {
+   "rating": 4.7,
+   "count": 196,
+   "placeId": "ChIJV3XXNqMN44kRC-YSbyTcjQI"
+  },
+  "newburyport": {
+   "rating": 4.2,
+   "count": 131,
+   "placeId": "ChIJl9sAvH7h4okRlAH5k5C1Xv0"
+  }
+ },
+ "stats": {
+  "lynnfield": {
+   "fetched": 196,
+   "fiveStar": 181,
+   "fourStar": 1,
+   "threeOrBelow": 14,
+   "noText": 15
+  },
+  "newburyport": {
+   "fetched": 131,
+   "fiveStar": 99,
+   "fourStar": 6,
+   "threeOrBelow": 26,
+   "noText": 41
+  }
+ },
+ "reviews": [
+  {
+   "id": "lyn-21",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Wonderful Pedi, so relaxing and looks so good.",
+   "author": "Jon P.",
+   "date": "2026-08-10"
+  },
+  {
+   "id": "lyn-17",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Meraki Spa is the best nail salon I have been to. All of the technicians take their time, are highly skilled and very helpful. I have been to both locations and they are so clean and have a huge assortment of polish colors as well as options. 10/10 highly recommend.",
+   "author": "Laura D.",
+   "date": "2024-10-28"
+  },
+  {
+   "id": "lyn-27",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "The salon is always clean and in pristine condition. Prices are very reasonable and the attention to detail is immaculate. I’m so happy to have found this place. I feel like a celebrity when I go!",
+   "author": "Alexia B.",
+   "date": "2024-06-22"
+  },
+  {
+   "id": "lyn-29",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I agree all the nail technicians are great.  Love getting my nails done at Merarki",
+   "author": "Cynthia G.",
+   "date": "2024-05-06"
+  },
+  {
+   "id": "lyn-30",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Meraki is always friendly clean and very nice staff. I never came to a nail salon until i came to Meraki Spa. Great place!!!",
+   "author": "Jose C.",
+   "date": "2024-05-04"
+  },
+  {
+   "id": "lyn-33",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "This place is amazing!! Everyone so friendly and caring.",
+   "author": "Katie B.",
+   "date": "2024-01-28"
+  },
+  {
+   "id": "lyn-37",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "They are very professional and they do a great job!",
+   "author": "Chanyce K.",
+   "date": "2023-10-30"
+  },
+  {
+   "id": "lyn-45",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Everyone is great here. Always on time! Have had a great manicure every single time. Highly recommend",
+   "author": "Melissa N.",
+   "date": "2023-08-18"
+  },
+  {
+   "id": "lyn-47",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I love coming to this salon! The staff is friendly and do a wonderful job, the salon is so nice and most importantly SO clean. Glad I switch to this salon!",
+   "author": "Sahar C.",
+   "date": "2023-07-27"
+  },
+  {
+   "id": "lyn-48",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "clean & relaxing. very welcoming for men to get cleaned up. All the nail techs are great!!",
+   "author": "Eduardo S.",
+   "date": "2023-06-28"
+  },
+  {
+   "id": "lyn-51",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Once I found this gem I have refused to go anywhere else! I love this place and the techs here! It's always a pleasant and peaceful experience! And don't even get my started on the talent they have here! My nails come out beautiful every single time!",
+   "author": "Haley H.",
+   "date": "2023-02-23"
+  },
+  {
+   "id": "lyn-55",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Very comfortable, convenient and friendly place that does superior work.",
+   "author": "Bob Z.",
+   "date": "2022-12-28"
+  },
+  {
+   "id": "lyn-57",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Had an amazing first experience! Everyone is super friendly and helpful. I intent on coming back! This spa is well kept and clean. Service and attention to detail is a 10/10. All of the nails techs are helpful and patient.",
+   "author": "Cait M.",
+   "date": "2022-07-19"
+  },
+  {
+   "id": "lyn-58",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Had my first visit here yesterday.\n\nBooking an appointment was easy via phone and they offer self appointing online too.\n\nVery clean, quiet, relaxing nail salon. They don’t overbook their schedule so you aren’t rushed or surrounded by 10 other people. They took their time and were very polite.\n\nI don’t like talking too much during my appointments and prefer to just be in silence - which is exactly here. They will chat and small talk if you want but they’re more than okay with letting you relax too.\n\nI got a dip full set and it’s absolutely perfect. Not thick or ‘chiclet’ like at all. Very uniform, thin, and perfect margins.\nExcellent pricing for their services and were done very thoroughly. Pedicure was fabulous. This is my official nail spa home!",
+   "author": "Tina D.",
+   "date": "2022-07-10"
+  },
+  {
+   "id": "lyn-60",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "10/10 recommend. Friendly environment and staff. Super clean.",
+   "author": "Eliana T.",
+   "date": "2022-05-10"
+  },
+  {
+   "id": "lyn-61",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "The staff at Meraki salon went above and beyond for my bridal party. They were very patient with our large group. Also, the salon is very clean and is nicely set up.",
+   "author": "D. B.",
+   "date": "2022-04-27"
+  },
+  {
+   "id": "lyn-65",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I was beyond impressed with Meraki in Lynnfield. The facility is extremely sleek, extremely clean and has such an inviting and relaxing atmosphere. I HIGHLY recommend Meraki in Lynnfield.",
+   "author": "Lauren C.",
+   "date": "2021-12-18"
+  },
+  {
+   "id": "lyn-66",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Every time I visit meraki, I am never disappointed. No matter the technician, I am always happy with the way my nails look, and always excited to book my next visit. The salon is clean, and the staff is so kind and professional. I am so happy I found a salon I can feel at home at. Thank you, Meraki 💕",
+   "author": "Alexis P.",
+   "date": "2021-12-18"
+  },
+  {
+   "id": "lyn-70",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Amazing experience and great atmosphere! They did an amazing job with my nails and will def be going back in the future!",
+   "author": "Suchita P.",
+   "date": "2021-08-18"
+  },
+  {
+   "id": "lyn-72",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "They never disappoint 💜",
+   "author": "Vilma C.",
+   "date": "2021-08-07"
+  },
+  {
+   "id": "lyn-82",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Everyone at Meraki is so great!!! The technicians are so sweet and friendly. I’ve been going to them since they opened a little over a year ago and I haven’t gone anywhere else since! If you haven’t been to Meraki in Lynnfield, you’re missing you!! Make your appointment today!!!!",
+   "author": "Kristin D.",
+   "date": "2021-05-11"
+  },
+  {
+   "id": "lyn-87",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I’ve been to Meraki spa three times now and have had a great experience every time. My favorite part is the cleanliness. Everything is well organized. I do not feel like I am super close to the person next to me. Also, there is such a wide variety of colors. The nail techs are very professional. They ensure you like the results and get what you asked for!! Overall, 10/10. :)",
+   "author": "Kristen T.",
+   "date": "2021-04-02"
+  },
+  {
+   "id": "lyn-94",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "All there Nail techs are amazing!!!!! Highly recommend",
+   "author": "Ada S.",
+   "date": "2021-03-12"
+  },
+  {
+   "id": "lyn-95",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Very elegant, good quality and oh so professional",
+   "author": "Rose C.",
+   "date": "2021-03-12"
+  },
+  {
+   "id": "lyn-100",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Best nail salon I’ve ever been too. Very clean and professional and everyone is so talented and nice.",
+   "author": "Shelby L.",
+   "date": "2021-02-06"
+  },
+  {
+   "id": "lyn-103",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "It was my first time at this Salon that my coworker recommended and I loved it! I am very picky about my nails and they did an amazing job! Will be coming back soon!",
+   "author": "Zhanna W.",
+   "date": "2021-01-18"
+  },
+  {
+   "id": "lyn-116",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I highly recommend this salon. All the staffs are very nice and professional, salon is beautiful and clean. There are so many colors to choose from!",
+   "author": "Molina Y.",
+   "date": "2020-10-24"
+  },
+  {
+   "id": "lyn-117",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Best nail salon ever.  Never disappointed.  Excellent service.",
+   "author": "Sheila A.",
+   "date": "2020-10-08"
+  },
+  {
+   "id": "lyn-126",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "The Lynnfield Meraki location always has stunning service :) will be back soon",
+   "author": "Erica S.",
+   "date": "2020-08-28"
+  },
+  {
+   "id": "lyn-128",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I absolutely love this place. Very clean and luxurious. Everyone is super nice and always making sure your getting the best service. I totally recommend !!!! ❣️",
+   "author": "Victor M.",
+   "date": "2020-08-22"
+  },
+  {
+   "id": "lyn-129",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Always very friendly, clean and my nails always come out amazing :)",
+   "author": "Morgan H.",
+   "date": "2020-08-14"
+  },
+  {
+   "id": "lyn-138",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Meraki is great! They are all very professional and good at what they do. There are a million colors to choose from in dip powder, gel, etc and can do so many different designs. Definitely recommend.",
+   "author": "Alexa L.",
+   "date": "2020-07-01"
+  },
+  {
+   "id": "lyn-140",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I’ve been going to Meraki since it opened and I am absolutely obsessed with this place! Not only do they do an amazing job with nails, but this place is STUNNING. They’re super clean and the staff is really nice. I definitely recommend coming here for dip or designed acrylics/acrylic with dip, they do such a good job!",
+   "author": "Sotheary S.",
+   "date": "2020-06-30"
+  },
+  {
+   "id": "lyn-142",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "They always do a great job. I get a lot of compliments when I get my nail done here.",
+   "author": "Karla F.",
+   "date": "2020-06-26"
+  },
+  {
+   "id": "lyn-146",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Beautiful place to go and relax and get you nails done. Always happy with my nails.\nThe staff is very friendly and good professionals.\nLots of services with excellent quality.\nHighly recommend.",
+   "author": "Ann M.",
+   "date": "2020-02-28"
+  },
+  {
+   "id": "lyn-148",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "#1 BEST NAIL SALON EVER! If you haven’t gotten your nails done, what are you waiting for? You’ll fall in love with the atmosphere of this nail salon spa. Come and see for yourself. You won’t regret it all. Oh and the best part is getting your nails exactly how you want them to turn out. They all take their time doing your nails and make sure everything is perfect, if not they will keep doing it till it’s literal perfection. I don’t think you’ll ever see a bad rating or review from here. Thank me later",
+   "author": "Kelly P.",
+   "date": "2020-02-12"
+  },
+  {
+   "id": "lyn-151",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "Meraki Spa has never let me down. The staff members are so welcoming and show that they really care for their clients. I have come here almost too many times in the last couple of months because I have left very satisfied every single time. The quality of their nails are impeccable and definitely worth the price. The location has been renewed and very clean. I 10/10 recommend this place to all my girl friends! I hope their business continues to grow and attract more and more clientele.",
+   "author": "Karla R.",
+   "date": "2020-01-09"
+  },
+  {
+   "id": "lyn-156",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I've been driving up to the Newburyport salon ever since it opened, so I was super excited when Meraki opened up their second salon in Lynnfield!\n\nEver since it's opened, I've already gone in several times. The staff is always so friendly, welcoming, and personable - they remember me as a person instead of a client. The way they pay attention to detail makes this salon special -  I know I'm treating myself to quality self-care every single time I go here.\n\nThanks Meraki for the special customized experience every time!",
+   "author": "Mary N.",
+   "date": "2019-12-19"
+  },
+  {
+   "id": "lyn-159",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "What isnt a highlight at this spa! Thier attention to detail on what you can clearly tell is a passion, not just a job. True artwork, coming from true artists!\nCleanliness & comfort From a comfortable atmosphere, to a hygienically clean location. The whole experience is extremely relaxing and your overall left with a very inviting outlook to try all that Meraki Spa has to offer!!",
+   "author": "V. Z.",
+   "date": "2019-12-16"
+  },
+  {
+   "id": "lyn-164",
+   "location": "lynnfield",
+   "rating": 5,
+   "text": "I had a great time there they did an amazing job on my nails I love it.",
+   "author": "Carla L.",
+   "date": "2019-12-06"
+  },
+  {
+   "id": "nbp-21",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Very thorough great job!",
+   "author": "Melissa V.",
+   "date": "2026-07-29"
+  },
+  {
+   "id": "nbp-07",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Excellent service\nCaring talented staff\nRelaxing environment",
+   "author": "K. C.",
+   "date": "2024-08-30"
+  },
+  {
+   "id": "nbp-08",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "I highly recommend Meraki-so clean and service is wonderful.",
+   "author": "Judy C.",
+   "date": "2024-08-04"
+  },
+  {
+   "id": "nbp-23",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Clean,  timely. Great job.",
+   "author": "Jodi T.",
+   "date": "2024-06-28"
+  },
+  {
+   "id": "nbp-25",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Very clean - everyone is nice and friendly",
+   "author": "Mb S.",
+   "date": "2024-03-12"
+  },
+  {
+   "id": "nbp-11",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Great job, easy online booking. A little on the expensive side but worth it.",
+   "author": "Angela G.",
+   "date": "2023-12-20"
+  },
+  {
+   "id": "nbp-27",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Always good.",
+   "author": "Marilyn S.",
+   "date": "2023-12-12"
+  },
+  {
+   "id": "nbp-30",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Great pedicure, as always!",
+   "author": "Joanne H.",
+   "date": "2023-03-12"
+  },
+  {
+   "id": "nbp-17",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Very skilled staff! Pleasant, knowledgeable, personable. Painless pedicure!!!",
+   "author": "Glenn B.",
+   "date": "2022-06-20"
+  },
+  {
+   "id": "nbp-18",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Best nail salon in Merrimac Valley. They have a wide variety of services, are talented and professional, and I love being able to book and manage my appts online.",
+   "author": "Laura C.",
+   "date": "2021-10-20"
+  },
+  {
+   "id": "nbp-31",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "LOVE everything about Meraki! never a bad experience I have had almost every technician and been to Lynnfield an Newburyport!!!! 💙",
+   "author": "Michaela O.",
+   "date": "2021-02-21"
+  },
+  {
+   "id": "nbp-33",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "I was so excited to try this place out and it exceeded all my expectations! From the moment you check in to the moment to check out the service was professional and everyone was kind. My nails came out awesome and I will definitely be back as a committed customer.",
+   "author": "Jennifer T.",
+   "date": "2020-11-30"
+  },
+  {
+   "id": "nbp-36",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "The best shape and dip around! Love them",
+   "author": "Olivia M.",
+   "date": "2020-07-21"
+  },
+  {
+   "id": "nbp-37",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "I have been going to this nail salon for a few years now and I absolutely love it! They are very very clean and sanitized. Never re use tin foil, nail filers or buffers. It is a brand new one for each person and then thrown out. There equipment goes through a sanitizing and sterile process as well. There nail polish selection is constantly being stocked with new colors or collections from OPI! I will never go to any other nail salon but Meraki Spa",
+   "author": "Cassie M.",
+   "date": "2020-03-07"
+  },
+  {
+   "id": "nbp-38",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "I go in there every couple months for a pedicure because it’s great for your feet. The service is always great and the salon is always sparkling clean and nice. Highly recommend. 🤙🏻",
+   "author": "PJ N.",
+   "date": "2019-11-01"
+  },
+  {
+   "id": "nbp-39",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Love this place! They are always on time, quick, and very good at what they do! Also the establishment is so clean! I’m very picky about my acrylics and they do an awesome job, never going anywhere else.",
+   "author": "Olivia O.",
+   "date": "2019-08-02"
+  },
+  {
+   "id": "nbp-40",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "I love Meraki!!! I have gone there for the third time till now and they are amazing! It is very neat and clean place to do your manicure. Workers there are polite and friendly. I would definitely recommend this place for a manicure! Big shoutout to all of you guys!!",
+   "author": "Sizen T.",
+   "date": "2019-07-23"
+  },
+  {
+   "id": "nbp-42",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "I have gotten mani pedis here a few times. They do an amazing job. I recommend this place",
+   "author": "Jahn C.",
+   "date": "2019-06-24"
+  },
+  {
+   "id": "nbp-43",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Wonderful work and a beautiful salon!",
+   "author": "My D.",
+   "date": "2019-06-23"
+  },
+  {
+   "id": "nbp-46",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "beautiful job and they took their time even though they were closing soon!",
+   "author": "Maddy G.",
+   "date": "2019-04-15"
+  },
+  {
+   "id": "nbp-47",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "I will continue to go here excellent service and clean.. My nails are a week old and still look fabulous ..",
+   "author": "Mellissa M.",
+   "date": "2019-04-13"
+  },
+  {
+   "id": "nbp-51",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Can’t wait to go back - Great customer service.",
+   "author": "Alex L.",
+   "date": "2019-01-06"
+  },
+  {
+   "id": "nbp-52",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "excellent manicure and pedicure. Highly recommend.",
+   "author": "Ellen G.",
+   "date": "2018-11-25"
+  },
+  {
+   "id": "nbp-53",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Went for the first time yesterday. It was clean and very organized inside. Great service, and my nails came out great. I like that you can opt for an express manicure for cheaper if you don’t want the lotion and cuticle stuff done. Would definitely go back!",
+   "author": "Aimee J.",
+   "date": "2018-09-14"
+  },
+  {
+   "id": "nbp-54",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Been coming here since day one and always a wonderful experience. Keep it up guys!!",
+   "author": "Mariela",
+   "date": "2018-09-06"
+  },
+  {
+   "id": "nbp-55",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Best local pedi",
+   "author": "Cynthia D.",
+   "date": "2018-09-04"
+  },
+  {
+   "id": "nbp-57",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Extremely sanitary. Great pedicure. Will return.",
+   "author": "Lisa C.",
+   "date": "2018-07-04"
+  },
+  {
+   "id": "nbp-59",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Awesome place. Great receptionists. Couldn't be happier.",
+   "author": "Joseph T.",
+   "date": "2018-03-20"
+  },
+  {
+   "id": "nbp-60",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Good job, wanted to fall asleep during pedicure it was very relaxing.",
+   "author": "Patty R.",
+   "date": "2018-03-20"
+  },
+  {
+   "id": "nbp-62",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Great service, friendly staff, efficient and professional, very clean salon!",
+   "author": "Shannon K.",
+   "date": "2017-09-17"
+  },
+  {
+   "id": "nbp-63",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Best pedicure I have had in a long time. Very clean and friendly.",
+   "author": "Cheryl B.",
+   "date": "2017-09-10"
+  },
+  {
+   "id": "nbp-64",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "Amazing service & friendly staff. Love that I can get express pedi/full mani all in my hours lunch and at an extremely reasonable price. Would 100% recommend Meraki Spa to friends and family!",
+   "author": "Kelsey J.",
+   "date": "2017-06-16"
+  },
+  {
+   "id": "nbp-67",
+   "location": "newburyport",
+   "rating": 5,
+   "text": "AMAZING experience!  Everyone is SO friendly, and professional!  My nails look AMAZING!\nThe hand massage was perfect and the hot towels polished off my manicure with relaxation!\nI will be going back again and again!!\nThank you!\nTHIS is what a professional nail salon SHOULD be like!  CLEAN AND PROFESSIONAL!!",
+   "author": "Jill W.",
+   "date": "2016-01-28"
+  }
+ ]
+}

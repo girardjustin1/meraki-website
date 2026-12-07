@@ -1,0 +1,125 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ServiceFinder } from '../../components/ServiceFinder/ServiceFinder';
+import { getFamily, getService, publishedFamilies, publishedServices } from '../../data/services';
+import { sampleArticles } from '../../journal/sample-articles';
+import { getFamilyContent } from '../data/familyContent';
+import { nailsHub } from '../data/hubs';
+import { FamilyPageV2 } from './FamilyPageV2';
+import { ServiceDetailV2 } from './ServiceDetailV2';
+import { ServiceHubV2 } from './ServiceHubV2';
+import { ServicesIndexV2 } from './ServicesIndexV2';
+
+/**
+ * Services side of the Nov 15, 2026 version: the index, the family hub
+ * (Tend's service-detail template with an open price menu) and the lighter
+ * page each service gets.
+ *
+ * Nov 23, 2026: the Nails page is now a service hub (ServiceHubV2), the first
+ * of the proposed 12 to 15 hubs. Packages are unpublished (massage is back, not bookable, from Nov 24), so their
+ * stories are gone; the earlier Nails family page is kept for comparison.
+ */
+const meta = {
+  title: 'Site pages/States & options/Services',
+  // Pinned to the old sidebar path, so every link to these stories still works.
+  id: 'prototypes-nov-15-2026-·-new-site-services',
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const mobile = { viewport: { value: 'mobile', isRotated: false } };
+
+/** As the route does: only articles on the family's own topic, never "latest three". */
+const about = (familySlug: string) => sampleArticles.filter((a) => a.category === getFamilyContent(familySlug).journalCategory);
+
+const index = () => <ServicesIndexV2 finder={<ServiceFinder services={publishedServices} families={publishedFamilies} />} articles={sampleArticles} />;
+const nails = (placeholders: boolean) => () => <ServiceHubV2 hub={nailsHub} articles={about(nailsHub.slug)} placeholders={placeholders} />;
+const hub = (slug: string) => () => <FamilyPageV2 family={getFamily(slug)!} articles={about(slug)} />;
+const detail = (slug: string) => () => {
+  const service = getService(slug)!;
+  return <ServiceDetailV2 service={service} articles={about(service.family)} />;
+};
+
+export const Index: Story = { render: index };
+export const IndexMobile: Story = { name: 'Index · Mobile', globals: mobile, render: index };
+
+export const FamilyHubLashes: Story = { name: 'Family hub · Lashes', render: hub('lashes') };
+export const FamilyHubLashesMobile: Story = { name: 'Family hub · Lashes · Mobile', globals: mobile, render: hub('lashes') };
+export const FamilyHubHydraFacials: Story = { name: 'Family hub · HydraFacials', render: hub('hydrafacials') };
+/** Live template for /services/nails-and-pedicures/ from Nov 23, 2026. Staging shows the photo placeholder. */
+export const ServiceHubNails: Story = { name: 'Service hub · Nails', render: nails(true) };
+export const ServiceHubNailsMobile: Story = { name: 'Service hub · Nails · Mobile', globals: mobile, render: nails(true) };
+/** As a production build renders it: the TODO(client) photo placeholder is hidden. */
+export const ServiceHubNailsProduction: Story = { name: 'Service hub · Nails · Production build', render: nails(false) };
+/** The family page Nails used before the hub. Kept for comparison; no longer a live route. */
+export const FamilyHubNails: Story = { name: 'Family hub · Nails & pedicures (before the hub)', render: hub('nails-and-pedicures') };
+export const FamilyHubAddOns: Story = { name: 'Family hub · Add-ons (light)', render: hub('add-ons') };
+
+export const ServiceDetailNails: Story = { name: 'Service detail · Signature Pedicure', render: detail('signature-pedicure') };
+export const ServiceDetailNailsMobile: Story = { name: 'Service detail · Signature Pedicure · Mobile', globals: mobile, render: detail('signature-pedicure') };
+export const ServiceDetailLashes: Story = { name: 'Service detail · Classic Lash Set', render: detail('classic-lash-extensions') };
+
+/**
+ * Nov 24: a single-service page that needs its own copy first. Staging shows a
+ * note; nothing is written on Meraki's behalf (src/data/servicePageCopy.mjs).
+ */
+export const ServiceDetailGelXNeedsCopy: Story = { name: 'Service detail · Gel X, needs its own copy (Nov 24)', render: detail('gel-x-full-set') };
+
+/** Layout only: where Meraki's own paragraphs appear once added. The text is a placeholder, not copy. */
+export const ServiceDetailGelXWithCopy: Story = {
+  name: 'Service detail · Gel X, with its own copy (layout, Nov 24)',
+  render: () => (
+    <ServiceDetailV2
+      service={getService('gel-x-full-set')!}
+      copyOverride={[
+        'PLACEHOLDER, layout only. Meraki’s own description of Gel X goes here: what happens at the appointment, how long the set lasts, how it is removed.',
+        'PLACEHOLDER. A second paragraph: who it suits, and how it differs from dip powder, structured gel and acrylic.',
+      ]}
+    />
+  ),
+};
+
+/** Nov 24: on phones each multi-option service starts folded (name, options, from price, time, Book); "Show prices" opens the table. */
+export const FamilyHubLashesMobileFolded: Story = { name: 'Family hub · Lashes · Mobile, folded menu (Nov 24)', globals: mobile, render: hub('lashes') };
+export const ServiceHubNailsMobileFolded: Story = { name: 'Service hub · Nails · Mobile, folded sections (Nov 24)', globals: mobile, render: nails(true) };
+
+/** Nov 24: Meraki confirmed massage returns to Lynnfield in January 2027, so its page is published again, not bookable. */
+export const FamilyHubMassage: Story = { name: 'Family hub · Massage, returning in January (Nov 24)', render: hub('massage') };
+export const FamilyHubMassageMobile: Story = { name: 'Family hub · Massage · Mobile', globals: mobile, render: hub('massage') };
+
+/** Nov 24: the first-time offer band on a family page (facials), shown although it is off on the site. */
+export const FamilyHubFacialsOffer: Story = { name: 'Family hub · Facials, with the offer band (Nov 24)', render: () => <FamilyPageV2 family={getFamily('facials')!} articles={about('facials')} offerPreview /> };
+/** Nov 24: "Acrylic nails" in the enhancements, no price until Meraki gives one. Superseded Nov 30: the section now shows prices. */
+export const ServiceHubNailsAcrylic: Story = { name: 'Service hub · Nails, with Acrylic nails (Nov 24)', render: nails(true) };
+
+/* ── the owner's answers, Nov 30, 2026 ───────────────────── */
+
+/** Nov 30: Acrylic Nails is its own service. Full set $65, refill $50, and $80 / $65 with a gel polish finish (+$15). Both salons. */
+export const ServiceDetailAcrylicNov30: Story = { name: 'Service detail · Acrylic nails, prices confirmed (Nov 30)', render: detail('acrylic-nails') };
+/** Nov 30: the nails hub lists Acrylic nails with prices, and nail add-ons (finishes, nail art, upgrades) as their own group after the enhancements. */
+export const ServiceHubNailsNov30: Story = { name: 'Service hub · Nails, acrylic prices and add-ons apart (Nov 30)', render: nails(true) };
+/** Nov 30: a gel application (gel polish only) and a gel manicure (a full manicure finished in gel) are separate services. */
+export const ServiceDetailGelApplicationNov30: Story = { name: 'Service detail · Gel application, not a gel manicure (Nov 30)', render: detail('gel-application-on-nails') };
+export const ServiceDetailGelManicureNov30: Story = { name: 'Service detail · Gel manicure & pedicure, gel pedicure $65 (Nov 30)', render: detail('gel-manicure-pedicure') };
+/** Nov 30: the add-on menu now holds the French finish and nail art as well as the nail and spa upgrades. */
+export const FamilyHubAddOnsNov30: Story = { name: 'Family hub · Add-ons, nail finishes and art moved here (Nov 30)', render: hub('add-ons') };
+/** Nov 30: massage shows no service names or prices until the therapist returns in January, only the note that it returns. */
+export const FamilyHubMassageNov30: Story = { name: 'Family hub · Massage, no prices until January (Nov 30)', render: hub('massage') };
+/** Nov 30: Gel X and structured gel show a time range, "45 min to 1 hr", as Meevo does (it depends on the technician). Refills stay "Ask". */
+export const ServiceDetailGelXTimeNov30: Story = { name: 'Service detail · Gel X, 45 min to 1 hr (Nov 30)', render: detail('gel-x-full-set') };
+export const ServiceDetailStructuredGelTimeNov30: Story = { name: 'Service detail · Structured gel, 45 min to 1 hr (Nov 30)', render: detail('structured-gel') };
+/** Nov 30: the combinations table says what the Duo, the Pair and the Package include (Meraki's own names). */
+export const ServiceDetailCombinationsNov30: Story = { name: 'Service detail · Combinations, what each includes (Nov 30)', render: detail('manicure-pedicure-combinations') };
+/** Nov 30: the copywriter's draft "About Acrylic Nails" copy, waiting for the owner's approval. Staging and Storybook only. */
+export const ServiceDetailAcrylicDraftNov30: Story = { tags: ['waiting-on-client'], name: 'Service detail · Acrylic nails, draft copy for approval (Nov 30)', render: detail('acrylic-nails') };
+/** Nov 30: draft "About" copy for eight copy-first pages, SEO-checked, waiting for the owner's approval (staging and Storybook only). */
+export const DraftBrazilianNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Bikini & Brazilian waxing (Nov 30)', render: detail('bikini-brazilian-waxing') };
+export const DraftGelXNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Gel X (Nov 30)', render: detail('gel-x-full-set') };
+export const DraftDipNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Dip powder (Nov 30)', render: detail('dip-powder') };
+export const DraftClassicLashNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Classic lash extensions (Nov 30)', render: detail('classic-lash-extensions') };
+/** Also: "You might also like" now leads with Classic and Russian volume. */
+export const DraftLightVolumeNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Light volume lashes, linked to classic and Russian (Nov 30)', render: detail('light-volume-lash-extensions') };
+export const DraftRussianVolumeNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Russian volume lashes, linked to classic (Nov 30)', render: detail('russian-volume-lash-extensions') };
+export const DraftLashLiftNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · ElleeBana lash lift (Nov 30)', render: detail('elleebana-lash-lift') };
+export const DraftBrowLaminationNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Brow lamination (Nov 30)', render: detail('brow-lamination') };

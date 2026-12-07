@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs, story } from '../components';
+import { AtAGlance, HowItIsBuilt, Inventory } from './start-sections';
+
+<Meta title="Start Here/What’s inside" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Start here"
+  title={<>What’s inside, <em>folder by folder</em></>}
+  lead="The sidebar runs in the order below: the finished pages first, then what they are made from, then how the project was run."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story('Site pages/Home', 'Desktop')}>Start with the home page</Cta>
+      <Cta href={docs('Start Here/Overview')}>Back to the overview</Cta>
+    </CtaRow>
+  }
+/>
+
+<AtAGlance />
+
+## The folders
+
+<Inventory />
+
+## For the curious: how it is built
+
+<HowItIsBuilt />
+
+</Page>

@@ -1,0 +1,271 @@
+/* Samples used only by the illustration directions on the Imagery page. */
+
+/* ── Galleries ──────────────────────────────────────────── */
+
+/* Justified rows: each tile grows in proportion to its aspect ratio, so a row
+   of mixed shapes lines up at one height. */
+.gallery {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.shot {
+  flex: var(--r) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.shotImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: var(--color-mist-50);
+}
+
+.mask_capsule {
+  border-radius: 999px;
+}
+
+.mask_circle {
+  border-radius: 50%;
+}
+
+.mask_card {
+  border-radius: 25px;
+}
+
+.mask_xl {
+  border-radius: 50px;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  color: var(--color-ink-900);
+}
+
+.note,
+.why {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-slate-600);
+}
+
+/* ── In use ─────────────────────────────────────────────── */
+
+.inUse {
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.inUse > figcaption {
+  margin-top: var(--space-2);
+}
+
+.cards,
+.strokeStage,
+.hero {
+  padding: var(--space-5);
+  border-radius: 25px;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-200);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.display {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--v2-heading);
+}
+
+.display em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.strokeStage {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.steps figure {
+  width: min(140px, 100%);
+}
+
+.stepNo {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--v2-mint);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  color: var(--v2-heading);
+}
+
+.stepLabel {
+  font-weight: var(--weight-semibold);
+  color: var(--v2-heading);
+}
+
+/* Tinted to the wake drawing's own ground (sampled), not --v2-band, so the
+   picture has no visible edge. A production file would be vector on the token. */
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-6);
+  border-radius: 25px;
+  background: #164342;
+  overflow: hidden;
+}
+
+.bandCopy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.band .display {
+  color: var(--color-white);
+}
+
+.band img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.heroCopy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 30em;
+  color: var(--v2-body);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* ── Vector proof and ruled-out tests ───────────────────── */
+
+.proof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 240px));
+  gap: var(--space-5);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.proof figure,
+.ruled figure {
+  margin: 0;
+}
+
+.proof img,
+.ruled img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.proof figcaption {
+  margin-top: var(--space-2);
+}
+
+.ruled {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.ruled figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.why {
+  flex-basis: 100%;
+}
+
+@media (max-width: 640px) {
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .band,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero > figure {
+    display: none;
+  }
+
+  .proof {
+    grid-template-columns: 1fr 1fr;
+  }
+}

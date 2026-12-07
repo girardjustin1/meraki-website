@@ -1,0 +1,142 @@
+.section {
+  padding-block: var(--section-gap);
+}
+
+.tint {
+  background: var(--surface-tint);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.pageTop {
+  padding-top: var(--space-6);
+}
+
+.pageTop > * + * {
+  margin-top: var(--space-5);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.stack > * + * {
+  margin-top: var(--space-5);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  padding-top: var(--space-5);
+  border-top: var(--accent-bar) solid var(--surface-brand);
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.25rem;
+  line-height: 1;
+  margin-bottom: var(--space-3);
+}
+
+.steps h3 {
+  font-size: var(--text-h4);
+  margin-bottom: var(--space-2);
+}
+
+.steps p {
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.panel {
+  padding: var(--space-6);
+  background: var(--surface-tint);
+}
+
+.sticky {
+  position: sticky;
+  top: var(--space-5);
+}
+
+.summaryList {
+  margin: var(--space-5) 0;
+}
+
+.summaryList > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-aqua-300);
+  font-size: var(--text-small);
+}
+
+.summaryList dt {
+  color: var(--text-muted);
+}
+
+.summaryList dd {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  text-align: right;
+}
+
+@media (max-width: 52rem) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky {
+    position: static;
+  }
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-4) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  padding-left: var(--space-5);
+  border-left: var(--accent-bar) solid var(--surface-brand);
+}
+
+/* Product shots on a white background: let the white drop out into the section tint. */
+.blend img {
+  mix-blend-mode: multiply;
+  object-fit: contain;
+}

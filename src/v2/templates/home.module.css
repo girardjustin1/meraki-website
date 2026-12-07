@@ -1,0 +1,36 @@
+.gift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.giftCopy {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.giftCopy h3 {
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+  font-weight: 650;
+  color: var(--color-white);
+}
+
+.giftActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 0.75rem;
+}
+
+.giftImage {
+  background: var(--color-white);
+}
+
+@media (max-width: 56rem) {
+  .gift {
+    grid-template-columns: 1fr;
+  }
+}

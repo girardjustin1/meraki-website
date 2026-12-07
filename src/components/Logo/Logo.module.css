@@ -1,0 +1,21 @@
+.link {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--logo-size) * 0.3);
+}
+
+.swan {
+  height: calc(var(--logo-size) * 1.15);
+  width: auto;
+}
+
+.wordmark {
+  height: var(--logo-size);
+  width: auto;
+}

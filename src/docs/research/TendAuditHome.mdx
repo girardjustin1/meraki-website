@@ -1,0 +1,96 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, docs, story } from '../components';
+
+<Meta title="Research/Tend audit/Home & brand" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Tend audit · Report 1 of 4"
+  title={<>Home page and <em>design language</em></>}
+  lead="How Tend's home page is built, section by section, and the visual and verbal system behind it. This report set the look of the Nov 15 prototype: the header, the section rhythm, the color roles, the photography and the voice."
+  chips={['hellotend.com/site/home', 'Captured Nov 15, 2026', 'Desktop 1440 and mobile 390']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Home`, 'Desktop')}>Meraki's home page</Cta>
+      <Cta kind="secondary" href={docs('Brand/Style guide')}>The style guide it became</Cta>
+    </CtaRow>
+  }
+/>
+
+## The header is a booking control
+
+Two rows. A slim bar scrolls eight value props of two to four words ("No judgment ever", "Top-rated clinical team") between a "Why Tend?" link and Login. Under it, a rounded nav pill sits on the left and, on the right, a location search fused to a blue Book Now button, with a round phone button beside it. Choosing a studio is remembered, so Book Now then goes straight to that studio.
+
+After a short scroll the nav row stays fixed, so a booking button is on screen for the whole page. On phones the same job is done by a sticky bar at the bottom with Book Now, Login, a phone icon and the menu. The label never changes: always "Book Now".
+
+## The home page, top to bottom
+
+<DocTable compact>
+
+| # | Tend section | What it does | Meraki equivalent |
+| --- | --- | --- | --- |
+| 1 | Hero: 7-word headline, one sentence, two capsule portraits | States the promise, gets the booking click | Same structure, with Book now and "See the menu" |
+| 2 | Seven text-only service tiles | Routes to a service without opening the nav | The seven service families |
+| 3 | "The Tend Dental difference": video, paragraph, review count, 12 chips | Explains the brand, shows the place | "The Meraki difference" with a real salon photo, the Google review count and benefit chips |
+| 4 | Review carousel on sage cards | Emotion and proof | The same card with real, dated Google reviews |
+| 5 | Six city rows beside a map | Finds a studio | Two salon rows beside a map with two pins |
+| 6 | Insurance band on deep green | Removes the cost worry, offers a second action | Gift cards on the dark band |
+| 7 | "A top-rated clinical team": four icon cards, flanking photos | Credibility and warmth | Four points Meraki can stand behind, with team photos |
+| 8 | Three latest blog posts | Freshness and search entry points | Three Journal articles |
+| 9 | Press logo strip | Borrowed authority | Left out. There is nothing real to show yet |
+| 10 | Closing band on a marbled pattern | The last booking prompt | The same, on Meraki's own pattern |
+
+</DocTable>
+
+The rhythm is mostly white, with one dark band in the middle and one at the end. Every section opens with a heading of three to ten words and at most one short paragraph before the thing you interact with.
+
+## Color roles
+
+Tend's palette is quiet, with one loud color that has one job. We kept the roles and swapped in Meraki's colors.
+
+<DocTable>
+
+| Role | Tend | Meraki |
+| --- | --- | --- |
+| Page | White | White |
+| Quiet surface (nav pill, rows, chips) | Warm off-white | Soft gray-green `#f4f8f8` |
+| Tiles and pods | Mint | Mint `#e7f7f7` |
+| Headings, review cards | Sage | Deep teal `#245b59` |
+| Dark band and footer | Deep green | Band `#173f3d` |
+| Icon circles, stars | Copper and lime | Aqua `#65c5c3`, as a fill only |
+| Booking | One blue, booking controls only | Cobalt `#345cff`, booking only |
+
+</DocTable>
+
+Shape follows the same discipline: pill buttons, 25px cards, 50px large blocks, no shadows, no outlines. Type is a bold serif for headlines in the brand color and a plain sans for everything else.
+
+## Photography
+
+Two modes that are never mixed in one frame, and a third that a spa needs and a dentist does not.
+
+<DocTable>
+
+| Mode | What it is | Mask |
+| --- | --- | --- |
+| A · Portraits on color | One person, head and shoulders, a flat pastel backdrop, soft even light, a real expression | Capsule |
+| B · Candid team | Staff mid-laugh or hands at work, inside the real space, background out of focus | Circle or capsule |
+| C · The rooms (Meraki's addition) | Bright, uncluttered interiors of each salon | 25px or 50px rounded rectangle |
+
+</DocTable>
+
+On Tend's home page people outnumber places about six to one. There are no square-cornered photos, no collages, no cut-outs, no shadows and no text over photographs. The image rules for Meraki are on [Design System › Imagery](?path=/docs/brand-image-inventory--docs).
+
+## Voice
+
+Warm, plain and lightly confident. It names the worry (being judged, pain, cost) and removes it. "We" and "you" in nearly every sentence. Leads run 20 to 45 words, chips two to five. Sentence case, no exclamation marks, and uppercase only on buttons and small labels. Proof is quantified once and then left to the reviews.
+
+## What a spa needs that Tend does not show
+
+Gift cards, a menu with prices and times, add-ons and packages, policies, hours and phone numbers for each location on the home page, interior and results photography, and a hand-off to a third-party booking tool. Each of these is in the Nov 15 prototype.
+
+<Callout tone="caution" title="Not verified">
+  Dropdowns, the mobile drawer and the map pop-up were described from code, not seen. Backdrop colors were judged by eye. Whether Tend's quoted reviews came from Google is not stated on its pages.
+</Callout>
+
+</Page>

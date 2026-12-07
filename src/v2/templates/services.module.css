@@ -1,0 +1,595 @@
+/* Services index, family hubs and service pages (Nov 15 version). */
+
+.section {
+  padding-top: var(--v2-section);
+}
+
+/* Targets of in-page links sit clear of the sticky header. */
+.anchor {
+  scroll-margin-top: 6rem;
+}
+
+/* ── Hero extras ───────────────────────────────────────── */
+
+/* A 40-word intro reads better a step below the home page's one-line promise. */
+.heroIntro {
+  display: block;
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.heroBelow {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+}
+
+.heroBelow ul {
+  text-align: left;
+}
+
+.heroBelow a {
+  color: inherit;
+}
+
+.phones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phones a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  margin-left: 0.25rem;
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+/* Massage: the three facts that matter, as quiet pills. */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status li {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-soft);
+}
+
+.status strong {
+  color: var(--v2-heading);
+}
+
+/* ── Index: family groups ──────────────────────────────── */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 1.5rem + 2vw, 3.25rem) var(--v2-gap);
+}
+
+.group {
+  grid-column: span var(--span, 1);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.85rem;
+}
+
+.groupCards {
+  display: grid;
+  grid-template-columns: repeat(var(--span, 1), minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.helperCard {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.6rem;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+}
+
+.helperCard p {
+  margin-bottom: 0.25rem;
+}
+
+.availability {
+  max-width: 48rem;
+  margin: clamp(1.75rem, 3vw, 2.75rem) auto 0;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* Two columns: the helper tile moves beside Nails so no row has a hole. */
+@media (max-width: 68rem) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group {
+    order: 2;
+  }
+
+  .group:first-child {
+    order: 0;
+  }
+
+  .helper {
+    order: 1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .groups,
+  .groupCards {
+    grid-template-columns: 1fr;
+  }
+
+  .group {
+    grid-column: auto;
+  }
+
+  .helper {
+    order: 3;
+  }
+}
+
+/* ── Index: extras ─────────────────────────────────────── */
+.extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--v2-gap);
+}
+
+.extraCard {
+  display: grid;
+  grid-template-columns: clamp(6rem, 13vw, 11rem) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: center;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.extraMedia {
+  border-radius: 18px;
+}
+
+.extraCopy {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+
+.extraCopy h3 a {
+  color: var(--v2-heading);
+  text-decoration: none;
+}
+
+.extraCopy h3 a:hover {
+  text-decoration: underline;
+}
+
+.extraMeta {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+@media (max-width: 56rem) {
+  .extras {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*
+ * ── Index: the service finder ────────────────────────────
+ * The finder is the Nov 13 island, unchanged. These rules only round and
+ * flatten it from the outside so it sits in the new page.
+ */
+.finder :is(h2, h3) {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--v2-heading);
+}
+
+.finder h2 {
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+}
+
+.finder h3 {
+  font-size: 1.2rem;
+}
+
+.finder [class*='controls'] {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 0;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.finder input[type='search'] {
+  padding-inline: 1.25rem;
+  border-radius: var(--v2-radius-pill);
+}
+
+.finder button[aria-pressed='true'] {
+  border-color: var(--v2-heading);
+  background: var(--v2-heading);
+}
+
+.finder article {
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.finder article:hover {
+  background: var(--v2-mint);
+}
+
+/* 43 photo cards in one column is a very long scroll; on a phone the list goes text-only. */
+@media (max-width: 40rem) {
+  .finder article {
+    min-height: 0;
+  }
+
+  /* The family tag repeats the group heading, and the whole card is already the link. */
+  .finder article :is(figure, [class*='tags'], [class*='cta']) {
+    display: none;
+  }
+}
+
+/* ── Index: gift band ──────────────────────────────────── */
+.giftBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.giftBandCopy {
+  display: grid;
+  gap: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.giftBandImage {
+  background: var(--color-white);
+}
+
+.giftActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+@media (max-width: 56rem) {
+  .giftBand {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Choose your location ──────────────────────────────── */
+.choice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.choiceCard {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.choiceCard .choiceName {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+  font-weight: var(--weight-regular);
+}
+
+.choiceName a {
+  color: var(--v2-body);
+  text-decoration: none;
+}
+
+.choiceName a:hover {
+  color: var(--v2-heading);
+  text-decoration: underline;
+}
+
+.choiceAddress {
+  font-style: normal;
+}
+
+.choiceAddress a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.choiceHours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+/* A salon that does not offer this says so where the button would be. */
+.choiceNote {
+  padding: 0.85rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--color-white);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+/* Stacked, so both cards keep the same shape whatever the town name's length. */
+.choiceActions {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+/* "Book HydraFacials in Lynnfield" is wider than a phone; let it wrap. */
+.choiceActions a {
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 48rem) {
+  .choice {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Copy inside Split ─────────────────────────────────── */
+.prose a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Menu footnote ─────────────────────────────────────── */
+.menuNote {
+  max-width: 48rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+.menuNote a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.menuNoteCenter {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ── Before you come / aftercare ───────────────────────── */
+.care {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--v2-gap);
+}
+
+.careCard {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+}
+
+.careLink {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+@media (max-width: 48rem) {
+  .care {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── FAQ footer links ──────────────────────────────────── */
+.faqMore {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 2.5rem;
+  margin-top: 1.5rem;
+}
+
+/* ── Other families ────────────────────────────────────── */
+.famGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 1.5rem + 2vw, 3.25rem) var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 60rem) {
+  .famGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .famGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Gift card line ────────────────────────────────────── */
+.giftLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-mint);
+}
+
+.giftCopy {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 38rem;
+}
+
+.giftCopy h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+}
+
+@media (max-width: 44rem) {
+  .giftLine {
+    border-radius: var(--v2-radius-card);
+  }
+}
+
+/* ── Service page ──────────────────────────────────────── */
+.detailTop {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.detailCopy {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+
+/* Service names run long ("Manicure & pedicure combinations"), so the h1 is a step smaller here. */
+.detailCopy .detailTitle {
+  font-size: clamp(2.1rem, 1.6rem + 2.2vw, 3.25rem);
+}
+
+.detailLead {
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.detailFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.detailFacts > div {
+  padding: 0.7rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--v2-soft);
+}
+
+.detailFacts dt {
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-slate-600);
+}
+
+.detailFacts dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+.detailFacts a {
+  color: inherit;
+}
+
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.detailCopy .menuNote {
+  margin-top: 0;
+}
+
+.optionsCard {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 56rem) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 44rem) {
+  .related {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A service page's own description (servicePageCopy.mjs), once Meraki supplies it. */
+.aboutTreatment {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 1.5rem auto 0;
+}

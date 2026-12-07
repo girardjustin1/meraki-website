@@ -1,0 +1,283 @@
+/*
+ * Shared creative pieces. Every length is a multiple of --u (set by Artboard),
+ * so the same rules hold from a 384 px table card to a 1920 px story.
+ */
+
+/* ── Tones: each pairs a ground with text colours that pass AA on it ── */
+.tone-white {
+  --c-bg: var(--color-white);
+  --c-head: var(--color-deep-700);
+  --c-text: #3d5158;
+  --c-quiet: var(--color-slate-600);
+  --c-logo: var(--color-aqua-500);
+  --c-chip: var(--color-mint-50);
+  --c-chip-text: var(--color-deep-700);
+}
+
+.tone-mint {
+  --c-bg: var(--color-mint-50);
+  --c-head: var(--color-deep-700);
+  --c-text: #3d5158;
+  --c-quiet: #4a6067; /* slate, darkened to hold 5.8:1 on mint */
+  --c-logo: var(--color-aqua-500);
+  --c-chip: var(--color-white);
+  --c-chip-text: var(--color-deep-700);
+}
+
+.tone-blush {
+  --c-bg: #fbdedb; /* the blush of the portrait backdrops */
+  --c-head: var(--color-deep-700);
+  --c-text: #3d5158;
+  --c-quiet: #4a6067;
+  --c-logo: var(--color-deep-700);
+  --c-chip: var(--color-white);
+  --c-chip-text: var(--color-deep-700);
+}
+
+/* Aqua is a fill, never a text colour: copy on it is ink. */
+.tone-aqua {
+  --c-bg: var(--color-aqua-500);
+  --c-head: var(--color-ink-900);
+  --c-text: var(--color-ink-900);
+  --c-quiet: var(--color-ink-900);
+  --c-logo: var(--color-white);
+  --c-chip: var(--color-white);
+  --c-chip-text: var(--color-deep-700);
+}
+
+.tone-deep {
+  --c-bg: #173f3d;
+  --c-head: var(--color-white);
+  --c-text: #e3efee;
+  --c-quiet: #cfe3e1;
+  --c-logo: var(--color-white);
+  --c-chip: #1f4d4a;
+  --c-chip-text: var(--color-white);
+}
+
+/* ── Frame ─────────────────────────────────────────────── */
+.creative {
+  --pad: calc(var(--u) * 7);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* Clear the platform chrome, plus a little air, wherever a safe area is set. */
+  --air: calc(var(--pad) * 0.5);
+  --pad-t: max(var(--pad), var(--safe-t, 0px) + var(--air));
+  --pad-r: max(var(--pad), var(--safe-r, 0px) + var(--air));
+  --pad-b: max(var(--pad), var(--safe-b, 0px) + var(--air));
+  --pad-l: max(var(--pad), var(--safe-l, 0px) + var(--air));
+  padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: calc(var(--u) * 3);
+  line-height: 1.32;
+}
+
+.creative p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ── Type ──────────────────────────────────────────────── */
+.headline {
+  font-family: var(--v2-font-display);
+  font-size: calc(var(--u) * var(--h, 7));
+  font-weight: 650;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+  color: var(--c-head);
+}
+
+.headline em {
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-size: calc(var(--u) * 3.1);
+  line-height: 1.34;
+  color: var(--c-text);
+}
+
+.eyebrow {
+  font-size: calc(var(--u) * 2.35);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--c-quiet);
+}
+
+.where {
+  font-size: calc(var(--u) * 2.7);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  color: var(--c-head);
+}
+
+/* ── Logo ──────────────────────────────────────────────── */
+.logo {
+  --logo: calc(var(--u) * 4.6);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--logo) * 0.3);
+  color: var(--c-logo);
+}
+
+.swan,
+.wordmark {
+  display: block;
+  background: currentColor;
+}
+
+.swan {
+  height: calc(var(--logo) * 1.15);
+  aspect-ratio: 406 / 533;
+}
+
+.wordmark {
+  height: var(--logo);
+  aspect-ratio: 840 / 214;
+}
+
+/* ── Call to action ────────────────────────────────────── */
+.cta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--u) * 7.6);
+  padding: 0 calc(var(--u) * 4.2);
+  border-radius: 999px;
+  font-size: calc(var(--u) * 2.6);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Cobalt: booking only. */
+.cta-book {
+  background: var(--color-cobalt-600);
+  color: var(--color-white);
+}
+
+.cta-solid {
+  background: var(--color-deep-700);
+  color: var(--color-white);
+}
+
+.cta-light {
+  background: var(--color-white);
+  color: #173f3d;
+}
+
+.tone-deep .cta-solid {
+  background: var(--color-white);
+  color: #173f3d;
+}
+
+/* ── Stars ─────────────────────────────────────────────── */
+.stars {
+  display: inline-flex;
+  flex: none;
+  gap: calc(var(--u) * 0.5);
+  color: var(--color-aqua-500);
+}
+
+.stars svg {
+  width: calc(var(--u) * 4);
+  height: calc(var(--u) * 4);
+}
+
+.starOff {
+  opacity: 0.3;
+}
+
+/* ── Photos ────────────────────────────────────────────── */
+.photo {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  background: var(--color-mint-50);
+}
+
+/* Absolute, so a tall source image never stretches a flexible grid row. */
+.photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-capsule {
+  border-radius: 9999px;
+}
+
+.photo-circle {
+  border-radius: 50%;
+}
+
+/* The site's 25 px and 50 px corners, scaled to the board. */
+.photo-card {
+  border-radius: calc(var(--u) * 3);
+}
+
+.photo-xl {
+  border-radius: calc(var(--u) * 5.5);
+}
+
+/* ── Chips ─────────────────────────────────────────────── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 1.2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--u) * 6);
+  padding: 0 calc(var(--u) * 2.8);
+  border-radius: 999px;
+  background: var(--c-chip);
+  color: var(--c-chip-text);
+  font-size: calc(var(--u) * 2.9);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chipStrong {
+  font-weight: var(--weight-bold);
+}
+
+/* ── Full-bleed photo with a copy panel ────────────────── */
+/*
+ * Copy never sits on a photograph. Where a photo fills the board, the copy
+ * goes on a solid panel laid over a quiet part of it.
+ */
+.bleed {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  gap: calc(var(--u) * 2.2);
+  padding: calc(var(--u) * 4.2);
+  border-radius: calc(var(--u) * 5.5);
+  background: var(--c-bg);
+}

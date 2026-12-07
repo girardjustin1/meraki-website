@@ -1,0 +1,50 @@
+/* The generated list of TODO(client) notes on Process & roadmap. */
+
+.todos {
+  columns: 2 22rem;
+  column-gap: var(--space-6);
+  font-family: var(--font-sans);
+}
+
+.todoFile {
+  break-inside: avoid;
+  margin: 0 0 var(--space-4);
+}
+
+.todoFileName {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--color-ink-900);
+}
+
+.todoFileName code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: var(--weight-regular);
+}
+
+.todoFileName span {
+  padding: 0 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink-900);
+  font-size: 0.75rem;
+  color: var(--color-white);
+}
+
+.todos ul {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+}
+
+.todos li {
+  margin: 0 0 var(--space-1);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #3d5158;
+}

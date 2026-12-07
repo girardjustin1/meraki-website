@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { JournalPlan } from '../../v2/components/JournalPlan';
+import { Callout, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, V2Stage, docs, site, story } from '../components';
+
+<Meta title="Research/Content strategy" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Research · Content strategy"
+  title={<>A Journal that answers <em>what guests ask</em></>}
+  lead="Six topics, a launch set of 14 articles, then two a month. Every article supports one service family, links to it, and ends with one booking card. The plan is modeled on how Tend runs its blog, scaled to a two-salon spa."
+  chips={['6 topics', '14 articles at launch', '2 a month after', 'About 38 in year one']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Journal`, 'Index')}>The Journal in the prototype</Cta>
+      <Cta kind="secondary" href={docs('Research/Internal-link rules')}>Internal-link rules</Cta>
+      <Cta href={site('/journal/')}>Live page</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why a Journal at all
+
+Three reasons, each observed on Tend. People search questions ("how long do lash extensions last"), not service names, so articles bring visitors that service pages cannot. Care guides keep service pages short: the page says "before your appointment" in three lines and links to the full guide. And an article is the natural place to say "book your refill" to someone who is already a guest.
+
+It only works if it is kept up. Three stale posts hurt more than no section, which is why the cadence below is modest.
+
+## What each article looks like
+
+<DocTable>
+
+| Part | Rule |
+| --- | --- |
+| Title | The question a guest would type, or "A vs. B: how to choose", or a care guide |
+| Opening | Breadcrumb, headline, one lead-in sentence, byline with role, dates and reading time |
+| Key takeaways | Four or five bullets at the top |
+| Body | Six to nine sections, about a third phrased as questions, ending with "when to book" |
+| Comparison table | In every "vs" article |
+| FAQ | Four to six questions, with FAQ structured data |
+| Close | One booking card. Care guides end with a rebook prompt, not a first-visit pitch |
+| Length | 1,000 to 1,500 words for editorial pieces, 200 to 400 for care sheets |
+
+</DocTable>
+
+<Callout tone="client" title="Every article is a draft until Meraki approves it">
+  Titles are proposals to check against search data before writing. Any factual claim about a treatment has to be confirmed by Meraki's staff. Articles stay hidden from search engines while marked draft. We also need a named author with their role and licence for the byline.
+</Callout>
+
+## The plan
+
+Topics, the launch seed, every proposed title, the cadence and the link rules, rendered from the plan's data file (`src/v2/data/journalPlan.ts`), so this page and the site cannot disagree.
+
+<V2Stage>
+  <JournalPlan />
+</V2Stage>
+
+</Page>

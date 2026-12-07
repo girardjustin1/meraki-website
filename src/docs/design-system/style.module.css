@@ -1,0 +1,213 @@
+/* Samples used only by the Style guide page. */
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.type15 h2,
+.type13 h2 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+}
+
+.type13 h2 {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
+  color: var(--color-ink-900);
+}
+
+.type13 h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.02em;
+}
+
+.typeBody {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.typeMeta {
+  display: block;
+  margin-top: var(--space-3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: var(--color-slate-600);
+}
+
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.shape {
+  display: grid;
+  place-items: center;
+  min-height: 6rem;
+  padding: var(--space-3);
+  background: var(--color-mint-50);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  text-align: center;
+  color: var(--color-deep-700);
+}
+
+.shapeCard {
+  border-radius: 25px;
+}
+
+.shapeXl {
+  min-height: 8rem;
+  border-radius: 50px;
+  background: var(--color-deep-700);
+  color: var(--color-white);
+}
+
+.shapePill {
+  min-height: 3rem;
+  border-radius: 999px;
+  background: var(--color-aqua-100);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1.3fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.photos figure {
+  margin: 0;
+}
+
+.photoLabel {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  text-align: center;
+  color: var(--color-ink-900);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rhythm {
+  display: grid;
+  gap: 6px;
+}
+
+.rhythm span {
+  display: flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 0 var(--space-4);
+  border-radius: 10px;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-200);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-ink-900);
+}
+
+.rhythm .soft {
+  background: var(--color-mint-50);
+  box-shadow: none;
+}
+
+.rhythm .dark {
+  background: #173f3d;
+  box-shadow: none;
+  color: var(--color-white);
+}
+
+.quote {
+  margin: 0;
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--color-deep-700);
+}
+
+.quote em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.shout {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--color-ink-900);
+}
+
+.plain {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: #3d5158;
+}
+
+.aquaText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-aqua-500);
+}
+
+.deepText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-deep-700);
+}
+
+.badPhoto {
+  display: block;
+  width: 9rem;
+  height: 9rem;
+  object-fit: cover;
+  box-shadow: 0 10px 24px rgb(23 38 46 / 0.35);
+}
+
+.goodPhoto {
+  width: 7rem;
+}
+
+.fakeBook {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  background: var(--color-cobalt-600);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}

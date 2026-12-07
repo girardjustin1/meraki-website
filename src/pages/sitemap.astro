@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SitemapV2, sitemapCrumbs } from '../v2/templates/SitemapV2';
+import { getLiveArticles } from '../lib/journal';
+import { breadcrumbSchema } from '../lib/seo';
+
+const articles = await getLiveArticles();
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout
+  title="Sitemap"
+  description="Every page on the Meraki Spa site in one list: services and prices, the Lynnfield and Newburyport salons, policies, FAQs, gift cards and the Journal."
+  jsonLd={[breadcrumbSchema(sitemapCrumbs, origin)]}
+>
+  <SitemapV2 articles={articles} />
+</BaseLayout>

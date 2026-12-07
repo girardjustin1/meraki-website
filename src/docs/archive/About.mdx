@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, DocTable, Page, PageHeader, ScreenIndex, docs, story } from '../components';
+
+<Meta title="Archive/About the archive" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Archive"
+  title={<>Kept, <em>not featured</em></>}
+  lead="Work that has done its job or been replaced. Nothing is deleted from this Storybook: when something stops being current it moves here with a note saying what it was for and what took its place. The folder starts closed in the sidebar."
+  chips={['3 items', 'Nothing is deleted']}
+/>
+
+## What is here
+
+<CardGrid min={480}>
+  <Card
+    eyebrow="Prototype · Nov 13, 2026"
+    title="Nov 13 prototype"
+    status="done"
+    statusLabel="Archived"
+    href={docs('Archive/Nov 13 prototype/About this prototype')}
+    cta="About this prototype"
+    links={[['Its home page', story('Prototypes/Nov 13, 2026 · Client edits/Pages', 'Home')]]}
+  >
+    <p>The first design with Meraki's Nov 13 feedback applied, as pages and Journal pages.</p>
+    <p><b>Why it is here:</b> the site was rebuilt on Nov 15, and it moved here from the old Prototypes folder on Nov 30. <b>What to use now:</b> Site pages.</p>
+  </Card>
+  <Card
+    eyebrow="Components · First design"
+    title="First-design components"
+    status="done"
+    statusLabel="Archived"
+    href={story('Design System/Components/Actions/Button', 'All Variants')}
+    cta="Open the components"
+  >
+    <p>The buttons, cards, headers and Journal pieces the Oct 29 and Nov 13 prototypes were built from. A few are still used by the site and the marketing kit.</p>
+    <p><b>Why it is here:</b> the Nov 15 site has its own building blocks. It moved here from Design System › Components on Nov 30. <b>What to use now:</b> Components › Site components.</p>
+  </Card>
+  <Card
+    eyebrow="Planning · Kickoff"
+    title="Kickoff checklist"
+    status="done"
+    statusLabel="Archived"
+    href={story('Archive/Kickoff checklist', 'Landing Page')}
+    cta="Open the checklist"
+    links={[['On a phone', story('Archive/Kickoff checklist', 'Landing Page Mobile')]]}
+  >
+    <p>The step-by-step list from the start of the engagement: the agreement, then access to the website, domain, Google, social channels, booking and messaging tools, then content and launch. Ticks are saved in the browser of whoever is using it.</p>
+    <p><b>Why it is here:</b> it is a planning tool, not part of the website, and it used to sit among the components. <b>What to use now:</b> the launch checklist and the list of what we need from Meraki on Process & roadmap.</p>
+  </Card>
+</CardGrid>
+
+<ScreenIndex prefix="Archive/Kickoff checklist" />
+
+The steps live in `src/data/setupChecklist.ts`. See [Process & roadmap](?path=/docs/project-record-process-roadmap--docs) for the current list.
+
+## What is not in the archive
+
+<DocTable>
+
+| Looking for | It is here | Why |
+| --- | --- | --- |
+| The Oct 29 prototype | Its [review page](?path=/docs/project-record-oct-29-·-first-prototype--docs) | Its pages were edited in place to become Nov 13, so the frozen site is the record |
+| The pitch | [meraki-pitch.vercel.app](https://meraki-pitch.vercel.app/) | Earlier work, outside this project |
+
+</DocTable>
+
+<Callout title="How something gets archived">
+  Its title moves under Archive, this page gains a card saying what it was and what replaced it, and every link to it elsewhere is updated. The stories themselves are left untouched.
+</Callout>
+
+</Page>

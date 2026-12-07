@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LocationsIndexV2 } from '../../v2/templates/LocationsIndexV2';
+import { indexDescription, indexFaqs } from '../../v2/data/locationContent';
+import { locationsV2 } from '../../v2/data/site';
+import { breadcrumbSchema, faqSchema } from '../../lib/seo';
+
+const origin = Astro.site!.origin;
+// The two businesses are described in full on their own pages; this list points at them.
+const salons = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Meraki Spa locations',
+  itemListElement: locationsV2.map((l, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `Meraki Spa ${l.name}`,
+    url: new URL(`/locations/${l.slug}/`, origin).toString(),
+    item: { '@id': new URL(`/locations/${l.slug}/#business`, origin).toString() },
+  })),
+};
+---
+
+<BaseLayout
+  title="Locations in Lynnfield & Newburyport, MA"
+  description={indexDescription}
+  image={locationsV2[0].image.src}
+  jsonLd={[
+    salons,
+    faqSchema(indexFaqs()),
+    breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Locations', href: '/locations/' }], origin),
+  ]}
+>
+  <LocationsIndexV2 />
+</BaseLayout>

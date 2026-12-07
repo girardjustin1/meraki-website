@@ -1,0 +1,329 @@
+/* ── Pills ─────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 48px;
+  padding: 0.7rem 1.85rem;
+  border: 2px solid transparent;
+  border-radius: var(--v2-radius-pill);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.sm {
+  min-height: 40px;
+  padding: 0.45rem 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.book {
+  background: var(--v2-book);
+  border-color: var(--v2-book);
+  color: var(--color-white);
+}
+
+.book:hover {
+  background: var(--v2-book-hover);
+  border-color: var(--v2-book-hover);
+}
+
+.solid {
+  background: var(--v2-heading);
+  border-color: var(--v2-heading);
+  color: var(--color-white);
+}
+
+.solid:hover {
+  background: var(--v2-band);
+  border-color: var(--v2-band);
+}
+
+.outline {
+  background: transparent;
+  border-color: var(--v2-heading);
+  color: var(--v2-heading);
+}
+
+.outline:hover {
+  background: var(--v2-heading);
+  color: var(--color-white);
+}
+
+.light {
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--v2-band);
+}
+
+.light:hover {
+  background: var(--v2-mint);
+  border-color: var(--v2-mint);
+}
+
+.outlineLight {
+  background: transparent;
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.outlineLight:hover {
+  background: var(--color-white);
+  color: var(--v2-band);
+}
+
+.chevron {
+  flex: none;
+}
+
+/* ── Text link ─────────────────────────────────────────── */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: var(--target-min);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--v2-heading);
+}
+
+.textLink:hover {
+  text-decoration: underline;
+}
+
+.onDark {
+  color: var(--color-white);
+}
+
+/* ── Stars ─────────────────────────────────────────────── */
+.stars {
+  position: relative;
+  display: inline-block;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.starsBase {
+  color: rgb(255 255 255 / 0.28);
+}
+
+.starsFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--v2-star);
+}
+
+.starsDeep .starsBase {
+  color: var(--color-line-200);
+}
+
+.starsDeep .starsFill {
+  color: var(--v2-heading);
+}
+
+/* ── Masked images ─────────────────────────────────────── */
+.masked {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: var(--v2-mint);
+}
+
+.masked img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.capsule {
+  border-radius: var(--v2-radius-pill);
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.card {
+  border-radius: var(--v2-radius-card);
+}
+
+.xl {
+  border-radius: var(--v2-radius-xl);
+}
+
+/* ── Section intro ─────────────────────────────────────── */
+.intro {
+  margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 3.25rem);
+}
+
+.center {
+  max-width: var(--v2-intro);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.introRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.lead {
+  margin-top: var(--space-4);
+  font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.left .lead {
+  max-width: 38em;
+}
+
+.introDark h1,
+.introDark h2,
+.introDark .lead {
+  color: var(--color-white);
+}
+
+.introAction {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ── Check chips ───────────────────────────────────────── */
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 52px;
+  padding: 0.5rem 1.25rem 0.5rem 0.6rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-soft);
+  color: var(--v2-body);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.chipLink:hover {
+  background: var(--v2-mint-hover);
+}
+
+.chipDark {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--color-white);
+}
+
+.chipDark.chipLink:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.checkDot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+}
+
+/* ── Check list ────────────────────────────────────────── */
+.checkList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.checkList svg {
+  flex: none;
+  margin-top: 0.3em;
+  color: var(--v2-heading);
+}
+
+.checkListDark {
+  color: var(--color-white);
+}
+
+.checkListDark svg {
+  color: var(--color-aqua-500);
+}
+
+.checkList a {
+  color: inherit;
+}
+
+/* ── Breadcrumbs ───────────────────────────────────────── */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: var(--color-slate-400);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--v2-heading);
+}
+
+/* ── Label ─────────────────────────────────────────────── */
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v2-heading);
+}
+
+/* Staging-only placeholder note (ClientTodo). Dashed so it never reads as design. */
+.clientTodo {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px dashed #b9a7d6;
+  border-radius: 10px;
+  background: #f6f2fb;
+  color: #4a3b66;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}

@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SpacingScale } from './FoundationBlocks';
+
+<Meta title="Foundations/Spacing & Layout" />
+
+# Spacing & layout
+
+## Space scale
+
+A 4px-based scale. Use tokens for every margin, padding and gap.
+
+<SpacingScale />
+
+`--section-gap` (56–104px, fluid) separates major page sections.
+
+## Layout
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--container` | 1320px | Max content width (`.container` class) |
+| `--gutter` | 20–64px fluid | Side padding inside the container |
+| `--container-prose` | 42rem (~672px) | Article body width |
+| `--target-min` | 44px | Minimum touch target for buttons and links in controls |
+
+## Grid patterns
+
+- **Cards:** `repeat(auto-fill, minmax(17rem, 1fr))`. Responsive without breakpoints.
+- **Split:** two equal columns that stack under 52rem (image + copy, form + summary).
+- **Hero:** 46/54 split that stacks under 52rem.
+
+## Breakpoints
+
+Prefer intrinsic layouts. Where a breakpoint is needed: **40rem** (small phones → large phones), **52rem** (stack split layouts), **60rem** (header switches from menu button to inline nav).

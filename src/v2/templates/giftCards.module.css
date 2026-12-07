@@ -1,0 +1,42 @@
+/* Gift cards page: the pictures added with the painted look on Nov 16, 2026. */
+
+/* A step with its picture on top; the number badge overlaps the picture's lower edge. */
+.pictureStep {
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.stepMedia {
+  width: 100%;
+}
+
+.pictureStep > span {
+  margin-top: -2.4rem;
+  margin-left: 1rem;
+  position: relative;
+  box-shadow: 0 0 0 5px var(--v2-soft);
+}
+
+/* The team member and the delighted customer, beside a short reminder of what the card does. */
+.moment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.momentCopy {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.momentCopy p {
+  font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 56rem) {
+  .moment {
+    grid-template-columns: 1fr;
+  }
+}

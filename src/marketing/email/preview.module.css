@@ -1,0 +1,82 @@
+/* Storybook chrome around an email. None of this is part of the email itself. */
+.canvas {
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+  background: #e9eff0;
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+}
+
+.inbox {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 auto 1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.inbox dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.inbox dl div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.inbox dt {
+  color: var(--color-slate-600);
+}
+
+.inbox dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.inbox code {
+  padding: 0.05rem 0.4rem;
+  border-radius: 6px;
+  background: var(--color-white);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.template {
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: var(--color-ink-900);
+  color: var(--color-white);
+  font-weight: var(--weight-semibold);
+}
+
+.copy {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0.5rem 1.4rem;
+  border: 2px solid var(--color-deep-700);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-deep-700);
+  font: inherit;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: var(--color-deep-700);
+  color: var(--color-white);
+}
+
+.copy:focus-visible {
+  outline: 3px solid var(--color-cobalt-600);
+  outline-offset: 3px;
+}
+
+.frame {
+  margin-inline: auto;
+}

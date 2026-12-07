@@ -1,0 +1,95 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, SITE_KIT, story } from '../components';
+
+<Meta title="Components/Site components/Overview" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Components · Site components"
+  title={<>The building blocks of <em>the Nov 15 site</em></>}
+  lead="Every Nov 15 page is assembled from three files: a page shell, a set of sections and a handful of small pieces. Each has stories here, one per component, using the same content the home page uses."
+  chips={['1 page shell', '15 sections', '10 small pieces and 4 icons', 'src/v2/components']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${SITE_KIT}/Sections`, 'Hero')}>See the sections</Cta>
+      <Cta kind="secondary" href={story(`${SITE_KIT}/UI primitives`, 'Pill Variants')}>The small pieces</Cta>
+      <Cta href={story(`${SITE_KIT}/Page shell`, 'Default')}>The page shell</Cta>
+    </CtaRow>
+  }
+/>
+
+## How a page is put together
+
+A template wraps its content in `ShellV2`, then stacks sections. Sections are built from the small pieces. Nothing sits outside those three layers, which is why a change to a button or a heading style shows up everywhere at once.
+
+<DocTable>
+
+| Layer | File | What it holds |
+| --- | --- | --- |
+| Page shell | `src/v2/components/ShellV2.tsx` | Ticker, header, the closing booking band, footer, and the sticky bar on phones |
+| Sections | `src/v2/components/sections.tsx` | The blocks a page stacks: hero, reviews, locations and map, bands, FAQs |
+| Small pieces | `src/v2/components/ui.tsx` | Buttons, links, stars, masked images, section intros, chips, breadcrumbs |
+| Tokens | `src/v2/v2.css` | Colors, radii and spacing that only apply inside the `.v2` wrapper |
+
+</DocTable>
+
+## Page shell
+
+<DocTable>
+
+| Component | What it is for | Good to know |
+| --- | --- | --- |
+| `ShellV2` | Wraps every page | `location` pre-selects a salon in the header and in every booking link. `closing` sets the closing band's headline, and `null` removes the band. |
+
+</DocTable>
+
+## Sections
+
+<DocTable compact>
+
+| Component | What it is for | Good to know |
+| --- | --- | --- |
+| `HeroV2` | The opening of a page: a short promise between two capsule portraits | Holds the page's only h1. On phones the portraits become a strip. |
+| `FamilyTiles` | Quick links to the seven service families | Text only, straight under the hero |
+| `RatingLine` | Stars with the Google review count | Numbers come from the reviews snapshot, never typed by hand |
+| `Split` | A photo beside a heading and copy | `flip` puts the photo on the right |
+| `ChipGrid` | Benefit chips in two columns | Chips past the eighth sit behind "View more" |
+| `ReviewCarousel` | Real Google reviews on teal cards | Scrolls by swipe without JavaScript. Buttons are added when it loads. |
+| `LocationMap` | The map of both salons | Loads only when scrolled near. Without JavaScript it is a list with directions links. |
+| `LocationRow` | One salon: rating, address, hours, three actions | Used in a list beside the map |
+| `LocationsSection` | Both rows and the map together | The home page's locations block |
+| `DarkBand` | The one dark band on a page | On the home page it carries gift cards |
+| `FeatureBand` | Four icon cards between two circular photos | For "how we look after you" points that Meraki has confirmed |
+| `JournalRow` | Three articles and a link to the Journal | Renders nothing if there are no articles |
+| `FaqSection` | Questions as an accordion | Native `details`, so answers are in the HTML and feed the FAQ structured data |
+| `ExpandPills` | "What is included" or "how it goes" rows | Ticks, or numbers when `ordered` |
+| `FamilyCardV2` | A service family as a card with its "from" price | Massage has no Book button |
+
+</DocTable>
+
+## Small pieces
+
+<DocTable compact>
+
+| Component | What it is for | Good to know |
+| --- | --- | --- |
+| `Pill` | Every button-shaped link | Five variants. `book` (cobalt) is for booking only. |
+| `BookButton` | The one booking button | Takes `location` and `service` and builds the `/book/` deep link |
+| `TextLink` | An uppercase link with a chevron | `onDark` for the dark band |
+| `Stars` | Five stars filled to the nearest half | Give it a `label` when it stands alone |
+| `MaskedImage` | A photo in one of four masks | `capsule`, `circle`, `card` (25px), `xl` (50px) |
+| `SectionIntro` | The heading and one paragraph that open a section | Asterisks in the title become the italic accent |
+| `CheckChip` | A soft pill with a check | A link when given `href` |
+| `CheckList` | A plain list with checks | For heroes and the dark band |
+| `Crumbs` | Breadcrumbs | The last item is the current page |
+| `Label` | A small uppercase label | For "Lynnfield only" and similar notes |
+| `Chevron`, `CheckIcon`, `PinIcon`, `PhoneIcon` | The four icons | They take the color of the text around them |
+
+</DocTable>
+
+<Callout title="These are separate from the older components">
+  Archive › First-design components holds the building blocks of the Oct 29 and Nov 13 prototypes. They are kept for comparison and are not used by the Nov 15 pages.
+</Callout>
+
+</Page>

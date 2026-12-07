@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tech Stack" />
+
+# Recommended tech stack
+
+**Astro 7 + React 19 components + Storybook 10**, deployed as static files on a CDN (Vercel, matching the current pitch hosting).
+
+## Why Astro
+
+| Goal | How this stack delivers it |
+| --- | --- |
+| **Fast loading** | Astro pre-renders every page to static HTML at build time and ships **zero JavaScript by default**. Only interactive "islands" (the service finder) load JS, and only when they scroll into view. |
+| **SEO** | Every page has full HTML content, a unique `<title>` and description, a canonical URL, Open Graph tags, an XML sitemap and JSON-LD structured data (`NailSalon`, `Service`, `BreadcrumbList`, `FAQPage`, `Article`). |
+| **Agent crawlability** | AI crawlers mostly do not run JavaScript. Static HTML means they see everything. Semantic landmarks, real tables for prices, `llms.txt` and structured data make facts easy to extract. |
+| **Accessibility** | Native HTML first: `<details>` accordions, the Popover API for the mobile menu, real buttons and links, a skip link, visible focus, and color tokens that pass WCAG 2.2 AA. |
+| **Content** | Astro content collections give the Journal type-checked Markdown/MDX articles with validated frontmatter. |
+
+## Why React components (not `.astro` components)
+
+Storybook has no official Astro renderer. Writing components in React gives first-class Storybook support while Astro still renders them to plain HTML on the server. One component file serves both the website and this library, so nothing drifts.
+
+## Versions in this repo
+
+| Package | Version |
+| --- | --- |
+| `astro` | 7.4 |
+| `react` / `react-dom` | 19.3 |
+| `storybook` + `@storybook/react-vite` | 10.6 |
+| `@storybook/addon-a11y` | Runs axe-core checks on every story (Accessibility panel) |
+| `@astrojs/sitemap`, `@astrojs/mdx` | Sitemap and MDX articles |
+| Fonts | Self-hosted via Fontsource: Figtree Variable, Instrument Serif Italic |
+
+## Commands
+
+```sh
+npm run storybook        # this library at http://localhost:6006
+npm run dev              # the website at http://localhost:4321
+npm run build            # static site into dist/
+npm run build-storybook  # static Storybook into storybook-static/
+```
+
+## Performance budget (proposed)
+
+| Metric | Target |
+| --- | --- |
+| Largest Contentful Paint | < 2.0 s on mid-range mobile |
+| Cumulative Layout Shift | < 0.05 (all images have width/height) |
+| Interaction to Next Paint | < 150 ms |
+| JavaScript on content pages | 0 KB; service finder island only on /services/ |
+| Hero image | < 150 KB, AVIF/WebP via Astro's image pipeline once real photos arrive |
+
+## Not decided yet
+
+- **Booking platform.** Today every *Book* button goes to Meevo online booking. A custom flow depends on API access (see Pages → Book).
+- **Domain and hosting account.** Vercel is configured (`vercel.json`); the launch switch is `SITE_ENV` (see `src/config/launch.mjs`). Staging builds are noindex; only `SITE_ENV=production` publishes to www.merakispainc.com.
+- **AI crawler policy.** `robots.txt` currently allows all crawlers. Confirm with Meraki.

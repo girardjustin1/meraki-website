@@ -1,0 +1,168 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs, story } from '../components';
+import { GiftSet, Places, PosterCutouts, ServiceScenes, sceneCounts } from './round-two-sections';
+import { StandInGallery, standInCount, standInsLive } from './stand-in-sections';
+import { AllSteps, Customers, Elements, OneHand, ProviderPicker, Scenes, ServicePage, Swan, SystemFacts, Team, Treatments, totals } from './system-sections';
+
+<Meta title="Brand/Illustration system" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand · Illustration"
+  title={<>One hand, <em>for people and things</em></>}
+  lead="Concepts 1 and 3 brought together as one illustration style, not layered on top of each other. The same painter draws the customers, the team, the tools and the small comforts of the spa, so any of them can sit on a page together and still look like one brand."
+  chips={['Concepts 1 + 3, as one style', `${totals.all} images`, 'In use for review · Nov 16, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href="#a-service-page-with-everything-on-it">See it on a service page</Cta>
+      <Cta kind="secondary" href={docs('Brand/Image inventory')}>The original three directions</Cta>
+    </CtaRow>
+  }
+/>
+
+<SystemFacts />
+
+<Callout tone="note" title="Now switched on across the site and the Marketing kit">
+  From Nov 16, 2026 the website pages and every Marketing piece draw their pictures from this set in place of the generated photographs. It is one setting (`LOOK` in `src/data/look.ts`): change `painted` to `photo` and everything goes back. Real photographs of the salons and the Meraki gift card are the same in both. Every person shown is invented, and the set is here for Meraki to review, not approved.
+</Callout>
+
+## What changed, and why
+
+The feedback on the first combined attempt was clear: do not put cut-paper objects on top of painted people. Take the best of both and make one cohesive look. So the paper cut-outs are gone as a separate technique. Their shapes, their palette and their list of objects stay, redrawn in the painted style of the customer portraits.
+
+<OneHand />
+
+<DocTable>
+
+| Rule | How it shows |
+| --- | --- |
+| One technique | Flat gouache, two tones per shape, a soft dry-brush edge. No outlines, no shadows, no gradients |
+| One palette | Deep teal, aqua, light aqua and white, with blush as the only accent. Flat backgrounds in mint, aqua, mist, blush or sand |
+| Customers and team are told apart at a glance | The team wear the dark apron and look at you or at their work. Customers never wear it |
+| Calm, natural faces | Small closed-mouth smiles. Eyes are open and drawn simply, as two small dark shapes with no whites or glints, or peacefully closed when a guest is lying back. No squeezed-shut grins, no teeth, no surprised mouths. Liveliness comes from the pose: a turned head, a tilt, hands doing something |
+| People and things do not overlap | They sit beside each other, or apart. Nothing is collaged over a figure |
+| Things stand alone | Every object is a separate transparent file, so it can be placed anywhere on any brand color |
+
+</DocTable>
+
+## Customers
+
+{totals.customers} customers, in the style that was liked. The faces went through three rounds of feedback: wide laughs, then squinting grins, then eyes with glints were each tried and dropped. What is left is the quiet version: open, simply drawn eyes and a small smile. They are meant for hero capsules, ads and email.
+
+<Customers />
+
+## The team, for booking
+
+{totals.team} team members to stand in for staff who are shy about photos. The idea being explored: letting a guest choose who they see when they book.
+
+<Team />
+
+<ProviderPicker />
+
+<Callout tone="client" title="Before this can be real">
+  No names are shown, because none were given. To take this further we need each person’s name and role, which services they perform at which salon, and their agreement to be drawn. We also need to check whether Meevo can open with a chosen team member, the same way it is being asked about salon and service.
+</Callout>
+
+## Spa elements
+
+{totals.elements} standalone pieces for dressing pages: the tools and small comforts of a visit. Each is a transparent file.
+
+<Elements />
+
+<Treatments />
+
+## Service steps, illustrated
+
+The six family pages already list what happens in each service, step by step. Every one of those written steps now has a picture: {totals.steps} illustrations, some shared between families (the consultation and the aftercare card). The wording below is read straight from the site.
+
+<AllSteps />
+
+## A service page with everything on it
+
+One service, drawn out with all four sets: a customer, the steps, the elements and the team.
+
+<ServicePage />
+
+## Scenes: staff and customers together
+
+The same cast, now in the room together: one scene for each kind of visit. The nail technician at the manicure table is the same person a guest could pick in the booking step above. These are the full compositions, made to stand where a photograph would.
+
+<Scenes />
+
+Settings are kept to a table, a chair or a treatment bed on a flat color, so no scene claims to show a real Meraki room. The HydraFacial is shown as a consultation, because the machine is not drawn. Massage has no scene, since it is not offered until January 2027.
+
+<CtaRow>
+  <Cta kind="primary" href={story('Marketing/Illustrated collateral', 'Ads Portrait And Story')}>Ads made from the scenes</Cta>
+  <Cta kind="secondary" href={story('Marketing/Illustrated collateral', 'Deck')}>Deck slides</Cta>
+  <Cta kind="secondary" href={story('Marketing/Illustrated collateral', 'Logo Treatments')}>Logo treatments</Cta>
+  <Cta kind="secondary" href={story('Marketing/Illustrated collateral', 'Storyboard')}>Logo animation</Cta>
+</CtaRow>
+
+## A scene for every service
+
+Added in the second Nov 16 round. The request was for each service page to show the treatment itself, with a team member and the person receiving it. There are {sceneCounts.scenes} scenes, and {sceneCounts.services} of the 43 service pages now open on one. Menus and cards keep the still lifes above, so a list of services does not become a wall of faces. Under each scene are the services that use it.
+
+<ServiceScenes />
+
+No scene: {sceneCounts.without.join(' and ')}. No child is drawn for the junior service, and massage is not offered until January 2027. HydraFacial pages use a conversation or a result, never a machine. In every scene the team member sits or stands beside the customer; a treatment bed is the one place they lean in, because the work needs it.
+
+## Stand-ins for real photos (Nov 23)
+
+There are no real photos of Meraki's nails, lashes or brows yet, so {standInCount} painted stand-ins fill those "recent work" slots for now, to try a direction. They are made in this same hand (Higgsfield, GPT Image 2.6, with the stills and the nail scene as style references). They show popular looks, hands and faces only, with no team member.
+
+On the page each one is labeled "Illustration", and the section is called "Nail looks to ask for", not "Recent work". Real photos replace them as soon as a slot has any. They are {standInsLive ? 'on the live site too' : 'shown on staging and in Storybook only; production hides them'} (`STAND_INS_IN_PRODUCTION` in `src/data/realPhotos.ts`). The HydraFacial machine and the Newburyport salon have no stand-in, because a painted machine or room would claim to be Meraki's own.
+
+<StandInGallery />
+
+## Gift cards
+
+One card design in every picture: plain deep teal, the Meraki swan in the middle, a bow on top, no line. The swan is the real logo file. Each picture is painted with a blank card, and the mark is then placed on it from `public/brand/meraki-swan-teal.svg`, so the model never draws the logo.
+
+<GiftSet />
+
+## Places and scenery
+
+Two town postcards for the location pages, the front-desk welcome, the facial that opens the first-HydraFacial article, and the lake that sits behind the closing band on every page. The postcards are illustrations in the brand's style, not real views, and say so on the page.
+
+<Places />
+
+## The poster pair, three ways
+
+Three pictures of the manicure pair for the easel poster, cut out on a clear background so they sit on any ground. They replace the first picture, in which the team member leaned over the customer.
+
+<PosterCutouts />
+
+<CtaRow>
+  <Cta kind="primary" href={story('Marketing/Print', 'Easel Manicure Pictures')}>On the poster</Cta>
+  <Cta kind="secondary" href={docs('Project record/Nov 16 · Illustrated site')}>What changed this round</Cta>
+</CtaRow>
+
+## The swan
+
+The swan from the logo, painted as a character in the same hand: gliding, in a pair, beside a guest, on the dark band, and as standalone pieces. It gives the brand something of its own to show when there is no person or service to picture: calm.
+
+<Swan />
+
+The painted swan is not the logo. The logo is always the real file, and the two should not sit side by side at the same size. In a lockup, the painted swan can stand above the real wordmark for campaign use; that treatment is shown with [the swan](?path=/story/marketing-illustrated-collateral--swan).
+
+## What to check before any of this ships
+
+<DocTable>
+
+| Item | Why it matters |
+| --- | --- |
+| The tools drawn | They are typical kit, not confirmed as Meraki's. Waxing and the lash steps most of all |
+| The warm soak | Drawn as a plain tub of water with steam, and nothing floating in it. The family page says pedicures include a soak. Confirm that is how it is done |
+| HydraFacial steps | Drawn as water and serum only. No machine is shown, because a drawing could not match Meraki's own |
+| Brow shades | The three brown swatches are generic, not a real shade range |
+| The team | Invented faces with no names. They must not be read as real staff until real staff are behind them |
+| The scenes | Furniture, aprons and how each service is carried out are drawn generically. Each scene should be checked against how Meraki really works before it is used in an ad |
+
+</DocTable>
+
+<Callout tone="caution" title="What these are not">
+  Generated concepts for choosing a direction, not finished artwork. Colors are close to the brand palette but not exact. Every person shown is invented.
+</Callout>
+
+</Page>

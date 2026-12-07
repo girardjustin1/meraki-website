@@ -1,0 +1,1015 @@
+/*
+ * About, team and "plan your visit" pages of the Nov 15 version. Shared pieces
+ * (hero, family tiles, reviews, locations, dark band) come from
+ * components/sections; this file only holds what those pages add.
+ */
+
+.section {
+  padding-top: var(--v2-section);
+}
+
+/* Anchor targets clear the sticky nav pill. */
+.anchor {
+  scroll-margin-top: 7rem;
+}
+
+/* ── Page head: crumbs over a mint panel ───────────────── */
+.top {
+  padding-top: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.panel {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: 1rem;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 4.5rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-mint);
+  text-align: center;
+}
+
+.panelCopy {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+}
+
+/* The heading and lead keep a reading width; a chip row below may run wider. */
+.panelCopy h1 {
+  max-width: 12em;
+}
+
+.panelLead {
+  max-width: 34em;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.panelLead a,
+.prose a,
+.notice a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.5rem;
+}
+
+.panelSplit {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  text-align: left;
+}
+
+.panelSplit .panelCopy {
+  justify-items: start;
+}
+
+.panelSplit .panelActions {
+  justify-content: flex-start;
+}
+
+.panelMedia {
+  width: 100%;
+  background: var(--color-white);
+}
+
+@media (max-width: 56rem) {
+  .panelSplit {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 44rem) {
+  .panel {
+    border-radius: var(--v2-radius-card);
+  }
+}
+
+/* Jump links inside the panel. White, so they read against the mint. */
+.chipNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chipNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.5rem 1.4rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  color: var(--v2-heading);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.chipNav a:hover {
+  background: var(--v2-mint-hover);
+}
+
+.chipNavLabel {
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v2-heading);
+}
+
+/* ── Phone links under a hero ──────────────────────────── */
+.callLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  font-size: 1rem;
+}
+
+.callLine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Prose blocks ──────────────────────────────────────── */
+.prose {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 44rem;
+  margin-inline: auto;
+  font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+  text-align: center;
+}
+
+.proseActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.splitLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+/* ── Icon circle ───────────────────────────────────────── */
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+}
+
+.icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ── Value cards (About) ───────────────────────────────── */
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+}
+
+.value h3 {
+  margin-top: 0.5rem;
+  font-weight: var(--weight-regular);
+}
+
+.valueBold {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+.valueBody {
+  font-size: 1rem;
+}
+
+.value > :last-child {
+  margin-top: auto;
+}
+
+@media (max-width: 64rem) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .values {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Step inside (About): dark band with a photo row ───── */
+.band {
+  margin-top: var(--v2-section);
+  padding-block: var(--v2-section);
+  background: var(--v2-band);
+  color: var(--color-white);
+}
+
+.sliderControls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.sliderControls[hidden] {
+  display: none;
+}
+
+.sliderBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 2px solid var(--color-white);
+  border-radius: var(--v2-radius-pill);
+  background: transparent;
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.sliderBtn:hover {
+  background: var(--color-white);
+  color: var(--v2-band);
+}
+
+.sliderPrev {
+  padding: 0;
+}
+
+.sliderPrev svg {
+  transform: rotate(180deg);
+}
+
+/* Scrolls and swipes without JavaScript; enhance() adds the buttons. */
+.slider {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin: 0;
+  padding: 0 max(var(--gutter), calc((100vw - var(--v2-container)) / 2));
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: none;
+  display: grid;
+  gap: 0.75rem;
+  scroll-snap-align: center;
+}
+
+/* Fixed height; each photo keeps its own aspect ratio, so widths differ. */
+.slidePhoto {
+  height: clamp(15rem, 32vw, 27rem);
+  max-width: 86vw;
+}
+
+.slideCaption {
+  font-size: 0.9375rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.amenities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 64rem) {
+  .amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .amenities {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Owner note (About) ────────────────────────────────── */
+.owner {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+  padding: clamp(1.75rem, 5vw, 4.5rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-soft);
+}
+
+/* A dashed outline marks an empty slot; it goes once the note is supplied. */
+.ownerEmpty {
+  outline: 2px dashed var(--color-slate-400);
+  outline-offset: -2px;
+}
+
+.ownerBlank {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-mint);
+  color: var(--v2-heading);
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Initials, when there is a name but no photo yet. */
+.ownerInitials {
+  font-family: var(--v2-font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.ownerCopy {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.ownerQuote {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.4;
+  color: var(--v2-heading);
+}
+
+.ownerBy {
+  font-style: normal;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  color: var(--v2-heading);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 44rem) {
+  .owner {
+    grid-template-columns: 1fr;
+    border-radius: var(--v2-radius-card);
+  }
+
+  .ownerMedia {
+    width: 9rem;
+  }
+}
+
+/* ── Notice (Team) ─────────────────────────────────────── */
+.notice {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 56rem;
+  margin: var(--v2-gap) auto 0;
+  padding: 1.25rem clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.notice strong {
+  color: var(--v2-heading);
+}
+
+/* ── Team cards ────────────────────────────────────────── */
+.teamHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.teamHead p {
+  margin-top: 0.5rem;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teamCard {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  justify-items: start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.teamCard h3 {
+  font-weight: var(--weight-regular);
+}
+
+.teamCard .tag {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+/* Photos are optional: many of the team prefer not to be pictured. */
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: var(--v2-mint);
+  color: var(--v2-heading);
+  overflow: hidden;
+}
+
+.avatar svg {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.avatar figure {
+  width: 100%;
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.specs li {
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  font-size: 0.9375rem;
+}
+
+.worksAt {
+  font-size: 0.9375rem;
+}
+
+.worksAt a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.teamBio {
+  font-size: 1rem;
+}
+
+/* ── FAQ hub and policies: heading beside its accordion ── */
+.faqGroups {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5.5rem);
+}
+
+.faqGroup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.faqGroupHead {
+  position: sticky;
+  top: 7.5rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.faqGroupHead h2 {
+  font-size: clamp(1.7rem, 1.4rem + 1.3vw, 2.4rem);
+}
+
+@media (max-width: 56rem) {
+  .faqGroup {
+    grid-template-columns: 1fr;
+  }
+
+  .faqGroupHead {
+    position: static;
+  }
+}
+
+/* Same pill rows as FaqSection, without its centred width cap. */
+.faqList {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faqItem {
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+}
+
+.faqItem summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 60px;
+  padding: 0.85rem 1.75rem;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  color: var(--v2-heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem p {
+  max-width: 42em;
+  padding: 0 1.75rem 1.5rem;
+}
+
+.faqIcon {
+  flex: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.faqIcon::before,
+.faqIcon::after {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 2px;
+  background: var(--v2-heading);
+  transition: transform 0.2s;
+}
+
+.faqIcon::after {
+  transform: rotate(90deg);
+}
+
+.faqItem[open] .faqIcon::after {
+  transform: rotate(0);
+}
+
+.faqAfter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 2rem;
+  margin-top: 1.75rem;
+}
+
+/* ── Steps (Before you book, Gift cards) ───────────────── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.step h3 {
+  font-weight: var(--weight-regular);
+}
+
+.stepNum {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+  font-family: var(--v2-font-display);
+  font-size: 1.5rem;
+  font-weight: 650;
+}
+
+@media (max-width: 56rem) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.75rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* ── Gift cards: what it covers ────────────────────────── */
+.covers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.coversCol {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.coversCol h3 {
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  font-weight: 650;
+  color: var(--color-white);
+}
+
+.coversCol > p {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.coverChips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 56rem) {
+  .covers {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Card hub (Plan your visit, 404) ───────────────────── */
+.hubCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hubCardsTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.hubCardsFour {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hubCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  transition: background-color 0.2s;
+}
+
+.hubCard:hover {
+  background: var(--v2-mint);
+}
+
+.hubCard h2,
+.hubCard h3 {
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.hubCard h2 a,
+.hubCard h3 a {
+  color: var(--v2-heading);
+  text-decoration: none;
+}
+
+/* The whole card is the link's hit area. */
+.hubCard h2 a::after,
+.hubCard h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.hubCard:hover a {
+  text-decoration: underline;
+}
+
+.hubMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v2-heading);
+}
+
+@media (max-width: 64rem) {
+  .hubCards,
+  .hubCardsFour {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .hubCards,
+  .hubCardsTwo,
+  .hubCardsFour {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Sanitation list on the dark band (Policies) ───────── */
+.cleanList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.cleanList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem 1.1rem 1rem;
+  border-radius: var(--v2-radius-card);
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* Five items: the first runs full width so no card is left on its own. */
+.cleanList li:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.cleanDot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+}
+
+@media (max-width: 56rem) {
+  .cleanList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Contact block ─────────────────────────────────────── */
+.contact {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-soft);
+  text-align: center;
+}
+
+.contact p {
+  max-width: 36em;
+  font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+}
+
+.contact a:not([class]) {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 44rem) {
+  .contact {
+    border-radius: var(--v2-radius-card);
+  }
+}
+
+/* ── HTML sitemap ──────────────────────────────────────── */
+.mapGroups {
+  display: grid;
+  gap: var(--v2-gap);
+}
+
+.mapRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--v2-gap);
+}
+
+.mapGroup {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.mapGroup h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+}
+
+.mapGroup h2 a,
+.mapFamily h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mapGroup h2 a:hover,
+.mapFamily h3 a:hover {
+  text-decoration: underline;
+}
+
+.mapList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mapList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--v2-body);
+  text-decoration: none;
+}
+
+.mapList a:hover {
+  color: var(--v2-heading);
+  text-decoration: underline;
+}
+
+/* Family lists vary from 1 to 18 links, so they flow in balanced columns. */
+.mapFamilies {
+  columns: 3 16rem;
+  column-gap: var(--v2-gap);
+  margin-top: 1rem;
+}
+
+.mapFamily {
+  break-inside: avoid;
+  padding-bottom: 1.5rem;
+}
+
+.mapFamily h3 {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-size: 1.2rem;
+  font-weight: var(--weight-semibold);
+}
+
+.mapNote {
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+/* 404: popular services as a wrap of pills, and one card per salon. */
+.notFoundLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notFoundLinks a {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--v2-line, #d5e6e4);
+  border-radius: 999px;
+  color: var(--color-deep-700);
+  text-decoration: none;
+}
+
+.notFoundLinks a:hover {
+  border-color: currentColor;
+}
+
+.notFoundSalons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notFoundSalons li {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: var(--v2-soft);
+}
+
+.notFoundSalons h3 {
+  margin: 0;
+}
+
+.notFoundSalons p {
+  margin: 0;
+}

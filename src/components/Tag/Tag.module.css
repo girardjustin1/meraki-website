@@ -1,0 +1,32 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tint {
+  background: var(--surface-tint);
+  color: var(--text);
+}
+
+.outline {
+  border: var(--border-width) solid var(--border-control);
+  color: var(--text);
+}
+
+.inverse {
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+}
+
+.concept {
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-width) dashed var(--border-control);
+}

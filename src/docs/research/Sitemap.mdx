@@ -1,0 +1,121 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Facts, NOV15, Page, PageHeader, StatusTag, docs, site, story } from '../components';
+
+<Meta title="Research/Sitemap" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Research · Sitemap"
+  title={<>Every page, <em>and the job it does</em></>}
+  lead="The proposed sitemap from the Tend audit, with where each page is linked from and whether it is built in the Nov 15 prototype. Each page has one job: acquire a search visitor, route them, reassure them or convert them to a booking."
+  chips={['About 87 indexable pages at launch', 'Flat URLs', 'Trailing slashes']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/About & visit`, 'Sitemap')}>The sitemap page on the site</Cta>
+      <Cta kind="secondary" href={docs('Research/Tend audit/Content & SEO')}>The audit behind it</Cta>
+      <Cta href={site('/sitemap/')}>Live page</Cta>
+    </CtaRow>
+  }
+/>
+
+<Facts
+  items={[
+    ['1', 'Home'],
+    ['51', 'Services: 1 index, 7 family pages, 43 services'],
+    ['3', 'Locations: 1 index, 2 salons'],
+    ['21', 'Journal: 1 index, 6 topics, 14 articles'],
+    ['11', 'Everything else, including legal pages'],
+  ]}
+/>
+
+## The tree
+
+<DocTable compact caption="Source: audit report 4, section 7a. Status is as of the Nov 15, 2026 build.">
+
+| Page | URL | Count | Job | Linked from | Status |
+| --- | --- | --- | --- | --- | --- |
+| Home | `/` | 1 | Acquire, convert | Logo | <StatusTag status="done">Built</StatusTag> |
+| Services index | `/services/` | 1 | Route | Main nav | <StatusTag status="done">Built</StatusTag> |
+| Family pages | `/services/lashes/` and six more | 7 | Acquire, route | Main nav dropdown, footer | <StatusTag status="done">Built</StatusTag> |
+| Service pages | `/services/{service}/` | 43 | Acquire, convert | Family page, index, footer | <StatusTag status="done">Built</StatusTag> |
+| Add-ons and packages | 5 of the 43 | | Upsell | Sections on the index and family pages, never the nav | <StatusTag status="done">Built</StatusTag> |
+| Locations index | `/locations/` | 1 | Route | Main nav | <StatusTag status="done">Built</StatusTag> |
+| Location pages | `/locations/lynnfield/`, `/locations/newburyport/` | 2 | Convert, local | Main nav dropdown, footer with address, phone and hours | <StatusTag status="done">Built</StatusTag> |
+| Location and family pages | `/locations/{salon}/{family}/` | up to 11 | Acquire, such as "lash extensions Newburyport" | Footer and location pages only | <StatusTag status="hold">Phase 2</StatusTag> |
+| Gift cards | `/gift-cards/` | 1 | Convert, gifting | Ticker, main nav, footer | <StatusTag status="done">Built</StatusTag> |
+| Memberships | `/memberships/` | 0 or 1 | Convert | Only if Meraki sells one | <StatusTag status="client">Unknown</StatusTag> |
+| About | `/about/` | 1 | Reassure | Ticker, main nav | <StatusTag status="draft">Built, story needed</StatusTag> |
+| Team | `/team/` | 1 | Reassure | Main nav under About, location pages | <StatusTag status="draft">Built, people needed</StatusTag> |
+| Team profiles | `/team/{name}/` | 0 to n | Reassure, Journal bylines | Team page, bylines | <StatusTag status="next">Not built</StatusTag> |
+| Plan your visit | `/plan-your-visit/` | 1 | Route, reassure | Main nav | <StatusTag status="done">Built</StatusTag> |
+| Before you book | `/before-you-book/` | 1 | Reassure | Main nav under Plan your visit | <StatusTag status="done">Built</StatusTag> |
+| FAQs | `/faqs/` | 1 | Reassure | Main nav under Plan your visit, footer | <StatusTag status="done">Built</StatusTag> |
+| Spa policies | `/policies/` | 1 | Reassure | Main nav under Plan your visit, footer, booking step | <StatusTag status="done">Built</StatusTag> |
+| Journal index | `/journal/` | 1 | Acquire | Main nav under About, home | <StatusTag status="done">Built</StatusTag> |
+| Journal topics | `/journal/topic/{topic}/` | 6 | Route | Journal chips, article meta, family pages | <StatusTag status="done">Built</StatusTag> |
+| Journal articles | `/journal/{article}/` | 14 at launch, then 2 a month | Acquire, aftercare library | Journal, family, service and location pages | <StatusTag status="draft">Drafts in place</StatusTag> |
+| Careers | `/careers/` | 1 | Recruit | Footer only | <StatusTag status="next">Not built</StatusTag> |
+| Press | none | 0 | | Add when there is coverage to list | <StatusTag status="hold">Not planned</StatusTag> |
+| Booking hand-off | `/book/` with `?location=` and `?service=` | 1, hidden from search | Convert | Every Book now button | <StatusTag status="done">Built</StatusTag> |
+| Sitemap page and 404 | `/sitemap/`, 404 | 2 | Housekeeping | Footer | <StatusTag status="done">Built</StatusTag> |
+| Legal | `/privacy/`, `/terms/`, `/accessibility/` | 3 | Housekeeping | Footer legal row | <StatusTag status="next">Not built</StatusTag> |
+
+</DocTable>
+
+Family pages and service pages share the flat `/services/` folder, as Tend's do. No family and no service share a name, so nothing collides. Hierarchy is carried by breadcrumbs and structured data, not by deeper folders.
+
+## Main navigation
+
+Tend's shape with fewer items. The audit proposed six top-level items; the build groups them into four so the header stays calm at laptop width.
+
+<DocTable>
+
+| Position | Item | Opens |
+| --- | --- | --- |
+| Ticker, left | Why Meraki? | About |
+| Ticker, right | Gift cards | Gift cards |
+| Nav | Services | The seven families, then "All services" |
+| Nav | Locations | Lynnfield, Newburyport, "Both locations" |
+| Nav | Plan your visit | Before you book, Spa policies, FAQs, Gift cards |
+| Nav | About | About Meraki, Meet the team, Journal |
+| Right of the nav | Salon chooser and **Book now** | The booking step, with the chosen salon selected |
+| Phones, sticky bar | Book now, Call, menu | Always on screen |
+
+</DocTable>
+
+<Callout title="A difference from the audit worth a second look">
+  The audit put Journal and Gift cards at the top level. In the build, Journal sits under About and Gift cards under Plan your visit (and in the ticker). If the Journal becomes a real source of visits, it earns a top-level slot.
+</Callout>
+
+## Footer
+
+As built: a gift card line; an "All about Meraki" list (About, team, FAQs, plan your visit, before you book, policies, gift cards, Journal); both salons, each opening to its page, phone and directions; the seven families, each opening to its services; and a legal row with policies and the sitemap. Service lists stay folded until opened, so the footer reads short.
+
+The audit's target is about 60 links, with only the 8 to 10 highest-demand services listed. Tend's footer has 279 links on every page, which is the thing not to copy. Listing every service under its family goes past that target, so trimming each list is an open choice.
+
+No individual articles go in the nav or the footer.
+
+## What we took and what we left
+
+<DocTable>
+
+| Take from Tend | Leave |
+| --- | --- |
+| Flat service URLs | The `/site/` prefix |
+| A page per location | City pages, and programmatic pages at a scale two salons cannot fill |
+| Booking links that pre-select the salon and service | Two competing services indexes |
+| A sitemap page in the footer | Dates in article addresses |
+| A reassurance hub for pre-visit questions | Redirecting URLs in the sitemap file |
+
+</DocTable>
+
+## Phase 2: location and family pages
+
+Pages such as "Lashes in Newburyport" (up to 11: Lynnfield 7, Newburyport 4) are worth building only when each has something of its own: that salon's staff for the service, its own photos, its price list, reviews that mention it, parking and directions. Until then the location page and the family page together answer the query.
+
+## Massage
+
+`/services/massage/` stays a single honest status page until the menu is confirmed, and massage is left off the Newburyport page entirely.
+
+</Page>

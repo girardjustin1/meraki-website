@@ -1,0 +1,181 @@
+/* Team page, painted look: avatar profiles by role, then a welcome band. */
+
+/* Each group: its heading on the left, its people on the right. */
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+
+.groupHead {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.groupHead h2 {
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem);
+}
+
+.groupHead p {
+  color: var(--color-slate-600);
+}
+
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 68rem) {
+  .profiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 56rem) {
+  .group {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 34rem) {
+  .profiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  text-align: center;
+}
+
+/* The avatar: a round painted portrait with a white ring. */
+.face {
+  width: clamp(8.5rem, 6rem + 8vw, 11rem);
+  margin-bottom: 0.6rem;
+  border: 5px solid var(--color-white);
+  box-shadow: 0 0 0 1px var(--color-line-200);
+}
+
+/* The name is not known yet, so the placeholder is quiet. */
+.profile .name {
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  color: var(--color-slate-600);
+}
+
+.does {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.does a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.3rem 0.95rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  color: var(--v2-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.does a:hover {
+  background: var(--v2-mint-hover);
+}
+
+.desk {
+  max-width: 16rem;
+  font-size: 0.9375rem;
+}
+
+.profileAction {
+  margin-top: 0.6rem;
+}
+
+/* ── Welcome band ──────────────────────────────────────── */
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-mint);
+}
+
+.welcomeCopy {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(0.25rem, 1.5vw, 1rem);
+}
+
+.welcomeCopy h2 {
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+.salons {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.salons li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+}
+
+.salons p {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.9375rem;
+}
+
+.salons strong {
+  font-size: 1.0625rem;
+  color: var(--v2-heading);
+}
+
+.salonActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 56rem) {
+  .welcome {
+    grid-template-columns: 1fr;
+    border-radius: var(--v2-radius-card);
+  }
+}

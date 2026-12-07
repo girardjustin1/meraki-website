@@ -1,0 +1,178 @@
+/* Samples used only by the "Current vs combined" imagery page. */
+
+.grid {
+  display: grid;
+  gap: var(--space-6) var(--space-5);
+  align-items: start;
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.pair {
+  margin: 0;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.frame {
+  min-width: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: var(--color-mist-50);
+}
+
+.mask_capsule {
+  border-radius: 999px;
+}
+
+.mask_circle {
+  border-radius: 50%;
+}
+
+.mask_card {
+  border-radius: 18px;
+}
+
+.mask_xl {
+  border-radius: 28px;
+}
+
+/* A small label under each half, so the pair reads without the caption and
+   nothing in the picture is covered. */
+.tag {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-slate-600);
+}
+
+.frame:last-child .tag {
+  color: var(--color-deep-700);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  color: var(--color-ink-900);
+  overflow-wrap: anywhere;
+}
+
+/* ── Services, a block per family ───────────────────────── */
+
+.family {
+  margin: var(--space-6) 0 0;
+}
+
+.familyTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+.familyTitle span {
+  font-size: 0.875rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-slate-600);
+}
+
+/* ── The three frame types ──────────────────────────────── */
+
+.types {
+  display: grid;
+  grid-template-columns: 0.72fr 0.9fr 1.38fr;
+  gap: var(--space-5);
+  align-items: end;
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.type {
+  margin: 0;
+}
+
+.type figcaption {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-slate-600);
+}
+
+.type b {
+  color: var(--color-ink-900);
+}
+
+/* ── In context ─────────────────────────────────────────── */
+
+.context {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.context figure {
+  margin: 0;
+}
+
+.contextLabel {
+  margin-bottom: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-deep-700);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: 25px;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-200);
+}
+
+/* ── Real photographs ───────────────────────────────────── */
+
+.real {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.real figure {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .types {
+    grid-template-columns: 1fr 1fr;
+  }
+}

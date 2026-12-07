@@ -1,0 +1,33 @@
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topics a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+.topics a:hover {
+  background: var(--surface-tint);
+}
+
+.topics a[aria-current='page'] {
+  background: var(--surface-inverse);
+  border-color: var(--surface-inverse);
+  color: var(--text-inverse);
+}
+
+.more {
+  margin-top: var(--space-8);
+}

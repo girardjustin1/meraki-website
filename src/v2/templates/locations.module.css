@@ -1,0 +1,888 @@
+/* Locations index and location detail (Nov 15 version). */
+
+.section {
+  padding-top: var(--v2-section);
+}
+
+.iconRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.iconRow svg {
+  flex: none;
+}
+
+/* ── Index: hero and the two salon cards ───────────────── */
+.indexHero {
+  padding-top: clamp(2rem, 1rem + 4vw, 4.5rem);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.locCard {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-content: start;
+  height: 100%;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-soft);
+}
+
+/*
+ * Arch: a half-circle on top, card corners below. The vertical radius is half
+ * the width expressed as a share of the height (6:5 here), because an oversized
+ * pixel radius would make the browser shrink the bottom corners with it.
+ */
+.locCard .arch,
+.gallery .arch {
+  --arch-rise: 60%;
+  border-radius: 50% 50% var(--v2-radius-card) var(--v2-radius-card) / var(--arch-rise) var(--arch-rise) var(--v2-radius-card) var(--v2-radius-card);
+}
+
+/* The single hero photo is 4:5. */
+.gallery .arch {
+  --arch-rise: 40%;
+}
+
+.cardBody {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0 clamp(0.25rem, 1.5vw, 1rem) clamp(0.25rem, 1vw, 0.75rem);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.statusHours {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.cardName {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+}
+
+.cardName a,
+.service h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardName a:hover,
+.service h3 a:hover {
+  text-decoration: underline;
+}
+
+.address {
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.address a,
+.textLinks a,
+.elsewhere a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+/* Padding lifts these short links past the 24px minimum target. */
+.address a,
+.elsewhere a,
+.matrix thead a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Plain links that still meet the 44px target. */
+.textLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.textLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+@media (max-width: 56rem) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .locCard {
+    border-radius: var(--v2-radius-card);
+  }
+}
+
+/* ── Index: availability matrix (sits on the dark band) ── */
+.matrixWrap {
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+  font-size: 1.0625rem;
+  text-align: left;
+  color: var(--color-white);
+}
+
+.matrix caption {
+  caption-side: bottom;
+  padding-top: 1rem;
+  font-size: 0.9375rem;
+  text-align: center;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.matrix th,
+.matrix td {
+  padding: 0.9rem clamp(0.75rem, 2.5vw, 1.75rem);
+  font-weight: var(--weight-regular);
+  vertical-align: middle;
+}
+
+.matrix thead th {
+  padding-block: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.matrix a {
+  color: inherit;
+}
+
+.matrix tbody th,
+.matrix tbody td {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.matrix tbody th {
+  width: 34%;
+  border-radius: var(--v2-radius-card) 0 0 var(--v2-radius-card);
+  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+}
+
+.matrix tbody td:last-child {
+  border-radius: 0 var(--v2-radius-card) var(--v2-radius-card) 0;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  line-height: 1.25;
+}
+
+.dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+}
+
+.soon .dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--color-aqua-500);
+  color: var(--color-aqua-500);
+}
+
+.none {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.none .dot {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--color-white);
+}
+
+@media (max-width: 40rem) {
+  .matrix {
+    font-size: 0.9375rem;
+  }
+
+  .matrix th,
+  .matrix td {
+    padding: 0.75rem 0.6rem;
+  }
+
+  .matrix tbody th {
+    padding-left: 1rem;
+    font-size: 1rem;
+  }
+
+  .matrix thead th {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* The label carries the meaning; the dot is decoration and costs width. */
+  .dot {
+    display: none;
+  }
+}
+
+/* ── Detail: hero ──────────────────────────────────────── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+.heroCopy {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+/* The salon's name as a small label above the H1. */
+.eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-deep-700);
+}
+
+/* Two-line title: the service, then the town in the italic accent. */
+.title span {
+  display: block;
+  font-size: 0.72em;
+  letter-spacing: 0;
+}
+
+.title em {
+  display: block;
+  font-size: 1em;
+  line-height: 1.05;
+}
+
+/* Nearby towns beside a short list of services to book here. */
+.nearby {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-soft);
+}
+
+.nearbyCopy {
+  display: grid;
+  gap: 1rem;
+}
+
+.nearbyCopy h2 {
+  margin: 0;
+}
+
+.nearbyCopy p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.featured h3 {
+  margin: 0 0 0.75rem;
+}
+
+.featured ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(0 0 0 / 0.08);
+}
+
+.featured li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+}
+
+.featured li a {
+  color: var(--color-deep-700);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.featured li a:hover {
+  text-decoration: underline;
+}
+
+.featured li span {
+  color: #4b6168;
+  white-space: nowrap;
+}
+
+@media (max-width: 56rem) {
+  .nearby {
+    grid-template-columns: 1fr;
+  }
+}
+
+.intro {
+  max-width: 34em;
+  font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.phone svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Gallery: laid out for three, two or one photo. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.gallery > :first-child {
+  grid-column: 1 / -1;
+}
+
+.gallery[data-count='2'] > :first-child {
+  grid-column: auto;
+}
+
+.gallery[data-count='2'] > :last-child {
+  margin-top: 3rem;
+}
+
+.gallery[data-count='1'] {
+  grid-template-columns: minmax(0, 32rem);
+  justify-content: center;
+}
+
+@media (max-width: 56rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery[data-count='1'] {
+    grid-template-columns: minmax(0, 24rem);
+  }
+}
+
+/* ── Detail: quick-info pills ──────────────────────────── */
+.quick {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 0.75rem;
+  align-items: start;
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quickPill,
+.quickHours summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 64px;
+  padding: 0.6rem 1.5rem 0.6rem 0.75rem;
+  color: var(--v2-body);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.quickPill,
+.quickHours {
+  border-radius: 32px;
+  background: var(--v2-mint);
+  transition: background-color 0.2s;
+}
+
+.quickPill:hover,
+.quickHours:not([open]):hover {
+  background: var(--v2-mint-hover);
+}
+
+.quickHours summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.quickHours summary::-webkit-details-marker {
+  display: none;
+}
+
+.quickIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+}
+
+.quickText {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.quickLabel {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v2-heading);
+}
+
+.quickEnd {
+  flex: none;
+  margin-left: auto;
+  color: var(--v2-heading);
+}
+
+.quickHours summary .quickEnd {
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+}
+
+.quickHours[open] summary .quickEnd {
+  transform: rotate(-90deg);
+}
+
+.quickHours .hours {
+  width: auto;
+  margin: 0 1.5rem 1.25rem 4.35rem;
+}
+
+@media (max-width: 62rem) {
+  .quick {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Hours table (pill and Visit section) ──────────────── */
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.hours th,
+.hours td {
+  padding: 0.5rem 0;
+  font-weight: var(--weight-regular);
+  vertical-align: top;
+}
+
+.hours th {
+  padding-right: 1.5rem;
+  color: var(--color-ink-900);
+  font-weight: var(--weight-semibold);
+}
+
+.hours tr + tr th,
+.hours tr + tr td {
+  border-top: 1px solid var(--v2-line);
+}
+
+/* ── Detail: services at this salon ────────────────────── */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services[data-count='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+}
+
+.serviceMeta {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+.serviceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 72rem) {
+  .services[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 62rem) {
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .services,
+  .services[data-count='4'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.elsewhere {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+.elsewhere h3 {
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.elsewhere ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.allServices {
+  margin-top: 1.25rem;
+}
+
+/* ── Detail: staff-at-work photos under the chips ──────── */
+.atWork {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  max-width: 56rem;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atWork li:nth-child(2) {
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* ── Detail: team teaser and the other salon ───────────── */
+.teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-soft);
+}
+
+.teaserCopy {
+  display: grid;
+  gap: 0.75rem;
+  flex: 1 1 24rem;
+  max-width: 44rem;
+}
+
+.teaser h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+}
+
+.other {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-soft);
+}
+
+.otherCopy {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  padding: clamp(0.25rem, 1.5vw, 1rem);
+}
+
+@media (max-width: 56rem) {
+  .teaser,
+  .other {
+    border-radius: var(--v2-radius-card);
+  }
+
+  .other {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Detail: visit us ──────────────────────────────────── */
+.visitSection {
+  /* Clears the sticky nav when the address pill jumps here. */
+  scroll-margin-top: 5rem;
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: stretch;
+}
+
+.visitInfo {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.visitBlock {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.visitBlock h3 {
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 56rem) {
+  .visit {
+    grid-template-columns: 1fr;
+  }
+}
+
+.faqMore {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* ── Painted look: scenes, team band, postcard and spa elements ── */
+
+/* A scene of the treatment at the top of each service card. */
+.serviceScene {
+  margin-bottom: 0.5rem;
+}
+
+/* Spa elements beside the services heading, in the empty margin on wide screens only. */
+.dressed {
+  position: relative;
+}
+
+.accent {
+  position: absolute;
+  top: calc(var(--v2-section) + 0.5rem);
+  width: clamp(4.5rem, 7vw, 6.5rem);
+  height: auto;
+  pointer-events: none;
+}
+
+.accentLeft {
+  left: clamp(1rem, 6vw, 7rem);
+  transform: rotate(-6deg);
+}
+
+.accentRight {
+  right: clamp(1rem, 6vw, 7rem);
+  transform: rotate(5deg);
+}
+
+@media (max-width: 68rem) {
+  .accent {
+    display: none;
+  }
+}
+
+/* The welcome scene beside the team copy and a row of avatars. */
+.teamBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-soft);
+}
+
+.teamBandCopy {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+  padding: clamp(0.25rem, 1.5vw, 1rem);
+}
+
+.teamBandCopy h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+}
+
+.faces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1.25rem);
+  width: 100%;
+  max-width: 30rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faces a {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+  color: var(--v2-heading);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.faces figure {
+  width: 100%;
+  border: 4px solid var(--color-white);
+  transition: transform 0.2s;
+}
+
+.faces a:hover figure {
+  transform: translateY(-3px);
+}
+
+.facesNote {
+  font-size: 0.875rem;
+  color: var(--color-slate-600);
+}
+
+/* A painted postcard of the town, with a note that says it is a drawing. */
+.postcard {
+  position: relative;
+  margin: 0;
+}
+
+.postcardNote {
+  /* Bottom right, over open water: clear of the bench, the boats and the swans. */
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(30rem, calc(100% - 2rem));
+  padding: 1.1rem 1.5rem 1.1rem 1.1rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+}
+
+.postcardNote > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.postcardNote h2 {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+}
+
+.postcardPin {
+  flex: none;
+  width: 3.25rem;
+  height: auto;
+}
+
+.postcardSmall {
+  font-size: 0.8125rem;
+  color: var(--color-slate-600);
+}
+
+.postcardSmall a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 56rem) {
+  .teamBand {
+    grid-template-columns: 1fr;
+    border-radius: var(--v2-radius-card);
+  }
+
+  /* The note sits under the picture, so it never covers it on a small screen. */
+  .postcardArt {
+    aspect-ratio: 3 / 2 !important;
+    border-radius: var(--v2-radius-card);
+  }
+
+  .postcardNote {
+    position: static;
+    max-width: none;
+    margin-top: 0.75rem;
+    background: var(--v2-soft);
+  }
+}

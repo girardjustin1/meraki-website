@@ -1,0 +1,128 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, Steps, docs, site, story } from '../components';
+
+<Meta title="Research/Booking flow" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Research · Booking flow"
+  title={<>One way in, <em>carrying what the page knows</em></>}
+  lead="Every Book now button on the site goes to one page, /book/, with the salon and the service already filled in when the page they came from knows them. That page helps a guest settle the choice, shows the price and time, and hands off to Meevo, where the appointment is made."
+  chips={['/book/?location=&service=', 'Hands off to Meevo', 'Hidden from search']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Booking`, 'Start')}>The booking step</Cta>
+      <Cta kind="secondary" href={story(`${NOV15}/Booking`, 'Review')}>The hand-off summary</Cta>
+      <Cta href={site('/book/')}>Live page</Cta>
+    </CtaRow>
+  }
+/>
+
+## What we could audit, and what we could not
+
+<CardGrid min={280}>
+  <Card eyebrow="Audited" title="How Tend's pages link into booking" tone="mint" status="done" statusLabel="Observed">
+    Every booking link on 94 fetched pages: its address, what it pre-fills, and where on the page it sits. Tend uses three link shapes, each skipping the steps the page already knows.
+  </Card>
+  <Card eyebrow="Not audited" title="Tend's booking app itself" tone="outline" status="hold" statusLabel="Not fetched">
+    Its screens, steps, calendar and payment. Tend's robots.txt disallows the booking paths, so they were not fetched. Nothing about the inside of that flow is claimed here.
+  </Card>
+  <Card eyebrow="Not audited" title="What Meevo can accept" tone="outline" status="open">
+    Whether Meevo's booking page can open with a salon, service or provider selected. Nothing can be passed across today. This is a question for Meraki and Meevo.
+  </Card>
+</CardGrid>
+
+## What Tend does
+
+<DocTable>
+
+| Tend's link | Used on | What it pre-fills |
+| --- | --- | --- |
+| `/booking/markets` | Header button, closing band, article cards | Nothing. The visitor picks a city first |
+| `/booking/markets?service={CODE}` | Service pages, and articles tied to a bookable service | The service |
+| `/booking/services?market={city}&studio={studio}` | Studio pages and studio cards | The city and the studio |
+
+</DocTable>
+
+The label is always "Book Now". A booking button is on screen at all times: fixed in the header on desktop, in a sticky bar on phones. Service pages carry 7 to 16 booking links in their content, studio pages 14 to 16, articles one or two.
+
+## Meraki's contract
+
+One address, two optional parameters, and a third for services that have several options.
+
+<DocTable>
+
+| Parameter | Values | Example |
+| --- | --- | --- |
+| `location` | `lynnfield` or `newburyport` | `/book/?location=lynnfield` |
+| `service` | A family, such as `lashes`, or a single service, such as `classic-lash-extensions` | `/book/?service=lashes` |
+| `option` | One of that service's options, when it has several | `/book/?location=lynnfield&service=classic-lash-extensions&option=2-week-refill` |
+
+</DocTable>
+
+The address is the whole state, so every step can be linked to, shared and reached with the back button. Unknown values are ignored instead of causing an error. The page is hidden from search engines.
+
+<DocTable caption="Rule 17 of the internal-link rules: booking links always carry what the page knows.">
+
+| A Book now button on | Sends |
+| --- | --- |
+| The home page, the header with no salon chosen | Nothing |
+| The header after choosing a salon | `location` |
+| A location page | `location` |
+| A family page | `service` (the family) |
+| A service page | `service` (the service) |
+| A page for a Lynnfield-only service | `service` and `location=lynnfield` |
+| A Journal article | `service` for its topic, and `location=lynnfield` for skin topics |
+| An ad, email or printed code | Whatever the campaign is about, plus campaign tags so the visit can be traced |
+
+</DocTable>
+
+All of this is built by one function, `bookHref()` in `src/v2/data/site.ts`, and one component, `BookButton`. Nobody writes a booking link by hand.
+
+## What the guest sees
+
+The first unanswered question is the step shown, so a guest who arrives from a service page skips straight to the end.
+
+<Steps
+  items={[
+    { title: 'Salon', body: 'Lynnfield or Newburyport, with address and rating. Skipped when the link carries a salon.' },
+    { title: 'Kind of service', body: 'The service families that salon offers. A family the salon does not offer is explained, not hidden.' },
+    { title: 'Service', body: 'The services in that family with price and time.' },
+    { title: 'Option', body: 'Only for services with several options, such as a full set or a refill.' },
+    { title: 'Review and hand-off', body: 'A summary of the choice, the policies that apply, and a button to Meraki’s Meevo booking page.', status: 'open', statusLabel: 'Hand-off to settle' },
+  ]}
+/>
+
+It also handles the awkward cases on purpose: a Lynnfield-only service chosen with no salon, a service the chosen salon does not offer, and massage, which is never bookable.
+
+<CtaRow>
+  <Cta href={story(`${NOV15}/Booking`, 'Location pre selected')}>Salon chosen</Cta>
+  <Cta href={story(`${NOV15}/Booking`, 'Family pre selected')}>Family chosen</Cta>
+  <Cta href={story(`${NOV15}/Booking`, 'Service pre selected')}>Service chosen</Cta>
+  <Cta href={story(`${NOV15}/Booking`, 'Lynnfield only service')}>Lynnfield-only service</Cta>
+  <Cta href={story(`${NOV15}/Booking`, 'Not offered at salon')}>Not offered at that salon</Cta>
+  <Cta href={story(`${NOV15}/Booking`, 'Mobile review')}>On a phone</Cta>
+</CtaRow>
+
+## The hand-off, and what is still open
+
+Tend's booking is its own app on its own domain, so its deep links are seamless. Meevo is a separate service. Today the chooser ends with a summary of what to select and a link to the existing Meevo page; the guest then chooses again there.
+
+<DocTable>
+
+| Question | Why it matters | Who |
+| --- | --- | --- |
+| Can Meevo open with a salon selected? A service? A provider? | Decides whether the hand-off is one tap or a second round of choosing | Meraki with Meevo |
+| Same tab, new tab or embedded? | An embed keeps the guest on the site but depends on what Meevo allows | Meraki with Meevo |
+| Does Meevo offer a guest account link? | Would give the ticker a "My appointments" link, as Tend has Login | Meraki with Meevo |
+| How are group bookings made, online or by phone? | The copy stays neutral until this is confirmed | Meraki |
+| Can a booking be confirmed back to the site? | Needed to measure which pages and ads lead to appointments | Design with Meevo |
+
+</DocTable>
+
+<Callout tone="client" title="Until those are answered">
+  The booking step is honest about what it is: a chooser that prepares the guest and sends them to Meevo. It never pretends an appointment has been made.
+</Callout>
+
+</Page>

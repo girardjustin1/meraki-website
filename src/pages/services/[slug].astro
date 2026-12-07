@@ -1,0 +1,110 @@
+---
+/**
+ * Family hubs (/services/lashes/) and service pages (/services/lash-tinting/)
+ * share this flat namespace. No family slug matches a service slug.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { families, isPublishedFamily, isPublishedService, services, servicesInFamily, type Service, type ServiceFamily } from '../../data/services';
+import { site } from '../../data/site';
+import type { ArticleSummary } from '../../journal/types';
+import { getLiveArticles } from '../../lib/journal';
+import { isoDuration } from '../../lib/format';
+import { breadcrumbSchema, faqSchema } from '../../lib/seo';
+import { familyLocations, familyPriceRange, getFamilyContent, optionLabel, serviceLocations, serviceTitle } from '../../v2/data/familyContent';
+import type { LocationV2 } from '../../v2/data/site';
+import { FamilyPageV2, familyMeta } from '../../v2/templates/FamilyPageV2';
+import { ServiceDetailV2, serviceMeta } from '../../v2/templates/ServiceDetailV2';
+import { getHub } from '../../v2/data/hubs';
+import { hubMeta, ServiceHubV2 } from '../../v2/templates/ServiceHubV2';
+import { serviceHeldBack } from '../../data/servicePageCopy.mjs';
+
+/** Exactly one of `family` and `service` is set. */
+interface Props {
+  family?: ServiceFamily;
+  service?: Service;
+  articles: ArticleSummary[];
+}
+
+export async function getStaticPaths() {
+  const all = await getLiveArticles();
+  // Related articles are filtered by topic. A topic with one article shows one, never "latest three".
+  const about = (familySlug: string) => {
+    const topic = getFamilyContent(familySlug).journalCategory;
+    return topic ? all.filter((a) => a.category === topic).slice(0, 3) : [];
+  };
+  // Unpublished families (packages, massage: see services.ts) get no pages at all.
+  return [
+    ...families.filter((f) => isPublishedFamily(f.slug)).map((family) => ({ params: { slug: family.slug }, props: { family, articles: about(family.slug) } })),
+    ...services.filter(isPublishedService).map((service) => ({ params: { slug: service.slug }, props: { service, articles: about(service.family) } })),
+  ];
+}
+
+const { family, articles } = Astro.props as Props;
+const service = Astro.props.service as Service;
+const origin = Astro.site!.origin;
+const abs = (path: string) => new URL(path, origin).toString();
+// A family with a hub (Nails, Nov 23, 2026) renders the hub template; the others keep the family page for now.
+const hub = family ? getHub(family.slug) : undefined;
+const meta = hub ? hubMeta(hub) : family ? familyMeta(family) : serviceMeta(service);
+// A service page with no copy of its own can be held back for its family page (SERVICE_PAGES_WITHOUT_COPY, src/data/servicePageCopy.mjs).
+const held = !family && serviceHeldBack(service.slug);
+
+const provider = { '@type': 'Organization', '@id': `${origin}/#organization`, name: site.name, url: `${origin}/` };
+// Only the towns that offer it, and the salons that perform it.
+const place = (where: LocationV2[]) => ({
+  areaServed: where.map((l) => `${l.city}, ${l.region}`),
+  ...(where.length > 0 && { availableChannel: where.map((l) => ({ '@type': 'ServiceChannel', serviceLocation: { '@id': abs(`/locations/${l.slug}/#business`) } })) }),
+});
+const offer = (name: string, price: number, path: string) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD', url: abs(path) });
+
+let serviceLd: Record<string, unknown>;
+if (family) {
+  const list = servicesInFamily(family.slug).filter((s) => s.fromPrice !== null);
+  const range = familyPriceRange(family.slug);
+  serviceLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: family.name,
+    serviceType: family.name,
+    description: family.summary,
+    url: abs(`/services/${family.slug}/`),
+    provider,
+    ...place(familyLocations(family.slug)),
+    ...(range && {
+      offers: { '@type': 'AggregateOffer', lowPrice: range.low, highPrice: range.high, priceCurrency: 'USD', offerCount: range.count },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: `${family.name} menu`,
+        itemListElement: list.map((s) => offer(serviceTitle(s), s.fromPrice!, `/services/${s.slug}/`)),
+      },
+    }),
+  };
+} else {
+  const path = `/services/${service.slug}/`;
+  const priced = service.options.filter((o) => typeof o.price === 'number');
+  serviceLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: serviceTitle(service),
+    serviceType: service.familyName,
+    ...(service.description && { description: service.description }),
+    url: abs(path),
+    provider,
+    ...place(serviceLocations(service)),
+    ...(priced.length > 0 && { offers: priced.map((o) => offer(optionLabel(service, o.name), o.price!, path)) }),
+    ...(service.minutes && { timeRequired: isoDuration(service.minutes) }),
+  };
+}
+---
+
+<BaseLayout
+  title={meta.title}
+  fullTitle={(meta as { fullTitle?: string }).fullTitle}
+  description={meta.description}
+  image={(family ?? service).image.src}
+  jsonLd={[serviceLd, ...(meta.faq.length ? [faqSchema(meta.faq)] : []), breadcrumbSchema(meta.crumbs, origin)]}
+  noindex={held}
+  canonicalPath={held ? `/services/${service.family}/` : undefined}
+>
+  {hub ? <ServiceHubV2 hub={hub} articles={articles} /> : family ? <FamilyPageV2 family={family} articles={articles} /> : <ServiceDetailV2 service={service} articles={articles} />}
+</BaseLayout>

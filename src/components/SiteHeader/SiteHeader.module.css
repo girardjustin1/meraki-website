@@ -1,0 +1,121 @@
+.header {
+  border-bottom: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 4.5rem;
+}
+
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--surface-brand);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.5em;
+}
+
+.menuButton {
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+/* Mobile: popover panel */
+.nav {
+  inset: 0 0 auto auto;
+  width: min(22rem, 100vw);
+  height: 100dvh;
+  margin: 0;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  border: 0;
+  border-left: var(--border-width) solid var(--border);
+  background: var(--surface);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.nav:popover-open {
+  display: flex;
+}
+
+.nav::backdrop {
+  background: rgb(23 38 46 / 0.55);
+}
+
+.nav .list {
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nav .link {
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+}
+
+/* Desktop: the same list inline, popover disabled */
+@media (min-width: 60rem) {
+  .menuButton {
+    display: none;
+  }
+
+  .nav,
+  .nav:popover-open {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    gap: var(--space-6);
+  }
+
+  .nav .list {
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+
+  .nav .link {
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

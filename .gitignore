@@ -1,0 +1,27 @@
+.DS_Store
+.vercel/
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+dist/
+.astro/
+storybook-static/
+*.log
+dist-staging/
+dist-production/
+
+# Private working files. They live on the working computer and in the private repo, never here:
+# contacts and contract links, the copy brief and reviewer replies, Meraki's menu PDF, the raw
+# competitor audit, planning files, the full review set, and brand photos used for reference.
+reference/handoff/
+reference/copy/
+reference/menu/
+reference/tend-audit/
+reference/reviews/
+reference/nail-sets/
+reference/content/meraki-project-links.csv
+reference/content/meraki-content-priorities.csv
+reference/content/meraki-spa-social-captions.md

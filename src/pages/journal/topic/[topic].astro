@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { journalCategories, topicSlug } from '../../../journal/types';
+import { getArticles, toSummary } from '../../../lib/journal';
+import { breadcrumbSchema } from '../../../lib/seo';
+import { topicForCategory } from '../../../v2/data/journalPlan';
+import { JournalTopicV2 } from '../../../v2/templates/JournalTopicV2';
+
+// One page per live category. Massage joins when the service returns and its category is added.
+export function getStaticPaths() {
+  return journalCategories.map((category) => ({ params: { topic: topicSlug(category) }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const topic = topicForCategory(category)!;
+const articles = (await getArticles()).map(toSummary).filter((a) => a.category === category);
+// Index a topic only once it has a published (non-draft) article; matches the sitemap rule.
+const published = articles.filter((a) => !a.draft).length;
+const origin = Astro.site!.origin;
+const jsonLd = [
+  breadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Journal', href: '/journal/' },
+      { label: topic.name, href: `/journal/topic/${topic.slug}/` },
+    ],
+    origin,
+  ),
+];
+---
+
+<BaseLayout title={`${topic.name} Articles`} fullTitle={`${topic.name} Articles | The Meraki Journal`} description={topic.description} jsonLd={jsonLd} noindex={published === 0}>
+  <JournalTopicV2 topic={topic} articles={articles} />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ServicesIndexV2 } from '../../v2/templates/ServicesIndexV2';
+import { ServiceFinder } from '../../components/ServiceFinder/ServiceFinder';
+import { isPublishedFamily, publishedFamilies, publishedServices } from '../../data/services';
+import { site } from '../../data/site';
+import { getLiveArticles } from '../../lib/journal';
+import { breadcrumbSchema } from '../../lib/seo';
+import { mainFamilies } from '../../v2/data/site';
+
+const articles = await getLiveArticles();
+const origin = Astro.site!.origin;
+const abs = (path: string) => new URL(path, origin).toString();
+
+// The family hubs, in menu order, so search engines see the index as a list of them.
+const familyList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.name} services`,
+  itemListElement: mainFamilies.filter((f) => isPublishedFamily(f.slug)).map((f, i) => ({ '@type': 'ListItem', position: i + 1, name: f.name, url: abs(`/services/${f.slug}/`) })),
+};
+---
+
+<BaseLayout
+  title="Spa & Nail Services in Lynnfield & Newburyport"
+  description="Nails and pedicures, lashes, brows, facials, HydraFacials and waxing at Meraki Spa in Lynnfield and Newburyport, MA. See pricing and book online."
+  jsonLd={[breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }], origin), familyList]}
+>
+  <ServicesIndexV2 articles={articles}>
+    <ServiceFinder slot="finder" client:visible services={publishedServices} families={publishedFamilies} />
+  </ServicesIndexV2>
+</BaseLayout>

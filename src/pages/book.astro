@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BookFlowV2 } from '../v2/components/BookFlowV2';
+import { BookV2 } from '../v2/templates/BookV2';
+import { breadcrumbSchema } from '../lib/seo';
+
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout
+  title="Book your visit"
+  description="Book a visit to Meraki Spa in Lynnfield or Newburyport. Choose your salon, then pick your service and time on our secure booking page."
+  jsonLd={[breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Book your visit', href: '/book/' }], origin)]}
+  noindex
+>
+  <!--
+    The page is static, so it always paints step 1 first. On a deep link, mark
+    the document before that paint so the chooser can stay hidden until it has
+    read the URL (see bookFlow.module.css). Without JavaScript nothing is hidden.
+  -->
+  <script is:inline>
+    if (/[?&](location|service)=/.test(location.search)) document.documentElement.classList.add('book-deeplink');
+  </script>
+  <BookV2>
+    <BookFlowV2 slot="flow" client:load />
+  </BookV2>
+</BaseLayout>

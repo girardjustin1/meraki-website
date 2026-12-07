@@ -1,0 +1,70 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { sampleArticles } from '../../journal/sample-articles';
+import { TILE_FROM_PROPOSAL } from '../data/homeSettings';
+import { HomeV2 } from './HomeV2';
+
+/**
+ * The Nov 15, 2026 version: site structure, layout and content strategy
+ * modeled on the audit of hellotend.com, in Meraki's own brand.
+ */
+const meta = {
+  title: 'Site pages/States & options/Home',
+  id: 'prototypes-nov-15-2026-·-new-site-home',
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const mobile = { viewport: { value: 'mobile', isRotated: false } };
+
+/**
+ * As it will launch: the Journal is hidden (JOURNAL_LAUNCH = 'hidden', option (b))
+ * until Meraki confirms who wrote or checked the articles, so the home page has
+ * no article row.
+ */
+export const Desktop: Story = { render: () => <HomeV2 articles={[]} /> };
+export const Mobile: Story = { globals: mobile, render: () => <HomeV2 articles={[]} /> };
+
+/**
+ * Journal option (a), Nov 23: publish the three newest articles, the ones the
+ * home page shows, and keep the article row. Set JOURNAL_LAUNCH to
+ * 'homepage-three' in src/config/launch.mjs.
+ */
+export const JournalOptionA: Story = {
+  name: 'Journal option (a): three articles published',
+  render: () => <HomeV2 articles={sampleArticles.slice(0, 3)} />,
+};
+
+/**
+ * Proposal, Nov 24 (setting TILE_FROM_SERVICE in src/v2/data/homeSettings.ts):
+ * the Nails tile quotes the express manicure, "from $25", instead of the $5
+ * nail design or repair. Adopted on Nov 30 (the owner): this is now the site default.
+ */
+export const TilePriceManicure: Story = { name: 'Option · Nails tile from $25 (Nov 24)', render: () => <HomeV2 articles={[]} tileFrom={TILE_FROM_PROPOSAL} /> };
+
+/** Proposal, Nov 24 (HOME_TILE_ORDER = 'value'): Nails, Facials, Waxing, Lashes, HydraFacials, Brows. */
+export const TileOrderValue: Story = { name: 'Option · Tiles led by facials and waxing (Nov 24)', render: () => <HomeV2 articles={[]} tileOrder="value" /> };
+
+/** Proposal, Nov 24 (HOME_GIFT_POSITION = 'after-tiles'): the gift card band straight under the tiles, for a December launch. */
+export const GiftAfterTiles: Story = { name: 'Option · Gift cards under the tiles (Nov 24)', render: () => <HomeV2 articles={[]} giftPosition="after-tiles" /> };
+
+/** All three proposals together: the December version of the home page. */
+export const DecemberAllOptions: Story = {
+  name: 'Option · December, all three (Nov 24)',
+  render: () => <HomeV2 articles={[]} tileOrder="value" giftPosition="after-tiles" tileFrom={TILE_FROM_PROPOSAL} />,
+};
+export const DecemberAllOptionsMobile: Story = {
+  name: 'Option · December, all three (Nov 24, mobile)',
+  globals: mobile,
+  render: () => <HomeV2 articles={[]} tileOrder="value" giftPosition="after-tiles" tileFrom={TILE_FROM_PROPOSAL} />,
+};
+
+/** Nov 24 (the owner's call): the first-time offer band under the tiles. Off on the site (OFFER_ENABLED) and empty until Meraki sets the offer. */
+export const OfferBandPreview: Story = { name: 'Option · First-time offer band (off on the site, Nov 24)', render: () => <HomeV2 articles={[]} offerPreview /> };
+
+/** Nov 30 (the owner): add-ons are their own category, so the Nails tile now quotes the express manicure ($25) on the site. */
+export const NailsTileNov30: Story = { name: 'Nails tile from $25, now on the site (Nov 30)', render: () => <HomeV2 articles={[]} /> };
+
+/** Nov 30 (Justin): no review that names staff is shown; the home carousel mixes 10 cards from both salons after the Nov 30 refresh. */
+export const HomeReviewsNoStaffNov30: Story = { name: 'Home · Reviews that name no staff (Nov 30)', render: () => <HomeV2 articles={[]} /> };

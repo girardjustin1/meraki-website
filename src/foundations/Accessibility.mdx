@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+Target: **WCAG 2.2 AA** on every page. The **Accessibility** panel in each story runs axe-core automatically; this Storybook is set to report violations as errors.
+
+## Built in
+
+| Pattern | How |
+| --- | --- |
+| Skip link | First focusable element on every page jumps to `<main id="main">` |
+| Landmarks | `header`, `nav[aria-label]`, `main`, `footer`, `aside`, labeled `section`s |
+| Focus | 3px deep-teal outline with offset on every interactive element (`:focus-visible`) |
+| Mobile menu | Native Popover API: Escape closes it, focus is managed by the browser, works without JS |
+| Accordions | Native `<details>/<summary>`: keyboard and screen-reader support built in |
+| Filters | Toggle buttons with `aria-pressed`; result count announced with `aria-live="polite"` |
+| Current page | `aria-current="page"` on nav, breadcrumbs and topic links; `aria-current="step"` in booking |
+| Cards | One real link per card (on the title), stretched to cover the card. No nested interactive elements |
+| Tables | Real `<table>` with `<caption>`, `scope` on headers; scroll containers are focusable and labeled |
+| Targets | Minimum 44px height for buttons and controls |
+| Motion | All transitions disabled under `prefers-reduced-motion` |
+| Contrast | All text pairs ≥ 4.5:1; control borders ≥ 3:1 (see Colors) |
+
+## Content rules
+
+- One `<h1>` per page; headings in order.
+- Link text says where it goes ("Book Signature Facial", not "Click here").
+- Don't rely on color alone. Availability uses a text tag ("Lynnfield only").
+- Prices show as text, not inside images.
+
+## Before launch
+
+- Test with VoiceOver (iOS/macOS) and NVDA (Windows) on the Home, Services, Service detail and Journal article pages.
+- Test at 200% zoom and 320px width.
+- Run Lighthouse and axe on the built site.

@@ -1,0 +1,107 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, SITE_KIT, Steps, docs, story } from '../components';
+import { LiveCarousel, LiveMap, SnapshotFacts, SnapshotTable, fetchedOn } from './reviews-sections';
+
+<Meta title="Research/Reviews & maps" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Research · Reviews & maps"
+  title={<>Real reviews and a real map, <em>without the weight</em></>}
+  lead="The site shows genuine Google reviews for both salons and an interactive map of both, and still loads as plain HTML first. This page explains where the reviews come from, how they will stay current, and how the map works."
+  chips={[`Snapshot: ${fetchedOn}`, 'Google reviews, as written', 'MapLibre and OpenFreeMap', 'No keys, no widgets']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${SITE_KIT}/Sections`, 'Reviews')}>The review carousel</Cta>
+      <Cta kind="secondary" href={story(`${SITE_KIT}/Sections`, 'Locations')}>The locations section</Cta>
+      <Cta href={docs('Research/Tend audit/Locations & maps')}>What the audit found</Cta>
+    </CtaRow>
+  }
+/>
+
+## Reviews today: a dated snapshot
+
+<SnapshotFacts />
+
+The reviews in the prototype are real. They were read from both salons' Google profiles on {fetchedOn} and saved as one file, `src/v2/data/reviews.json`, which holds each salon's rating and review count, the date of the fetch, and the reviews chosen to show.
+
+<SnapshotTable />
+
+<LiveCarousel />
+
+### The rules for what is shown
+
+<DocTable>
+
+| Rule | Detail |
+| --- | --- |
+| Which reviews | Five stars, with text. The rating and count beside them are the unfiltered Google figures. |
+| Wording | Exactly as written, including the guest's own spelling. Never edited or merged. Long reviews fold behind "Read more". |
+| Attribution | "Google review", the month and year, the reviewer's first name and last initial, and the salon. |
+| The way out | A "Read all reviews on Google" link to the salon's profile. |
+| Scope | A salon's page shows that salon's reviews. Home and shared pages alternate between the two. A family page prefers reviews that mention the family. |
+| Staleness | Every carousel says when the reviews were last updated. |
+| Structured data | None for ratings or reviews. Marking up ratings that come from Google is against Google's guidelines, and it does not show stars for a business's own markup. |
+
+</DocTable>
+
+<Callout tone="caution" title="Selecting five-star reviews is a choice, and it is visible">
+  Tend does the same and says nothing. We show the true average and count next to the quotes, name the source and link to every review, so nothing is hidden. If Meraki would rather show four stars and up, that is a change to one curation rule.
+</Callout>
+
+## Reviews next: a scheduled sync
+
+The snapshot becomes a feed when a scheduled job rewrites that one file before each build. Nothing else on the site changes, because every page already reads from it.
+
+<Steps
+  items={[
+    { title: 'Fetch on a schedule', body: 'A daily or weekly job reads the rating, the count and the reviews for each profile.', status: 'next' },
+    { title: 'Curate by rule', body: 'Five stars, has text, a minimum length, plus a block list and a pin list Meraki controls.', status: 'next' },
+    { title: 'Write the file', body: 'The job rewrites reviews.json with a new fetched date. If a fetch fails, the last good file is kept.', status: 'next' },
+    { title: 'Rebuild', body: 'The site rebuilds as static HTML. No script runs in the guest’s browser to load reviews.', status: 'next' },
+  ]}
+/>
+
+<DocTable>
+
+| Source | What it returns | What it needs |
+| --- | --- | --- |
+| Google Business Profile API | Every review, for both salons | Signing in as the owner of both profiles, and Google's approval for API access |
+| Google Places API | The rating, the count and five reviews per place | An API key. Simpler, but five reviews is thin for a carousel |
+
+</DocTable>
+
+<Callout tone="client" title="Needed from Meraki">
+  Owner access to both Google Business Profiles, so the sync can read all reviews. Before launch we also check Google's current terms for displaying reviews and adjust the attribution if they ask for more.
+</Callout>
+
+Why not a review widget: third-party widgets add scripts, shift the layout as they load, carry their own branding and cannot match the design.
+
+## The map
+
+<LiveMap />
+
+<DocTable>
+
+| Question | Answer |
+| --- | --- |
+| What draws it | MapLibre GL, an open-source map library, with tiles and a pale style from OpenFreeMap. |
+| What it costs | Nothing. No API key, no account, no usage bill. |
+| When it loads | Only when the map is about 300px from scrolling into view. A guest who never scrolls to it never downloads it. |
+| Without JavaScript | A list of both salons with addresses and "Get directions" links, which is also what search engines read. |
+| The pins | Meraki's swan, one per salon. Tapping one opens the salon's rating and review count, address, hours, and links to book, get directions and call. |
+| Directions | Every salon has a Google Maps directions link and an Apple Maps link, built from its address. |
+| Where the coordinates come from | Google Maps, recorded on Nov 15, 2026 in `src/v2/data/site.ts`. |
+
+</DocTable>
+
+### Why not Google Maps
+
+Tend uses Google's interactive map on its finder: it needs a key and billing, loads a large script, and on Tend's studio pages falls back to an unbranded embed with a red pin. For two pins that is a lot of machinery. The audit recommended a static map image for that reason. MapLibre with OpenFreeMap gave us the branded, interactive map without the key, the bill or the upfront weight, so the build uses it and keeps the plain-HTML fallback underneath.
+
+<Callout tone="caution" title="One dependency to watch">
+  OpenFreeMap is a free public service with no guarantee of uptime. If it is ever unavailable the fallback list still shows, and the map style can be pointed at another provider in one line of `src/v2/enhance.ts`.
+</Callout>
+
+</Page>

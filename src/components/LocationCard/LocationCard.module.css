@@ -1,0 +1,47 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width) solid var(--border);
+  background: var(--surface);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-h3);
+}
+
+.address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.address a {
+  color: var(--text-link);
+  font-weight: var(--weight-semibold);
+}
+
+.summary {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.hours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}

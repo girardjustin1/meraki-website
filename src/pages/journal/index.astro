@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { journalIndexIndexable } from '../../config/launch.mjs';
+import { getArticles, toSummary } from '../../lib/journal';
+import { breadcrumbSchema } from '../../lib/seo';
+import { JournalIndexV2 } from '../../v2/templates/JournalIndexV2';
+
+const articles = (await getArticles()).map(toSummary);
+const origin = Astro.site!.origin;
+const title = 'Meraki Journal: Nail, Lash & Skin Care Advice';
+const description = 'Guides to nails, lashes, brows, skin care and waxing, plus tips for your visit, written by the team at Meraki Spa in Lynnfield and Newburyport, MA.';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: new URL('/journal/', origin).toString() },
+  breadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Journal', href: '/journal/' },
+    ],
+    origin,
+  ),
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} noindex={!journalIndexIndexable}>
+  <JournalIndexV2 articles={articles} />
+</BaseLayout>

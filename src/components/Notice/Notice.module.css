@@ -1,0 +1,27 @@
+.notice {
+  padding: var(--space-4) var(--space-5);
+  border-left: var(--accent-bar) solid var(--surface-brand);
+  background: var(--surface-tint);
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+.title {
+  font-weight: var(--weight-bold);
+  margin-bottom: var(--space-1);
+}
+
+.body > * + * {
+  margin-top: var(--space-2);
+}
+
+.availability {
+  border-left-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.concept {
+  border: var(--border-width) dashed var(--border-control);
+  border-left-width: var(--accent-bar);
+  background: var(--surface);
+}

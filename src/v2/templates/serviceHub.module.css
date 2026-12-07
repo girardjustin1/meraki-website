@@ -1,0 +1,341 @@
+/* Service hub (Nov 23, 2026). Works beside services.module.css; cobalt stays on booking buttons only. */
+
+/* ── Intro facts under the hero buttons ─────────────── */
+.facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.5rem auto 0;
+  max-width: 40rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  text-align: left;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.facts dt {
+  font-weight: var(--weight-semibold);
+  color: var(--v2-heading);
+}
+
+.facts dd {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.facts a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── On this page ───────────────────────────────────── */
+.jump {
+  padding-top: var(--v2-section);
+}
+
+.jumpTitle {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v2-body);
+  margin: 0 0 1rem;
+}
+
+.jumpGroups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--v2-gap);
+}
+
+.jumpGroups > div {
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--v2-radius-card);
+  border: 1px solid var(--v2-line);
+}
+
+.jumpGroup {
+  display: inline-block;
+  font-family: var(--v2-font-display);
+  font-size: 1.35rem;
+  color: var(--v2-heading);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+}
+
+.jumpGroups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.jumpGroups li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--target-min, 44px);
+  align-items: center;
+  border-top: 1px solid var(--v2-line);
+  color: var(--v2-body);
+  text-decoration: none;
+}
+
+.jumpGroups li a:hover span:first-child {
+  color: var(--v2-heading);
+  text-decoration: underline;
+}
+
+.jumpPrice {
+  font-size: 0.875rem;
+  white-space: nowrap;
+  color: var(--color-ink-900);
+}
+
+/* ── Treatment sections ─────────────────────────────── */
+.treatments {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: var(--v2-gap);
+  margin-top: 1.5rem;
+}
+
+.treatment {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  scroll-margin-top: 6rem;
+}
+
+.treatmentHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.treatmentHead h3 {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.6rem);
+  color: var(--v2-heading);
+}
+
+.from {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+.summary {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--v2-line);
+}
+
+.rowCopy p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.rowName {
+  font-weight: var(--weight-semibold);
+  color: var(--v2-heading);
+}
+
+.rowWhere {
+  font-size: 0.8125rem !important;
+  font-weight: var(--weight-semibold);
+}
+
+.rowMeta {
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 0.15rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.rowPrice {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+  font-size: 1rem;
+}
+
+.treatmentActions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.5rem;
+}
+
+/* ── Photos ─────────────────────────────────────────── */
+.photos {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--v2-gap);
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--v2-radius-card);
+}
+
+.placeholder {
+  margin: 1.5rem auto 0;
+  max-width: 44rem;
+  padding: 1.5rem 1.75rem;
+  border: 2px dashed var(--color-aqua-500);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+  text-align: center;
+}
+
+.placeholder p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.placeholderTag {
+  margin-bottom: 0.5rem !important;
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-deep-700);
+}
+
+/* ── FAQs, shown in full ────────────────────────────── */
+.faqs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--v2-gap);
+  margin-top: 1.5rem;
+}
+
+.faq {
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.faq h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  color: var(--v2-heading);
+  line-height: 1.35;
+}
+
+.faq p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.closing {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--v2-section);
+}
+
+@media (max-width: 40rem) {
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+/*
+ * ── Phones: fold each treatment's text (audit, Nov 24, 2026) ──
+ * The Details toggle is a <details> with no content of its own; while it is
+ * closed, the section summary and each service's description are hidden, so
+ * names, prices, times and Book stay. Browsers without :has() show everything.
+ * Wider screens never fold.
+ */
+.phoneToggle {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .phoneToggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .phoneToggle summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: var(--target-min);
+    font-size: 0.875rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--v2-heading);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .phoneToggle summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .phoneToggle summary svg {
+    transform: rotate(90deg);
+  }
+
+  .phoneToggle[open] summary svg {
+    transform: rotate(-90deg);
+  }
+
+  .toggleOpen,
+  .phoneToggle[open] .toggleClosed {
+    display: none;
+  }
+
+  .phoneToggle[open] .toggleOpen {
+    display: inline;
+  }
+
+  .treatment:has(.phoneToggle:not([open])) .phoneFold {
+    display: none;
+  }
+}

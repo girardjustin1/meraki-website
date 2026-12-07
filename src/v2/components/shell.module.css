@@ -1,0 +1,860 @@
+.shell {
+  overflow-x: clip;
+  background: var(--color-white);
+}
+
+/* ── Utility bar ───────────────────────────────────────── */
+.utility {
+  display: flex;
+  align-items: stretch;
+  min-height: 40px;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+  font-size: 0.9375rem;
+}
+
+.utilityLink {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding-inline: 1.25rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.utilityLink:hover {
+  text-decoration: underline;
+}
+
+.utilityEnd {
+  background: var(--color-aqua-300);
+}
+
+.marquee {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: v2-marquee 48s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.ticker {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticker li {
+  padding-inline: clamp(1.25rem, 3vw, 3.25rem);
+  white-space: nowrap;
+}
+
+@keyframes v2-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+/* Phones only: one static message in place of the ticker (see below). */
+.utilityStatic {
+  display: none;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.header {
+  display: contents;
+}
+
+.navRow {
+  position: sticky;
+  top: 10px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: 14px;
+  padding-left: var(--gutter);
+}
+
+.navPill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3.25rem);
+  min-height: 72px;
+  padding: 0.5rem clamp(1.25rem, 3vw, 3rem);
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-soft);
+  box-shadow: 0 0 0 1px rgb(23 38 46 / 0.04);
+}
+
+.groups {
+  display: flex;
+  gap: clamp(0.25rem, 1.6vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  position: relative;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding-inline: 0.5rem;
+  color: var(--v2-body);
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top:hover,
+.top[aria-current] {
+  color: var(--v2-heading);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: -0.75rem;
+  z-index: 50;
+  display: none;
+  min-width: 15rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  box-shadow: 0 0 0 1px rgb(23 38 46 / 0.06);
+}
+
+.group:hover .menu,
+.group:focus-within .menu {
+  display: block;
+}
+
+.menu a {
+  display: block;
+  padding: 0.65rem 1rem;
+  border-radius: var(--v2-radius-pill);
+  color: var(--v2-body);
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--v2-heading);
+  color: var(--color-white);
+}
+
+.pod {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem 0.6rem 0.85rem;
+  border-radius: var(--v2-radius-pill) 0 0 var(--v2-radius-pill);
+  background: var(--v2-mint);
+}
+
+.bookForm {
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+}
+
+.pin {
+  display: flex;
+  color: var(--v2-book);
+}
+
+.select {
+  appearance: none;
+  min-height: var(--target-min);
+  width: 12rem;
+  padding: 0 1.75rem 0 0.6rem;
+  border: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23245b59' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat right 0.6rem center / 12px 8px;
+  color: var(--v2-body);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.bookSubmit {
+  min-height: var(--target-min);
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-book);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.bookSubmit:hover {
+  background: var(--v2-book-hover);
+}
+
+.phoneButton {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--v2-heading);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.phoneButton:hover {
+  background: var(--v2-band);
+}
+
+/* Small screens only: an icon with a visible label, the one menu control there. */
+.menuButton {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--target-min);
+  margin-left: auto;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-band);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--v2-heading);
+}
+
+.menuButton:focus-visible {
+  outline: 3px solid var(--color-aqua-500);
+  outline-offset: 3px;
+}
+
+/* Two lines drawn with borders: the menu icon. */
+.bars {
+  flex: none;
+  width: 16px;
+  height: 10px;
+  border-block: 2px solid currentColor;
+}
+
+.mobileBand {
+  display: none;
+  padding: 0.6rem var(--gutter);
+  background: var(--v2-band);
+}
+
+/* ── Call sheet (Popover API, no JavaScript) ───────────── */
+.callSheet {
+  inset: auto 1rem 5.5rem auto;
+  width: min(20rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+  box-shadow: 0 12px 40px rgb(23 38 46 / 0.22);
+}
+
+.callSheet::backdrop {
+  background: rgb(23 38 46 / 0.35);
+}
+
+.callTitle {
+  margin-bottom: 0.75rem;
+  font-family: var(--v2-font-display);
+  font-size: 1.35rem;
+  font-weight: 650;
+  color: var(--v2-heading);
+}
+
+.callSheet ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.callSheet a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-soft);
+  color: var(--v2-body);
+  text-decoration: none;
+}
+
+.callSheet a:hover {
+  background: var(--v2-mint-hover);
+}
+
+@media (min-width: 70.01rem) {
+  .callSheet {
+    inset: 8.5rem 1rem auto auto;
+  }
+}
+
+/* ── Drawer (small screens) ────────────────────────────── */
+.drawer {
+  inset: 0 0 0 auto;
+  width: min(28rem, 100vw);
+  height: 100dvh;
+  margin: 0;
+  padding: 1.75rem 1.5rem 2rem;
+  border: 0;
+  background: var(--color-white);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  overflow-y: auto;
+}
+
+.drawer:popover-open {
+  display: flex;
+}
+
+.drawer::backdrop {
+  background: rgb(23 38 46 / 0.55);
+}
+
+.drawer > :first-child {
+  margin-bottom: 1.25rem;
+}
+
+.drawerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drawerClose {
+  min-height: var(--target-min);
+  padding: 0 1.1rem;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  color: var(--v2-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.drawerClose:hover {
+  background: var(--v2-soft);
+}
+
+.drawerGroup {
+  border-bottom: 1px solid var(--v2-line);
+}
+
+.drawerGroup summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font-size: 1.3rem;
+  color: var(--v2-heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.drawerGroup summary::-webkit-details-marker {
+  display: none;
+}
+
+.drawerGroup summary::after {
+  content: '+';
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.drawerGroup[open] summary::after {
+  content: '–';
+}
+
+.drawerGroup ul {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.drawerGroup a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--v2-body);
+  text-decoration: none;
+}
+
+.drawer > a:last-of-type {
+  margin-top: 1.5rem;
+}
+
+.drawerSocial {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Fixed bar on small screens ────────────────────────── */
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 70rem) {
+  .nav,
+  .pod {
+    display: none;
+  }
+
+  .mobileBand {
+    display: block;
+  }
+
+  .mobileBand .bookForm {
+    padding-left: 0.85rem;
+  }
+
+  .mobileBand .select {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+
+  .navRow {
+    position: static;
+    margin-top: 0;
+    padding-inline: var(--gutter);
+  }
+
+  .navPill {
+    min-height: 64px;
+    padding-inline: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+}
+
+@media (max-width: 48rem) {
+  .mobileBar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--v2-band);
+  }
+
+  .mobileBook {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: var(--v2-radius-pill);
+    background: var(--v2-book);
+    color: var(--color-white);
+    font-size: 0.9375rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mobileAction {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: var(--v2-radius-pill);
+    background: rgb(255 255 255 / 0.12);
+    color: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+  }
+
+  /* Booking page: the chooser's "Book now" link lands in this slot and sits in the bar like Book now. */
+  .mobileSlot {
+    display: contents;
+  }
+
+  /* Booking page before a salon is chosen: no Book button, so Call fills the bar. */
+  .mobileBar:not(:has(.mobileBook)) .mobileAction {
+    flex: 1;
+  }
+
+  /*
+   * Phones: the fixed bar below carries Book now and Call, so the header drops
+   * its location-and-booking band and tightens up. CSS only, so the server HTML
+   * already has the final layout and nothing moves after load.
+   */
+  .mobileBand {
+    display: none;
+  }
+
+  .utility {
+    min-height: 34px;
+    font-size: 0.875rem;
+  }
+
+  .utilityLink {
+    padding-inline: 0.9rem;
+  }
+
+  /*
+   * A scrolling line cuts words in half on a narrow screen ("rth Shore
+   * salons"), so phones get one still message and the Gift cards link
+   * (audit, Nov 24, 2026). "Why Meraki?" stays in the menu and footer.
+   */
+  .marquee,
+  .utilityLink:not(.utilityEnd) {
+    display: none;
+  }
+
+  .utilityStatic {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-inline: 0.9rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .navPill {
+    min-height: 56px;
+  }
+
+  /* Leave room so the fixed bar never covers the last line of the footer. */
+  .footer {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* ── Closing band ──────────────────────────────────────── */
+.closing {
+  margin-top: var(--v2-section);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  background-color: var(--color-aqua-500);
+  background-size: cover;
+  background-position: center;
+}
+
+/*
+ * The scenic band. The picture is a wide strip scaled to the page width, so the
+ * hills and the swans always sit above the card; the water colour carries on
+ * beneath it.
+ */
+.closingScene {
+  position: relative;
+  padding-top: clamp(5.5rem, 21vw, 26rem);
+  background-color: #80ccca;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+}
+
+/* The sky fades in from the page, so the scene has no hard top edge. */
+.closingScene::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(1.5rem, 4vw, 4rem);
+  background: linear-gradient(to bottom, var(--color-white), transparent);
+  pointer-events: none;
+}
+
+/*
+ * Desktop: when the page ends on a tinted band that already has its own bottom
+ * padding (the home page's "Care in every detail"), the landscape starts right
+ * after it instead of after another section's worth of white (audit, Nov 24, 2026).
+ */
+@media (min-width: 48.01rem) {
+  .shell main:has(> [data-tinted-end]:last-child) + .closing {
+    margin-top: 0;
+  }
+}
+
+/* On a phone the scene is drawn larger and centred on the swans, so it is not a thin strip. */
+@media (max-width: 40rem) {
+  .closingScene {
+    padding-top: 9.5rem;
+    background-position: 76% top;
+    background-size: 185% auto;
+  }
+}
+
+.closingCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--v2-radius-card) var(--v2-radius-card) 0 0;
+  background: var(--color-white);
+}
+
+.closingCard h2 {
+  max-width: 17em;
+}
+
+/* ── Footer ────────────────────────────────────────────── */
+.footer {
+  background: var(--v2-band);
+  color: var(--color-white);
+  padding-bottom: 2rem;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+  color: var(--v2-body);
+  transform: translateY(2.5rem);
+  margin-bottom: 2.5rem;
+}
+
+.footCardJoined {
+  border-radius: 0 0 var(--v2-radius-card) var(--v2-radius-card);
+  border-top: 1px solid var(--v2-line);
+  transform: none;
+  margin-bottom: 0;
+}
+
+.footCard a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+}
+
+.footGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.footHeading {
+  margin-bottom: 1rem;
+  font-family: var(--font-sans) !important;
+  font-size: 1.375rem !important;
+  font-weight: var(--weight-medium) !important;
+  letter-spacing: 0 !important;
+  color: var(--color-white) !important;
+}
+
+.footHeadingGap {
+  margin-top: 2rem;
+}
+
+.footLinks {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footLinks a,
+.footAll a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+/*
+ * The second Services column starts level with the first one's first family:
+ * heading line (1.375rem at line-height 1.14) + its 1rem margin + the 2.5rem
+ * "All services" row. Was 5.4rem, about 5px low (audit, Nov 24, 2026).
+ */
+.footContinued {
+  padding-top: calc(1.375rem * 1.14 + 1rem + 2.5rem);
+}
+
+.footGroup summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.footGroup summary::-webkit-details-marker {
+  display: none;
+}
+
+.footGroup summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid var(--color-aqua-500);
+  border-bottom: 2px solid var(--color-aqua-500);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.footGroup[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.footGroup ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0 0 0 0.9rem;
+  border-left: 2px solid rgb(255 255 255 / 0.18);
+  list-style: none;
+  font-size: 0.9375rem;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.footGroup ul a {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+}
+
+.contact {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.contact dt {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-aqua-300);
+}
+
+.contact dd {
+  margin: 0.15rem 0 0;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 0.8125rem;
+}
+
+.legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 1.75rem;
+}
+
+.legal svg {
+  transform: rotate(-90deg);
+}
+
+@media (max-width: 64rem) {
+  .footGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footContinued {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .footGrid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}

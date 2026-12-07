@@ -1,0 +1,70 @@
+.prose {
+  max-width: var(--container-prose);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Astro wraps slotted Markdown in <astro-static-slot>; look through it. */
+.prose > * + *,
+.prose > :global(astro-static-slot) > * + *,
+.prose > :global(astro-slot) > * + * {
+  margin-top: var(--space-5);
+}
+
+.prose :where(h2) {
+  margin-top: var(--space-8);
+  font-size: var(--text-h2);
+}
+
+.prose :where(h3) {
+  margin-top: var(--space-7);
+  font-size: var(--text-h3);
+}
+
+.prose :where(h2, h3) + * {
+  margin-top: var(--space-4);
+}
+
+.prose :where(a) {
+  color: var(--text-link);
+  font-weight: var(--weight-semibold);
+}
+
+.prose :where(ul, ol) {
+  padding-left: 1.25em;
+}
+
+.prose :where(li + li) {
+  margin-top: var(--space-2);
+}
+
+.prose :where(li)::marker {
+  color: var(--color-deep-700);
+}
+
+.prose :where(blockquote) {
+  padding-left: var(--space-5);
+  border-left: var(--accent-bar) solid var(--surface-brand);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.prose :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.prose :where(th, td) {
+  padding: var(--space-3);
+  border-bottom: var(--border-width) solid var(--border);
+  text-align: left;
+}
+
+.prose :where(hr) {
+  border: 0;
+  border-top: var(--border-width) solid var(--border);
+  margin-block: var(--space-7);
+}

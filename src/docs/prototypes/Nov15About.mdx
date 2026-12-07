@@ -1,0 +1,114 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, ScreenIndex, StatusTag, docs, site, story } from '../components';
+
+<Meta title="Site pages/About this site" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Prototype · Nov 15, 2026"
+  title={<>The new site, <em>page by page</em></>}
+  lead="A new version of the Meraki website. Its structure, page layouts and content plan follow an audit of hellotend.com, drawn in Meraki's brand with Meraki's own words. This page lists every page in the prototype and says what is real and what is a placeholder."
+  chips={['Round 3', 'In review', 'Code in src/v2', 'Branch nov15-edits']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${NOV15}/Home`, 'Desktop')}>Start with the home page</Cta>
+      <Cta kind="secondary" href={docs('Project record/Nov 15 · New site')}>This round's review page</Cta>
+      <Cta href={site('/')}>Working site</Cta>
+    </CtaRow>
+  }
+/>
+
+## Every page, at three widths
+
+Each of the site's 26 pages has four views: Desktop 1440, Tablet 768, Mobile 390, and the three side by side. They are shown as they will launch: no notes for the client, no draft copy. The list is read from Storybook itself, so it is always complete.
+
+<ScreenIndex
+  prefix="Site pages"
+  skip="Site pages/States & options"
+  notes={{
+    Home: 'The front door: promise, services, reviews, both salons, gift cards, team, Journal.',
+    'Services › Index': 'Every service family, with a finder.',
+    'Services › Nails hub': 'The first service hub: every nail service as an anchored section.',
+    'Services › Service detail': 'One template for every single-service page. Choose the service in the Controls panel.',
+    'Locations › Index': 'Both salons on one page, with the map and what is offered where.',
+    'Booking › Book': 'The one place every Book now button leads.',
+  }}
+/>
+
+## States and options
+
+The same pages in the staging view, with the notes and drafts the client reviews, and in their other states: options that were weighed, dated changes, and each step of booking. These are the stories the Project record links to.
+
+<ScreenIndex
+  prefix="Site pages/States & options"
+  notes={{
+    Home: 'The home page, the options from the Nov 24 call and the Nov 30 changes.',
+    Services: 'The index, family pages, the nails hub and service pages, with each dated change and the draft copy.',
+    Locations: 'Both salons and the index, with the parking and review changes.',
+    'About & visit': 'The reassurance pages: who Meraki is, what to expect, policies, gift cards.',
+    Journal: 'The guides, by topic, and the plan for what gets written.',
+    Booking: 'Every state of the booking page.',
+  }}
+/>
+
+## What changed from the Nov 13 version
+
+<DocTable>
+
+| | Nov 13 · Client edits | Nov 15 · New site |
+| --- | --- | --- |
+| Header | Logo, links, a gift cards button | A ticker of value props, a nav pill, a salon chooser fused to **Book now**, a call button, and a sticky bar on phones |
+| Headlines | Figtree with one Instrument Serif accent | Fraunces serif in deep teal, italic on the closing words |
+| Color | Aqua used boldly; cobalt as an occasional accent | White, mint and deep teal; cobalt for booking only |
+| Photography | Editorial photos in cards | Guest portraits in capsules, team in circles, real salon photos in rounded frames |
+| Services | All 43 services as cards with search and filters | An index of families, a page per family with its whole menu, and a page per service |
+| Reviews | None | Real Google reviews for both salons, dated and attributed |
+| Map | None | An interactive map of both salons that loads only when needed |
+| Locations | A page per salon | Plus an index, each salon's own reviews, directions, and what is offered where |
+| Booking | A booking page that links to Meevo | One chooser at `/book/` that every button deep-links into |
+| New pages | | About, FAQs, Gift cards, Plan your visit, Sitemap, Locations index |
+| Journal | An index and three guides | Six topics, topic pages, a fuller article layout and a content plan |
+
+</DocTable>
+
+## What is real, and what is a placeholder
+
+<DocTable>
+
+| | Status | Source |
+| --- | --- | --- |
+| Services, prices, times | <StatusTag status="client">Real, to confirm</StatusTag> | Meraki's published menus, captured Oct 28, 2026 |
+| Addresses, phones, hours | <StatusTag status="client">Real, to confirm</StatusTag> | merakispainc.com, Nov 13, 2026 |
+| Google ratings and reviews | <StatusTag status="done">Real</StatusTag> | Both Google profiles, captured Nov 15, 2026 |
+| Policies | <StatusTag status="draft">Lightly edited</StatusTag> | merakispainc.com, for Meraki to approve |
+| Salon photos and the gift card image | <StatusTag status="done">Real</StatusTag> | Public listings and merakispainc.com. Originals and permission still needed |
+| Portraits, team photos, service photos | <StatusTag status="draft">Generated</StatusTag> | Placeholders that show the style |
+| Service descriptions, care advice, FAQ answers | <StatusTag status="draft" /> | Written for Meraki's staff to check |
+| About story, owner's note, team members | <StatusTag status="client" /> | Left as visible gaps, never invented |
+| Parking and how to find each salon | <StatusTag status="client" /> | Neutral copy until Meraki supplies the detail |
+| Massage | <StatusTag status="hold">January 2027</StatusTag> | Shown as returning to Lynnfield. No menu, no booking |
+
+</DocTable>
+
+## How it is built
+
+Every page is a template that wraps its content in one page shell and stacks sections made of small shared pieces. Facts come from data files, never from the copy.
+
+<DocTable>
+
+| Part | Where | See |
+| --- | --- | --- |
+| Templates | `src/v2/templates/` | The stories in this folder |
+| Page shell, sections, small pieces | `src/v2/components/` | [Site components · Nov 15](?path=/docs/components-site-components-overview--docs) |
+| Tokens | `src/v2/v2.css`, on top of `src/styles/tokens.css` | [Style guide](?path=/docs/brand-style-guide--docs) |
+| Data | `src/data/` and `src/v2/data/` | Services, salons, reviews, FAQs, the Journal plan |
+| Routes | `src/pages/` | [Sitemap](?path=/docs/research-sitemap--docs) |
+
+</DocTable>
+
+<Callout title="Inside Storybook, links within a page do not go anywhere">
+  Each story shows one page on its own. To click from page to page, open the working site. Locally that is the dev server; once this round is merged it is the [latest prototype](https://girardjustin1.github.io/meraki-website/).
+</Callout>
+
+</Page>

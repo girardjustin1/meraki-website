@@ -1,0 +1,138 @@
+/**
+ * GA4 events for the two actions that matter most: starting a booking in Meevo
+ * and calling a salon. One delegated click listener covers every link on the
+ * page, so a new button needs no tracking code of its own.
+ *
+ *   book_click   any link to Meevo online booking. Params: salon, service, link_url.
+ *   phone_click  any tel: link. Params: salon, phone.
+ *   book_interstitial  the screen between a Book link and Meevo (src/v2/handoff.ts).
+ *                Params: action (shown, continue, auto, stay), salon, service.
+ *                With it on, book_click is sent when the guest leaves for Meevo.
+ *   book_step    a step of the /book/ chooser was shown (sent by BookFlowV2 via
+ *                trackStep, once per step view). Params: step, salon, service.
+ *                step is one of: salon, handoff, family, service, option, review.
+ *                Comparing the counts per step shows where guests drop off; the
+ *                Meevo click that follows is still the book_click above.
+ *
+ * Salon and service come from data attributes on the link or its nearest
+ * ancestor (data-salon="lynnfield", data-service="gel-x-full-set"). A salon's
+ * own Meevo link or phone number identifies the salon on its own.
+ *
+ * On staging builds gtag is a stub that writes each event to the console
+ * ("[analytics] book_click {...}"), so the events can be checked without
+ * sending test traffic to the live GA4 property. See src/config/launch.mjs.
+ */
+import { locations } from '../data/locations';
+import { site } from '../data/site';
+
+type Params = Record<string, string | undefined>;
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+const digits = (s: string) => s.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+const salonByPhone = new Map(locations.map((l) => [digits(l.phone), l.slug]));
+const salonByBookingUrl = new Map(
+  Object.entries(site.salonBookingUrls)
+    .filter((entry): entry is [string, string] => typeof entry[1] === 'string')
+    .map(([salon, href]) => [href, salon]),
+);
+
+/** Meevo online booking, but not the Meevo gift card shop. */
+export const isBookingUrl = (href: string) => /(^|\.)meevo\.com\//i.test(href.replace(/^https?:\/\//, '')) && !/egiftapp/i.test(href);
+
+const fromContext = (el: Element, attr: 'salon' | 'service') =>
+  (el.closest(`[data-${attr}]`) as HTMLElement | null)?.dataset[attr] || undefined;
+
+export function track(event: string, params: Params) {
+  if (typeof window === 'undefined') return;
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v));
+  window.gtag?.('event', event, clean);
+}
+
+/** The event a click on this link should send, if any. Exported for tests and stories. */
+export function eventFor(link: HTMLAnchorElement): { name: string; params: Params } | null {
+  const href = link.getAttribute('href') ?? '';
+  if (href.startsWith('tel:')) {
+    return { name: 'phone_click', params: { salon: fromContext(link, 'salon') ?? salonByPhone.get(digits(href)), phone: href.slice(4) } };
+  }
+  if (isBookingUrl(href)) {
+    return {
+      name: 'book_click',
+      params: {
+        salon: fromContext(link, 'salon') ?? salonByBookingUrl.get(href) ?? 'any',
+        service: fromContext(link, 'service') ?? 'any',
+        link_url: href,
+      },
+    };
+  }
+  return null;
+}
+
+/**
+ * The steps of the /book/ chooser (src/v2/components/BookFlowV2.tsx).
+ *   salon    choose a salon (each salon without its own Meevo link books straight from here)
+ *   handoff  one salon chosen and it has no own Meevo link yet: a single Book button to Meevo
+ *   family   type of service (only once the salon has its own Meevo link)
+ *   service  a service within that type
+ *   option   one of the service's options, when it has several
+ *   review   summary and hand-off to the salon's Meevo link
+ */
+export type BookStep = 'salon' | 'handoff' | 'family' | 'service' | 'option' | 'review';
+
+/** The book_step event for a step view. Exported for stories. */
+export function bookStepEvent(step: BookStep, params: { salon?: string; service?: string } = {}) {
+  return { name: 'book_step', params: { step, salon: params.salon, service: params.service } as Params };
+}
+
+/**
+ * Record that a step of the booking chooser was shown. Call it once per step
+ * view (from an effect), not on every render. Does nothing on the server.
+ * On staging the console stub is defined by enhance(), which may run just after
+ * the chooser mounts, so an event that arrives first waits for the page load.
+ */
+export function trackStep(step: BookStep, params: { salon?: string; service?: string } = {}) {
+  if (typeof window === 'undefined') return;
+  const event = bookStepEvent(step, params);
+  const send = () => track(event.name, event.params);
+  if (window.gtag) send();
+  else if (document.readyState !== 'complete') window.addEventListener('load', send, { once: true });
+  else window.setTimeout(send, 0);
+}
+
+let listening = false;
+
+/**
+ * Start listening. Safe to call more than once (Astro pages and Storybook both call it).
+ * `beforeBooking` may take over a plain click on a Meevo link (the screen
+ * between Book and Meevo, src/v2/handoff.ts): when it returns true the
+ * navigation is stopped and book_click waits until the guest really leaves.
+ * Links inside that screen ([data-handoff]) and new-tab clicks are never taken over.
+ */
+let beforeBookingHook: ((link: HTMLAnchorElement, params: Params) => boolean) | undefined;
+
+export function trackClicks(root: Document = document, beforeBooking?: (link: HTMLAnchorElement, params: Params) => boolean) {
+  // Kept outside the listener, so a later caller (Storybook moving between stories) can add it.
+  if (beforeBooking) beforeBookingHook = beforeBooking;
+  if (listening) return;
+  listening = true;
+  root.addEventListener(
+    'click',
+    (e) => {
+      const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!link) return;
+      const event = eventFor(link);
+      if (!event) return;
+      const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.defaultPrevented;
+      if (event.name === 'book_click' && plain && beforeBookingHook && !link.closest('[data-handoff]') && beforeBookingHook(link, event.params)) {
+        e.preventDefault();
+        return;
+      }
+      track(event.name, event.params);
+    },
+    { capture: true },
+  );
+}

@@ -1,0 +1,39 @@
+.stage {
+  min-height: 100vh;
+  padding: 1.25rem;
+  background: #eef1f3;
+  font-family: system-ui, sans-serif;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.figure {
+  flex: none;
+  margin: 0;
+}
+
+.label {
+  margin-bottom: 0.5rem;
+  color: #3b4650;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.box {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(20 30 40 / 12%), 0 8px 24px rgb(20 30 40 / 10%);
+}
+
+.frame {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+}

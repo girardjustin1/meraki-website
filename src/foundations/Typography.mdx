@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TypeScale, FontSpecimen } from './FoundationBlocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+The pitch's final "Make it yours" direction paired a bold geometric sans (Avenir Next) with an italic serif accent (Georgia). Avenir Next can't be freely self-hosted on the web, so this system recommends open-license fonts with the same character:
+
+<FontSpecimen family="var(--font-sans)" name="Figtree" note="Sans for headlines, UI and body. Variable weight 300–900, self-hosted, OFL license. Geometric and friendly like Avenir, with better screen rendering." />
+
+<FontSpecimen family="var(--font-serif)" name="Instrument Serif" italic note="Italic accent only: one or two words inside a headline. More fashion-forward than Georgia. Self-hosted, OFL license, one 400 italic file (~20 KB)." />
+
+## The signature move
+
+Wrap one or two words of a headline in an italic serif to add warmth and personality. In code, wrap them in asterisks:
+
+```tsx
+<SectionHeading title="More than *nails.*" />
+```
+
+Use it once per heading, on the emotional word, at the end of the line where possible.
+
+## Scale
+
+Sizes are fluid with `clamp()`. They scale smoothly from mobile to desktop with no breakpoints. Body text never goes below 16px, and captions never below 12px.
+
+<TypeScale />
+
+## Rules
+
+- One `<h1>` per page. Never skip heading levels for visual size; use the size tokens instead.
+- Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.
+- Prices and times use the sans at semibold so numbers line up and read quickly.
+- Line length for long-form text: about 65–75 characters (`--container-prose`).
+
+## Loading performance
+
+Fonts are self-hosted (no Google Fonts request), use `font-display: swap`, and are limited to two files: one variable sans and one italic serif. Preload the sans in the page `<head>`.

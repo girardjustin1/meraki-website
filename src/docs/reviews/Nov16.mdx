@@ -1,0 +1,142 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { painted } from '../../data/painted';
+import { giftArt } from '../../v2/data/images';
+import { Callout, Card, CardGrid, Cta, CtaRow, DocTable, NOV15, Page, PageHeader, docs, site, story } from '../components';
+
+<Meta title="Project record/Nov 16 · Illustrated site" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Nov 16, 2026"
+  title={<>The painted look, <em>page by page</em></>}
+  lead="A working round, not a client review. The painted illustration set was switched on for the whole site earlier on Nov 16. This page records what was then changed on the site itself, page by page, so every edit made on the website can be found again here in Storybook. Nothing on it has been approved by Meraki."
+  chips={['Nov 16, 2026', 'Round two', 'Not yet reviewed by Meraki']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Brand/Illustration system')}>The illustration system</Cta>
+      <Cta href={story('Marketing/Print', 'Easel Posters')}>Easel posters</Cta>
+      <Cta href={story('Design System/Components/Brand/Fluid swan explorations', 'Explorations')}>Fluid swan sketches</Cta>
+    </CtaRow>
+  }
+/>
+
+## How site edits are kept here
+
+Every page of the website is a template in `src/v2/templates`, and each template has a story under **Site pages** (called Prototypes at the time). A change to a page on the site is therefore a change to its story: there is no second copy to update. What this page adds is the record: what was asked for, what changed, and where each new picture and component lives.
+
+<DocTable>
+
+| When something changes on the site | Where it shows in Storybook |
+| --- | --- |
+| A page layout or its words | The page's own story under Site pages |
+| A new shared section (a row, a band, a card) | Components / Site components, as a story of its own |
+| A new picture | Brand / Illustration system, in its gallery, listed from the manifest |
+| A new print or campaign piece | Marketing, beside the others of its kind |
+| Why it changed | A row on the round's page under Reviews (this page) |
+
+</DocTable>
+
+## What changed on the site
+
+<CardGrid min={260}>
+  <Card image={painted('service-scenes/facial-mask')} eyebrow="Services" title="The treatment leads each service page" href={story(`${NOV15}/Services`, 'Service Detail Nails')} cta="A service page" links={[['On the site', site('/services/signature-facial/')]]}>
+    Each service page now opens on a scene of that treatment, with a team member and the person receiving it. A row of illustrated steps breaks up the page.
+  </Card>
+  <Card image={painted('service-scenes/nails-polish')} eyebrow="Services" title="Family pages and the index" href={story(`${NOV15}/Services`, 'Family Hub Nails')} cta="A family page" links={[['Index', story(`${NOV15}/Services`, 'Index')]]}>
+    A row of treatment scenes after the menu, and the six written steps now each have their own picture in the dark band.
+  </Card>
+  <Card image={giftArt.envelope} eyebrow="Gift cards" title="One card design, everywhere" href={story(`${NOV15}/About & visit`, 'Gift Cards')} cta="Gift cards page" links={[['Flyer', story('Marketing/Print', 'Flyer Gift Cards')]]}>
+    A plain teal card with the Meraki swan in the middle and a bow on top. Each of the three steps has a picture, and there is a new picture band.
+  </Card>
+  <Card image={painted('team/hijab')} imageFocus="50% 20%" eyebrow="Team" title="Avatar profiles" href={story(`${NOV15}/About & visit`, 'Team')} cta="Team page">
+    Eight painted profiles grouped by what they do, each with its services and a Book button. No names yet.
+  </Card>
+  <Card image={painted('locations/lynnfield-pond')} eyebrow="Locations" title="Scenes for each salon" href={story(`${NOV15}/Locations`, 'Lynnfield')} cta="Lynnfield" links={[['Newburyport', story(`${NOV15}/Locations`, 'Newburyport')]]}>
+    A scene on every service card, a welcome scene with team avatars, and a town postcard labeled as an illustration.
+  </Card>
+  <Card image={painted('journal/first-facial')} eyebrow="Journal" title="A facial, not a still life" href={story(`${NOV15}/Journal`, 'Article')} cta="The article">
+    The first-HydraFacial article opens on an esthetician and a customer mid-facial. No machine is drawn.
+  </Card>
+  <Card image={painted('scenery/lake-band')} eyebrow="Every page" title="A lake behind the closing band" href={site('/journal/')} cta="See it on the site">
+    The marble texture above the footer is replaced by a still lake at dawn with two swans.
+  </Card>
+</CardGrid>
+
+## The requests, and what was done
+
+<DocTable>
+
+| Asked for | Done | Where |
+| --- | --- | --- |
+| Two more fun versions of the editorial poster, after the looping-line references | Two versions with the pair cut out in front of one big looping line: blush with an aqua line, deep teal with a blush ribbon | [Playful lines](?path=/story/marketing-print--easel-playful-lines) |
+| Why the squiggle at the top right was cut off | The line picture had been slid down, which left a hard edge. It is now drawn larger and held to the top, so the line runs off the poster's edges | Same story |
+| Three more pictures for the poster, because the team member was "so over the customer" | Three new pictures of the pair, side by side or facing each other. The first picture is no longer used on the posters | [Three manicure pictures](?path=/story/marketing-print--easel-manicure-pictures) |
+| "I like this one a lot" (the Lively poster) | Lively is now the layout of all three easel posters. The earlier layout is kept as its own story | [Easel posters](?path=/story/marketing-print--easel-posters) |
+| Ten fluid, one-line versions of the swan, without changing any logo | Ten sketches in Meraki's colors, shown beside the unchanged logo | [Fluid swan](?path=/story/design-system-components-brand-fluid-swan-explorations--explorations) |
+| The Meraki swan in the middle of the gift card, no line, a bow on top | Done on the flyer, then carried to every gift picture so there is one card design | [Flyer](?path=/story/marketing-print--flyer-gift-cards), [gift set](?path=/docs/brand-illustration-system--docs) |
+| Gift card imagery more illustrated, more engaging, everywhere | New still life, a lively envelope picture and a team member showing the card; the real gift card photograph is no longer used in the painted look | Gift cards page, home and services index |
+| Team page as avatar profiles | Eight painted profiles in four groups | Team page |
+| A more scenic, tranquil background above the footer | A painted lake at dawn | Every page |
+| Illustration "bells and whistles" on the two location pages | Service scenes, welcome scene, avatars, spa elements and a town postcard | Location pages |
+| Service pages that show the treatment, with a team member and the person receiving it | 31 new scenes, one leading 41 of the 43 service pages | Service pages |
+| A customer and a team member doing a facial on the first-HydraFacial article | A new 3:2 facial scene as the article's picture | Journal article |
+| Every site edit organized back into Storybook | This page, new galleries on the illustration system page, and stories for the two new shared sections | Here |
+
+</DocTable>
+
+## New shared pieces
+
+<DocTable>
+
+| Piece | What it is | Code |
+| --- | --- | --- |
+| `IllustratedSteps` | Written steps, each with its painted picture. Full on family pages, a compact row on service pages | `src/v2/components/sections.tsx`, data in `src/v2/data/steps.ts` |
+| `SceneStrip` | A row of treatment scenes, each a link to the page it shows | `src/v2/components/sections.tsx` |
+| `serviceScene(slug)` | The scene for one service. Cards and menus keep the still life | `src/data/serviceScenes.ts` |
+| `giftArt` | The gift card pictures, by job (still life, envelope, buying, giving, using) | `src/v2/data/images.ts` |
+| `team`, `teamGroups` | The avatar profiles and their groups | `src/v2/data/teamAvatars.ts` |
+| `LivelyPoster` | The easel poster in the picked layout, for any of the three posters | `src/marketing/print/EaselStudies.tsx` |
+| `manicureArt` | The three new manicure pictures | Same file |
+
+</DocTable>
+
+Stories: [IllustratedSteps](?path=/story/design-system-site-components-·-nov-15-sections--steps) and [SceneStrip](?path=/story/design-system-site-components-·-nov-15-sections--scenes).
+
+## Rules that came out of this round
+
+<DocTable plain>
+
+| Rule | Why |
+| --- | --- |
+| A team member sits or stands beside the customer, never over her | The first poster picture was rejected for the team member leaning over the customer |
+| The swan on a gift card is the real swan file, placed after the picture is painted | The logo is never drawn by a model. The card is painted plain, and the mark is added from `public/brand/meraki-swan-teal.svg` |
+| One gift card design: plain deep teal, the swan in the middle, a bow on top, no line | So every gift picture shows the same card |
+| A service page leads with the treatment itself | The request was to "emphasize the kind of service per hero element" |
+| A line or pattern behind people runs off the edges of the frame | A line that stops inside the frame reads as cut off |
+| A town picture says it is an illustration | The postcards are not real views of Lynnfield or Newburyport |
+
+</DocTable>
+
+## Still open
+
+<DocTable plain>
+
+| Item | Detail |
+| --- | --- |
+| Not reviewed by Meraki | Everything here is for the next review. The Nov 15 owner feedback has still not been applied |
+| Every person is invented | No picture shows a real guest or team member. The team profiles have no names |
+| Words to approve | The poster headlines, the gift cards picture band, the team page groups and notice, and the postcard lines are draft copy |
+| How services are drawn | Tools, furniture and technique are generic. The pedicure soak is a plain basin of water; confirm that matches the salons |
+| Two services without a scene | Junior nail care and massage keep their still life: no child is drawn, and massage is not offered until January 2027 |
+| HydraFacial | Always shown as a conversation or a result. A picture of the machine would have to be Meraki's exact device |
+| The fluid swans | Generated sketches, not vectors, and not all one stroke. A chosen one would be redrawn by hand |
+| Which manicure picture | Three are offered for the poster. The standing pair is shown by default |
+
+</DocTable>
+
+<Callout tone="caution" title="What these are not">
+  Concepts for review. The painted look is one setting (`LOOK` in `src/data/look.ts`); set it to `photo` and the site and the Marketing kit return to photographs, including Meraki's own gift card photo.
+</Callout>
+
+</Page>

@@ -1,0 +1,108 @@
+/*
+ * Nov 15, 2026 version ("v2"). Site structure and layout language modelled on
+ * the audit of hellotend.com, drawn in Meraki's own palette.
+ *
+ * Everything here is scoped to the `.v2` wrapper that ShellV2 renders, so the
+ * Nov 13 templates and their Storybook pages are unaffected.
+ */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+
+.v2 {
+  /* Type: bold serif display over the existing Figtree body. */
+  --v2-font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* Colour roles. Aqua stays the brand colour; cobalt is reserved for booking. */
+  --v2-heading: var(--color-deep-700);
+  --v2-body: #3d5158; /* softer than ink for long copy — 8.4:1 on white */
+  --v2-soft: #f4f8f8; /* quiet surface: nav pill, rows, chips */
+  --v2-mint: var(--color-mint-50); /* tiles, pods */
+  --v2-mint-hover: var(--color-aqua-100);
+  --v2-card: var(--color-deep-700); /* review cards */
+  --v2-band: #173f3d; /* dark band and footer */
+  --v2-band-soft: #1f4d4a;
+  --v2-book: var(--color-cobalt-600); /* booking controls only */
+  --v2-book-hover: #2747d8;
+  --v2-star: var(--color-aqua-500);
+  --v2-line: var(--color-line-200);
+
+  /* Shape: nothing has a square corner except full-bleed bands. */
+  --v2-radius-card: 25px;
+  --v2-radius-xl: 50px;
+  --v2-radius-pill: 999px;
+
+  /* Rhythm */
+  --v2-section: clamp(3.5rem, 2.25rem + 5vw, 7rem);
+  --v2-gap: clamp(1.25rem, 0.75rem + 1.6vw, 2.5rem);
+  --v2-container: 82.5rem;
+  --v2-intro: 51rem;
+
+  color: var(--v2-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.v2 :where(h1, h2) {
+  font-family: var(--v2-font-display);
+  font-weight: 650;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
+  color: var(--v2-heading);
+}
+
+.v2 :where(h1) {
+  font-size: clamp(2.5rem, 1.7rem + 3.4vw, 4rem);
+}
+
+.v2 :where(h2) {
+  font-size: clamp(1.9rem, 1.45rem + 1.9vw, 3rem);
+}
+
+.v2 :where(h3, h4) {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--v2-heading);
+}
+
+.v2 :where(h3) {
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+}
+
+.v2 :where(h4) {
+  font-size: 1.2rem;
+}
+
+/*
+ * :where() keeps these base rules at single-class specificity, so any
+ * component rule such as `.card h3` overrides them without !important.
+ */
+
+/* The Meraki accent survives as an italic in the display serif. */
+.v2 :where(h1, h2, h3, h4) :where(em),
+.v2 :where(.accent) {
+  font-family: var(--v2-font-display);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.v2 :where(strong) {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+.v2 :where(a) {
+  text-underline-offset: 0.22em;
+}
+
+.v2 :focus-visible {
+  outline: 3px solid var(--color-cobalt-600);
+  outline-offset: 3px;
+}
+
+.v2 .container {
+  max-width: calc(var(--v2-container) + var(--gutter) * 2);
+}

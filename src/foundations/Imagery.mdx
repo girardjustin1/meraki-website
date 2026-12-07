@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ImageLibrary } from './FoundationBlocks';
+
+<Meta title="Brand/Imagery rules" />
+
+# Imagery
+
+## Direction
+
+Expressive, personal and fashion-forward: real people enjoying the result, aqua and white environments, graphite and occasional cobalt accents, editorial crops. Avoid generic muted spa stock, beige casts, gold decor, yellow and maroon.
+
+Cover the **whole spa**: nails, lashes, brows, skin, waxing. Not only hands.
+
+## Rules
+
+1. **Track concept art.** Generated images are marked `concept: true` in `src/data/images.ts` so they can be found and replaced before launch. The on-image *Concept image* caption was removed on Nov 13, 2026 at the client's request. Set `concept: false` only for approved real photography.
+2. **Never use generated images as evidence:** no fake before/after results, staff, rooms or hygiene claims.
+3. **Write real alt text** that describes what is shown. Decorative graphics (like the background swan) use `alt=""`.
+4. **Always set width and height** to prevent layout shift. Only the hero image loads eagerly with `fetchpriority="high"`.
+5. **Production photos** go through Astro's image pipeline (AVIF/WebP, responsive `srcset`). Target under 150 KB for the hero.
+
+## Current concept library
+
+From the pitch's spa-offering and booking sets. **All are AI-generated placeholders.**
+
+<ImageLibrary />
+
+## Photography wish list for Meraki
+
+Real provider portraits in the black apron, real nail, lash and brow work, both salon interiors and exteriors (for location pages), treatment rooms, and gift card moments. Meraki arranges capture; files come to design for editing.

@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { SwatchGrid, ContrastTable } from './FoundationBlocks';
+
+<Meta title="Foundations/Colors" />
+
+# Color
+
+Tokens live in `src/styles/tokens.css`. This page reads them live, so it always matches the code.
+
+## Brand palette
+
+<SwatchGrid
+  items={[
+    { token: '--color-aqua-500', label: 'Meraki Aqua', usage: 'Logo, swan, primary buttons, accent bars. Fill only, never text on white.' },
+    { token: '--color-ink-900', label: 'Ink', usage: 'Text, footer and inverse sections.' },
+    { token: '--color-deep-700', label: 'Deep Teal', usage: 'Links, focus rings, strong borders.' },
+    { token: '--color-mint-50', label: 'Mint', usage: 'Tinted sections, notices, hero panels.' },
+    { token: '--color-white', label: 'White', usage: 'Page background.' },
+    { token: '--color-cobalt-600', label: 'Cobalt (proposed)', usage: 'Optional playful accent from the pitch. Use sparingly; not yet approved.' },
+  ]}
+/>
+
+## Supporting neutrals
+
+<SwatchGrid
+  items={[
+    { token: '--color-aqua-300', label: 'Aqua Light', usage: 'Hover state for aqua fills.' },
+    { token: '--color-aqua-100', label: 'Aqua Pale', usage: 'Selected state backgrounds.' },
+    { token: '--color-mist-50', label: 'Mist', usage: 'Subtle surfaces, card hover.' },
+    { token: '--color-slate-600', label: 'Slate', usage: 'Secondary text.' },
+    { token: '--color-slate-400', label: 'Slate Light', usage: 'Input and chip borders (3:1 for UI).' },
+    { token: '--color-line-200', label: 'Line', usage: 'Decorative dividers only.' },
+  ]}
+/>
+
+## Semantic tokens
+
+Components use **semantic** tokens (`--text`, `--surface-tint`, `--text-link`), not palette tokens. That way a palette change is one edit.
+
+<SwatchGrid
+  items={[
+    { token: '--surface', label: 'surface', usage: 'Default background' },
+    { token: '--surface-tint', label: 'surface-tint', usage: 'Tinted section' },
+    { token: '--surface-inverse', label: 'surface-inverse', usage: 'Dark section' },
+    { token: '--surface-brand', label: 'surface-brand', usage: 'Primary action fill' },
+    { token: '--text', label: 'text', usage: 'Body and headings' },
+    { token: '--text-muted', label: 'text-muted', usage: 'Secondary copy' },
+    { token: '--text-link', label: 'text-link', usage: 'Links on light' },
+    { token: '--focus-ring', label: 'focus-ring', usage: 'Keyboard focus' },
+  ]}
+/>
+
+## Contrast (WCAG 2.2)
+
+Normal text needs **4.5:1**; large text and UI borders need **3:1**. The key rule: **aqua is a fill, not a text color on white.** Ink text on aqua passes AAA.
+
+<ContrastTable
+  pairs={[
+    { fg: '--color-ink-900', bg: '--color-white', label: 'Ink on white' },
+    { fg: '--color-ink-900', bg: '--color-aqua-500', label: 'Ink on aqua' },
+    { fg: '--color-ink-900', bg: '--color-mint-50', label: 'Ink on mint' },
+    { fg: '--color-deep-700', bg: '--color-white', label: 'Deep teal on white' },
+    { fg: '--color-slate-600', bg: '--color-white', label: 'Slate on white' },
+    { fg: '--color-slate-600', bg: '--color-mint-50', label: 'Slate on mint' },
+    { fg: '--color-aqua-500', bg: '--color-ink-900', label: 'Aqua on ink' },
+    { fg: '--color-white', bg: '--color-ink-900', label: 'White on ink' },
+    { fg: '--color-slate-400', bg: '--color-white', label: 'Control border' },
+    { fg: '--color-aqua-500', bg: '--color-white', label: 'Aqua on white (avoid)' },
+    { fg: '--color-white', bg: '--color-aqua-500', label: 'White on aqua (avoid)' },
+  ]}
+/>
+
+## Never
+
+- Yellow, gold, maroon or burgundy (rejected in the pitch).
+- Aqua or white text on aqua.
+- Color as the only signal. Pair it with text, an icon or `aria-pressed`/`aria-current`.

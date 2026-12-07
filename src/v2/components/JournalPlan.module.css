@@ -1,0 +1,144 @@
+.plan {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  max-width: 76rem;
+  font-family: var(--font-sans);
+}
+
+.plan section {
+  display: grid;
+  gap: 1rem;
+}
+
+.plan h2 {
+  font-size: clamp(1.6rem, 1.4rem + 0.9vw, 2.1rem);
+}
+
+.plan h3 {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+}
+
+.plan p {
+  max-width: 46em;
+}
+
+.plan a {
+  color: var(--v2-heading);
+}
+
+.note,
+.hold {
+  padding: 1rem 1.5rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+  color: var(--v2-heading);
+}
+
+/* ── Headline numbers ──────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+/* The number reads first, the label names it. */
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: 2.75rem;
+  font-weight: 650;
+  line-height: 1;
+  color: var(--v2-heading);
+}
+
+.stats dt {
+  font-size: 0.9375rem;
+}
+
+/* ── Tables ────────────────────────────────────────────── */
+.topic {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.scroll {
+  overflow-x: auto;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.table th,
+.table td {
+  padding: 0.8rem 1.25rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--v2-mint);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--v2-heading);
+}
+
+.table tbody tr + tr {
+  border-top: 1px solid var(--v2-line);
+}
+
+.table tbody th {
+  font-weight: var(--weight-medium);
+  color: var(--color-ink-900);
+}
+
+.rowNote {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: var(--weight-regular);
+  color: var(--color-slate-600);
+}
+
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--v2-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.drafted {
+  background: var(--v2-heading);
+  color: var(--color-white);
+}
+
+.seed {
+  background: var(--color-aqua-100);
+  color: var(--v2-heading);
+}
+
+.planned {
+  background: var(--color-white);
+  color: var(--v2-body);
+}

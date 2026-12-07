@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Cta, CtaRow, Page, PageHeader, docs } from '../components';
+import { RuleTable, ruleCount } from './link-rules';
+
+<Meta title="Research/Internal-link rules" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Research · Internal-link rules"
+  title={<>How pages point <em>to each other</em></>}
+  lead="Links between our own pages tell a guest where to go next and tell a search engine which page matters for which question. These rules say who links to whom, how often and with what words. Each one notes what the audit measured on Tend."
+  chips={[`${ruleCount} rules`, 'Articles are spokes', 'Family pages are hubs', 'Every link ends at booking']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Research/Content strategy')}>Content strategy</Cta>
+      <Cta kind="secondary" href={docs('Research/Sitemap')}>Sitemap</Cta>
+    </CtaRow>
+  }
+/>
+
+## The idea in one picture
+
+<CardGrid min={220}>
+  <Card eyebrow="Spoke" title="An article" tone="soft">
+    Answers one question. Links once to its family page, once or twice to a service, to the salon that offers it, and to a sibling article.
+  </Card>
+  <Card eyebrow="Hub" title="A family page" tone="mint">
+    Lists every service in the family. Links down to each one, across to its care guides, and shows three articles on its own topic.
+  </Card>
+  <Card eyebrow="Place" title="A location page" tone="soft">
+    Links to every family that salon offers, and to nothing it does not.
+  </Card>
+  <Card eyebrow="Destination" title="The booking step" tone="deep">
+    Every path ends here, carrying the salon and service the last page already knew.
+  </Card>
+</CardGrid>
+
+## Articles
+
+<RuleTable group="Articles" />
+
+## Service pages and family pages
+
+<RuleTable group="Service pages and hubs" />
+
+## Locations, home and Journal
+
+<RuleTable group="Locations, home and Journal" />
+
+## Sitewide
+
+<RuleTable group="Sitewide" />
+
+<Callout title="How this is checked">
+  The rules about counts and anchors apply to writers. The structural ones (breadcrumbs, topic-filtered article modules, booking links that carry the salon and service) are built into the page templates, so they cannot be forgotten. A crawl each quarter checks that no article is an orphan.
+</Callout>
+
+</Page>

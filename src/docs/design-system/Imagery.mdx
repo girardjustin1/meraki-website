@@ -1,0 +1,300 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, More, Page, PageHeader, Points, SITE_KIT, docs, story } from '../components';
+import { GiftCards, HomeAndFamilies, ImageFacts, Pitch, Portraits, Salons, Services, Team, counts } from './imagery-sections';
+import { CutPaperInUse, CutPaperShots, IlloFacts, PaintedInUse, PaintedShots, RuledOut, SwanStrokeInUse, SwanStrokeShots, VectorProof } from './illustration-sections';
+import { FrameTypes as CombinedTeaser } from './compare-sections';
+
+<Meta title="Brand/Image inventory" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand · Imagery"
+  title={<>Every image, <em>and the rules it follows</em></>}
+  lead="All the photography the site uses, read from the data files and shown in the mask it belongs in. Each image is tagged as a real photo or a generated placeholder, so it is always clear what has to be replaced before launch."
+  chips={['3 photographic modes', '3 illustration directions in review', '4 masks', 'Real or generated, tagged on every image']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(`${SITE_KIT}/UI primitives`, 'Masked Images')}>The MaskedImage component</Cta>
+      <Cta kind="secondary" href={docs('Brand/Imagery rules')}>Foundations: imagery rules</Cta>
+      <Cta href="#illustration-directions">New: illustration directions</Cta>
+    </CtaRow>
+  }
+/>
+
+<ImageFacts />
+
+## Illustration directions
+
+<Callout tone="client" title="In review · Nov 16, 2026">
+  Three ways the site could use drawings in place of generated photographs, with six concept images each. Nothing here is on the site yet. Pick one, combine them, or send them back.
+</Callout>
+
+Meraki's feedback on the generated photographs was that they looked "too AI-generated", and that some showed things the salons do not do, such as bowls with petals. A drawing has one advantage a generated photograph cannot have: nobody mistakes it for a picture of the real salon, the real team or a real result. These three directions test how far that can carry the brand until the photo shoot, and what stays useful after it.
+
+<IlloFacts />
+
+### How the three were chosen
+
+The directions came out of a two-round debate between four AI reviewers, each arguing from one seat: a brand strategist, an illustration art director, a campaign marketing lead, and a sceptic whose job was to stop anything generic or misleading.
+
+<DocTable>
+
+| Step | What happened |
+| --- | --- |
+| Round one | Each seat proposed three directions without seeing the others. All four independently proposed a still life of service tools, and a line style taken from the brush stroke of the swan logo. They split four ways on how to draw people |
+| Test images | One image was generated from each of the eight recipes on the table, with no editing |
+| Round two | Each seat judged all eight, answered the others and voted. The vote for these three was unanimous. Three seats withdrew a direction of their own after seeing its test image |
+| Final set | 18 images, generated from the prompts the art director revised after the tests. Two were redone after review: mittens whose knit pattern read as leaves, and a lash wand that read as a feather |
+
+</DocTable>
+
+<More title="Show the four ways of drawing people that were ruled out">
+
+<RuledOut />
+
+</More>
+
+### 1 · Cut Paper
+
+The tools of each service, cut from flat colored paper and laid out as on a counter. No people, no hands, no rooms.
+
+<CutPaperShots />
+
+<Points
+  items={[
+    ['Recipe.', 'Two to four flat paper shapes per object, with hand-cut edges, no outlines and no shadows. Deep teal carries every object so it reads on mint. Aqua, white and a little blush sit on top of it.'],
+    ['Its job.', 'Service family cards, the booking chooser, journal headers, the gift card band, and the picture slot in small ads and printed flyers. It still reads at thumbnail size.'],
+    ['Not for.', 'Capsule heroes, location pages, or anything that should show a result. HydraFacials get towels and bottles, never a drawn machine.'],
+    ['After the photo shoot.', 'It stays. Drawings explain and decorate; photographs take over results and rooms.'],
+    ['Watch for.', 'Every object shown must be something Meraki really uses, so each service family needs a tool list the owner has approved before more are made. Waxing has no image yet for that reason. The winter image came out flatter than the other five, which is the kind of drift a larger set would need checking for.'],
+  ]}
+/>
+
+<CutPaperInUse />
+
+### 2 · Swan Stroke
+
+Objects drawn in a few open strokes of the same swelling, tapering brush line as the swan logo, in deep teal over one aqua circle. Objects only: no faces, no hands, and never a second swan.
+
+<SwanStrokeShots />
+
+<Points
+  items={[
+    ['Recipe.', 'Four to eight separate strokes of one soft brush that never close into an outline. One ink color: deep teal on white, mist or mint, and light aqua on the dark band. One flat aqua circle behind, echoing the round masks.'],
+    ['Its job.', 'The brand’s handwriting. Numbered steps, empty states, the 404 page, the dark band and closing band, email headers, and one-color print.'],
+    ['Not for.', 'People. The one face tested in this line came out as the logo of a hair salon. Not for heroes on its own, and not below about 96 pixels, where the hairlines vanish.'],
+    ['After the photo shoot.', 'It stays, as the layer of small marks beneath the photographs.'],
+    ['Watch for.', 'Subjects that need detail do not survive: the lash wand failed and was replaced by a hand mirror. The wake is deliberately quiet and only earns its place as band art.'],
+  ]}
+/>
+
+<SwanStrokeInUse />
+
+This direction can ship as true vector artwork. The same request, asked for as an SVG, returned a clean file in the exact brand colors:
+
+<VectorProof />
+
+### 3 · Painted Regulars
+
+Flat gouache portraits of people like Meraki's guests, in the same capsule-on-colour frames the site already uses. Eyes closed or lowered, a calm smile, no hands in frame.
+
+<PaintedShots />
+
+<Points
+  items={[
+    ['Recipe.', 'Opaque paint in large shapes, two flat tones per form, no outlines. Faces are simplified but adult: one stroke per eye and brow, no teeth, no drawn wrinkles. Clothing in deep teal, aqua and white on mint, aqua, blush or sand.'],
+    ['Its job.', 'Keeps people on the site while the team is shy about photos and the shoot is unscheduled: hero capsules, gift card and "bring someone" campaigns, paid social, email.'],
+    ['Not for.', 'Beside a review (it would read as the reviewer), on the team page (it would read as the team), or to show a nail, lash or brow result.'],
+    ['After the photo shoot.', 'Real portraits take the hero capsules one for one. The paintings move to campaigns, where guest consent is hard to get. A painting and a photograph never share a pair.'],
+    ['Watch for.', 'The seats set one condition: six faces must look like the work of one hand. On this first pass they hold together, with two notes: the silver bob is flatter than the rest, and the beard is more detailed. This is the direction most exposed to the "too AI" reaction, so it is the one to put in front of Meraki first.'],
+  ]}
+/>
+
+<PaintedInUse />
+
+### Side by side
+
+<DocTable>
+
+| | Cut Paper | Swan Stroke | Painted Regulars |
+| --- | --- | --- | --- |
+| Technique | Shape | Line | Paint |
+| Shows | The tools of a service | An object in a few strokes | People like Meraki's guests |
+| People | None | None | Faces, eyes closed, no hands |
+| Strongest at | Small sizes: cards, ads, flyers | Brand recognition, print, the dark band | Warmth: heroes and campaigns |
+| Weakest at | Emotion | Detail, and anything tiny | Consistency across a large set |
+| After the shoot | Stays | Stays | Moves to campaigns |
+| Risk of misleading | Low, once tool lists are approved | Lowest | Low: it cannot be mistaken for a guest photo |
+| Chance of "too AI" | Low | Low | The highest of the three |
+
+</DocTable>
+
+The seats' own recommendation: run Cut Paper and Swan Stroke together as one system (shape for cards and small sizes, line for brand moments), and treat Painted Regulars as a campaign layer that real portraits replace.
+
+### Combined: concepts 1 and 3 together
+
+Asked for after the first review: Cut Paper and Painted Regulars brought together. The first attempt ("Paper & Paint", below) kept both techniques and let cut-paper objects sit on top of painted people. That was not what was wanted. The second attempt merges them into one painted style, with customers, a team for booking, standalone spa elements and illustrated service steps.
+
+<CombinedTeaser />
+
+<CtaRow>
+  <Cta kind="primary" href={docs('Brand/Illustration system')}>The illustration system that came out of it</Cta>
+  <Cta kind="secondary" href={docs('Brand/Imagery · Current vs combined')}>Every current image beside a replacement</Cta>
+</CtaRow>
+
+### What drawings carry, and what waits for photographs
+
+<DocTable plain>
+
+| Drawings may carry | Photographs must carry |
+| --- | --- |
+| Service family cards, one per family, not one per service | Results close up: nails, lashes, brows |
+| The booking chooser, steps and "what to expect" | Before and after |
+| Journal headers, empty states, the 404 page | The rooms and storefronts of both salons |
+| Gift card and seasonal promotions, email headers | The team |
+| Awareness ads and printed flyers | The HydraFacial machine, and anything behind a hygiene claim |
+
+</DocTable>
+
+### The thirty-second check
+
+Every image above was checked against these, and any new one should be.
+
+<DocTable>
+
+| Check | Pass when |
+| --- | --- |
+| Thumbnail | At 120 pixels wide, the subject can be named in two words |
+| Swap | With the logo covered, it could not sit unchanged on a bank, an app or another spa |
+| Owner | Every object is something a guest would really see at Meraki |
+| Proof | Nobody could take it for a result, a room, a machine or a team member |
+| Count | No separated fingers, toes or nails to miscount |
+| Palette | The three largest colors are brand colors. No yellow, no maroon, no cobalt, no gradient |
+
+</DocTable>
+
+<Callout tone="client" title="Needed from Meraki">
+  A reaction to the three directions, and to Painted Regulars first: does a drawn guest feel like Meraki, or does it still feel generated? Then the tools each service really uses (manicure, pedicure, lashes, brows, facials, waxing), so no drawing shows something the salons do not have. The blush and sand backdrops and the skin and hair colors are proposals outside the brand palette and need a yes.
+</Callout>
+
+<Callout tone="caution" title="What these are not">
+  These are generated concepts to choose a direction with, not finished artwork. The colors are close to the brand palette but not exact, and each set would be redrawn or cleaned up once a direction is chosen. The people are invented. None is a Meraki guest.
+</Callout>
+
+## Three photographic modes
+
+The Nov 15 site uses three kinds of photograph. They are never mixed in one frame, and each has its own mask. Modes A and B come from the Tend audit (report 1, section 8). Mode C is Meraki's addition: a spa sells its rooms far more than a dentist does.
+
+<DocTable>
+
+| Mode | Subject | Light and setting | Wardrobe and props | Mask |
+| --- | --- | --- | --- | --- |
+| **A · Portraits on color** | One guest, head and shoulders to mid-chest. A mix of ages, backgrounds and genders. A real expression: eyes closed and smiling, a wink, a look away | Seamless flat pastel backdrop, one color per person. Soft, even, frontal light. No hard shadow, no vignette | Solid, matte, muted pieces near the brand palette. No logos, no black, no busy pattern. A result near the face: finished nails, lashes in profile | **Capsule**, portrait 2:3 |
+| **B · The team at work** | Staff mid-laugh, looking off camera. Hands at work: a polish brush, a facial massage | Inside the real salons, daylight-balanced, background out of focus | The black Meraki apron | **Circle**, or capsule |
+| **C · The rooms** | Each salon's interior and exterior, bright and uncluttered | Natural light, straight lines, no people posing | None | **25px or 50px rounded rectangle** |
+
+</DocTable>
+
+### What all three share
+
+Bright, clean, slightly warm, medium contrast. No filters, no film grain, no dark or moody frames. No photo has a square corner. No collages, no cut-out figures, no drop shadows, and no text set over a photograph.
+
+## Which mask to use
+
+<DocTable>
+
+| Showing | Mask | In code | Where |
+| --- | --- | --- | --- |
+| A guest portrait | Capsule | `<MaskedImage shape="capsule" />` | Heroes, in pairs either side of the heading; a strip on phones |
+| A team member, or hands at work | Circle | `<MaskedImage shape="circle" />` | Either side of the team band |
+| A room, a product, a service photo in a card | 25px | `<MaskedImage shape="card" />` | Cards, galleries, the gift card band |
+| A large feature photo | 50px | `<MaskedImage shape="xl" />` | Beside copy in a split section |
+
+</DocTable>
+
+## Rules
+
+<DocTable>
+
+| Rule | Why |
+| --- | --- |
+| Generated images are marked `concept: true` in the data | So every placeholder can be found and replaced. Only approved real photography drops the flag. |
+| A generated image is never evidence | No before and after, no "our room", no "our team", no hygiene claim rests on a generated picture. |
+| Every image has real alt text | It describes what is shown. Decorative graphics, like the background swan, have empty alt text. |
+| Every image carries its width and height | The page does not jump as photos load. |
+| Only the hero loads eagerly | Everything else loads as it nears the screen. |
+| People reflect Meraki's guests | A natural mix of backgrounds and ages, guests and staff alike, as Meraki asked on Nov 13. |
+| Photos of real people need their permission | Salon photos taken from public listings may include guest uploads. Originals and permission come from Meraki. |
+
+</DocTable>
+
+## Mode A · Portraits on color
+
+{counts.portraits} portraits, generated on Nov 15, 2026 to show the style. They are not Meraki guests. Data: `src/v2/data/images.ts`. Files: `public/images/nov15/`.
+
+<Portraits />
+
+## Mode B · The team
+
+{counts.team} candid shots, generated on Nov 15, 2026. They are not Meraki staff, and Meraki's team has said it is shy about photos, so this mode may ship with hands-at-work shots only. Data: `src/v2/data/images.ts`.
+
+<Team />
+
+## Mode C · The rooms
+
+{counts.salons} real photos of the salons. Lynnfield: the Google Business Profile cover photo and two interior shots from a listings site. Newburyport: one interior photo from Yelp. Data: `src/data/locations.ts`. Files: `public/images/locations/`.
+
+<Salons />
+
+<Callout tone="client" title="Needed from Meraki">
+  The original files and permission to publish them, more interiors of Newburyport (there is one photo), and an exterior of each salon so guests recognise the storefront. The owner can download a listing's own gallery from Google Business Profile.
+</Callout>
+
+## Meraki's own
+
+The gift card image is Meraki's, taken from merakispainc.com. Data: `src/data/images.ts`. File: `public/images/meraki/`. Five generated "hand holding the gift card" options are kept for comparison under [Design System › Components › Gift card section](?path=/story/design-system-components-gift-card-section--compare-all).
+
+<GiftCards />
+
+## Service families and the home hero
+
+{counts.families} images generated on Nov 13, 2026 from Meraki's feedback: one per service family and the self-care hero. Data: `src/data/generatedImages.ts`. Files: `public/images/generated/`.
+
+<HomeAndFamilies />
+
+## One photo per service
+
+{counts.services} images, one for each service on the menu, generated on Nov 13, 2026. They sit in 25px cards on service lists and service pages.
+
+<More title={`Show all ${counts.services} service images`}>
+
+<Services />
+
+</More>
+
+## From the pitch
+
+{counts.pitch} concept images carried over from the original pitch. Some still stand in for a service family in `src/data/services.ts`. They are the oldest placeholders and the first to go.
+
+<More title={`Show the ${counts.pitch} pitch images`}>
+
+<Pitch />
+
+</More>
+
+## The shot list that replaces all of this
+
+<DocTable>
+
+| Mode | Shots to capture | Count to aim for |
+| --- | --- | --- |
+| A · Portraits | Guests who agree to be photographed, each on one flat pastel backdrop, showing a result near the face | 6 to 8, enough for every hero pair |
+| B · Team | Staff who are comfortable on camera, mid-conversation or at work; otherwise hands only | 4 to 6 |
+| C · Rooms | Each salon: the exterior, the front desk, the manicure and pedicure areas, a treatment room | 5 or 6 per salon |
+| Results | Nails, lashes and brows, close up, for service cards | One per service family first, then per service |
+| Gift cards | The real card, in a hand or on a counter | 1 or 2 |
+
+</DocTable>
+
+</Page>

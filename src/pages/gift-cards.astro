@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GiftCardsV2, giftCardsCrumbs } from '../v2/templates/GiftCardsV2';
+import { giftCardFaqs } from '../v2/data/faqs';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+import { LOOK } from '../data/look';
+
+const origin = Astro.site!.origin;
+---
+
+<!-- Only the confirmed questions go into FAQPage; the "call us" ones wait for Meraki's answers. -->
+<BaseLayout
+  title="Spa Gift Cards for Lynnfield & Newburyport"
+  description="Meraki Spa gift cards work for any service at our Lynnfield and Newburyport salons, from nails to facials. Buy online and send one in minutes."
+  image={LOOK === 'painted' ? '/images/system/gift/envelope.jpg' : '/images/meraki/gift-cards.jpg'}
+  jsonLd={[faqSchema(giftCardFaqs), breadcrumbSchema(giftCardsCrumbs, origin)]}
+>
+  <GiftCardsV2 />
+</BaseLayout>

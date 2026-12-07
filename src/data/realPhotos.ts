@@ -1,0 +1,177 @@
+/**
+ * REAL PHOTO SLOTS: every place on the site that should show a real photo of
+ * Meraki's work or salons, and what it needs. Added Nov 23, 2026.
+ *
+ * The owner has raised concerns about the painted (AI) illustrations, and no
+ * real photo of nail work exists on the site yet. Pictures are NOT generated for
+ * these slots. Until real photos arrive, each slot shows its brief on staging
+ * and in Storybook (a "To confirm with Meraki" placeholder) and nothing at all
+ * in production.
+ *
+ * Nov 30, 2026: the owner is sending a photo dump through Justin, and team
+ * photos may be used. Use MERAKI_PERMISSION_NOV30 for the `permission` of
+ * those photos. The original Lynnfield salon photos are in the same batch:
+ * they replace the three files behind `lynnfieldPhotos` in src/data/locations.ts
+ * (same file names, full size), not a slot here.
+ *
+ * To fill a slot:
+ *   1. Get the photo from Meraki, or from the salon's Instagram WITH Meraki's
+ *      permission (and the guest's, if a hand or face is recognisable).
+ *   2. Save it as WebP under public/images/real/<slot id>/, at least 1200 px on
+ *      the long side, 4:5 portrait unless the slot says otherwise.
+ *   3. Add it to the slot's `photos` below with real alt text (what the work is:
+ *      "Almond Gel X set in a sheer pink with gold foil"), its size, where it
+ *      came from and who approved it.
+ * The slot appears on its page automatically; nothing else changes.
+ */
+import { url } from '../lib/asset';
+
+/**
+ * ILLUSTRATED STAND-INS (Nov 23, 2026). While a slot has no real photos, it can
+ * show painted stand-ins in the site's illustration style, made with Higgsfield
+ * to try a direction. They are labeled "Illustration" on the page, are never
+ * called Meraki's work, and give way to real photos as soon as a slot has any.
+ *   STAND_INS_IN_PRODUCTION = false  staging and Storybook only (the default,
+ *                                    until Meraki approves the direction)
+ *   STAND_INS_IN_PRODUCTION = true   also on the live site
+ * Not made on purpose: the HydraFacial machine (the owner wants their actual
+ * machine shown) and the Newburyport salon (a painted room would be invented).
+ */
+export const STAND_INS_IN_PRODUCTION = false;
+
+/** The owner agreed on Nov 30, 2026 to the website using Meraki's own photos, team photos included. */
+export const MERAKI_PERMISSION_NOV30 = 'Krysteen Ng (owner), Nov 30, 2026: Meraki photos and team photos OK for the website';
+
+export interface StandIn {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface RealPhoto {
+  src: string;
+  /** Describe the work itself: shape, color, finish, service. */
+  alt: string;
+  width: number;
+  height: number;
+  /** Where it came from, e.g. "Meraki Spa Instagram, Oct 2026". */
+  source: string;
+  /** Who agreed to its use on the website, and when. */
+  permission: string;
+}
+
+export interface PhotoSlot {
+  id: string;
+  /** The page and section the photos appear in. */
+  page: string;
+  href: string;
+  /** What to photograph, for whoever takes or picks the pictures. */
+  brief: string;
+  /** How many the section is designed for. */
+  count: string;
+  /** How much the slot matters for launch and search. */
+  priority: 'Before launch' | 'Soon after launch' | 'Nice to have';
+  photos: RealPhoto[];
+  /** Painted stand-ins shown while `photos` is empty (see STAND_INS_IN_PRODUCTION). */
+  standIns?: StandIn[];
+  /** Section title while stand-ins show, since they are not "recent work". */
+  standInTitle?: string;
+}
+
+const standIn = (slot: string, name: string, alt: string): StandIn => ({ src: url(`/images/system/stand-ins/${slot}/${name}.webp`), alt, width: 960, height: 1200 });
+
+/** Helper for entries: `real('nails-work', 'almond-gelx.webp', 'Almond Gel X…', 1200, 1500, …)`. */
+export const real = (slot: string, file: string, alt: string, width: number, height: number, source: string, permission: string): RealPhoto => ({
+  src: url(`/images/real/${slot}/${file}`),
+  alt,
+  width,
+  height,
+  source,
+  permission,
+});
+
+export const photoSlots = {
+  'nails-work': {
+    id: 'nails-work',
+    page: 'Nails hub, "Recent work"',
+    href: '/services/nails-and-pedicures/',
+    brief:
+      'Real photos of Meraki nail work: finished sets across natural care and enhancements (a gel manicure, a pedicure, dip, structured gel, Gel X and acrylics, which both salons offer), ideally a before and after. Taken in the salon, with the guest’s permission.',
+    count: '6 to 9',
+    priority: 'Before launch',
+    photos: [],
+    standInTitle: 'Nail looks *to ask for*',
+    standIns: [
+      standIn('nails-work', 'gel-manicure', 'Illustration: short natural nails with a sheer pink gel manicure, resting on a folded towel.'),
+      standIn('nails-work', 'pedicure', 'Illustration: a pedicure with toenails in glossy deep teal.'),
+      standIn('nails-work', 'gel-x-almond', 'Illustration: medium almond soft-gel extensions in milky white with a thin aqua French tip.'),
+      standIn('nails-work', 'dip-aqua', 'Illustration: short squoval nails in an aqua dip-powder finish.'),
+      standIn('nails-work', 'structured-gel', 'Illustration: natural-length nails strengthened with a clear nude structured gel.'),
+      standIn('nails-work', 'nail-art', 'Illustration: short blush-pink nails with minimal nail art, white dots and a fine teal line.'),
+    ],
+  },
+  'lashes-work': {
+    id: 'lashes-work',
+    page: 'Lashes page, "Recent work"',
+    href: '/services/lashes/',
+    brief: 'Close-ups of finished lash work: a classic set, a hybrid or volume set, and a lash lift. Eyes closed or looking down is fine; no heavy filters, so the lashes look as they will in person.',
+    count: '4 to 6',
+    priority: 'Before launch',
+    photos: [],
+    standInTitle: 'Lash looks *to ask for*',
+    standIns: [
+      standIn('lashes-work', 'classic', 'Illustration: closed eyes with a natural classic lash set.'),
+      standIn('lashes-work', 'volume', 'Illustration: closed eyes with a full, fluffy volume lash set.'),
+      standIn('lashes-work', 'lift', 'Illustration: natural lashes lifted and tinted after a lash lift.'),
+    ],
+  },
+  'brows-work': {
+    id: 'brows-work',
+    page: 'Brows page, "Recent work"',
+    href: '/services/brows/',
+    brief: 'Brow lamination, tinting and shaping, ideally before and after in the same light.',
+    count: '3 to 4',
+    priority: 'Soon after launch',
+    photos: [],
+    standInTitle: 'Brow looks *to ask for*',
+    standIns: [
+      standIn('brows-work', 'lamination', 'Illustration: full brows brushed up and set after brow lamination.'),
+      standIn('brows-work', 'tint', 'Illustration: softly tinted, defined brows with a natural arch.'),
+      standIn('brows-work', 'shaping', 'Illustration: clean, neatly shaped brows with a soft arch.'),
+    ],
+  },
+  'hydrafacial-machine': {
+    id: 'hydrafacial-machine',
+    page: 'HydraFacials page, "In the treatment room"',
+    href: '/services/hydrafacials/',
+    brief: 'Meraki’s own HydraFacial machine in the Lynnfield treatment room (the owner asked that HydraFacial pictures show their actual machine). One wide shot of the room and one closer shot of the machine.',
+    count: '1 to 2',
+    priority: 'Before launch',
+    photos: [],
+  },
+  'newburyport-salon': {
+    id: 'newburyport-salon',
+    page: 'Newburyport location page, "Inside the salon"',
+    href: '/locations/newburyport/',
+    brief: 'The Newburyport salon (the owner asked for better photos): the storefront with its sign as you arrive, the room in daylight, the pedicure chairs and a nail station. No staff faces.',
+    count: '3 to 4',
+    priority: 'Before launch',
+    photos: [],
+  },
+  team: {
+    id: 'team',
+    // Not on a public page yet: the team page (src/pages/_team.astro) is unpublished and uses painted stand-ins
+    // (src/v2/data/teamAvatars.ts). Team photos are OK to use (the owner, Nov 30, 2026); names and roles still need
+    // each person's agreement before the page goes live.
+    page: 'Team page (not published yet)',
+    href: '/team/',
+    brief: 'One portrait of each team member who agrees to appear, in the salon, in daylight, from the shoulders up, with their first name, role, the services they do and the salon they work at.',
+    count: 'One per person',
+    priority: 'Soon after launch',
+    photos: [],
+  },
+} satisfies Record<string, PhotoSlot>;
+
+export type PhotoSlotId = keyof typeof photoSlots;
+export const allPhotoSlots: PhotoSlot[] = Object.values(photoSlots);

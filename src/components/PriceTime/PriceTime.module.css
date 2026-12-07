@@ -1,0 +1,30 @@
+.wrap {
+  padding-block: var(--space-5);
+  border-block: var(--border-width) solid var(--border);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+  margin: 0;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.value {
+  margin-top: var(--space-1);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.1;
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+  color: var(--text-muted);
+  max-width: 34em;
+}

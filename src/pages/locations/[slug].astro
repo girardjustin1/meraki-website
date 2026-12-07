@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LocationPageV2 } from '../../v2/templates/LocationPageV2';
+import { locationDescription, locationFaqs } from '../../v2/data/locationContent';
+import { locationsV2, type LocationV2 } from '../../v2/data/site';
+import { breadcrumbSchema, faqSchema } from '../../lib/seo';
+import { salonSchema } from '../../v2/data/salonSchema';
+
+export function getStaticPaths() {
+  return locationsV2.map((location) => ({ params: { slug: location.slug }, props: { location } }));
+}
+
+const { location } = Astro.props as { location: LocationV2 };
+const origin = Astro.site!.origin;
+
+// Name, address, phone, sameAs, booking, geo and hours: see src/v2/data/salonSchema.ts.
+const business = salonSchema(location, origin);
+---
+
+<BaseLayout
+  title={`Nail Salon in ${location.city}, ${location.region}`}
+  description={locationDescription(location)}
+  image={location.image.src}
+  preloadImage={location.image.src}
+  jsonLd={[
+    business,
+    faqSchema(locationFaqs(location)),
+    breadcrumbSchema(
+      [
+        { label: 'Home', href: '/' },
+        { label: 'Locations', href: '/locations/' },
+        { label: location.name, href: `/locations/${location.slug}/` },
+      ],
+      origin,
+    ),
+  ]}
+>
+  <LocationPageV2 location={location} />
+</BaseLayout>

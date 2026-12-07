@@ -1,0 +1,376 @@
+/*
+ * Organic post layouts. Same unit (--u), tones and pieces as the ads; see
+ * components/creative.module.css.
+ */
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 3);
+  min-width: 0;
+}
+
+.stack {
+  display: grid;
+  gap: calc(var(--u) * 2);
+}
+
+.smallLogo {
+  --logo: calc(var(--u) * 3.8);
+}
+
+/* A photo, or an empty spacer, that takes whatever height the copy leaves. */
+.fill {
+  min-height: 0;
+}
+
+/* ── Service spotlight ─────────────────────────────────── */
+.spotlight {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  row-gap: calc(var(--u) * 3);
+  --h: 7.6;
+}
+
+/* ── Review quote ──────────────────────────────────────── */
+.reviewPost {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: calc(var(--u) * 3);
+  margin: 0;
+}
+
+.bigQuote {
+  align-self: center;
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.24;
+  color: var(--c-head);
+  text-wrap: pretty;
+}
+
+.credit {
+  display: grid;
+  gap: calc(var(--u) * 0.4);
+  font-size: calc(var(--u) * 2.7);
+  line-height: 1.25;
+  color: var(--c-text);
+}
+
+.credit strong {
+  font-size: calc(var(--u) * 3.5);
+  font-weight: var(--weight-semibold);
+  color: var(--c-head);
+}
+
+/* ── Open today ────────────────────────────────────────── */
+.hours {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  row-gap: calc(var(--u) * 3);
+  --h: 8.4;
+}
+
+.hoursFoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: calc(var(--u) * 4);
+}
+
+.hoursList {
+  display: grid;
+  gap: calc(var(--u) * 1);
+  margin: 0;
+}
+
+.hoursRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2.6);
+  border-radius: 999px;
+  background: var(--color-mint-50);
+  font-size: calc(var(--u) * 2.6);
+  line-height: 1.2;
+  color: var(--color-deep-700);
+}
+
+.hoursRow dt {
+  font-weight: var(--weight-semibold);
+}
+
+.hoursRow dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Today's row: the deep card colour, white text. */
+.hoursNow {
+  background: var(--color-deep-700);
+  color: var(--color-white);
+}
+
+/* ── Gift card reminder ────────────────────────────────── */
+.gift {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  row-gap: calc(var(--u) * 3.4);
+  --h: 7.4;
+}
+
+/* Meraki's real gift card photo has a white ground, so it sits whole in a white card. */
+.giftPhoto {
+  background: var(--color-white);
+}
+
+.giftPhoto img {
+  object-fit: contain;
+}
+
+/* ── Seasonal gift card ────────────────────────────────── */
+.seasonal {
+  display: block;
+  --h: 7.6;
+}
+
+.seasonal > :last-child {
+  gap: calc(var(--u) * 2.6);
+}
+
+/* ── Carousel ──────────────────────────────────────────── */
+/* A column, because a frame may or may not carry a price list or a photo. */
+.slide {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+  --h: 7.2;
+}
+
+.slide > .fill {
+  flex: 1;
+}
+
+.slide :global(p) + :global(p) {
+  font-size: calc(var(--u) * 3.5);
+}
+
+.cover {
+  --h: 8;
+}
+
+.coverPhoto {
+  flex: 1;
+  align-self: flex-end;
+  width: calc(var(--u) * 46);
+  min-height: 0;
+}
+
+.closing {
+  --h: 8;
+}
+
+.closing .stack {
+  flex: 1;
+  align-content: center;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+  font-family: var(--v2-font-display);
+  font-size: calc(var(--u) * 4.2);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.prices {
+  display: grid;
+  gap: calc(var(--u) * 1.1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prices li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.9) calc(var(--u) * 3);
+  border-radius: 999px;
+  background: var(--color-mint-50);
+  font-size: calc(var(--u) * 3.2);
+  line-height: 1.2;
+  color: var(--color-deep-700);
+}
+
+.priceName {
+  font-weight: var(--weight-semibold);
+}
+
+.priceMeta {
+  white-space: nowrap;
+}
+
+.places {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.places li {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  padding: calc(var(--u) * 2.6) calc(var(--u) * 2.8);
+  border-radius: calc(var(--u) * 3);
+  background: #1f4d4a;
+  font-size: calc(var(--u) * 2.6);
+  line-height: 1.3;
+  color: #e3efee;
+}
+
+.places strong {
+  font-size: calc(var(--u) * 3.2);
+  font-weight: var(--weight-semibold);
+  color: var(--color-white);
+}
+
+.ctaGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 2.4);
+}
+
+.counter {
+  display: inline-flex;
+  flex: none;
+  gap: calc(var(--u) * 0.9);
+}
+
+.counter i {
+  width: calc(var(--u) * 1.3);
+  height: calc(var(--u) * 1.3);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.28;
+}
+
+.counter .dotOn {
+  opacity: 1;
+}
+
+.swipe {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * 2.5);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-head);
+}
+
+.swipe svg {
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 2.5);
+}
+
+/* ── Highlight covers ──────────────────────────────────── */
+.highlight {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #d8f1f1;
+  color: var(--color-deep-700);
+}
+
+.highlightIcon {
+  display: grid;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+}
+
+/* A painted object; the letter, if any, sits in the blank circle of the pin. */
+.mark {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+}
+
+.mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mark b {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-size: 24cqw;
+  font-weight: 650;
+  line-height: 1;
+  color: var(--color-deep-700);
+}
+
+/* Guide only: roughly the circle Instagram keeps. */
+.cropGuide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--u) * 62);
+  height: calc(var(--u) * 62);
+  border: 4px dashed rgb(23 38 46 / 0.75);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.highlightRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.75rem;
+  margin: 0 0 2.5rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 25px;
+  background: var(--color-white);
+  list-style: none;
+}
+
+.highlightRow li {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 5.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-900);
+}
+
+.highlightRound {
+  display: grid;
+  place-items: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  padding: 0.8rem;
+  border-radius: 50%;
+  background: #d8f1f1;
+  color: var(--color-deep-700);
+  /* The ring Instagram draws around a highlight. */
+  outline: 1px solid var(--color-line-200);
+  outline-offset: 3px;
+}

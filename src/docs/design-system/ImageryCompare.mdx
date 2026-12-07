@@ -1,0 +1,143 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+import { CompareFacts, FrameTypes, InContext, Pairs, RealPhotos, ServicePairs, familyGroup, homeGroup, journalGroup, pitchGroup, portraitGroup, stillGroup, teamGroup, totals, verticalGroup } from './compare-sections';
+
+<Meta title="Brand/Imagery · Current vs combined" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand · Imagery"
+  title={<>Every image in use, <em>beside its replacement</em></>}
+  lead="The first combined illustration attempt (concepts 1 and 3) drawn for every generated photograph on both site versions and in the marketing kit. On the left of each pair is the photograph that was in use. On the right is what that first attempt showed. It was not adopted: the site now uses the painted illustration system that followed it."
+  chips={['Concepts 1 + 3', `${totals.pairs} pairs`, 'In review · Nov 16, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href="#every-image-paired">Jump to the pairs</Cta>
+      <Cta kind="secondary" href={docs('Brand/Image inventory')}>The three original directions</Cta>
+    </CtaRow>
+  }
+/>
+
+<Callout tone="note" title="Superseded in part · Nov 16, 2026">
+  Feedback on this page: the “paper + paint” frames, where cut-paper objects sit on top of a painted person, are not the direction. The next step merges the two concepts into one painted style instead. See [Illustration system](?path=/docs/brand-illustration-system--docs). This page stays as the record of every image in use and what a one-to-one replacement would involve.
+</Callout>
+
+<CompareFacts />
+
+## The combined direction: Paper & Paint
+
+Concept 1, Cut Paper, drew things and never people. Concept 3, Painted Regulars, drew people and never things. Combined they make one system with one palette and one rule: **people are painted, things are cut from paper, and the two can share a frame.** That gives three kinds of picture.
+
+<FrameTypes />
+
+<DocTable>
+
+| Where | Frame type | Why |
+| --- | --- | --- |
+| Hero portraits | Paint | The page needs a person, and nothing else |
+| Home hero, service family cards and pages | Paper + paint | The guest and the tools of their service, in one picture |
+| Individual services | Mostly paper | A drawn face cannot honestly tell classic lashes from volume lashes. The tools can differ, so the tools carry it |
+| Waxing, add-ons, packages | Paper | No bodies to draw, and no result to imply |
+| Team | Paint | A drawn stand-in, since the team is shy about photos |
+| Gifting, seasonal, Story and Reel frames | Paper | Reads at small sizes and leaves room for a headline |
+| Salons, storefronts, Meraki's own gift card | Photograph | Never drawn. A drawing of a room would be an invention |
+
+</DocTable>
+
+The rules carried over from both concepts: brand colors only, on flat mint, aqua, mist, blush or sand; eyes closed or lowered and no hands in frame; HydraFacials shown as serum and water, never a machine; no bowls, petals, citrus, candles or stones.
+
+## The same components, both ways
+
+Two real pieces of the Nov 15 site, first with today's images and then with the combined direction. Headings, prices and buttons are the live data. The cards crop to 4:3, so they are shown with 4:3 frames from the set. The 4:5 family images below would need a wider version to fit this card.
+
+<InContext />
+
+## Every image, paired
+
+Each pair is one image slot. **Now** is the generated photograph in use today. **Combined** is its replacement. The tag under each pair names the frame type.
+
+### Home hero
+
+{homeGroup.note} Used by: {homeGroup.usedBy}.
+
+<Pairs group={homeGroup} />
+
+### Service families
+
+{familyGroup.note} Used by: {familyGroup.usedBy}.
+
+<Pairs group={familyGroup} />
+
+### Services, one by one
+
+All {totals.services} services on the menu, grouped by family. Used by both sites on service cards and service pages.
+
+<ServicePairs />
+
+### Hero portraits
+
+{portraitGroup.note} Four of these were carried over from the first Painted Regulars set.
+
+<Pairs group={portraitGroup} />
+
+### Team
+
+{teamGroup.note}
+
+<Pairs group={teamGroup} />
+
+### Journal
+
+{journalGroup.note} Used by: {journalGroup.usedBy}.
+
+<Pairs group={journalGroup} />
+
+### Story and Reel frames
+
+{verticalGroup.note} Used by: the marketing kit.
+
+<Pairs group={verticalGroup} />
+
+### Gifting and seasonal still lifes
+
+{stillGroup.note}
+
+<Pairs group={stillGroup} />
+
+### From the original pitch
+
+{pitchGroup.note}
+
+<Pairs group={pitchGroup} />
+
+## Real photographs that stay
+
+The combined direction replaces generated photographs only. These {totals.real} are real, and stay: the rooms of both salons and Meraki's own gift card. More of them, from a shoot, is still the plan.
+
+<RealPhotos />
+
+## What the comparison shows
+
+<DocTable>
+
+| The combined direction gains | The combined direction gives up |
+| --- | --- |
+| One look across all {totals.pairs} images. Today's set was generated in three rounds and reads as three sets | Results. Today's photos show finished nails, lashes and brows. A drawing does not, and should not pretend to |
+| Nothing invented about Meraki: no rooms, no machines, no bowls with petals or citrus | Difference between similar services. Several nail and facial services end up with near-identical pictures |
+| No hands, fingers or nails for the model to get wrong | Some variety in faces. Several portraits share features, because they were drawn from the same two reference images |
+| It cannot be mistaken for a photograph of the salon, a guest or the team | Certainty about the tools. What is drawn is typical kit, not yet checked against what Meraki uses |
+
+</DocTable>
+
+Because every replacement is keyed to the image it replaces, trying the combined direction on either site is a change to the image data, not to any page template.
+
+<Callout tone="client" title="Needed from Meraki">
+  A reaction to the direction as a whole, on real pages: does it feel like Meraki? Then a check of the tools drawn for each service family, waxing above all, so nothing is shown that the salons do not use. The blush and sand backdrops, and the dark apron on the drawn team, are assumptions to confirm.
+</Callout>
+
+<Callout tone="caution" title="What these are not">
+  Generated concepts for choosing a direction, not finished artwork. Colors are close to the brand palette but not exact. The people are invented. None is a Meraki guest or team member.
+</Callout>
+
+</Page>

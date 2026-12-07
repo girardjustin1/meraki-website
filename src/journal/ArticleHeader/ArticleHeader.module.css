@@ -1,0 +1,24 @@
+.header {
+  padding-top: var(--space-6);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: calc(52rem + var(--gutter) * 2);
+}
+
+.title {
+  font-size: var(--text-h1);
+}
+
+.meta {
+  font-size: var(--text-small);
+  color: var(--text-muted);
+}
+
+.media {
+  margin-top: var(--space-7);
+}

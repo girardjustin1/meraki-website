@@ -1,0 +1,956 @@
+/*
+ * Booking chooser. Flat fills, 25px cards and pill rows. Cobalt is only ever
+ * the hand-off to Meevo: the Book link on a salon card (while the salon has no
+ * Meevo link of its own) or the button at the review step.
+ */
+.flow {
+  padding-bottom: var(--v2-section);
+  /* Clears the sticky navigation when a step change scrolls the flow into view. */
+  scroll-margin-top: 6.5rem;
+}
+
+.interactive {
+  display: grid;
+  gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+/*
+ * The page is static, so its first paint is always step 1. book.astro marks
+ * deep links before first paint; keep step 1 out of sight until the island has
+ * read the URL. The animation is a safety net if the script never arrives.
+ */
+:global(.book-deeplink) .interactive:not([data-ready]) {
+  visibility: hidden;
+  animation: reveal 0s linear 4s forwards;
+}
+
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}
+
+/* ── Back and progress ─────────────────────────────────── */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  min-height: var(--target-min);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--target-min);
+  padding: 0 1.1rem 0 0.9rem;
+  border: 0;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-soft);
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.back:hover {
+  background: var(--v2-mint-hover);
+}
+
+.back svg {
+  transform: rotate(180deg);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v2-heading);
+}
+
+.track {
+  display: flex;
+  gap: 6px;
+}
+
+.track span {
+  width: clamp(1.5rem, 6vw, 3.25rem);
+  height: 6px;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-line);
+}
+
+.track span[data-state='now'] {
+  background: var(--color-aqua-500);
+}
+
+.track span[data-state='done'] {
+  background: var(--v2-heading);
+}
+
+/* ── Layout ────────────────────────────────────────────── */
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.stage {
+  min-width: 0;
+}
+
+@media (min-width: 62rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+    gap: var(--v2-gap);
+  }
+
+  .layoutReview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The summary comes first in the source so small screens show it above the step. */
+  .summary {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  .stage {
+    grid-column: 1;
+    grid-row: 1;
+    /* Roughly one step tall, so the footer does not jump between steps. */
+    min-height: 32rem;
+  }
+}
+
+/* ── Step heading ──────────────────────────────────────── */
+.head {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Two classes, because the `.v2` heading base rules load after this module. */
+.stage .title {
+  font-size: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+}
+
+.lead {
+  max-width: 40em;
+  margin-top: 0.6rem;
+}
+
+.stage .subhead {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-slate-600);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem 1rem 1.5rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-aqua-100);
+  color: var(--color-ink-900);
+}
+
+.notice p {
+  flex: 1 1 18rem;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+.choose,
+.smallButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--v2-heading);
+  border-radius: var(--v2-radius-pill);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.choose {
+  min-height: 48px;
+  padding: 0.7rem 1.85rem;
+  background: var(--v2-heading);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+}
+
+.smallButton {
+  flex: none;
+  min-height: var(--target-min);
+  padding: 0.45rem 1.25rem;
+  background: transparent;
+  color: var(--v2-heading);
+  font-size: 0.8125rem;
+}
+
+.smallButton:hover {
+  background: var(--v2-heading);
+  color: var(--color-white);
+}
+
+.change {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--v2-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.change:hover {
+  text-decoration-thickness: 2px;
+}
+
+.arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--v2-heading);
+}
+
+/* ── Step 1: salons ────────────────────────────────────── */
+.salons,
+.tiles,
+.rows,
+.hours {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.salons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.salon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  transition: background-color 0.2s;
+}
+
+.salon:hover {
+  background: var(--v2-mint);
+}
+
+.salonPhoto {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: calc(var(--v2-radius-card) - 0.6rem);
+  background: var(--v2-mint);
+}
+
+.salonBody {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  padding: 1.1rem 0.9rem 0.9rem;
+}
+
+.salonBody .salonName {
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+  font-weight: var(--weight-regular);
+}
+
+.salonBody address {
+  font-style: normal;
+}
+
+.rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.hours {
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+.salon .choose {
+  margin-top: 0.6rem;
+}
+
+/* The whole card is the target; the button keeps the name and the focus ring. */
+.salon .choose::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--v2-radius-card);
+}
+
+.salon:hover .choose {
+  background: var(--v2-band);
+  border-color: var(--v2-band);
+}
+
+/* Above the whole-card target of a Choose button, so the number stays tappable. */
+.salonPhone {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--target-min);
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.offers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offers li {
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  color: var(--color-ink-900);
+  font-size: 0.875rem;
+}
+
+.offersAway {
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+/* The Book link sits at the foot of the card, so both cards' buttons line up. */
+.salonBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* At least the gap above it; on the shorter card, whatever is left over. */
+.salonBody > .book,
+.salonBody > .choose {
+  margin-top: auto;
+}
+
+.salonBody > :nth-last-child(2) {
+  margin-bottom: 0.6rem;
+}
+
+/* The hand-off for one salon: the card sits beside its photo on wide screens. */
+.salonsSingle {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 56rem;
+}
+
+@media (min-width: 48rem) {
+  .salonSingle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  /* The photo fills the card's height without setting it: the facts do. */
+  .salonSingle .salonPhoto {
+    height: 100%;
+    min-height: 18rem;
+    aspect-ratio: auto;
+    contain: size;
+  }
+
+  .salonSingle .book {
+    margin-top: 0.6rem;
+  }
+
+  .salonSingle .salonBody {
+    padding: 1.25rem 1.25rem 1.25rem 1.6rem;
+  }
+}
+
+.salonsSingle ~ .rows {
+  max-width: 56rem;
+}
+
+/*
+ * Hand-off on phones (audit, Nov 24, 2026): the Book link moves up under the
+ * heading, above the salon card, and the card's own link is hidden. Wide
+ * screens are unchanged: the link stays at the foot of the card.
+ */
+.handoffTop {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .handoffTop {
+    display: block;
+    margin-top: 1.1rem;
+  }
+
+  .handoffBook {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .salonBody > .bookCard {
+    display: none;
+  }
+}
+
+/* The short flow has no summary panel, and no need to hold a step's height. */
+@media (min-width: 62rem) {
+  .stage.stageShort {
+    min-height: 0;
+  }
+}
+
+/* ── Step 2: service types ─────────────────────────────── */
+.tiles {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.tiles li {
+  display: grid;
+}
+
+@media (min-width: 40rem) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  /* An odd tile out fills its row instead of leaving a hole. */
+  .tiles li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  width: 100%;
+  padding: 1.2rem 1.1rem 1.2rem 1.6rem;
+  border: 0;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+  color: var(--v2-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.tile:hover {
+  background: var(--v2-mint-hover);
+}
+
+.tile .arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+.tileName {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--v2-heading);
+}
+
+.tileText {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.tileCount {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+/* ── Steps 3 and 4: rows ───────────────────────────────── */
+.rows {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.subhead + .rows {
+  margin-top: 0.75rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.85rem 0.9rem 0.85rem 1.6rem;
+  border: 0;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+  color: var(--v2-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.row:hover {
+  background: var(--v2-mint-hover);
+}
+
+.rowPill {
+  border-radius: var(--v2-radius-pill);
+}
+
+.rowMain {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.rowName {
+  font-size: 1.125rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+  color: var(--v2-heading);
+}
+
+.rowText {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.rowMeta {
+  display: grid;
+  justify-items: end;
+  white-space: nowrap;
+}
+
+.rowPrice {
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-900);
+}
+
+.rowTime {
+  font-size: 0.875rem;
+  color: var(--color-slate-600);
+}
+
+/* Offered at the other salon, or not yet: quieter, and never a dead button. */
+.away {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  min-height: 64px;
+  padding: 0.6rem 0.9rem 0.6rem 1.6rem;
+  border-radius: var(--v2-radius-card);
+  box-shadow: inset 0 0 0 2px var(--v2-soft);
+  color: var(--color-slate-600);
+}
+
+.awayText {
+  display: grid;
+  font-size: 0.9375rem;
+}
+
+.awayName {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-medium);
+  color: var(--v2-body);
+}
+
+/* ── Selections so far ─────────────────────────────────── */
+.summary {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.summary .summaryTitle {
+  font-size: 1.5rem;
+}
+
+.picks {
+  margin: 0;
+}
+
+.pick dd {
+  margin: 0;
+}
+
+.summaryNote {
+  font-size: 0.9375rem;
+  color: var(--color-slate-600);
+}
+
+@media (min-width: 62rem) {
+  .summary {
+    padding: 1.5rem 1.5rem 1.6rem;
+    border-radius: var(--v2-radius-card);
+    background: var(--v2-soft);
+  }
+
+  .pick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .pick dt {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-slate-600);
+  }
+
+  .pick dd {
+    font-size: 1.0625rem;
+    color: var(--color-ink-900);
+  }
+
+  .pickTotal {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--v2-line);
+  }
+
+  .pickTotal dd {
+    padding-block: 0.35rem;
+    font-size: 1.35rem;
+    font-weight: var(--weight-semibold);
+  }
+}
+
+/* Small screens: one compact row of chips above the step. */
+@media (max-width: 61.99rem) {
+  /* The type chip goes once a service is chosen: the service implies it, and Back still reaches it. */
+  .summaryEmpty,
+  .summary .summaryTitle,
+  .summaryNote,
+  .picks .pickImplied {
+    display: none;
+  }
+
+  .picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pick {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: var(--target-min);
+    padding: 0 0.6rem 0 1.1rem;
+    border-radius: var(--v2-radius-pill);
+    background: var(--v2-soft);
+    color: var(--color-ink-900);
+    font-size: 0.9375rem;
+  }
+
+  .pick dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pickTotal {
+    padding-right: 1.1rem;
+    font-weight: var(--weight-semibold);
+  }
+
+  .pick .change {
+    font-size: 0.875rem;
+  }
+}
+
+/* ── Step 5: review and hand-off ───────────────────────── */
+.review {
+  display: grid;
+  gap: var(--v2-gap);
+  align-items: start;
+}
+
+.reviewMain {
+  min-width: 0;
+}
+
+@media (min-width: 62rem) {
+  .review {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .next {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
+.ticket {
+  margin: 1.5rem 0 0;
+  padding: 0.5rem clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.1rem 1rem;
+  padding-block: 0.9rem;
+}
+
+.line + .line {
+  border-top: 1px solid var(--v2-line);
+}
+
+.line dt {
+  padding-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-slate-600);
+}
+
+.line dd {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+}
+
+.lineValue {
+  font-size: 1.1875rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-ink-900);
+}
+
+.lineDetail {
+  font-size: 0.9375rem;
+}
+
+.lineAction {
+  margin-block: -0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.fine {
+  max-width: 44em;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.policyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: var(--target-min);
+  margin-top: 0.25rem;
+  color: var(--v2-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+}
+
+.next {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-card);
+  color: var(--color-white);
+}
+
+.review .next h3 {
+  font-family: var(--v2-font-display);
+  font-size: 1.6rem;
+  font-weight: 650;
+  color: var(--color-white);
+}
+
+.next ol {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+}
+
+.next li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  counter-increment: next;
+}
+
+.next li::before {
+  content: counter(next);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-aqua-500);
+  color: var(--color-ink-900);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+}
+
+.next strong {
+  color: var(--color-white);
+}
+
+/* ── Without JavaScript ────────────────────────────────── */
+.fallback {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.flow .fallback h2 {
+  font-size: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+}
+
+.fallback ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem 2rem;
+  width: 100%;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fallback li {
+  display: grid;
+}
+
+.fallback li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Small screens ─────────────────────────────────────── */
+@media (max-width: 34rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0.8rem 1.25rem;
+  }
+
+  .row .arrow {
+    display: none;
+  }
+
+  .rowPill {
+    border-radius: var(--v2-radius-card);
+  }
+
+  .away {
+    padding-inline: 1.25rem;
+  }
+
+  .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .line dt {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .actions > * {
+    flex: 1 1 100%;
+  }
+
+  .primary,
+  .call {
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* The salon is named in the summary just above; the number has to fit on one line. */
+  .callName {
+    display: none;
+  }
+}

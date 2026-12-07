@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BeforeYouBookV2, beforeYouBookCrumbs } from '../v2/templates/BeforeYouBookV2';
+import { beforeYouBookFaqs } from '../v2/data/faqs';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout
+  title="Before You Book: What to Expect"
+  description="How to choose a Meraki Spa service, what the base price includes, which salon offers what, when to arrive and what to tell us before your appointment."
+  jsonLd={[faqSchema(beforeYouBookFaqs), breadcrumbSchema(beforeYouBookCrumbs, origin)]}
+>
+  <BeforeYouBookV2 />
+</BaseLayout>

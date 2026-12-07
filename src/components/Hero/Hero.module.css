@@ -1,0 +1,88 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  min-height: min(38rem, 80vh);
+}
+
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-8) clamp(1.5rem, 6vw, 5rem);
+  overflow: hidden;
+}
+
+.tint .copy {
+  background: var(--surface-tint);
+}
+
+.ink .copy {
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+}
+
+.ink .lead {
+  color: var(--color-mint-50);
+}
+
+.title {
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 26em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  position: relative;
+  z-index: 1;
+}
+
+/* Brand swan as a large watermark, mostly inside the panel, behind the copy. */
+.swan {
+  position: absolute;
+  z-index: 0;
+  right: clamp(-1rem, 1vw, 1.5rem);
+  bottom: -2.5rem;
+  width: clamp(15rem, 24vw, 23rem);
+  height: auto;
+  opacity: 0.16;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+.copy > :not(.swan) {
+  position: relative;
+  z-index: 1;
+}
+
+.media {
+  min-height: 22rem;
+  height: 100%;
+}
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .copy {
+    padding-block: var(--space-7);
+  }
+
+  .swan {
+    width: 12rem;
+    right: -1.5rem;
+    bottom: -3rem;
+  }
+}
