@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { sampleArticles } from '../../journal/sample-articles';
 import { TILE_FROM_PROPOSAL } from '../data/homeSettings';
+import { liveSampleArticles } from '../data/sampleArticlesV2';
 import { HomeV2 } from './HomeV2';
 
 /**
@@ -19,12 +20,14 @@ type Story = StoryObj<typeof meta>;
 const mobile = { viewport: { value: 'mobile', isRotated: false } };
 
 /**
- * As it will launch: the Journal is hidden (JOURNAL_LAUNCH = 'hidden', option (b))
- * until Meraki confirms who wrote or checked the articles, so the home page has
- * no article row.
+ * As it will launch. The Journal is live from Dec 6, 2026 (JOURNAL_LAUNCH = 'live'),
+ * so the home page shows its newest three published articles, as the route does.
  */
-export const Desktop: Story = { render: () => <HomeV2 articles={[]} /> };
-export const Mobile: Story = { globals: mobile, render: () => <HomeV2 articles={[]} /> };
+export const Desktop: Story = { render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+export const Mobile: Story = { globals: mobile, render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+
+/** The home page as it was while the Journal was hidden (until Dec 6, 2026): no article row. */
+export const JournalHidden: Story = { name: 'Before the Journal went live: no article row', render: () => <HomeV2 articles={[]} /> };
 
 /**
  * Journal option (a), Nov 23: publish the three newest articles, the ones the

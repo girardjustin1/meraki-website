@@ -8,6 +8,8 @@ const journal = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/journal' }),
   schema: z.object({
     title: z.string(),
+    /** A shorter title for the browser tab and search results, when the headline is over the 47 characters that fit before " | Meraki Spa". Optional. */
+    searchTitle: z.string().max(47).optional(),
     description: z.string().max(170),
     category: z.enum(journalCategories),
     published: z.string(),

@@ -114,7 +114,6 @@ Each round is recorded in Storybook under *Reviews*: what was asked, what change
 - Confirm service prices, times and location availability with Meraki (data is from the Oct 28, 2026 menu snapshot).
 - Replace generated images and sample provider profiles with approved photography and real bios.
 - Add hours and the final domain (`SITE_URL`). Confirm the policy wording on `/policies/`.
-- Review and un-draft Journal articles (`draft: false`).
 - Confirm the AI crawler policy in `public/robots.txt`.
 
 Prior pitch work: [girardjustin1/meraki-pitch](https://github.com/girardjustin1/meraki-pitch) · https://meraki-pitch.vercel.app/

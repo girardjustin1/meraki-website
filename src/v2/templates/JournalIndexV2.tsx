@@ -19,8 +19,14 @@ export function InlineCopy({ parts }: { parts: Inline[] }) {
   );
 }
 
-/** Topic filter. Plain links to static topic pages, so it works without JavaScript. */
-export function TopicChips({ current }: { current?: TopicSlug }) {
+/**
+ * Topic filter. Plain links to static topic pages, so it works without JavaScript.
+ * `withArticles` lists the categories that have a published article; a topic
+ * without one is left out, so the filter never leads to an empty page. Left
+ * undefined (Storybook, or the Journal in review mode), every topic shows.
+ */
+export function TopicChips({ current, withArticles }: { current?: TopicSlug; withArticles?: string[] }) {
+  const topics = withArticles ? liveTopics.filter((topic) => topic.category && withArticles.includes(topic.category)) : liveTopics;
   return (
     <nav aria-label="Journal topics">
       <ul className={t.chips}>
@@ -29,7 +35,7 @@ export function TopicChips({ current }: { current?: TopicSlug }) {
             All
           </a>
         </li>
-        {liveTopics.map((topic) => (
+        {topics.map((topic) => (
           <li key={topic.slug}>
             <a href={url(`/journal/topic/${topic.slug}/`)} aria-current={current === topic.slug ? 'page' : undefined}>
               {topic.name}
@@ -111,9 +117,11 @@ export function ArticleCards({ articles, headingLevel = 'h3' }: { articles: Arti
 export interface JournalIndexV2Props {
   /** Newest first. */
   articles: ArticleSummary[];
+  /** Categories with a published article, for the topic filter. Omit to show every topic. */
+  topicsWithArticles?: string[];
 }
 
-export function JournalIndexV2({ articles }: JournalIndexV2Props) {
+export function JournalIndexV2({ articles, topicsWithArticles }: JournalIndexV2Props) {
   const [featured, ...rest] = articles;
   return (
     <ShellV2 currentPath="/journal/">
@@ -130,7 +138,7 @@ export function JournalIndexV2({ articles }: JournalIndexV2Props) {
           </h1>
           <p className={t.lead}>Plain guides to choosing, preparing for and looking after your nails, lashes, brows and skin.</p>
         </header>
-        <TopicChips />
+        <TopicChips withArticles={topicsWithArticles} />
       </div>
 
       {featured ? (

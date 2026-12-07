@@ -5,7 +5,9 @@ import { getArticles, toSummary } from '../../lib/journal';
 import { breadcrumbSchema } from '../../lib/seo';
 import { JournalIndexV2 } from '../../v2/templates/JournalIndexV2';
 
-const articles = (await getArticles()).map(toSummary);
+// Once the Journal is live, the index lists published articles only. While it is hidden (review mode),
+// it lists every article, with drafts tagged.
+const articles = (await getArticles()).map(toSummary).filter((a) => !journalIndexIndexable || !a.draft);
 const origin = Astro.site!.origin;
 const title = 'Meraki Journal: Nail, Lash & Skin Care Advice';
 const description = 'Guides to nails, lashes, brows, skin care and waxing, plus tips for your visit, written by the team at Meraki Spa in Lynnfield and Newburyport, MA.';
@@ -22,5 +24,5 @@ const jsonLd = [
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd} noindex={!journalIndexIndexable}>
-  <JournalIndexV2 articles={articles} />
+  <JournalIndexV2 articles={articles} topicsWithArticles={journalIndexIndexable ? [...new Set(articles.map((a) => a.category))] : undefined} />
 </BaseLayout>

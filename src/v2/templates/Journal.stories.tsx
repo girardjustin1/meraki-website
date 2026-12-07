@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { JournalPlan } from '../components/JournalPlan';
 import { topicForCategory } from '../data/journalPlan';
-import { sampleArticle, sampleArticlesV2 } from '../data/sampleArticlesV2';
+import { liveSampleArticles, sampleArticle } from '../data/sampleArticlesV2';
 import { ArticleV2 } from './ArticleV2';
 import { JournalIndexV2 } from './JournalIndexV2';
 import { JournalTopicV2 } from './JournalTopicV2';
@@ -22,11 +22,14 @@ type Story = StoryObj<typeof meta>;
 
 const mobile = { viewport: { value: 'mobile', isRotated: false } };
 
-const index = () => <JournalIndexV2 articles={sampleArticlesV2} />;
+/** As the live site lists it: published articles only, and only the topics that have one. */
+const published = liveSampleArticles();
+const topicsWithArticles = [...new Set(published.map((a) => a.category))];
+const index = () => <JournalIndexV2 articles={published} topicsWithArticles={topicsWithArticles} />;
 
 const topic = () => {
   const lashes = topicForCategory('Lashes & brows')!;
-  return <JournalTopicV2 topic={lashes} articles={sampleArticlesV2.filter((a) => a.category === lashes.category)} />;
+  return <JournalTopicV2 topic={lashes} articles={published.filter((a) => a.category === lashes.category)} topicsWithArticles={topicsWithArticles} />;
 };
 
 /** A shortened body of the gel aftercare draft. The full text lives in src/content/journal. */

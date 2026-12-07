@@ -1,7 +1,10 @@
 import { images } from '../../data/images';
 import type { ArticleSummary } from '../../journal/types';
 
-/** Storybook fixtures mirroring the seven drafts in src/content/journal, newest first. */
+/** Storybook fixtures mirroring the seven articles in src/content/journal, newest first. Six are published (Dec 6, 2026); the HydraFacial article is held as a draft. */
+export const liveSampleArticles = () => sampleArticlesV2.filter((a) => !a.draft);
+
+/** Every article, drafts included. */
 export const sampleArticlesV2: ArticleSummary[] = [
   {
     slug: 'your-first-hydrafacial',
@@ -23,7 +26,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.reception,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'how-long-should-hair-be-before-waxing',
@@ -34,7 +37,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.waxingStillLife,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'lash-lift-or-extensions',
@@ -45,7 +48,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.lashDetail,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'lash-extension-aftercare',
@@ -56,7 +59,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.lashEditorial,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'gel-manicure-aftercare',
@@ -67,7 +70,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.nailCare,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'gel-dip-or-structured-gel',
@@ -78,7 +81,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
     readingMinutes: 5,
     author: 'Meraki Spa',
     image: images.nailsGelDip,
-    draft: true,
+    draft: false,
   },
 ];
 
