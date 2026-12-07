@@ -85,4 +85,4 @@ npm run dev          # the website, http://localhost:4321
 
 **Built with** Astro 7 · React 19 · TypeScript · Storybook 10 · Vite
 
-Meraki brand assets, copy and photos are property of Meraki Spa.
+This repository is portfolio work, published to be read and reviewed. It is not open source: see [LICENSE](LICENSE). Meraki brand assets, copy and photos are property of Meraki Spa.
