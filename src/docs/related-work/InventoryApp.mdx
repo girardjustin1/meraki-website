@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, Lead, Page, PageHeader } from '../components';
+import { InventoryFacts, InventoryLinks, Mockup, inventoryLinks } from './inventory-sections';
+import stock from './inventory/01-stock-macbook-angled.jpg';
+import home from './inventory/02-home-macbook-front.jpg';
+import homePhone from './inventory/03-home-iphone.jpg';
+import count from './inventory/04-count-iphone-in-hand.jpg';
+import scan from './inventory/05-stock-and-scan-iphones.jpg';
+import order from './inventory/06-order-macbook-with-iphones.jpg';
+
+<Meta title="Related work/Inventory app" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Operations · Working prototype"
+  title={<>An inventory app <em>for the salons’ supplies</em></>}
+  lead="A working prototype of an app for tracking supplies at both Meraki salons: counting stock, seeing what’s running low, and ordering from vendors. It’s built on the salons’ own supply lists, so the catalog, shelves and vendors are real, while costs and staff are sample data."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={inventoryLinks.prototype}>Try the prototype</Cta>
+      <Cta kind="secondary" href={inventoryLinks.storybook}>Open the app’s Storybook</Cta>
+    </CtaRow>
+  }
+/>
+
+<Callout title="Stage">
+  Working prototype on sample data, not yet in use at the salons. Sign-in, the database and email digests are built but not connected.
+</Callout>
+
+<InventoryFacts />
+
+<Callout tone="note" title="What’s real, what’s sample">
+  <b>Real:</b> the product catalog, shelves, vendors, par levels and the 2026 orders.<br />
+  <b>Sample:</b> every cost, every staff name (all invented), most counts, and all Newburyport stock. Each screen carries a “Prototype data” note.
+</Callout>
+
+<Lead>
+  It is a separate project from the website, with its own code, components and Storybook. This page shows it in six pictures.
+</Lead>
+
+<Mockup src={home} title="Home: today’s work first" alt="Laptop showing the inventory app’s Home screen: totals to reorder, review and receive, a list of today’s tasks and a running-low list.">
+  What to reorder, review and receive, the tasks due, and the items running low. The owner, managers, front desk and technicians each see their own version.
+</Mockup>
+
+<Mockup src={stock} title="Stock: every supply on one list" alt="Laptop showing the Stock list at the Lynnfield salon, with out-of-stock and low items at the top.">
+  145 supplies, each with its status, amount on hand, incoming orders, par level and days of cover, and a photo where there is one. Search, filter, save a view, or tick several rows to act on them at once.
+</Mockup>
+
+<Mockup src={count} title="Counting: one shelf at a time" alt="Hand holding a phone midway through a blind count of the cleaning closet, 5 of 12 items counted.">
+  Staff count one shelf and one item at a time, by hand or by scanning. Counts are blind by default: the amount the system expects stays hidden, so it can’t sway the count.
+</Mockup>
+
+<Mockup src={scan} title="Scan: one camera, four jobs" alt="Two phones, one showing the Stock list and one showing the Scan screen with Look up, Count, Use and Receive modes.">
+  Scan a barcode or shelf label to look an item up, count it, log what was used or receive a delivery. The camera view here is the prototype’s demo scanner, and it says so on screen.
+</Mockup>
+
+<Mockup src={homePhone} title="Built for the phone too" alt="Phone showing the Home screen, with Scan as the center button of the bottom tab bar.">
+  The same day at a glance, with Scan in the middle of the tab bar. It installs to the home screen like an app.
+</Mockup>
+
+<Mockup src={order} title="Ordering, with checks built in" alt="Laptop showing a purchase order awaiting approval, beside two phones showing the flag review queue and the Home screen.">
+  Each purchase order goes to one vendor, and the person who built it can’t approve it. Flags, such as a count that doesn’t match or stock written off after hours, are raised automatically with their evidence.
+</Mockup>
+
+## See it running
+
+<InventoryLinks />
+
+</Page>
