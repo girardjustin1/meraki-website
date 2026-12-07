@@ -14,7 +14,7 @@ const preview: Preview = {
     docs: { theme: merakiTheme },
     options: {
       storySort: {
-        // Nine folders, top to bottom. The finished work comes first, then how it
+        // Ten folders, top to bottom. The finished work comes first, then how it
         // is built, then the record of how the project was run:
         //   Start Here      what this is and what is inside, for someone new to it
         //   Site pages      every page at desktop, tablet and mobile, then its states and options
@@ -22,6 +22,7 @@ const preview: Preview = {
         //   Brand           style guide, logo, swan, brand assets, illustration and imagery
         //   Foundations     colors, type, spacing, motion, accessibility, SEO
         //   Marketing       campaigns, ads, social, email and print built from the same system
+        //   Related work    the inventory app: a separate project, shown here in pictures with links out
         //   Research        the Tend audit and the plans that came out of it
         //   Project record  the client's working pages: status, how to review, each review round
         //   Archive         the Nov 13 prototype, the first-design components, the kickoff checklist
@@ -53,6 +54,8 @@ const preview: Preview = {
           ['Introduction', 'Tech Stack', 'Colors', 'Typography', 'Spacing & Layout', 'Shape & Motion', 'Accessibility', 'SEO & Agents'],
           'Marketing',
           ['Overview', 'Campaigns', 'Landing pages', 'Ads', 'Social', 'Email', 'Print', 'Illustrated collateral'],
+          'Related work',
+          ['Inventory app'],
           'Research',
           ['Tend audit', ['Overview', 'Home & brand', 'Services', 'Locations & maps', 'Content & SEO'], 'Sitemap', 'Content strategy', 'Internal-link rules', 'Booking flow', 'Reviews & maps'],
           'Project record',

@@ -57,6 +57,10 @@ Designed and built by [Justin Girard](https://girardjustin.com).
 - **Generated, and labeled as such:** every portrait, painted scene and illustration. Nobody shown is a Meraki guest or team member.
 - **Not on the pages you see first:** copy that still waits for the owner’s approval. It is kept apart and marked as a draft.
 
+## Sister project
+
+[**Meraki inventory app**](https://girardjustin1.github.io/meraki-inventory-mgmt/): a working prototype for tracking the salons’ supplies, counting stock and ordering from vendors. It runs on sample data and is not yet in use at the salons. It has [its own Storybook](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs), and [a page here](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/related-work-inventory-app--docs) shows it in six pictures.
+
 ## For the curious: how it is built
 
 | To understand | Read |
