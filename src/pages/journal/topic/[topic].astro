@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { journalIndexIndexable } from '../../../config/launch.mjs';
 import { journalCategories, topicSlug } from '../../../journal/types';
 import { getArticles, toSummary } from '../../../lib/journal';
 import { breadcrumbSchema } from '../../../lib/seo';
@@ -13,7 +14,10 @@ export function getStaticPaths() {
 
 const { category } = Astro.props;
 const topic = topicForCategory(category)!;
-const articles = (await getArticles()).map(toSummary).filter((a) => a.category === category);
+// As on the index: published articles only once the Journal is live.
+const listed = (await getArticles()).map(toSummary).filter((a) => !journalIndexIndexable || !a.draft);
+const articles = listed.filter((a) => a.category === category);
+const topicsWithArticles = journalIndexIndexable ? [...new Set(listed.map((a) => a.category))] : undefined;
 // Index a topic only once it has a published (non-draft) article; matches the sitemap rule.
 const published = articles.filter((a) => !a.draft).length;
 const origin = Astro.site!.origin;
@@ -30,5 +34,5 @@ const jsonLd = [
 ---
 
 <BaseLayout title={`${topic.name} Articles`} fullTitle={`${topic.name} Articles | The Meraki Journal`} description={topic.description} jsonLd={jsonLd} noindex={published === 0}>
-  <JournalTopicV2 topic={topic} articles={articles} />
+  <JournalTopicV2 topic={topic} articles={articles} topicsWithArticles={topicsWithArticles} />
 </BaseLayout>

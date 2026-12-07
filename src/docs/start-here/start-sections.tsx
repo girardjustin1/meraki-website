@@ -175,7 +175,7 @@ export const RealAndNot = () => (
         </tr>
         <tr>
           <td>Journal articles</td>
-          <td>Drafts. The Journal is built and switched off for launch.</td>
+          <td>Written for this site and seen by the owner before they were published.</td>
         </tr>
       </tbody>
     </table>

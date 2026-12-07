@@ -118,7 +118,7 @@ export function SitemapV2({ articles = [] }: SitemapV2Props) {
           <div className={c.mapFamilies}>
             <div className={c.mapFamily}>
               <h3>Topics</h3>
-              <LinkList links={[{ label: 'All guides', href: '/journal/' }, ...journalCategories.map((t) => ({ label: t, href: `/journal/topic/${topicSlug(t)}/` }))]} />
+              <LinkList links={[{ label: 'All guides', href: '/journal/' }, ...journalCategories.filter((t) => articles.some((a) => a.category === t)).map((t) => ({ label: t, href: `/journal/topic/${topicSlug(t)}/` }))]} />
             </div>
             {articles.length > 0 && (
               <div className={c.mapFamily}>

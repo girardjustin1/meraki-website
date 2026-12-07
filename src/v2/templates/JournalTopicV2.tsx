@@ -9,10 +9,12 @@ export interface JournalTopicV2Props {
   topic: JournalTopic;
   /** Articles in this topic only, newest first. */
   articles: ArticleSummary[];
+  /** Categories with a published article, for the topic filter. Omit to show every topic. */
+  topicsWithArticles?: string[];
 }
 
 /** One topic: an intro that links up to the family hub, its articles, and a way to book. */
-export function JournalTopicV2({ topic, articles }: JournalTopicV2Props) {
+export function JournalTopicV2({ topic, articles, topicsWithArticles }: JournalTopicV2Props) {
   return (
     <ShellV2 currentPath="/journal/" location={topic.book.location}>
       <div className={`container ${t.top}`}>
@@ -29,7 +31,7 @@ export function JournalTopicV2({ topic, articles }: JournalTopicV2Props) {
             <InlineCopy parts={topic.intro} />
           </p>
         </header>
-        <TopicChips current={topic.slug} />
+        <TopicChips current={topic.slug} withArticles={topicsWithArticles} />
       </div>
 
       <section className={`container ${t.section}`} aria-labelledby="topic-articles">

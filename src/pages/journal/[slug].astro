@@ -46,7 +46,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={article.description} image={article.image.src} preloadImage={article.image.src} type="article" jsonLd={jsonLd} noindex={article.draft}>
+<BaseLayout title={entry.data.searchTitle ?? title} description={article.description} image={article.image.src} preloadImage={article.image.src} type="article" jsonLd={jsonLd} noindex={article.draft}>
   <ArticleV2
     article={article}
     headings={headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text }))}

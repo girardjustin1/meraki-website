@@ -12,7 +12,7 @@ export const sampleArticles: ArticleSummary[] = [
     readingMinutes: 5,
     author: 'Meraki Spa',
     image: images.nailsGelDip,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'lash-lift-or-extensions',
@@ -23,7 +23,7 @@ export const sampleArticles: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.lashDetail,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'your-first-hydrafacial',

@@ -72,8 +72,8 @@ export const statusItems: StatusItem[] = [
   },
   {
     title: 'The Journal at launch',
-    status: 'in-review',
-    detail: 'The articles are written and hidden (JOURNAL_LAUNCH in src/config/launch.mjs). The owner thinks they are valuable at launch; whether to switch them on is still to be decided.',
+    status: 'completed',
+    detail: 'The Journal is on, with six of its seven articles published. The owner has seen them, and the decision to publish was made on Dec 6, 2026. The HydraFacial article is held with the HydraFacial service pages.',
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
