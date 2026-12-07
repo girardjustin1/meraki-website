@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'completed',
     detail:
       'The Lynnfield page copy, the “Book now” label standard, the owner’s Nov 30 answers (acrylic prices, gel pedicure $65, parking, add-ons, “chips or lifts”), the review refresh and the rule that hides reviews naming staff.',
-    where: 'Pull request #10, merged Nov 30.',
+    where: 'Merged Nov 30, 2026.',
     links: [
       ['What changed', docs(roundPage)],
       ['Nov 30 edits', story(`${round}/Edits/Nov 30`, 'Service Detail Acrylic Nov 30')],
@@ -57,14 +57,14 @@ export const statusItems: StatusItem[] = [
     title: 'Storybook reorganization',
     status: 'completed',
     detail: 'Every page at three widths, an Edits folder for each review round, and this board. The site itself was unchanged.',
-    where: 'Pull request #11, merged Nov 30.',
+    where: 'Merged Nov 30, 2026.',
     links: [['A page at three widths', story('Site pages/Locations/Lynnfield', 'Side By Side')]],
   },
   {
     title: 'Storybook for outside readers',
-    status: 'in-progress',
+    status: 'completed',
     detail: 'New Start here pages for someone meeting the project for the first time, the finished pages first in the sidebar, Site pages shown as they will launch, and the client’s working pages gathered in this Project record.',
-    where: 'Branch storybook-review-ready.',
+    where: 'Published Dec 6, 2026, when the project was made public.',
     links: [
       ['Start here', docs('Start Here/Overview')],
       ['What’s inside', docs('Start Here/What’s inside')],
@@ -139,14 +139,14 @@ export const statusItems: StatusItem[] = [
     title: 'Meraki’s Nov 24 answers and the owner’s call',
     status: 'completed',
     detail: 'Newburyport Ste 5, classic lashes from $175, massage in January, the "nail salon" positioning, per-salon booking links and the options from the call.',
-    where: 'Pull request #9, merged.',
+    where: 'Merged Nov 24, 2026.',
     links: [['Nov 24 edits', story(`${round}/Edits/Nov 24`, 'Family Hub Massage')]],
   },
   {
     title: 'Launch readiness',
     status: 'completed',
     detail: 'Redirects from the old Wix addresses, the launch switch for indexing and analytics, location pages built for local search, the first service hub and the Nov 23 and Nov 24 audit fixes.',
-    where: 'Pull request #8, merged.',
+    where: 'Merged Nov 24, 2026.',
     links: [
       ['The round', docs(roundPage)],
       ['Nov 23 edits', story(`${round}/Edits/Nov 23`, 'Service Hub Nails')],
