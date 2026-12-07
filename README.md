@@ -8,6 +8,8 @@ The rebuild of the website for [Meraki Spa](https://www.merakispainc.com), a nai
 locations north of Boston: every page, the design system the pages are made from, and the record of
 each review with the owner.
 
+Designed and built by [Justin Girard](https://girardjustin.com).
+
 ### [Open the live Storybook →](https://girardjustin1.github.io/meraki-website/storybook/)
 
 <p>
