@@ -50,4 +50,6 @@ export const published = {
   latest: 'https://girardjustin1.github.io/meraki-website/',
   storybook: 'https://girardjustin1.github.io/meraki-website/storybook/',
   currentSite: 'https://www.merakispainc.com/',
+  /** The designer's portfolio, for the credit line. */
+  portfolio: 'https://girardjustin.com',
 };

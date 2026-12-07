@@ -39,6 +39,16 @@ export const StartHero = () => (
   />
 );
 
+/** Who made this, under the opening of the Overview. */
+export const Credit = () => (
+  <p className="sb-unstyled" style={{ margin: '0 0 1.5rem', fontSize: '0.9375rem', color: '#3d5158' }}>
+    Designed and built by{' '}
+    <a href={published.portfolio} style={{ color: '#245b59', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '0.2em' }}>
+      Justin Girard
+    </a>
+  </p>
+);
+
 /** The home page itself, live, at desktop width. */
 export const HomeFrame = () => (
   <StoryFrame id="site-pages-home--desktop" title="The Meraki Spa home page at desktop width" width={1440} height={900} caption="The home page, live in this Storybook. Every screen shown here is a working page, not a picture of one." />
