@@ -43,3 +43,4 @@ export const Article = { ...reshow(JournalStories, 'Article'), name: 'Journal ·
 export const Index = { ...reshow(JournalStories, 'Index'), name: 'Journal · Index' };
 export const FamilyHubWaxingDec8 = { ...reshow(ServicesStories, 'FamilyHubWaxingDec8'), name: 'Family hub · Waxing, brow pairing in Lynnfield (Dec 8)', tags: ['in-review'] };
 export const About = { ...reshow(CompanyStories, 'About'), name: 'About & visit · About' };
+export const Faqs = { ...reshow(CompanyStories, 'Faqs'), name: 'About & visit · FAQs' };
