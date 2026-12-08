@@ -35,10 +35,39 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
 
 </DocTable>
 
+## Measured
+
+Each page was measured three times before and three times after with Lighthouse, on a simulated mid-range phone on a slow connection and on a desktop, and the middle result kept. Both versions were served from the same computer, so the times compare the two fairly but are not what a guest will see on the live host. “First picture” is how long the largest thing on the first screen takes to show. “Movement” is how much the page shifts while it loads: under 0.1 is good.
+
+<DocTable>
+
+| Page | Screen | Score, of 100 | First picture | Movement | Page weight |
+| --- | --- | --- | --- | --- | --- |
+| Home | Phone | 89 → 94 | 3.5 s → 2.9 s | 0.001 → 0.000 | 1,089 KB → 405 KB |
+| Home | Desktop | 100 → 100 | 0.8 s → 0.6 s | 0.002 → 0.000 | 1,127 KB → 456 KB |
+| Locations | Phone | 76 → 95 | 6.0 s → 2.8 s | 0.001 → 0.000 | 890 KB → 334 KB |
+| Locations | Desktop | 98 → 100 | 1.1 s → 0.6 s | 0.001 → 0.000 | 890 KB → 357 KB |
+| Lynnfield | Phone | 75 → 94 | 6.9 s → 2.9 s | 0.000 → 0.000 | 1,540 KB → 381 KB |
+| Lynnfield | Desktop | 96 → 100 | 1.4 s → 0.6 s | 0.001 → 0.000 | 1,759 KB → 424 KB |
+| Newburyport | Phone | 75 → 95 | 3.8 s → 2.8 s | 0.231 → 0.001 | 589 KB → 338 KB |
+| Newburyport | Desktop | 90 → 100 | 0.9 s → 0.6 s | 0.194 → 0.000 | 708 KB → 377 KB |
+| Nails and pedicures | Phone | 93 → 96 | 3.0 s → 2.6 s | 0.001 → 0.000 | 397 KB → 267 KB |
+| Nails and pedicures | Desktop | 100 → 100 | 0.6 s → 0.5 s | 0.028 → 0.000 | 397 KB → 291 KB |
+| Gel X full set | Phone | 89 → 95 | 3.5 s → 2.9 s | 0.000 → 0.000 | 504 KB → 332 KB |
+| Gel X full set | Desktop | 100 → 100 | 0.7 s → 0.6 s | 0.000 → 0.000 | 596 KB → 373 KB |
+| An article | Phone | 93 → 97 | 3.0 s → 2.5 s | 0.001 → 0.000 | 355 KB → 246 KB |
+| An article | Desktop | 94 → 100 | 0.6 s → 0.5 s | 0.150 → 0.000 | 355 KB → 269 KB |
+
+</DocTable>
+
+Nothing on any page blocked the screen from responding, before or after. The site’s own code is the same size: a page loads 6 KB of scripts, and the map’s code only when a map is near the screen.
+
+On a phone the first picture still takes 2.5 to 2.9 seconds in this test, a little over the 2.5 seconds that counts as good. The pictures are no longer the cause: what is left is mostly the three font files, 166 KB together.
+
 ## Looked at, and left
 
 - **AVIF pictures.** They measured 10 to 20 percent smaller than WebP on these paintings and photos. Using them would mean a second file for every picture at every size, and a different way of writing each picture on the page. The saving does not yet justify that.
-- **Showing only the stand-in font on a slow first visit.** This would remove the last heading movements, since the real fonts would never swap in late. A first-time visitor on a slow connection would see the stand-in font until their next page. That is a design choice, so it is left for a decision.
+- **Lighter fonts.** Two ways to cut the font files were looked at: a version of the heading font without its fine adjustments for large and small sizes, and showing only the stand-in font to a first-time visitor on a slow connection. Both change how the site looks. Decided Dec 8: the fonts stay as they are, and phone load times are checked again on the live host after launch.
 
 <Callout title="Still to settle">
   The Lynnfield salon photos are the largest files on the site. Smaller copies fix what a phone downloads; the new photo set will replace the originals.
