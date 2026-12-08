@@ -12,6 +12,9 @@ import type { BookTarget, LocationV2 } from '../data/site';
 import { ArticleCards, FeaturedArticle } from './JournalIndexV2';
 import t from './journal.module.css';
 
+/** How wide an article's opening picture is drawn (see `.articleHead` in journal.module.css). The page preloads it with the same value. */
+export const ARTICLE_HERO_SIZES = '(max-width: 52rem) 100vw, min(44rem, 49vw)';
+
 export interface ArticleHeading {
   /** The heading's id in the rendered body. */
   slug: string;
@@ -81,7 +84,7 @@ export function ArticleV2({ article, headings = [], takeaways = [], faq = [], re
             {article.author === ORG_AUTHOR && <ClientTodo>the name of the person who wrote or checked this article, for the byline.</ClientTodo>}
             {article.draft && <p className={t.draftNote}>Draft for the Meraki team to review. It is hidden from search engines until it is approved.</p>}
           </div>
-          <MaskedImage image={article.image} shape="xl" ratio="4 / 3" priority />
+          <MaskedImage image={article.image} shape="xl" ratio="4 / 3" priority sizes={ARTICLE_HERO_SIZES} />
         </header>
 
         <div className={`container ${t.articleBody}`} data-toc={hasToc}>

@@ -133,16 +133,16 @@ export const DraftClarifyingHydraFacialDec8: Story = { tags: ['waiting-on-client
 /** Still open with the owner: what the Platinum's added steps are, and anything to know about the hours after one. */
 export const DraftPlatinumHydraFacialDec8: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Platinum HydraFacial, two questions open (Dec 8)', render: detail('platinum-hydrafacial') };
 /** Dec 8: brow lamination is offered in Lynnfield only (the owner, Dec 2). The page, its title and its FAQ say so, and it cannot be booked for Newburyport. */
-export const ServiceDetailBrowLaminationLynnfieldDec8: Story = { tags: ['in-review'], name: 'Service detail · Brow lamination, Lynnfield only (Dec 8)', render: detail('brow-lamination') };
+export const ServiceDetailBrowLaminationLynnfieldDec8: Story = { tags: ['completed'], name: 'Service detail · Brow lamination, Lynnfield only (Dec 8)', render: detail('brow-lamination') };
 /** Dec 8: the brows menu lead and the both-salons FAQ no longer say brow lamination is at both salons. Brow tinting at Newburyport is not confirmed. */
-export const FamilyHubBrowsDec8: Story = { tags: ['in-review'], name: 'Family hub · Brows, lamination in Lynnfield only (Dec 8)', render: hub('brows') };
+export const FamilyHubBrowsDec8: Story = { tags: ['completed'], name: 'Family hub · Brows, lamination in Lynnfield only (Dec 8)', render: hub('brows') };
 /** Dec 8: the Signature Pedicure includes "a callus buff", not "callus work" (the owner, Dec 2). The Callus Foot Treatment is a separate add-on. */
-export const ServiceDetailSignaturePedicureCallusDec8: Story = { tags: ['in-review'], name: 'Service detail · Signature Pedicure, a callus buff (Dec 8)', render: detail('signature-pedicure') };
+export const ServiceDetailSignaturePedicureCallusDec8: Story = { tags: ['completed'], name: 'Service detail · Signature Pedicure, a callus buff (Dec 8)', render: detail('signature-pedicure') };
 /** Dec 8: the lashes page in the copywriter's rewrite. Lash tinting is treated as Lynnfield only until the owner confirms it for Newburyport, and the salons FAQ says so with a link. */
-export const FamilyHubLashesDec8: Story = { tags: ['in-review'], name: 'Family hub · Lashes, rewritten (Dec 8)', render: hub('lashes') };
+export const FamilyHubLashesDec8: Story = { tags: ['completed'], name: 'Family hub · Lashes, rewritten (Dec 8)', render: hub('lashes') };
 /** Dec 8: lash tinting is treated as Lynnfield only until the owner confirms it for Newburyport (Justin, Dec 8). */
-export const ServiceDetailLashTintingLynnfieldDec8: Story = { tags: ['in-review'], name: 'Service detail · Lash tinting, Lynnfield only for now (Dec 8)', render: detail('lash-tinting') };
+export const ServiceDetailLashTintingLynnfieldDec8: Story = { tags: ['completed'], name: 'Service detail · Lash tinting, Lynnfield only for now (Dec 8)', render: detail('lash-tinting') };
 /** Dec 8: the waxing page no longer suggests brow tinting or lamination at both salons; that pairing is named for Lynnfield. */
-export const FamilyHubWaxingDec8: Story = { tags: ['in-review'], name: 'Family hub · Waxing, brow pairing in Lynnfield (Dec 8)', render: hub('waxing') };
+export const FamilyHubWaxingDec8: Story = { tags: ['completed'], name: 'Family hub · Waxing, brow pairing in Lynnfield (Dec 8)', render: hub('waxing') };
 /** Dec 8: the scene strip’s lead reads “Four services on the menu”, with no word on how the pictures were made (Justin, Dec 8). */
-export const IndexSceneLeadDec8: Story = { tags: ['in-review'], name: 'Index · Scene strip lead (Dec 8)', render: index };
+export const IndexSceneLeadDec8: Story = { tags: ['completed'], name: 'Index · Scene strip lead (Dec 8)', render: index };

@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 8 · Page speed" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 8, 2026"
+  title={<>Faster pages, <em>and headings that hold still</em></>}
+  lead="A speed check on Dec 8 found three slow spots: the photo at the top of the Locations page took about five seconds to show on a phone, and the titles on the Newburyport page and on the Journal articles moved as the fonts loaded. This round fixes those three and applies the same fixes to every page. Nothing a guest reads has changed."
+  chips={['Dec 8, 2026', 'No copy changes', 'Measured before and after', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 8 · Copy fact fixes')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was slow | Done | Where |
+| --- | --- | --- |
+| Every screen got the same large picture file. A phone downloaded a 1,600-pixel salon photo to draw it 360 pixels wide. | Each picture now has smaller copies, 400, 800 and 1,200 pixels wide, and the browser takes the one that fits the screen. The salon photos, which were JPEGs, also get WebP copies. That is 539 copies of 243 pictures, written by one command (`npm run images`); a check (`npm run check:images`) fails if a copy is missing. | [Locations, mobile](?path=/story/site-pages-locations-index--mobile) · [Lynnfield](?path=/story/site-pages-locations-lynnfield--desktop) · [Booking](?path=/story/site-pages-booking-book--desktop) |
+| On the home page two portraits both asked to load first, so either could win, and the early-loading hint pointed at a file the page did not always use. | One picture leads on every page: the left portrait on the home page, the first salon photo on the Locations page, the main picture on an article or a service page. The early-loading hint names the same file and sizes as the picture itself, so nothing is downloaded twice. Every other picture waits until it is near the screen. | [Home hero](?path=/story/design-system-site-components-·-nov-15-sections--hero-one-lead-picture-dec-8) · [Home hero, mobile](?path=/story/design-system-site-components-·-nov-15-sections--hero-one-lead-picture-mobile-dec-8) · [Home](?path=/story/site-pages-home--desktop) |
+| Titles moved when the fonts arrived. The stand-in font shown for the first moment is wider than the heading font, so a title broke onto another line and then jumped back. | The stand-in fonts are now sized to match the real ones, so a line breaks in the same place before and after. The heading font narrows as it gets larger, so large titles have their own match. The heading font also starts loading earlier. Tested on every heading of every page at phone, tablet and desktop widths: 3 in 100 still re-wrap, down from 29 in 100. | [Newburyport](?path=/story/site-pages-locations-newburyport--desktop) · [Newburyport, mobile](?path=/story/site-pages-locations-newburyport--mobile) · [An article](?path=/story/site-pages-journal-article--desktop) |
+| The map’s code is large, about 1.6 MB. | It was already loaded only when the map came near the screen, with a box of the same size holding its place. It now also waits until the rest of the page has finished loading. | [Lynnfield](?path=/story/site-pages-locations-lynnfield--desktop) |
+| The swan and the wordmark in the header were heavy files for their size, and the tab icon was the full-size swan again. | Lighter copies with the same shapes: the swan went from 114 KB to 46 KB, the wordmark from 37 KB to 15 KB, and the tab icon uses the lighter swan. Compared with the originals at 1,600 pixels, they differ only at the edges of the lines. The originals stay in the repo (`npm run brand:svg` writes the copies). | [Home](?path=/story/site-pages-home--desktop) |
+| The footer’s lake picture was sent at full size to phones. | Phones get the 1,200-pixel copy. | [Home, mobile](?path=/story/site-pages-home--mobile) |
+| Returning visitors downloaded pictures again. | For the launch host: pictures and brand files are kept by the browser for 30 days. They are not kept for longer because their file names do not change when a picture is replaced, and the Lynnfield photos are due to be replaced. The site’s code and fonts, whose names do change, keep their one-year rule. | `vercel.json` |
+| Nothing checked that a page’s pictures exist, or that its colors and fonts arrived. | The launch check now reads every page of the production build and fails if a picture named there, at any size, is missing, or if a page has lost the site’s design tokens. | `npm run check:launch` |
+
+</DocTable>
+
+## Looked at, and left
+
+- **AVIF pictures.** They measured 10 to 20 percent smaller than WebP on these paintings and photos. Using them would mean a second file for every picture at every size, and a different way of writing each picture on the page. The saving does not yet justify that.
+- **Showing only the stand-in font on a slow first visit.** This would remove the last heading movements, since the real fonts would never swap in late. A first-time visitor on a slow connection would see the stand-in font until their next page. That is a design choice, so it is left for a decision.
+
+<Callout title="Still to settle">
+  The Lynnfield salon photos are the largest files on the site. Smaller copies fix what a phone downloads; the new photo set will replace the originals.
+</Callout>
+
+</Page>

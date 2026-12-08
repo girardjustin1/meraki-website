@@ -9,7 +9,7 @@ import { stripAccent } from '../../lib/Accent';
 import { getArticles, toSummary } from '../../lib/journal';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/seo';
 import { planForSlug, topicForCategory } from '../../v2/data/journalPlan';
-import { ArticleV2 } from '../../v2/templates/ArticleV2';
+import { ARTICLE_HERO_SIZES, ArticleV2 } from '../../v2/templates/ArticleV2';
 
 export async function getStaticPaths() {
   const entries = await getArticles();
@@ -46,7 +46,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={entry.data.searchTitle ?? title} description={article.description} image={article.image.src} preloadImage={article.image.src} type="article" jsonLd={jsonLd} noindex={article.draft}>
+<BaseLayout title={entry.data.searchTitle ?? title} description={article.description} image={article.image.src} preloadImage={{ src: article.image.src, srcSet: article.image.srcSet, sizes: ARTICLE_HERO_SIZES }} type="article" jsonLd={jsonLd} noindex={article.draft}>
   <ArticleV2
     article={article}
     headings={headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text }))}

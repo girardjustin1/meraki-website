@@ -1,4 +1,5 @@
 import type { SiteImage } from '../../data/images';
+import { responsive } from '../../lib/responsive';
 import styles from './ConceptImage.module.css';
 
 export interface ConceptImageProps {
@@ -25,6 +26,7 @@ export function ConceptImage({ image, ratio, priority, focus, className }: Conce
     >
       <img
         src={image.src}
+        {...responsive(image, { lazy: !priority })}
         alt={image.alt}
         width={image.width}
         height={image.height}

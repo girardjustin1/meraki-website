@@ -77,10 +77,17 @@ export const statusItems: StatusItem[] = [
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
-    title: 'Dec 8 copy fact fixes',
+    title: 'Dec 8 page speed',
     status: 'in-review',
+    detail: 'Smaller copies of every picture, chosen by the browser to fit the screen; one first picture on each page, loaded early; stand-in fonts sized so headings do not move when the real fonts arrive; the map waits until the page has loaded; and cache rules for pictures and brand files.',
+    where: 'Branch dec8-speed.',
+    links: [['What changed, with the measurements', docs('Project record/Dec 8 · Page speed')]],
+  },
+  {
+    title: 'Dec 8 copy fact fixes',
+    status: 'completed',
     detail: 'The service-page drafts brought up to the owner’s Dec 2 answers, the three HydraFacial pages released from their hold, brow lamination, brow tinting and lash tinting shown as Lynnfield only, the lashes and brows pages and four articles rewritten, and the HydraFacial article published.',
-    where: 'Branch dec8-copy-fact-fixes.',
+    where: 'Merged Dec 8, 2026.',
     links: [['What changed', docs('Project record/Dec 8 · Copy fact fixes')]],
   },
   {

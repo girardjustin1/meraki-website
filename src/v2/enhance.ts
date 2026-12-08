@@ -129,6 +129,23 @@ async function mountMap(el: HTMLElement) {
   }
 }
 
+/**
+ * Resolves once the page has finished loading and the browser has a quiet
+ * moment. The map library is about 1.6 MB with its worker, so a map that is
+ * already near the screen when the page opens waits for the page's own text and
+ * pictures first (Dec 8, 2026). Its box keeps its size, so nothing moves.
+ */
+const pageSettled = () =>
+  new Promise<void>((resolve) => {
+    const idle = () => {
+      // Not every browser has requestIdleCallback.
+      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => resolve(), { timeout: 2000 });
+      else setTimeout(resolve, 200);
+    };
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, { once: true });
+  });
+
 function maps(root: ParentNode) {
   const targets = [...root.querySelectorAll<HTMLElement>('[data-map]')].filter((el) => !done.has(el));
   if (!targets.length) return;
@@ -138,9 +155,11 @@ function maps(root: ParentNode) {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         io.unobserve(entry.target);
-        mountMap(entry.target as HTMLElement).catch(() => {
-          /* The address and directions links beside the map still work. */
-        });
+        pageSettled()
+          .then(() => mountMap(entry.target as HTMLElement))
+          .catch(() => {
+            /* The address and directions links beside the map still work. */
+          });
       });
     },
     { rootMargin: '300px' },

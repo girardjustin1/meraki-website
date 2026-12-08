@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { LocationPageV2 } from '../../v2/templates/LocationPageV2';
+import { LocationPageV2, locationHeroSizes } from '../../v2/templates/LocationPageV2';
 import { locationDescription, locationFaqs } from '../../v2/data/locationContent';
 import { locationsV2, type LocationV2 } from '../../v2/data/site';
 import { breadcrumbSchema, faqSchema } from '../../lib/seo';
@@ -21,7 +21,7 @@ const business = salonSchema(location, origin);
   title={`Nail Salon in ${location.city}, ${location.region}`}
   description={locationDescription(location)}
   image={location.image.src}
-  preloadImage={location.image.src}
+  preloadImage={{ src: location.image.src, srcSet: location.image.srcSet, sizes: locationHeroSizes(Math.min(location.photos.length, 3)) }}
   jsonLd={[
     business,
     faqSchema(locationFaqs(location)),

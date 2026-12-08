@@ -2,6 +2,35 @@
 @import '@fontsource/instrument-serif/latin-400-italic.css';
 @import './tokens.css';
 
+/*
+ * Stand-in faces for the body font (Dec 8, 2026). Until Figtree arrives, text
+ * is drawn in Avenir Next (on every Mac and iPhone) at 98.4% of its size,
+ * which is the width Figtree takes at both the regular and the semibold
+ * weight, measured on the site's own text. The ascent and descent are
+ * Figtree's (95% and 25% of the font size) divided by that scale. Paragraphs
+ * keep their line breaks when the font swaps in. Other devices skip these and
+ * use the next font in --font-sans.
+ */
+@font-face {
+  font-family: 'Figtree Fallback';
+  font-weight: 100 500;
+  src: local('Avenir Next'), local('AvenirNext-Regular');
+  size-adjust: 98.4%;
+  ascent-override: 96.5%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Figtree Fallback';
+  font-weight: 501 900;
+  src: local('Avenir Next Demi Bold'), local('AvenirNext-DemiBold');
+  size-adjust: 98.4%;
+  ascent-override: 96.5%;
+  descent-override: 25.4%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {

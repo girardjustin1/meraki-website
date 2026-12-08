@@ -6,6 +6,7 @@
  */
 import { asset } from '../lib/asset';
 import type { SiteImage } from './images';
+import { srcSetFor } from './imageVariants.mjs';
 import { LOOK } from './look';
 import manifest from './painted-manifest.json';
 
@@ -31,7 +32,8 @@ export const paintedKeys = (folder?: string) => Object.keys(entries).filter((key
 export function painted(key: string, { informative = false }: { informative?: boolean } = {}): SiteImage {
   const entry = entries[key];
   if (!entry) throw new Error(`No illustration "${key}"`);
-  return { ...entry, src: asset(entry.src), concept: true, alt: informative ? entry.alt : '', description: entry.alt };
+  const src = asset(entry.src);
+  return { ...entry, src, srcSet: srcSetFor(src, entry.width), concept: true, alt: informative ? entry.alt : '', description: entry.alt };
 }
 
 /**

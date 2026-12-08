@@ -1,17 +1,17 @@
 import { asset } from '../lib/asset';
 import type { SiteImage } from './images';
+import { srcSetFor } from './imageVariants.mjs';
 
 /**
  * Real photos of each salon, found through Google Maps (Lynnfield cover photo),
  * Yelp and Wheree listings (Nov 13, 2026). Fine for mocks; before launch get the
  * originals and permission from Meraki, since some may be guest uploads.
  */
-const photo = (file: string, alt: string, width: number, height: number): SiteImage => ({
-  src: asset(`/images/locations/${file}`),
-  alt,
-  width,
-  height,
-});
+const photo = (file: string, alt: string, width: number, height: number): SiteImage => {
+  const src = asset(`/images/locations/${file}`);
+  // The JPEG stays as `src`; every browser that reads `srcset` gets a WebP copy at the size it needs.
+  return { src, srcSet: srcSetFor(src, width), alt, width, height };
+};
 
 const lynnfieldPhotos = [
   photo('lynnfield-manicure-bar.jpg', 'The Lynnfield manicure bar: cream swivel chairs, white shelving, a mirrored ceiling and a teal and gold leaf mural.', 1600, 1067),

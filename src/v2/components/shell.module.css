@@ -599,6 +599,8 @@
   margin-top: var(--v2-section);
   padding-top: clamp(3rem, 6vw, 5rem);
   background-color: var(--color-aqua-500);
+  /* Set by ClosingCta in ShellV2.tsx. */
+  background-image: var(--closing-image);
   background-size: cover;
   background-position: center;
 }
@@ -642,6 +644,7 @@
 @media (max-width: 40rem) {
   .closingScene {
     padding-top: 9.5rem;
+    background-image: var(--closing-image-small, var(--closing-image));
     background-position: 76% top;
     background-size: 185% auto;
   }

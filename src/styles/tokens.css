@@ -43,7 +43,7 @@
   --focus-ring: var(--color-deep-700);
 
   /* ── Typography ──────────────────────────────────────── */
-  --font-sans: 'Figtree Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree Fallback', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
   --text-display: clamp(3.5rem, 2.2rem + 5.6vw, 6.4rem);

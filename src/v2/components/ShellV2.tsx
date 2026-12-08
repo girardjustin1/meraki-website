@@ -1,7 +1,8 @@
 import { journalVisible } from '../../config/launch.mjs';
 import { LOOK } from '../../data/look';
+import { variantPath } from '../../data/imageVariants.mjs';
 import { painted } from '../../data/painted';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import '../v2.css';
 import { Logo } from '../../components/Logo/Logo';
 import { servicesInFamily } from '../../data/services';
@@ -221,10 +222,15 @@ function MobileBar({ location, booking }: { location?: LocationSlug; booking?: b
 function ClosingCta({ title, location, action }: { title: string; location?: LocationSlug; action?: ReactNode }) {
   // Painted look: a still lake at dusk behind the card. Photo look: the earlier marble texture.
   const scenic = LOOK === 'painted';
+  const scene = painted('scenery/lake-band');
+  // A phone gets the 1200 px copy of the scene (Dec 8, 2026): it is on every page, and the full strip is 2400 px wide.
+  const style = scenic
+    ? ({ '--closing-image': `url(${scene.src})`, '--closing-image-small': `url(${variantPath(scene.src, 1200)})` } as CSSProperties)
+    : ({ '--closing-image': `url(${asset('/images/nov15/marble.svg')})` } as CSSProperties);
   return (
     <section
       className={scenic ? `${s.closing} ${s.closingScene}` : s.closing}
-      style={{ backgroundImage: `url(${scenic ? painted('scenery/lake-band').src : asset('/images/nov15/marble.svg')})` }}
+      style={style}
       aria-labelledby="v2-closing"
     >
       <div className={`container ${s.closingInner}`}>

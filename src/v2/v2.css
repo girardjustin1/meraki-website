@@ -8,9 +8,71 @@
 @import '@fontsource-variable/fraunces/opsz.css';
 @import '@fontsource-variable/fraunces/opsz-italic.css';
 
+/*
+ * Stand-in faces for the display serif (Dec 8, 2026). Until Fraunces arrives,
+ * headings are drawn in Georgia, scaled to take the same room, so a heading
+ * keeps its line breaks when the font swaps in and the text below it stays put.
+ *
+ * The scales were chosen by test, not from the fonts' tables: every h1 and h2
+ * on the site, at seven screen widths (1,774 layouts), was laid out in Fraunces
+ * and in Georgia at a range of scales. Plain Georgia changed the line count of
+ * 29% of them. At the scales below, 3% change.
+ *
+ * Fraunces narrows as it gets larger (its optical-size axis), so one scale
+ * cannot fit every heading. "Fraunces Fallback" is for headings under 55 px.
+ * "Fraunces Fallback Large" is for page titles on wide screens (55 to 64 px).
+ * The ascent and descent are Fraunces's own (97.8% and 25.5% of the font
+ * size) divided by the scale, so the baseline does not move either.
+ * A device without Georgia (Android) skips these and uses its own serif.
+ */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  size-adjust: 90.5%;
+  ascent-override: 108.1%;
+  descent-override: 28.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-style: italic;
+  font-weight: 100 900;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 95%;
+  ascent-override: 102.9%;
+  descent-override: 26.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback Large';
+  font-style: normal;
+  font-weight: 100 900;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  size-adjust: 87%;
+  ascent-override: 112.4%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fraunces Fallback Large';
+  font-style: italic;
+  font-weight: 100 900;
+  src: local('Georgia Italic'), local('Georgia-Italic');
+  size-adjust: 93%;
+  ascent-override: 105.2%;
+  descent-override: 27.4%;
+  line-gap-override: 0%;
+}
+
 .v2 {
   /* Type: bold serif display over the existing Figtree body. */
-  --v2-font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --v2-font-display: 'Fraunces Variable', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+  --v2-font-display-large: 'Fraunces Variable', 'Fraunces Fallback Large', Georgia, 'Times New Roman', serif;
 
   /* Colour roles. Aqua stays the brand colour; cobalt is reserved for booking. */
   --v2-heading: var(--color-deep-700);
@@ -53,6 +115,13 @@
 
 .v2 :where(h1) {
   font-size: clamp(2.5rem, 1.7rem + 3.4vw, 4rem);
+}
+
+/* A page title is 55 px or more from here up: it and its italic accent use the stand-in sized for large type. */
+@media (min-width: 52rem) {
+  .v2 :where(h1) {
+    --v2-font-display: var(--v2-font-display-large);
+  }
 }
 
 .v2 :where(h2) {

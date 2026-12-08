@@ -6,12 +6,15 @@
 import { Fragment, type AnchorHTMLAttributes, type ReactNode } from 'react';
 import type { SiteImage } from '../../data/images';
 import { Accent } from '../../lib/Accent';
+import { responsive } from '../../lib/responsive';
 import { url } from '../../lib/asset';
 import { useLaunchView } from '../../lib/launchView';
 import { bookHref, type BookTarget } from '../data/site';
 import s from './ui.module.css';
 
 const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
+
+export { responsive };
 
 export const Chevron = () => (
   <svg className={s.chevron} viewBox="0 0 8 12" width="8" height="12" aria-hidden="true">
@@ -116,18 +119,25 @@ export interface MaskedImageProps {
   /** capsule: both ends semicircular. circle. card: 25px. xl: 50px. */
   shape?: 'capsule' | 'circle' | 'card' | 'xl';
   ratio?: string;
+  /** Loads at once and first: for the one picture a page opens with. Give it `sizes` too. */
   priority?: boolean;
+  /** How wide the picture is drawn, as a `sizes` value (see `responsive`). */
+  sizes?: string;
   focus?: string;
   className?: string;
 }
 
 /** Photo in one of the four masks. No image on this site has a square corner. */
-export function MaskedImage({ image, shape = 'card', ratio, priority, focus, className }: MaskedImageProps) {
+export function MaskedImage({ image, shape = 'card', ratio, priority, sizes, focus, className }: MaskedImageProps) {
   const fallback = shape === 'capsule' ? '2 / 3' : shape === 'circle' ? '1 / 1' : `${image.width} / ${image.height}`;
+  // A wide picture in a tall mask is scaled up to fill it, so it is drawn wider than the mask.
+  const [boxW, boxH] = (ratio ?? fallback).split('/').map(Number);
+  const cover = boxW > 0 && boxH > 0 ? Math.max(1, image.width / image.height / (boxW / boxH)) : 1;
   return (
     <figure className={cx(s.masked, s[shape], className)} style={{ aspectRatio: ratio ?? fallback }}>
       <img
         src={image.src}
+        {...responsive(image, { sizes, lazy: !priority, cover })}
         alt={image.alt}
         width={image.width}
         height={image.height}

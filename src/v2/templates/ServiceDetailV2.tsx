@@ -65,6 +65,12 @@ export interface ServiceDetailV2Props {
   copyOverride?: string[];
 }
 
+/** A service page's opening picture: the treatment scene, or the still life when there is no scene. */
+export const serviceHero = (service: Service) => serviceScene(service.slug) ?? service.image;
+
+/** How wide that picture is drawn (see `.detail` in services.module.css). The page preloads it with the same value. */
+export const SERVICE_HERO_SIZES = '(max-width: 56rem) 92vw, min(39rem, 45vw)';
+
 export function ServiceDetailV2({ service, articles = [], copyOverride }: ServiceDetailV2Props) {
   const live = useLaunchView();
   const family = getFamily(service.family)!;
@@ -83,7 +89,7 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
   const menuHref = inHub?.href ?? hub;
   const menuLabel = inHub ? `${inHub.section.title} on the ${inHub.hub.name.toLowerCase()} page` : `${family.name} menu`;
   // The treatment itself, with a team member and the person receiving it; the still life when there is no scene.
-  const hero = serviceScene(service.slug) ?? service.image;
+  const hero = serviceHero(service);
   const steps = paused ? undefined : familySteps(family.slug);
   // A draft waiting for Meraki's approval shows on staging and in Storybook only, never on the live site.
   const draft = !copyOverride && !servicePageCopy[service.slug] && !live ? servicePageCopyDraft[service.slug] : undefined;
@@ -100,7 +106,7 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
           ]}
         />
         <div className={t.detail}>
-          <MaskedImage image={hero} shape="xl" ratio="4 / 3" priority />
+          <MaskedImage image={hero} shape="xl" ratio="4 / 3" priority sizes={SERVICE_HERO_SIZES} />
           <div className={t.detailCopy}>
             <Label>{family.name}</Label>
             <h1 className={t.detailTitle}>{name}</h1>

@@ -13,7 +13,8 @@ import { breadcrumbSchema, faqSchema } from '../../lib/seo';
 import { familyLocations, familyPriceRange, getFamilyContent, optionLabel, serviceLocations, serviceTitle } from '../../v2/data/familyContent';
 import type { LocationV2 } from '../../v2/data/site';
 import { FamilyPageV2, familyMeta } from '../../v2/templates/FamilyPageV2';
-import { ServiceDetailV2, serviceMeta } from '../../v2/templates/ServiceDetailV2';
+import { SERVICE_HERO_SIZES, ServiceDetailV2, serviceHero, serviceMeta } from '../../v2/templates/ServiceDetailV2';
+import { heroPreload } from '../../v2/components/sections';
 import { getHub } from '../../v2/data/hubs';
 import { hubMeta, ServiceHubV2 } from '../../v2/templates/ServiceHubV2';
 import { serviceHeldBack } from '../../data/servicePageCopy.mjs';
@@ -48,6 +49,9 @@ const hub = family ? getHub(family.slug) : undefined;
 const meta = hub ? hubMeta(hub) : family ? familyMeta(family) : serviceMeta(service);
 // A service page with no copy of its own can be held back for its family page (SERVICE_PAGES_WITHOUT_COPY, src/data/servicePageCopy.mjs).
 const held = !family && serviceHeldBack(service.slug);
+// The page's opening picture, preloaded with the same `srcset` and `sizes` as its <img>.
+const first = family ? undefined : serviceHero(service);
+const preloadImage = family ? heroPreload(getFamilyContent(family.slug).hero[0]) : { src: first!.src, srcSet: first!.srcSet, sizes: SERVICE_HERO_SIZES };
 
 const provider = { '@type': 'Organization', '@id': `${origin}/#organization`, name: site.name, url: `${origin}/` };
 // Only the towns that offer it, and the salons that perform it.
@@ -102,6 +106,7 @@ if (family) {
   fullTitle={(meta as { fullTitle?: string }).fullTitle}
   description={meta.description}
   image={(family ?? service).image.src}
+  preloadImage={preloadImage}
   jsonLd={[serviceLd, ...(meta.faq.length ? [faqSchema(meta.faq)] : []), breadcrumbSchema(meta.crumbs, origin)]}
   noindex={held}
   canonicalPath={held ? `/services/${service.family}/` : undefined}
