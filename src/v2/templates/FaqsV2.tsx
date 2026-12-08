@@ -1,6 +1,6 @@
 import type { Faq } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
-import { BookButton, Pill, TextLink, type Crumb } from '../components/ui';
+import { BookButton, Pill, Rich, TextLink, type Crumb } from '../components/ui';
 import { faqCategories } from '../data/faqs';
 import { ChipNav, PageHead, planVisitCrumbs } from './PlanVisitV2';
 import c from './company.module.css';
@@ -15,7 +15,9 @@ export function FaqList({ items, openFirst }: { items: Faq[]; openFirst?: boolea
             <span>{item.question}</span>
             <span className={c.faqIcon} aria-hidden="true" />
           </summary>
-          <p>{item.answer}</p>
+          <p>
+            <Rich text={item.answer} />
+          </p>
         </details>
       ))}
     </div>

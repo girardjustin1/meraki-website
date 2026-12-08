@@ -25,7 +25,7 @@ import { priceSummary, timeSummary } from '../components/MenuV2';
 import { photoSlots } from '../../data/realPhotos';
 import { HeroV2, JournalRow, RealPhotoBand, ReviewCarousel, Split } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
-import { BookButton, Chevron, CheckList, ClientTodo, Crumbs, Pill, SectionIntro, TextLink } from '../components/ui';
+import { BookButton, Chevron, CheckList, ClientTodo, Crumbs, Pill, Rich, SectionIntro, TextLink } from '../components/ui';
 import { familyLocations, getFamilyContent, serviceLocations, serviceTitle, townList } from '../data/familyContent';
 import { sectionServices, type HubSection, type ServiceHub } from '../data/hubs';
 import { mixedReviews, reviewsMentioning } from '../data/reviews';
@@ -325,7 +325,9 @@ export function ServiceHubV2({ hub, articles = [], photos = [], placeholders: sh
           {hub.faqs.map((f) => (
             <div key={f.question} className={h.faq}>
               <h3>{f.question}</h3>
-              <p>{f.answer}</p>
+              <p>
+                <Rich text={f.answer} />
+              </p>
             </div>
           ))}
         </div>

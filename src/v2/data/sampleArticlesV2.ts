@@ -1,7 +1,7 @@
 import { images } from '../../data/images';
 import type { ArticleSummary } from '../../journal/types';
 
-/** Storybook fixtures mirroring the seven articles in src/content/journal, newest first. Six are published (Dec 6, 2026); the HydraFacial article is held as a draft. */
+/** Storybook fixtures mirroring the seven articles in src/content/journal, newest first. All seven are published: six on Dec 6, 2026 and the HydraFacial article on Dec 8. */
 export const liveSampleArticles = () => sampleArticlesV2.filter((a) => !a.draft);
 
 /** Every article, drafts included. */
@@ -15,7 +15,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.firstFacial,
-    draft: true,
+    draft: false,
   },
   {
     slug: 'your-first-visit-to-meraki-spa',

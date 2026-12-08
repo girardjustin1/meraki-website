@@ -85,8 +85,8 @@ src/
   lib/                     formatting, JSON-LD builders, accent headline helper, asset paths
 public/
   brand/                   logo SVGs
-  images/concepts/         AI concept images from the pitch (replace before launch)
-  images/nov15/            generated placeholder portraits, staff and campaign images (replace before launch)
+  images/concepts/         concept images from the pitch (replace before launch)
+  images/nov15/            placeholder portraits, staff and campaign images (replace before launch)
   robots.txt, llms.txt
 .storybook/                Storybook config (noindex head tags, sidebar order, redirects for moved docs pages)
 .github/workflows/         GitHub Pages deploy (website + Storybook)
@@ -112,7 +112,7 @@ Each round is recorded in Storybook under *Reviews*: what was asked, what change
 ## Before launch
 
 - Confirm service prices, times and location availability with Meraki (data is from the Oct 28, 2026 menu snapshot).
-- Replace generated images and sample provider profiles with approved photography and real bios.
+- Replace placeholder images and sample provider profiles with approved photography and real bios.
 - Add hours and the final domain (`SITE_URL`). Confirm the policy wording on `/policies/`.
 - Confirm the AI crawler policy in `public/robots.txt`.
 

@@ -4,7 +4,7 @@
  */
 import type { ReactNode } from 'react';
 import type { SiteImage } from '../../data/images';
-import { familyCardImage } from '../../data/generatedImages';
+import { familyCardImage } from '../../data/lookImages';
 import { availabilityLabel, getFamily, servicesInFamily, type ServiceFamily } from '../../data/services';
 import { STAND_INS_IN_PRODUCTION, type PhotoSlot } from '../../data/realPhotos';
 import type { ArticleSummary } from '../../journal/types';
@@ -15,8 +15,8 @@ import type { MapPin } from '../enhance';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { OFFER_ENABLED, firstTimeOffer, type Offer } from '../data/offer';
 import { reviewMonth, reviewsFetched, type Review } from '../data/reviews';
-import { bookHref, locationsV2, totalReviewCount, type LocationV2 } from '../data/site';
-import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, SectionIntro, Stars, TextLink } from './ui';
+import { bookHref, locationsV2, offersFamily, serviceAtSalon, totalReviewCount, type LocationV2 } from '../data/site';
+import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, Rich, SectionIntro, Stars, TextLink } from './ui';
 import { useLaunchView } from '../../lib/launchView';
 import s from './sections.module.css';
 
@@ -68,12 +68,15 @@ export function HeroV2({ title, lead, actions, left, right, above, below, strip 
 /**
  * The "from" price for a family: the named service's price when one is given
  * (TILE_FROM_SERVICE in src/v2/data/homeSettings.ts), otherwise the lowest base
- * price in the family. Null when no service lists one.
+ * price in the family. Null when no service lists one. With `at`, only the
+ * services that salon offers count, so a salon never quotes a price for
+ * something it does not do (lash tinting is Lynnfield only, Dec 8, 2026).
  */
-export const familyFromPrice = (slug: string, fromService?: string) => {
-  const quoted = fromService ? servicesInFamily(slug).find((sv) => sv.slug === fromService)?.fromPrice : undefined;
+export const familyFromPrice = (slug: string, fromService?: string, at?: LocationV2['slug']) => {
+  const inFamily = servicesInFamily(slug).filter((sv) => !at || serviceAtSalon(sv.slug, at));
+  const quoted = fromService ? inFamily.find((sv) => sv.slug === fromService)?.fromPrice : undefined;
   if (quoted !== undefined && quoted !== null) return quoted;
-  const prices = servicesInFamily(slug)
+  const prices = inFamily
     .map((sv) => sv.fromPrice)
     .filter((p): p is number => p !== null);
   return prices.length ? Math.min(...prices) : null;
@@ -287,15 +290,18 @@ export function ReviewCarousel({ reviews, title = 'Why people love *Meraki*', id
       <ul className={s.reviewTrack} data-carousel-track tabIndex={0} aria-label="Guest reviews">
         {reviews.map((r) => (
           <li key={r.id} className={s.reviewCard}>
-            <blockquote className={cx(s.quote, r.text.length > LONG && s.clamp)}>{r.text}</blockquote>
-            {r.text.length > LONG && (
-              <details className={s.readMore}>
-                <summary>
-                  <span className={s.moreClosed}>Read more</span>
-                  <span className={s.moreOpen}>Read less</span>
-                </summary>
-              </details>
-            )}
+            {/* The quote sits in the middle of the space above the footer, so a short review does not hang at the top of a tall card. */}
+            <div className={s.reviewBody}>
+              <blockquote className={cx(s.quote, r.text.length > LONG && s.clamp)}>{r.text}</blockquote>
+              {r.text.length > LONG && (
+                <details className={s.readMore}>
+                  <summary>
+                    <span className={s.moreClosed}>Read more</span>
+                    <span className={s.moreOpen}>Read less</span>
+                  </summary>
+                </details>
+              )}
+            </div>
             <footer className={s.reviewFoot}>
               <Stars rating={r.rating} label={`${r.rating} out of 5 stars`} />
               <span className={s.reviewSource}>Google review · {reviewMonth(r.date)}</span>
@@ -465,7 +471,7 @@ export function OfferBand({
   if (family && !offer.families.includes(family.slug)) return null;
   // The live site never shows an offer Meraki has not written.
   if (production && !offer.title) return null;
-  const salons = family ? locationsV2.filter((l) => !l.unavailableFamilies.includes(family.slug)) : locationsV2;
+  const salons = family ? locationsV2.filter((l) => offersFamily(l, family.slug)) : locationsV2;
   const names = offer.families.map((slug) => getFamily(slug)?.name.toLowerCase()).filter(Boolean);
   return (
     <section className={`container ${s.section}`} aria-labelledby={id}>
@@ -586,7 +592,7 @@ export function JournalRow({ articles, title = 'Journal', id = 'journal', allHre
 
 export interface Faq {
   question: string;
-  /** Plain text: the same copy feeds FAQPage structured data. */
+  /** Plain text, with [label](/path/) links where needed. The same copy feeds FAQPage structured data, which drops the links. */
   answer: string;
 }
 
@@ -602,7 +608,9 @@ export function FaqSection({ id = 'faq', title, lead, items, children }: { id?: 
               <span>{item.question}</span>
               <span className={s.faqIcon} aria-hidden="true" />
             </summary>
-            <p>{item.answer}</p>
+            <p>
+              <Rich text={item.answer} />
+            </p>
           </details>
         ))}
       </div>
@@ -710,7 +718,7 @@ export function FamilyCardV2({ family, headingLevel = 'h3' }: { family: ServiceF
   const from = familyFromPrice(family.slug, TILE_FROM_SERVICE[family.slug]);
   const paused = family.slug === 'massage';
   // Offered at one salon only: pre-select it in the booking link.
-  const offeredAt = locationsV2.filter((l) => !l.unavailableFamilies.includes(family.slug));
+  const offeredAt = locationsV2.filter((l) => offersFamily(l, family.slug));
   const onlyAt = offeredAt.length === 1 ? offeredAt[0].slug : undefined;
   return (
     <article className={s.famCard}>
@@ -740,7 +748,7 @@ export function FamilyCardV2({ family, headingLevel = 'h3' }: { family: ServiceF
 /**
  * A band of REAL photos (src/data/realPhotos.ts). With photos, a grid with real
  * alt text. Without, staging and Storybook show the slot's brief so it is clear
- * what to send; production shows nothing. Never filled with generated images.
+ * what to send; production shows nothing unless the slot has stand-ins.
  */
 export function RealPhotoBand({
   slot,
@@ -766,11 +774,11 @@ export function RealPhotoBand({
   const painted = !photos.length && standIns && slot.standIns?.length ? slot.standIns : [];
   if (!photos.length && !painted.length && !placeholders) return null;
   return (
-    <section className={`container ${s.section}`} aria-labelledby={id} data-photo-slot={slot.id} data-stand-ins={painted.length ? 'true' : undefined}>
+    <section className={`container ${s.section}`} aria-labelledby={id} data-photo-slot={slot.id}>
       <SectionIntro
         id={id}
         title={painted.length ? (slot.standInTitle ?? title) : title}
-        lead={photos.length ? lead : painted.length ? 'Illustrations of popular looks. Bring a photo of what you like and your provider will talk it through with you.' : undefined}
+        lead={photos.length ? lead : painted.length ? 'Popular looks. Bring a photo of what you like and your provider will talk it through with you.' : undefined}
       />
       {photos.length ? (
         <ul className={s.realPhotos}>
@@ -783,9 +791,8 @@ export function RealPhotoBand({
       ) : painted.length ? (
         <ul className={s.realPhotos}>
           {painted.map((p) => (
-            <li key={p.src} className={s.standIn}>
+            <li key={p.src}>
               <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
-              <span className={s.standInTag}>Illustration</span>
             </li>
           ))}
         </ul>
@@ -795,7 +802,7 @@ export function RealPhotoBand({
           <ClientTodo>
             real photos for this section ({slot.count}). {slot.brief} Add them in <code>src/data/realPhotos.ts</code> under “{slot.id}”.{' '}
             {painted.length
-              ? `Until then the illustrations above stand in (${STAND_INS_IN_PRODUCTION ? 'also on the live site' : 'staging only; hidden in production'}).`
+              ? `Until then the pictures above fill the section (${STAND_INS_IN_PRODUCTION ? 'on the live site too' : 'staging only; hidden in production'}).`
               : 'Hidden in production until then.'}
           </ClientTodo>
         </div>

@@ -428,7 +428,7 @@ export function ImageTile({ image, mask = 'card', ratio, name }: { image: SiteIm
       <img className={cx(s.tileImage, s[`mask_${mask}`])} src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" style={{ aspectRatio: ratio ?? fallback }} />
       <figcaption className={s.tileCaption}>
         <span className={s.tileName}>{name ?? file}</span>
-        <StatusTag status={image.concept ? 'draft' : 'done'}>{image.concept ? 'Generated' : 'Real photo'}</StatusTag>
+        <StatusTag status={image.concept ? 'draft' : 'done'}>{image.concept ? 'Concept' : 'Real photo'}</StatusTag>
         <span className={s.tileAlt}>{image.description ?? image.alt}</span>
       </figcaption>
     </figure>

@@ -275,7 +275,7 @@ const hydrafacial: Campaign = {
       },
       {
         question: 'Where are HydraFacials offered?',
-        answer: `At Meraki Spa Lynnfield, ${lynnfield.street}, ${lynnfield.city}, ${lynnfield.region} ${lynnfield.postalCode}. Our Newburyport salon offers nails, lashes, brows and waxing.`,
+        answer: `At Meraki Spa Lynnfield, ${lynnfield.street}, ${lynnfield.city}, ${lynnfield.region} ${lynnfield.postalCode}. Our Newburyport salon offers nails, lash extensions, lash lifts and waxing.`,
       },
       {
         question: 'Can I add to my treatment?',

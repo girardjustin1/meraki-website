@@ -18,7 +18,7 @@ const KIND: Record<Kind, string> = { paint: 'Paint', paper: 'Paper', both: 'Pape
 export const CompareFacts = () => (
   <Facts
     items={[
-      [String(totals.pairs), 'Generated photographs in use across both sites and the marketing kit'],
+      [String(totals.pairs), 'Concept photographs in use across both sites and the marketing kit'],
       [String(totals.pairs), `Replacements in the combined direction: ${totals.fresh} new, ${totals.reused} carried over`],
       [`${totals.paper} · ${totals.both} · ${totals.paint}`, 'Paper · paper + paint · paint'],
       [String(totals.real), 'Real photographs, which stay photographs'],

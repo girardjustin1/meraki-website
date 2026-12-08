@@ -68,11 +68,8 @@ function PaintedTeam() {
 
       <div className="container">
         <p className={c.notice} role="note">
-          <strong>Illustrated for now</strong>
-          <span>
-            These are drawings, not portraits of real people. Many of the team prefer not to be photographed, so each role is drawn in our own style. Names, specialties and the salon each person works at
-            will be added once Meraki confirms them.
-          </span>
+          <strong>Names to come</strong>
+          <span>Names, specialties and the salon each person works at will be added once Meraki confirms them.</span>
         </p>
       </div>
 

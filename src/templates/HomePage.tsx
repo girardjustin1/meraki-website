@@ -5,7 +5,7 @@ import { Hero } from '../components/Hero/Hero';
 import { LocationCard } from '../components/LocationCard/LocationCard';
 import { PageShell } from '../components/PageShell/PageShell';
 import { SectionHeading } from '../components/SectionHeading/SectionHeading';
-import { generatedImages } from '../data/generatedImages';
+import { lookImages } from '../data/lookImages';
 import { locations } from '../data/locations';
 import { families, servicesInFamily } from '../data/services';
 import { site } from '../data/site';
@@ -21,7 +21,7 @@ export function HomePage({ articles = [] }: { articles?: ArticleSummary[] }) {
         eyebrow="Lynnfield & Newburyport, MA"
         title="Time *for you.*"
         lead="Self-care is a necessity, not a luxury. Slow down, relax and take an hour that is reserved just for you."
-        image={generatedImages['home/self-care-hero']}
+        image={lookImages['home/self-care-hero']}
         actions={
           <>
             <Button href="/services/">Find your service</Button>

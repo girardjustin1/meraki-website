@@ -1,5 +1,5 @@
 /**
- * Placeholder imagery generated with Higgsfield (GPT Image 2.6) on Nov 15, 2026
+ * Placeholder imagery made on Nov 15, 2026
  * for the Tend-style layout: single-person studio portraits on flat pastel
  * backdrops (shown in capsule masks) and candid staff shots (shown in circles).
  * None of these are real Meraki guests or staff; replace before launch.
@@ -74,7 +74,7 @@ export const teamPhotos = inLook(photoTeamPhotos, { nailTech: 'team/ponytail', e
  * Gift card pictures for the site. In the painted look every card is plain deep
  * teal with a bow on top and the real Meraki swan in the middle: the swan is
  * placed from the logo file (public/brand/meraki-swan-teal.svg) after the
- * picture is painted, never drawn by the model. In the photo look these fall
+ * picture is painted, never redrawn. In the photo look these fall
  * back to Meraki's own gift card photo and the Nov 15 placeholders.
  */
 export const giftArt = {

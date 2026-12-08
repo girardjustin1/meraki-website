@@ -3,7 +3,7 @@
  * masked images, section intros and check chips. Everything is flat (no
  * shadows) and separated by fill color, as in the Tend audit.
  */
-import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { Fragment, type AnchorHTMLAttributes, type ReactNode } from 'react';
 import type { SiteImage } from '../../data/images';
 import { Accent } from '../../lib/Accent';
 import { url } from '../../lib/asset';
@@ -222,3 +222,22 @@ export function Crumbs({ items }: { items: Crumb[] }) {
 
 /** Small uppercase label. */
 export const Label = ({ children }: { children: ReactNode }) => <span className={s.label}>{children}</span>;
+
+/** Copy with [label](/path/) links, as written in the data files: family pages, and FAQ answers since Dec 8, 2026. */
+export function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        return link ? (
+          <a key={i} href={url(link[2])}>
+            {link[1]}
+          </a>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        );
+      })}
+    </>
+  );
+}

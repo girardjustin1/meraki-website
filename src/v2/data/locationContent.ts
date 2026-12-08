@@ -8,7 +8,7 @@ import { newburyportStreet } from '../../data/locations';
 import { policies } from '../../data/policies';
 import { getService, isPublishedService, type Service, type ServiceFamily } from '../../data/services';
 import type { Faq } from '../components/sections';
-import { benefits, locationsV2, mainFamilies, type LocationSlug, type LocationV2 } from './site';
+import { benefits, locationsV2, mainFamilies, offersFamily, serviceAtSalon, type LocationSlug, type LocationV2 } from './site';
 
 /* ── Hours ─────────────────────────────────────────────── */
 
@@ -79,7 +79,7 @@ export interface FamilyStatus {
 }
 
 export const familyStatus = (location: LocationV2, familySlug: string): FamilyStatus => {
-  if (!location.unavailableFamilies.includes(familySlug)) return { state: 'offered', label: 'Offered' };
+  if (offersFamily(location, familySlug)) return { state: 'offered', label: 'Offered' };
   const soon = returning[location.slug]?.[familySlug];
   return soon ? { state: 'soon', label: soon } : { state: 'none', label: 'Not offered' };
 };
@@ -126,7 +126,7 @@ const hiddenBenefits: Partial<Record<LocationSlug, string[]>> = {
 /** The shared benefit chips, minus any that point at a family this salon does not offer. */
 export const benefitsFor = (location: LocationV2) =>
   benefits.filter(
-    (b) => !location.unavailableFamilies.some((slug) => b.href === `/services/${slug}/`) && !(hiddenBenefits[location.slug] ?? []).includes(b.label),
+    (b) => !mainFamilies.some((f) => b.href === `/services/${f.slug}/` && !offersFamily(location, f.slug)) && !(hiddenBenefits[location.slug] ?? []).includes(b.label),
   );
 
 /* ── Per-location copy ─────────────────────────────────── */
@@ -165,8 +165,8 @@ export const locationContent: Record<LocationSlug, LocationContent> = {
   },
   newburyport: {
     intro:
-      `Our Newburyport salon at ${newburyportStreet} is the place for nails and pedicures, lashes, brows and waxing. Settle into a pedicure chair, choose a color for your manicure, or book time for your lashes and brows. Every service lists its base price and time before you book, and your appointment is reserved just for you. For facials and HydraFacials, visit our Lynnfield salon.`,
-    bullets: ['Nails and pedicures, lashes, brows and waxing', 'Open seven days, weekdays until 7 PM', 'Prices and times listed before you book', 'Tools sterilized in a medical-grade autoclave'],
+      `Our Newburyport salon at ${newburyportStreet} is the place for nails and pedicures, lash extensions and lash lifts, and waxing, from brow waxing to a Brazilian. Settle into a pedicure chair, choose a color for your manicure, or book time for a lash set. Every service lists its base price and time before you book, and your appointment is reserved just for you. For facials, HydraFacials, tinting and brow lamination, visit our Lynnfield salon.`,
+    bullets: ['Nails and pedicures, lashes and waxing', 'Open seven days, weekdays until 7 PM', 'Prices and times listed before you book', 'Tools sterilized in a medical-grade autoclave'],
     // TODO(client): Newburyport wayfinding. Name of the plaza or building, how
     // to find Ste 5, signage, and neighbouring shops guests can look for.
     // Newburyport parking: a shopping plaza with plenty of parking (the owner, Nov 30, 2026), shown in the
@@ -202,7 +202,7 @@ export const nearbyCopy: Record<LocationSlug, { title: string; paragraphs: strin
     title: 'Close to *Amesbury, Newbury and Salisbury*',
     paragraphs: [
       `Meraki Spa Newburyport is at ${newburyportStreet}, ten to fifteen minutes from Amesbury, Newbury, Salisbury and West Newbury, and about the same from Seabrook, New Hampshire. From Haverhill it is about twenty-five minutes.`,
-      'Come for a manicure or pedicure, a lash set, brows or waxing. For facials and HydraFacials, our Lynnfield salon is about half an hour down Route 95.',
+      'Come for a manicure or pedicure, a lash set or lift, or waxing. For facials, HydraFacials, tinting and brow lamination, our Lynnfield salon is about half an hour down Route 95.',
     ],
   },
 };
@@ -220,7 +220,7 @@ const featuredSlugs: Record<LocationSlug, string[]> = {
 export const featuredServices = (location: LocationV2): Service[] =>
   featuredSlugs[location.slug]
     .map((slug) => getService(slug))
-    .filter((s): s is Service => !!s && isPublishedService(s) && !location.unavailableFamilies.includes(s.family));
+    .filter((s): s is Service => !!s && isPublishedService(s) && offersFamily(location, s.family) && serviceAtSalon(s.slug, location.slug));
 
 /* ── FAQs ──────────────────────────────────────────────── */
 

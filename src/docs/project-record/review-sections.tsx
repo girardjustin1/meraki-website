@@ -2,7 +2,7 @@
  * Start Here › How to review: a short walk for someone who has never used
  * Storybook. Three steps to set up, then the pages in order.
  */
-import { familyImage } from '../../data/generatedImages';
+import { familyImage } from '../../data/lookImages';
 import { portraits, teamPhotos } from '../../v2/data/images';
 import { locationsV2 } from '../../v2/data/site';
 import { Card, CardGrid, Cta, CtaRow, NOV15, PageHeader, Steps, docs, published, story } from '../components';
@@ -169,7 +169,7 @@ export const WhatToLookAt = () => (
 export const OnPurpose = () => (
   <CardGrid min={300}>
     <Card eyebrow="Placeholder" title="The people in the photos are not real" tone="outline">
-      Portraits and team photos are generated to show the style. The salon interiors and the gift cards are real.
+      Portraits and team photos are placeholders that show the style. The salon interiors and the gift cards are real.
     </Card>
     <Card eyebrow="Draft" title="Some copy is waiting on you" tone="outline">
       The About story, parking and directions, gift card terms and care advice are neutral drafts until Meraki supplies or approves them.

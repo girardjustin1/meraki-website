@@ -6,7 +6,7 @@ import { createContext, useContext } from 'react';
  * On the website this is simply the launch switch: true in the production
  * build, false on staging (see src/config/launch.mjs). Staging adds what Meraki
  * still has to confirm or approve: the "To confirm with Meraki" notes, draft
- * copy, photo briefs and painted stand-ins.
+ * copy and photo briefs.
  *
  * Storybook is never a production build, so it shows the staging view. A story
  * that wants the page exactly as it will launch wraps it in

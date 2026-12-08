@@ -1,9 +1,9 @@
 /**
- * Images generated with Higgsfield (GPT Image 2.6) on Nov 13, 2026 from the
+ * Concept photographs made on Nov 13, 2026 from the
  * client's feedback: one photo per service and a self-care hero. People shown are
- * a natural mix of backgrounds and ages, guests and staff alike (regenerated Nov 13). Generated, not real Meraki
+ * a natural mix of backgrounds and ages, guests and staff alike (redone Nov 13). Not real Meraki
  * guests or rooms, so `concept: true`; replace with real photography when
- * available. Files live in public/images/generated/.
+ * available. Files live in public/images/photo-look/.
  */
 import { asset } from '../lib/asset';
 import type { SiteImage } from './images';
@@ -11,7 +11,7 @@ import { hasPainted, inLook, painted } from './painted';
 import { LOOK } from './look';
 
 const gen = (key: string, alt: string, width: number, height: number): SiteImage => ({
-  src: asset(`/images/generated/${key}.jpg`),
+  src: asset(`/images/photo-look/${key}.jpg`),
   alt,
   width,
   height,
@@ -19,7 +19,7 @@ const gen = (key: string, alt: string, width: number, height: number): SiteImage
 });
 
 /** The photographs, whatever the look. */
-export const photoGeneratedImages = {
+export const photoLookImages = {
   "services/classic-lash-extensions": gen("services/classic-lash-extensions", "A guest rests with eyes closed, wearing a natural classic lash set.", 1200, 904),
   "services/light-volume-lash-extensions": gen("services/light-volume-lash-extensions", "A smiling guest with soft, fluffy light-volume lash extensions.", 1200, 904),
   "services/russian-volume-lash-extensions": gen("services/russian-volume-lash-extensions", "A guest with full, dramatic Russian volume lashes looks down.", 1200, 904),
@@ -75,7 +75,7 @@ export const photoGeneratedImages = {
   "families/massage": gen("families/massage", "A guest relaxes face down as a therapist massages her shoulders.", 960, 1200),
 } satisfies Record<string, SiteImage>;
 
-type Key = keyof typeof photoGeneratedImages;
+type Key = keyof typeof photoLookImages;
 
 /** Painted stand-ins that are not simply `stills/<service>`: scenes with people, and 4:5 versions for the family pages. */
 const paintedFor: Partial<Record<Key, string>> = {
@@ -92,19 +92,19 @@ const paintedFor: Partial<Record<Key, string>> = {
   'families/massage': 'stills/tall-massage',
 };
 
-for (const key of Object.keys(photoGeneratedImages) as Key[]) {
+for (const key of Object.keys(photoLookImages) as Key[]) {
   const still = key.replace(/^services\//, 'stills/');
   if (!paintedFor[key] && key.startsWith('services/') && hasPainted(still)) paintedFor[key] = still;
 }
 
 /** One image per service and family, in the look set in look.ts. */
-export const generatedImages = inLook(photoGeneratedImages, paintedFor);
-const has = (key: string): key is Key => key in generatedImages;
+export const lookImages = inLook(photoLookImages, paintedFor);
+const has = (key: string): key is Key => key in lookImages;
 
 /** Photo for one service, if it has its own. */
-export const serviceImage = (slug: string) => (has(`services/${slug}`) ? generatedImages[`services/${slug}` as Key] : undefined);
+export const serviceImage = (slug: string) => (has(`services/${slug}`) ? lookImages[`services/${slug}` as Key] : undefined);
 /** Photo for a service family, if it has its own. */
-export const familyImage = (slug: string) => (has(`families/${slug}`) ? generatedImages[`families/${slug}` as Key] : undefined);
+export const familyImage = (slug: string) => (has(`families/${slug}`) ? lookImages[`families/${slug}` as Key] : undefined);
 
 /**
  * Landscape art for a family's 4:3 card (FamilyCardV2). The family pages use the

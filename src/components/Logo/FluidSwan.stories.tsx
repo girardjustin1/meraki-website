@@ -28,8 +28,8 @@ export const Explorations: StoryObj<{ wordmark: boolean }> = {
         fat lines and fine ones, a looped neck, a spiral, a line that runs on as water.
       </p>
       <p className={s.note}>
-        These are explorations to react to, not logos. The current logo is unchanged and is shown below for comparison. The word “meraki” under each sketch is the real wordmark file. The swans were
-        generated, so none is a clean vector yet and a few are not strictly one stroke; a chosen direction would be redrawn by hand as a single path.
+        These are explorations to react to, not logos. The current logo is unchanged and is shown below for comparison. The word “meraki” under each sketch is the real wordmark file. The swans are
+        sketches, so none is a clean vector yet and a few are not strictly one stroke; a chosen direction would be redrawn by hand as a single path.
       </p>
       <div className={s.current}>
         <Logo size={44} />

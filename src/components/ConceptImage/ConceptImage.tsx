@@ -14,7 +14,7 @@ export interface ConceptImageProps {
 
 /**
  * Responsive image with explicit dimensions (no layout shift) and lazy loading.
- * Generated concept art is marked with `concept: true` in src/data/images.ts so it
+ * Concept art is marked with `concept: true` in src/data/images.ts so it
  * can be found and replaced before launch; it no longer shows an on-image label.
  */
 export function ConceptImage({ image, ratio, priority, focus, className }: ConceptImageProps) {

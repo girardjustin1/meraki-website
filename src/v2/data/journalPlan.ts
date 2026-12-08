@@ -92,7 +92,7 @@ export const journalTopics: JournalTopic[] = [
     ],
     description: 'Guides to lash extensions, lash lifts, brow tinting and brow lamination from Meraki Spa: how to choose, prepare and care for them.',
     book: { service: 'lashes' },
-    cta: { title: 'Lashes and brows, *made for you*', body: 'Book a set, a lift or a tint at either salon, and tell us the look you have in mind.' },
+    cta: { title: 'Lashes and brows, *made for you*', body: 'Book a set or a lift at either salon, and tell us the look you have in mind.' },
     careCta: { title: 'Time for *your refill?*', body: 'Refills are booked at two, three or four weeks. Choose the one that matches your last visit.' },
   },
   {

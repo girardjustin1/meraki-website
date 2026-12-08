@@ -73,14 +73,21 @@ export const statusItems: StatusItem[] = [
   {
     title: 'The Journal at launch',
     status: 'completed',
-    detail: 'The Journal is on, with six of its seven articles published. The owner has seen them, and the decision to publish was made on Dec 6, 2026. The HydraFacial article is held with the HydraFacial service pages.',
+    detail: 'The Journal is on, with all seven articles published. The owner has seen them. Six went live on Dec 6, 2026; the HydraFacial article followed on Dec 8, once she had confirmed a genuine HydraFacial machine.',
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
-    title: 'Draft copy for nine service pages',
+    title: 'Dec 8 copy fact fixes',
+    status: 'in-review',
+    detail: 'The service-page drafts brought up to the owner’s Dec 2 answers, the three HydraFacial pages released from their hold, brow lamination, brow tinting and lash tinting shown as Lynnfield only, the lashes and brows pages and four articles rewritten, and the HydraFacial article published.',
+    where: 'Branch dec8-copy-fact-fixes.',
+    links: [['What changed', docs('Project record/Dec 8 · Copy fact fixes')]],
+  },
+  {
+    title: 'Draft copy for twelve service pages',
     status: 'waiting-on-client',
     detail:
-      'Acrylic nails, Bikini & Brazilian waxing, Gel X, dip powder, classic, light volume and Russian volume lashes, lash lift and brow lamination. The copy shows on staging and here only; each page lists what the owner is asked to check, and goes live when she approves it.',
+      'Acrylic nails, Bikini & Brazilian waxing, Gel X, dip powder, classic, light volume and Russian volume lashes, lash lift, brow lamination and the three HydraFacials. The copy shows on staging and here only, and each page goes live when the owner approves it. Three questions are still open: what a deep bikini covers, and the Platinum HydraFacial’s added steps and aftercare.',
     where: 'The checks are batched on the approvals board.',
     links: [
       ['Acrylic nails', story(services, 'Service Detail Acrylic Draft Nov 30')],
@@ -92,6 +99,9 @@ export const statusItems: StatusItem[] = [
       ['Russian volume', story(services, 'Draft Russian Volume Nov 30')],
       ['Lash lift', story(services, 'Draft Lash Lift Nov 30')],
       ['Brow lamination', story(services, 'Draft Brow Lamination Nov 30')],
+      ['Signature HydraFacial', story(services, 'Draft Signature Hydra Facial Dec 8')],
+      ['Clarifying HydraFacial', story(services, 'Draft Clarifying Hydra Facial Dec 8')],
+      ['Platinum HydraFacial', story(services, 'Draft Platinum Hydra Facial Dec 8')],
     ],
   },
   {
@@ -114,7 +124,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Real photos',
     status: 'waiting-on-client',
-    detail: 'A photo set is coming from Meraki, with the original Lynnfield salon photos. The slots are ready in src/data/realPhotos.ts; painted stand-ins fill them on staging until then.',
+    detail: 'A photo set is coming from Meraki, with the original Lynnfield salon photos. The slots are ready in src/data/realPhotos.ts; painted stand-ins fill the nails, lashes and brows slots until then, on the live site too since Dec 8, with no label.',
     links: [['Image inventory', docs('Brand/Image inventory')]],
   },
   {
@@ -122,12 +132,6 @@ export const statusItems: StatusItem[] = [
     status: 'waiting-on-client',
     detail: 'The About page has a draft owner note. It stays off the live site until the owner picks or rewrites the words.',
     links: [['About, owner note draft', story(`${NOV15}/About & visit`, 'Owner Note Draft')]],
-  },
-  {
-    title: 'HydraFacial service pages',
-    status: 'on-hold',
-    detail: 'The copy for the three HydraFacial pages is held. "HydraFacial" and its tier names are trademarks, so the pages wait until Meraki confirms the salon uses a genuine HydraFacial device.',
-    links: [['HydraFacials page', story('Site pages/Services/HydraFacials', 'Desktop')]],
   },
   {
     title: 'Massage menu',

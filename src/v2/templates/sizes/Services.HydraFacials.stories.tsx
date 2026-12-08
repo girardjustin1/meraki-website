@@ -4,7 +4,7 @@ import { pages, sized } from './pages';
 /**
  * /services/hydrafacials/, at the three widths the site is reviewed at, and side by side.
  */
-export default { title: 'Site pages/Services/HydraFacials', parameters: { layout: 'fullscreen' }, tags: ['on-hold'] } satisfies Meta;
+export default { title: 'Site pages/Services/HydraFacials', parameters: { layout: 'fullscreen' } } satisfies Meta;
 
 const views = sized(pages.hydrafacials);
 export const Desktop = { ...views.desktop, name: 'Desktop 1440' };

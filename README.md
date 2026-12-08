@@ -23,7 +23,7 @@ Designed and built by [Justin Girard](https://girardjustin.com).
 - **Problem.** The salon’s site ran on Wix, and booking could be reached from the home page only.
 - **Researched.** An [audit of hellotend.com](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/research-tend-audit-overview--docs), a booking-led brand with the same job to do, set the structure. The design, brand and words are Meraki’s own.
 - **Built.** [Every page](https://girardjustin1.github.io/meraki-website/storybook/?path=/story/site-pages-home--desktop) as fast, static HTML. Prices, times and salon details come from one menu file. One color, cobalt, is kept for [booking](https://girardjustin1.github.io/meraki-website/storybook/?path=/story/site-pages-booking-book--desktop) and used for nothing else.
-- **Reviewed.** Five rounds of work between October 29 and November 30, 2026, shaped by the owner’s reviews and [each written up](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/project-record-about-this-record--docs).
+- **Reviewed.** Six rounds of work between October 29 and December 8, 2026, shaped by the owner’s reviews and [each written up](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/project-record-about-this-record--docs).
 - **Status.** The [working preview](https://girardjustin1.github.io/meraki-website/) is live. Launch on merakispainc.com waits on the owner’s last approvals, so that address still shows the previous site.
 
 ## Where to look
@@ -54,7 +54,7 @@ Designed and built by [Justin Girard](https://girardjustin.com).
 ## What is real, and what is not
 
 - **Real:** service names, prices and times from Meraki’s menu; addresses, hours and phone numbers; Google reviews, quoted as written; photos of the salons; the gift card.
-- **Generated, and labeled as such:** every portrait, painted scene and illustration. Nobody shown is a Meraki guest or team member.
+- **Made for this project:** every portrait, painted scene and illustration. Nobody shown is a Meraki guest or team member.
 - **Not on the pages you see first:** copy that still waits for the owner’s approval. It is kept apart and marked as a draft.
 
 ## Sister project

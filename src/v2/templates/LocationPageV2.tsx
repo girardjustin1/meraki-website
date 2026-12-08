@@ -12,7 +12,7 @@ import { BookButton, CheckList, Chevron, ClientTodo, Crumbs, MaskedImage, PhoneI
 import { serviceTitle } from '../data/familyContent';
 import { benefitsFor, familiesAt, featuredServices, hoursLine, hoursRows, locationContent, locationFaqs, nearbyCopy, notOfferedAt, offerLine } from '../data/locationContent';
 import { reviewsFor } from '../data/reviews';
-import { locationsV2, type LocationSlug, type LocationV2 } from '../data/site';
+import { locationsV2, serviceAtSalon, type LocationSlug, type LocationV2 } from '../data/site';
 import t from './locations.module.css';
 
 export const ClockIcon = () => (
@@ -71,6 +71,7 @@ const sceneFor: Record<string, string> = {
 
 /** Where one salon shows a different scene, so the two pages do not look the same. */
 const sceneAt: Partial<Record<LocationSlug, Record<string, string>>> = {
+  // `brows` is unused while both brow services are Lynnfield only (`onlyAtSalons`); it comes back if the owner confirms Newburyport.
   newburyport: { 'nails-and-pedicures': 'service-scenes/pedicure-polish', lashes: 'service-scenes/lash-lift-tint', brows: 'service-scenes/brow-tint', waxing: 'service-scenes/wax-face' },
 };
 
@@ -79,7 +80,7 @@ const sceneOf = (location: LocationSlug, family: string) => {
   return illustrated && key ? painted(key) : undefined;
 };
 
-/** A painted picture of each town. An illustration, and the caption says so: it is not a real view. */
+/** A painted picture of each town, titled “as we picture it”. The caption no longer explains how it was made (Justin, Dec 8). */
 const postcards: Record<LocationSlug, { key: string; title: string; line: string }> = {
   lynnfield: { key: 'locations/lynnfield-pond', title: 'Lynnfield, *as we picture it*', line: 'Still water, a bench under the trees and nowhere to be for an hour.' },
   newburyport: { key: 'locations/newburyport-harbour', title: 'Newburyport, *as we picture it*', line: 'Calm water, a few sails out and nowhere to be for an hour.' },
@@ -213,8 +214,9 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
         <SectionIntro id="services" title={`Services at Meraki Spa *${name}*`} lead={`Choose a family to see its services and base prices. Booking from here keeps ${name} selected.`} />
         <ul className={t.services} data-count={offered.length}>
           {offered.map((f) => {
-            const list = servicesInFamily(f.slug);
-            const from = familyFromPrice(f.slug, TILE_FROM_SERVICE[f.slug]);
+            // Only what this salon offers: its count and its lowest price (Dec 8, 2026).
+            const list = servicesInFamily(f.slug).filter((sv) => serviceAtSalon(sv.slug, slug));
+            const from = familyFromPrice(f.slug, TILE_FROM_SERVICE[f.slug], slug);
             const scene = sceneOf(slug, f.slug);
             return (
               <li key={f.slug}>
@@ -301,7 +303,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
                 </h2>
                 <p>{postcard.line}</p>
                 <p className={t.postcardSmall}>
-                  An illustration in our own style, not a real view of {name}. <a href="#visit">Find the salon</a>
+                  <a href="#visit">Find the salon</a>
                 </p>
               </div>
             </figcaption>

@@ -2,11 +2,11 @@
  * REAL PHOTO SLOTS: every place on the site that should show a real photo of
  * Meraki's work or salons, and what it needs. Added Nov 23, 2026.
  *
- * The owner has raised concerns about the painted (AI) illustrations, and no
- * real photo of nail work exists on the site yet. Pictures are NOT generated for
- * these slots. Until real photos arrive, each slot shows its brief on staging
- * and in Storybook (a "To confirm with Meraki" placeholder) and nothing at all
- * in production.
+ * The owner has raised concerns about the painted illustrations, and no real
+ * photo of nail work exists on the site yet. Until real photos arrive, a slot
+ * that has stand-ins shows them (see STAND_INS_IN_PRODUCTION below). A slot
+ * without any shows its brief on staging and in Storybook (a "To confirm with
+ * Meraki" note) and nothing at all in production.
  *
  * Nov 30, 2026: the owner is sending a photo dump through Justin, and team
  * photos may be used. Use MERAKI_PERMISSION_NOV30 for the `permission` of
@@ -27,17 +27,16 @@
 import { url } from '../lib/asset';
 
 /**
- * ILLUSTRATED STAND-INS (Nov 23, 2026). While a slot has no real photos, it can
- * show painted stand-ins in the site's illustration style, made with Higgsfield
- * to try a direction. They are labeled "Illustration" on the page, are never
+ * STAND-INS (Nov 23, 2026; live from Dec 8, 2026). While a slot has no real
+ * photos, it shows painted pictures in the site's style under its own title
+ * ("Nail looks to ask for", never "Recent work"). They carry no label, are never
  * called Meraki's work, and give way to real photos as soon as a slot has any.
- *   STAND_INS_IN_PRODUCTION = false  staging and Storybook only (the default,
- *                                    until Meraki approves the direction)
- *   STAND_INS_IN_PRODUCTION = true   also on the live site
+ *   STAND_INS_IN_PRODUCTION = true   on the live site too (Justin, Dec 8, 2026)
+ *   STAND_INS_IN_PRODUCTION = false  staging and Storybook only
  * Not made on purpose: the HydraFacial machine (the owner wants their actual
- * machine shown) and the Newburyport salon (a painted room would be invented).
+ * machine shown) and the Newburyport salon (a picture of a room that is not theirs).
  */
-export const STAND_INS_IN_PRODUCTION = false;
+export const STAND_INS_IN_PRODUCTION = true;
 
 /** The owner agreed on Nov 30, 2026 to the website using Meraki's own photos, team photos included. */
 export const MERAKI_PERMISSION_NOV30 = 'Krysteen Ng (owner), Nov 30, 2026: Meraki photos and team photos OK for the website';
@@ -79,7 +78,8 @@ export interface PhotoSlot {
   standInTitle?: string;
 }
 
-const standIn = (slot: string, name: string, alt: string): StandIn => ({ src: url(`/images/system/stand-ins/${slot}/${name}.webp`), alt, width: 960, height: 1200 });
+// Alt text for a stand-in begins "Painting:" and then describes the look (Justin, Dec 8, 2026). It is for screen readers only: the word is never shown on the page.
+const standIn = (slot: string, name: string, alt: string): StandIn => ({ src: url(`/images/system/looks/${slot}/${name}.webp`), alt, width: 960, height: 1200 });
 
 /** Helper for entries: `real('nails-work', 'almond-gelx.webp', 'Almond Gel X…', 1200, 1500, …)`. */
 export const real = (slot: string, file: string, alt: string, width: number, height: number, source: string, permission: string): RealPhoto => ({
@@ -103,12 +103,12 @@ export const photoSlots = {
     photos: [],
     standInTitle: 'Nail looks *to ask for*',
     standIns: [
-      standIn('nails-work', 'gel-manicure', 'Illustration: short natural nails with a sheer pink gel manicure, resting on a folded towel.'),
-      standIn('nails-work', 'pedicure', 'Illustration: a pedicure with toenails in glossy deep teal.'),
-      standIn('nails-work', 'gel-x-almond', 'Illustration: medium almond soft-gel extensions in milky white with a thin aqua French tip.'),
-      standIn('nails-work', 'dip-aqua', 'Illustration: short squoval nails in an aqua dip-powder finish.'),
-      standIn('nails-work', 'structured-gel', 'Illustration: natural-length nails strengthened with a clear nude structured gel.'),
-      standIn('nails-work', 'nail-art', 'Illustration: short blush-pink nails with minimal nail art, white dots and a fine teal line.'),
+      standIn('nails-work', 'gel-manicure', 'Painting: short natural nails with a sheer pink gel manicure, resting on a folded towel.'),
+      standIn('nails-work', 'pedicure', 'Painting: a pedicure with toenails in glossy deep teal.'),
+      standIn('nails-work', 'gel-x-almond', 'Painting: medium almond soft-gel extensions in milky white with a thin aqua French tip.'),
+      standIn('nails-work', 'dip-aqua', 'Painting: short squoval nails in an aqua dip-powder finish.'),
+      standIn('nails-work', 'structured-gel', 'Painting: natural-length nails strengthened with a clear nude structured gel.'),
+      standIn('nails-work', 'nail-art', 'Painting: short blush-pink nails with minimal nail art, white dots and a fine teal line.'),
     ],
   },
   'lashes-work': {
@@ -121,9 +121,9 @@ export const photoSlots = {
     photos: [],
     standInTitle: 'Lash looks *to ask for*',
     standIns: [
-      standIn('lashes-work', 'classic', 'Illustration: closed eyes with a natural classic lash set.'),
-      standIn('lashes-work', 'volume', 'Illustration: closed eyes with a full, fluffy volume lash set.'),
-      standIn('lashes-work', 'lift', 'Illustration: natural lashes lifted and tinted after a lash lift.'),
+      standIn('lashes-work', 'classic', 'Painting: closed eyes with a natural classic lash set.'),
+      standIn('lashes-work', 'volume', 'Painting: closed eyes with a full, fluffy volume lash set.'),
+      standIn('lashes-work', 'lift', 'Painting: natural lashes curled and lifted after a lash lift.'),
     ],
   },
   'brows-work': {
@@ -136,9 +136,9 @@ export const photoSlots = {
     photos: [],
     standInTitle: 'Brow looks *to ask for*',
     standIns: [
-      standIn('brows-work', 'lamination', 'Illustration: full brows brushed up and set after brow lamination.'),
-      standIn('brows-work', 'tint', 'Illustration: softly tinted, defined brows with a natural arch.'),
-      standIn('brows-work', 'shaping', 'Illustration: clean, neatly shaped brows with a soft arch.'),
+      standIn('brows-work', 'lamination', 'Painting: full brows brushed up and set after brow lamination.'),
+      standIn('brows-work', 'tint', 'Painting: softly tinted, defined brows with a natural arch.'),
+      standIn('brows-work', 'shaping', 'Painting: clean, neatly shaped brows with a soft arch.'),
     ],
   },
   'hydrafacial-machine': {

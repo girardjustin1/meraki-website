@@ -78,7 +78,7 @@ export const beforeYouBookFaqs: Faq[] = [
   },
   {
     question: 'Which services are offered at each location?',
-    answer: 'Nails, lashes, brows and waxing are listed at both locations. Facials and HydraFacials are offered in Lynnfield. Massage returns to Lynnfield in January 2027.',
+    answer: 'Nails, lash extensions, lash lifts and waxing are listed at both locations. Facials, HydraFacials, tinting and brow lamination are offered in Lynnfield. Massage returns to Lynnfield in January 2027.',
   },
   {
     question: 'How early should I arrive?',
@@ -228,7 +228,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Do both salons offer the same services?',
-        answer: 'Not quite. Nails, lashes, brows and waxing are offered at both salons. Facials and HydraFacials are offered in Lynnfield only.',
+        answer: 'Not quite. Nails, lash extensions, lash lifts and waxing, brow waxing included, are offered at both salons. Facials, HydraFacials, tinting and brow lamination are in Lynnfield.',
       },
       {
         question: 'Do you offer massage?',

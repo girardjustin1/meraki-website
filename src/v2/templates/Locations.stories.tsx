@@ -42,3 +42,7 @@ export const NewburyportParkingNov30: Story = { name: 'Newburyport · Parking in
 export const LynnfieldReviewsNoStaffNov30: Story = { name: 'Lynnfield · Reviews that name no staff (Nov 30)', render: () => <LocationPageV2 location={lynnfield} /> };
 /** Nov 30 (Justin): the same rule site-wide. Newburyport shows 12 review cards from the Nov 30 refresh, none naming staff; the star-rating line stays. */
 export const NewburyportReviewsNoStaffNov30: Story = { name: 'Newburyport · Reviews that name no staff (Nov 30)', render: () => <LocationPageV2 location={newburyport} /> };
+/** Dec 8: Newburyport lists only what it offers. No Brows card (both brow services are Lynnfield only for now), Brows under "Not at this salon", and the Lashes card counts 4 services from $85, without lash tinting. */
+export const NewburyportOffersDec8: Story = { tags: ['in-review'], name: 'Newburyport · Lists only what it offers (Dec 8)', render: () => <LocationPageV2 location={newburyport} /> };
+/** Dec 8: the postcard’s small line is now only the “Find the salon” link. The pages no longer explain how the pictures were made (Justin, Dec 8). */
+export const LynnfieldPostcardCaptionDec8: Story = { tags: ['in-review'], name: 'Lynnfield · Postcard caption, link only (Dec 8)', render: () => <LocationPageV2 location={lynnfield} /> };

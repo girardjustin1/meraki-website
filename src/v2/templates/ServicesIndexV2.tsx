@@ -143,7 +143,7 @@ export function ServicesIndexV2({ finder, articles = [] }: ServicesIndexV2Props)
       <SceneStrip
         id="scenes"
         title="What a visit *looks like*"
-        lead="Illustrations of four services on the menu. Choose one for its price, time and details."
+        lead="Four services on the menu. Choose one for its price, time and details."
         scenes={indexSceneServices.flatMap((slug) => {
           const service = getService(slug);
           const image = serviceScene(slug);

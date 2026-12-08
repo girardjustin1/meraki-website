@@ -11,8 +11,8 @@ import { FrameTypes as CombinedTeaser } from './compare-sections';
 <PageHeader
   eyebrow="Brand · Imagery"
   title={<>Every image, <em>and the rules it follows</em></>}
-  lead="All the photography the site uses, read from the data files and shown in the mask it belongs in. Each image is tagged as a real photo or a generated placeholder, so it is always clear what has to be replaced before launch."
-  chips={['3 photographic modes', '3 illustration directions in review', '4 masks', 'Real or generated, tagged on every image']}
+  lead="All the photography the site uses, read from the data files and shown in the mask it belongs in. Each image is tagged as a real photo or a placeholder, so it is always clear what has to be replaced before launch."
+  chips={['3 photographic modes', '3 illustration directions in review', '4 masks', 'Real or placeholder, tagged on every image']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={story(`${SITE_KIT}/UI primitives`, 'Masked Images')}>The MaskedImage component</Cta>
@@ -27,25 +27,25 @@ import { FrameTypes as CombinedTeaser } from './compare-sections';
 ## Illustration directions
 
 <Callout tone="client" title="In review · Nov 16, 2026">
-  Three ways the site could use drawings in place of generated photographs, with six concept images each. Nothing here is on the site yet. Pick one, combine them, or send them back.
+  Three ways the site could use drawings in place of the concept photographs, with six concept images each. Nothing here is on the site yet. Pick one, combine them, or send them back.
 </Callout>
 
-Meraki's feedback on the generated photographs was that they looked "too AI-generated", and that some showed things the salons do not do, such as bowls with petals. A drawing has one advantage a generated photograph cannot have: nobody mistakes it for a picture of the real salon, the real team or a real result. These three directions test how far that can carry the brand until the photo shoot, and what stays useful after it.
+Meraki's feedback on the concept photographs was that they looked artificial, and that some showed things the salons do not do, such as bowls with petals. A drawing has one advantage a concept photograph cannot have: nobody mistakes it for a picture of the real salon, the real team or a real result. These three directions test how far that can carry the brand until the photo shoot, and what stays useful after it.
 
 <IlloFacts />
 
 ### How the three were chosen
 
-The directions came out of a two-round debate between four AI reviewers, each arguing from one seat: a brand strategist, an illustration art director, a campaign marketing lead, and a sceptic whose job was to stop anything generic or misleading.
+The directions came out of a two-round debate between four seats: a brand strategist, an illustration art director, a campaign marketing lead, and a sceptic whose job was to stop anything generic or misleading.
 
 <DocTable>
 
 | Step | What happened |
 | --- | --- |
 | Round one | Each seat proposed three directions without seeing the others. All four independently proposed a still life of service tools, and a line style taken from the brush stroke of the swan logo. They split four ways on how to draw people |
-| Test images | One image was generated from each of the eight recipes on the table, with no editing |
+| Test images | One image was made from each of the eight recipes on the table, with no editing |
 | Round two | Each seat judged all eight, answered the others and voted. The vote for these three was unanimous. Three seats withdrew a direction of their own after seeing its test image |
-| Final set | 18 images, generated from the prompts the art director revised after the tests. Two were redone after review: mittens whose knit pattern read as leaves, and a lash wand that read as a feather |
+| Final set | 18 images, made from the recipes the art director seat revised after the tests. Two were redone after review: mittens whose knit pattern read as leaves, and a lash wand that read as a feather |
 
 </DocTable>
 
@@ -107,7 +107,7 @@ Flat gouache portraits of people like Meraki's guests, in the same capsule-on-co
     ['Its job.', 'Keeps people on the site while the team is shy about photos and the shoot is unscheduled: hero capsules, gift card and "bring someone" campaigns, paid social, email.'],
     ['Not for.', 'Beside a review (it would read as the reviewer), on the team page (it would read as the team), or to show a nail, lash or brow result.'],
     ['After the photo shoot.', 'Real portraits take the hero capsules one for one. The paintings move to campaigns, where guest consent is hard to get. A painting and a photograph never share a pair.'],
-    ['Watch for.', 'The seats set one condition: six faces must look like the work of one hand. On this first pass they hold together, with two notes: the silver bob is flatter than the rest, and the beard is more detailed. This is the direction most exposed to the "too AI" reaction, so it is the one to put in front of Meraki first.'],
+    ['Watch for.', 'The seats set one condition: six faces must look like the work of one hand. On this first pass they hold together, with two notes: the silver bob is flatter than the rest, and the beard is more detailed. This is the direction most exposed to the "looks artificial" reaction, so it is the one to put in front of Meraki first.'],
   ]}
 />
 
@@ -126,7 +126,7 @@ Flat gouache portraits of people like Meraki's guests, in the same capsule-on-co
 | Weakest at | Emotion | Detail, and anything tiny | Consistency across a large set |
 | After the shoot | Stays | Stays | Moves to campaigns |
 | Risk of misleading | Low, once tool lists are approved | Lowest | Low: it cannot be mistaken for a guest photo |
-| Chance of "too AI" | Low | Low | The highest of the three |
+| Chance of looking artificial | Low | Low | The highest of the three |
 
 </DocTable>
 
@@ -175,11 +175,11 @@ Every image above was checked against these, and any new one should be.
 </DocTable>
 
 <Callout tone="client" title="Needed from Meraki">
-  A reaction to the three directions, and to Painted Regulars first: does a drawn guest feel like Meraki, or does it still feel generated? Then the tools each service really uses (manicure, pedicure, lashes, brows, facials, waxing), so no drawing shows something the salons do not have. The blush and sand backdrops and the skin and hair colors are proposals outside the brand palette and need a yes.
+  A reaction to the three directions, and to Painted Regulars first: does a drawn guest feel like Meraki, or does it still feel artificial? Then the tools each service really uses (manicure, pedicure, lashes, brows, facials, waxing), so no drawing shows something the salons do not have. The blush and sand backdrops and the skin and hair colors are proposals outside the brand palette and need a yes.
 </Callout>
 
 <Callout tone="caution" title="What these are not">
-  These are generated concepts to choose a direction with, not finished artwork. The colors are close to the brand palette but not exact, and each set would be redrawn or cleaned up once a direction is chosen. The people are invented. None is a Meraki guest.
+  These are concepts to choose a direction with, not finished artwork. The colors are close to the brand palette but not exact, and each set would be redrawn or cleaned up once a direction is chosen. The people are invented. None is a Meraki guest.
 </Callout>
 
 ## Three photographic modes
@@ -219,8 +219,8 @@ Bright, clean, slightly warm, medium contrast. No filters, no film grain, no dar
 
 | Rule | Why |
 | --- | --- |
-| Generated images are marked `concept: true` in the data | So every placeholder can be found and replaced. Only approved real photography drops the flag. |
-| A generated image is never evidence | No before and after, no "our room", no "our team", no hygiene claim rests on a generated picture. |
+| Placeholder images are marked `concept: true` in the data | So every placeholder can be found and replaced. Only approved real photography drops the flag. |
+| A placeholder image is never evidence | No before and after, no "our room", no "our team", no hygiene claim rests on a placeholder picture. |
 | Every image has real alt text | It describes what is shown. Decorative graphics, like the background swan, have empty alt text. |
 | Every image carries its width and height | The page does not jump as photos load. |
 | Only the hero loads eagerly | Everything else loads as it nears the screen. |
@@ -231,13 +231,13 @@ Bright, clean, slightly warm, medium contrast. No filters, no film grain, no dar
 
 ## Mode A · Portraits on color
 
-{counts.portraits} portraits, generated on Nov 15, 2026 to show the style. They are not Meraki guests. Data: `src/v2/data/images.ts`. Files: `public/images/nov15/`.
+{counts.portraits} portraits, made on Nov 15, 2026 to show the style. They are not Meraki guests. Data: `src/v2/data/images.ts`. Files: `public/images/nov15/`.
 
 <Portraits />
 
 ## Mode B · The team
 
-{counts.team} candid shots, generated on Nov 15, 2026. They are not Meraki staff, and Meraki's team has said it is shy about photos, so this mode may ship with hands-at-work shots only. Data: `src/v2/data/images.ts`.
+{counts.team} candid shots, made on Nov 15, 2026. They are not Meraki staff, and Meraki's team has said it is shy about photos, so this mode may ship with hands-at-work shots only. Data: `src/v2/data/images.ts`.
 
 <Team />
 
@@ -253,19 +253,19 @@ Bright, clean, slightly warm, medium contrast. No filters, no film grain, no dar
 
 ## Meraki's own
 
-The gift card image is Meraki's, taken from merakispainc.com. Data: `src/data/images.ts`. File: `public/images/meraki/`. Five generated "hand holding the gift card" options are kept for comparison under [Design System › Components › Gift card section](?path=/story/design-system-components-gift-card-section--compare-all).
+The gift card image is Meraki's, taken from merakispainc.com. Data: `src/data/images.ts`. File: `public/images/meraki/`. Five "hand holding the gift card" options are kept for comparison under [Design System › Components › Gift card section](?path=/story/design-system-components-gift-card-section--compare-all).
 
 <GiftCards />
 
 ## Service families and the home hero
 
-{counts.families} images generated on Nov 13, 2026 from Meraki's feedback: one per service family and the self-care hero. Data: `src/data/generatedImages.ts`. Files: `public/images/generated/`.
+{counts.families} images made on Nov 13, 2026 from Meraki's feedback: one per service family and the self-care hero. Data: `src/data/lookImages.ts`. Files: `public/images/photo-look/`.
 
 <HomeAndFamilies />
 
 ## One photo per service
 
-{counts.services} images, one for each service on the menu, generated on Nov 13, 2026. They sit in 25px cards on service lists and service pages.
+{counts.services} images, one for each service on the menu, made on Nov 13, 2026. They sit in 25px cards on service lists and service pages.
 
 <More title={`Show all ${counts.services} service images`}>
 

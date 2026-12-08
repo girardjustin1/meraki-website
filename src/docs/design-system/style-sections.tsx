@@ -177,7 +177,7 @@ export const PhotoRule = () => (
       items={[
         ['Three kinds of photo, never mixed in one frame.', 'One person on a flat pastel backdrop; the team at work, mid-laugh; bright, uncluttered rooms.'],
         ['Real expressions.', 'Eyes closed and smiling, a wink, a look away. Nobody gives a catalog smile.'],
-        ['Generated images are placeholders.', 'They show the style and are marked in the data. They are never used as proof of a result, a room or a person.'],
+        ['Concept images are placeholders.', 'They show the style and are marked in the data. They are never used as proof of a result, a room or a person.'],
       ]}
     />
     <Cta href={docs('Brand/Image inventory')}>Every image and its rules</Cta>

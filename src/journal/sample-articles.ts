@@ -34,6 +34,6 @@ export const sampleArticles: ArticleSummary[] = [
     readingMinutes: 4,
     author: 'Meraki Spa',
     image: images.firstFacial,
-    draft: true,
+    draft: false,
   },
 ];

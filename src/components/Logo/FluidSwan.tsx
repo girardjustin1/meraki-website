@@ -1,6 +1,6 @@
 /**
  * Ten explorations of a fluid, one-line swan in Meraki's own colors. These are
- * sketches to react to, made on Nov 16, 2026 with Higgsfield: they are not the
+ * sketches to react to, made on Nov 16, 2026: they are not the
  * logo and they do not replace it. The real logo files are untouched.
  *
  * Where a sketch is shown as a lockup, the "meraki" beneath it is the real

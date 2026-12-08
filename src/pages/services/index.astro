@@ -9,6 +9,13 @@ import { breadcrumbSchema } from '../../lib/seo';
 import { mainFamilies } from '../../v2/data/site';
 
 const articles = await getLiveArticles();
+
+// The finder is an island, so its props are written into the page. It only needs each picture's
+// file, size and alt text, not the notes kept beside them for the image inventory.
+const forIsland = <T extends { image: { src: string; alt: string; width: number; height: number } }>(item: T): T => ({
+  ...item,
+  image: { src: item.image.src, alt: item.image.alt, width: item.image.width, height: item.image.height },
+});
 const origin = Astro.site!.origin;
 const abs = (path: string) => new URL(path, origin).toString();
 
@@ -27,6 +34,6 @@ const familyList = {
   jsonLd={[breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }], origin), familyList]}
 >
   <ServicesIndexV2 articles={articles}>
-    <ServiceFinder slot="finder" client:visible services={publishedServices} families={publishedFamilies} />
+    <ServiceFinder slot="finder" client:visible services={publishedServices.map(forIsland)} families={publishedFamilies.map(forIsland)} />
   </ServicesIndexV2>
 </BaseLayout>

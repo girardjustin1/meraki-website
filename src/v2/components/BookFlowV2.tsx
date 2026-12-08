@@ -28,7 +28,7 @@ import { Accent } from '../../lib/Accent';
 import { trackStep, type BookStep } from '../../lib/analytics';
 import { url } from '../../lib/asset';
 import { formatMinutes, formatPrice } from '../../lib/format';
-import { extraFamilies, getLocationV2, locationsV2, mainFamilies, type LocationSlug, type LocationV2 } from '../data/site';
+import { extraFamilies, getLocationV2, locationsV2, mainFamilies, onlyAtSalons, type LocationSlug, type LocationV2 } from '../data/site';
 import { MOBILE_BOOK_SLOT } from './mobileBar';
 import { Chevron, Label, PhoneIcon, Pill, Stars } from './ui';
 import s from './bookFlow.module.css';
@@ -75,7 +75,8 @@ const dependsOn: Record<string, string> = {
 };
 
 const familyOpen = (l: LocationV2, family: string) => family !== MASSAGE && !l.unavailableFamilies.includes(family);
-const serviceOfferedAt = (l: LocationV2, sv: Service) => familyOpen(l, sv.family) && (!dependsOn[sv.slug] || familyOpen(l, dependsOn[sv.slug]));
+const serviceOfferedAt = (l: LocationV2, sv: Service) =>
+  familyOpen(l, sv.family) && (!dependsOn[sv.slug] || familyOpen(l, dependsOn[sv.slug])) && (!onlyAtSalons[sv.slug] || onlyAtSalons[sv.slug].includes(l.slug));
 const familyOfferedAt = (l: LocationV2, family: string) => familyOpen(l, family) && servicesInFamily(family).some((sv) => serviceOfferedAt(l, sv));
 const salonsForService = (sv: Service) => locationsV2.filter((l) => serviceOfferedAt(l, sv));
 const salonsForFamily = (family: string) => locationsV2.filter((l) => familyOfferedAt(l, family));

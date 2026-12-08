@@ -28,7 +28,7 @@ import s from './illustrated.module.css';
 /**
  * Collateral built from the painted illustration system: staff and customers
  * together in service scenes, then ads, deck slides and logo treatments made from
- * them, and a looping logo animation that starts and rests on the real logo files. Concepts for review, generated on Nov 16, 2026.
+ * them, and a looping logo animation that starts and rests on the real logo files. Concepts for review, made on Nov 16, 2026.
  * Every person is invented; the logo is always the real file.
  */
 const meta = {
@@ -176,13 +176,13 @@ export const Storyboard: StoryObj<LoopArgs> = {
   render: ({ tone }) => (
     <Canvas
       title="Logo animations and their storyboards"
-      note="Four looping animations, each with a nine-frame storyboard beneath it. The storyboard frames are stills taken from the video itself, so they show exactly what plays. In every clip the lockup at rest is the real logo file; the goose drawings and the movement between frames were generated with Higgsfield, so these are concepts for a motion designer to redraw from the vector logo, not final assets."
+      note="Four looping animations, each with a nine-frame storyboard beneath it. The storyboard frames are stills taken from the video itself, so they show exactly what plays. In every clip the lockup at rest is the real logo file; the goose drawings and the movement between frames are rough, so these are concepts for a motion designer to redraw from the vector logo, not final assets."
     >
       <GooseConcepts />
       <section className={l.concept} aria-label="Swan mark to lockup">
         <header className={l.conceptHead}>
           <h2>4 · Swan mark to lockup</h2>
-          <p>Wan 3.0, two clips joined · 8.5 s</p>
+          <p>Two clips joined · 8.5 s</p>
         </header>
         <p className={l.conceptNote}>No goose: the mark itself lifts and the name brushes on beneath it, then brushes away. Use the control below to see it on mint.</p>
         <LogoLoop tone={tone} />

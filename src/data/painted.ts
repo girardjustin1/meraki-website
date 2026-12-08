@@ -1,7 +1,7 @@
 /**
  * The painted illustration set, by key (`customers/curls`, `scenes/manicure`,
  * `stills/signature-manicure`). Files are in public/images/system and listed in
- * painted-manifest.json. Generated with Higgsfield on Nov 16, 2026: every person
+ * painted-manifest.json. Made on Nov 16, 2026: every person
  * is invented, so each image is marked as concept art.
  */
 import { asset } from '../lib/asset';

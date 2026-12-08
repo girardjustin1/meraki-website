@@ -100,7 +100,8 @@ export function faqSchema(items: { question: string; answer: string }[]): JsonLd
     mainEntity: items.map((i) => ({
       '@type': 'Question',
       name: i.question,
-      acceptedAnswer: { '@type': 'Answer', text: i.answer },
+      // Answers may carry [label](/path/) links for the page; search data gets the plain words.
+      acceptedAnswer: { '@type': 'Answer', text: i.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') },
     })),
   };
 }
