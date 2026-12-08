@@ -17,13 +17,15 @@ export type LocationSlug = Location['slug'];
  * Brow lamination: Lynnfield only (the owner, Dec 2, 2026). Read by the service pages, the menus
  * and the booking flow, so a Newburyport guest is never offered it.
  *
- * Brow tinting: not confirmed for Newburyport. Justin, Dec 8, 2026: treat it as Lynnfield only until
- * the owner answers (the question is on her approvals board, with lash tinting). If she confirms
- * Newburyport, delete its line here and change the brows FAQ in familyContent.ts back to both salons.
+ * Brow tinting and lash tinting: not confirmed for Newburyport. Justin, Dec 8, 2026: treat both as
+ * Lynnfield only until the owner answers (the question is on her approvals board). If she confirms
+ * Newburyport, delete the line here and change that family's salons FAQ in familyContent.ts back to
+ * bothSalons(...).
  */
 export const onlyAtSalons: Record<string, LocationSlug[]> = {
   'brow-lamination': ['lynnfield'],
   'brow-tinting': ['lynnfield'],
+  'lash-tinting': ['lynnfield'],
 };
 
 /** Families shown as primary navigation and tiles, in menu order. Unpublished ones (src/data/services.ts) are left out. */

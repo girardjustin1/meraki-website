@@ -79,7 +79,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 8 copy fact fixes',
     status: 'in-review',
-    detail: 'The service-page drafts brought up to the owner’s Dec 2 answers, the three HydraFacial pages released from their hold, brow lamination shown as Lynnfield only, “a callus buff” in the pedicure wording, and the HydraFacial article published.',
+    detail: 'The service-page drafts brought up to the owner’s Dec 2 answers, the three HydraFacial pages released from their hold, brow lamination, brow tinting and lash tinting shown as Lynnfield only, the lashes and brows pages and four articles rewritten, and the HydraFacial article published.',
     where: 'Branch dec8-copy-fact-fixes.',
     links: [['What changed', docs('Project record/Dec 8 · Copy fact fixes')]],
   },

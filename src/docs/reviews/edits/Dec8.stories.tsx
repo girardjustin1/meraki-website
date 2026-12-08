@@ -3,6 +3,8 @@ import type { Meta } from '@storybook/react-vite';
 import * as BookingStories from '../../../v2/templates/Booking.stories';
 import * as HomeStories from '../../../v2/templates/sizes/Home.stories';
 import * as JournalIndexStories from '../../../v2/templates/sizes/Journal.Index.stories';
+import * as JournalStories from '../../../v2/templates/Journal.stories';
+import * as LocationsStories from '../../../v2/templates/Locations.stories';
 import * as ServicesStories from '../../../v2/templates/Services.stories';
 import { reshow } from '../../components/reshow';
 
@@ -33,3 +35,8 @@ export const BrowLaminationNewburyportDec8 = { ...reshow(BookingStories, 'BrowLa
 export const Desktop = { ...reshow(HomeStories, 'Desktop'), name: 'Home · Desktop 1440' };
 export const JournalIndexStoriesDesktop = { ...reshow(JournalIndexStories, 'Desktop'), name: 'Index · Desktop 1440' };
 export const ServiceDetailSignaturePedicureCallusDec8 = { ...reshow(ServicesStories, 'ServiceDetailSignaturePedicureCallusDec8'), name: 'Service detail · Signature Pedicure, a callus buff (Dec 8)', tags: ['in-review'] };
+export const ServiceDetailLashTintingLynnfieldDec8 = { ...reshow(ServicesStories, 'ServiceDetailLashTintingLynnfieldDec8'), name: 'Service detail · Lash tinting, Lynnfield only for now (Dec 8)', tags: ['in-review'] };
+export const NewburyportOffersDec8 = { ...reshow(LocationsStories, 'NewburyportOffersDec8'), name: 'Newburyport · Lists only what it offers (Dec 8)', tags: ['in-review'] };
+export const FamilyHubLashesDec8 = { ...reshow(ServicesStories, 'FamilyHubLashesDec8'), name: 'Family hub · Lashes, rewritten (Dec 8)', tags: ['in-review'] };
+export const Article = { ...reshow(JournalStories, 'Article'), name: 'Journal · Article' };
+export const Index = { ...reshow(JournalStories, 'Index'), name: 'Journal · Index' };

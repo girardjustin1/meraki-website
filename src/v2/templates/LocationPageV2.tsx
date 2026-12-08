@@ -12,7 +12,7 @@ import { BookButton, CheckList, Chevron, ClientTodo, Crumbs, MaskedImage, PhoneI
 import { serviceTitle } from '../data/familyContent';
 import { benefitsFor, familiesAt, featuredServices, hoursLine, hoursRows, locationContent, locationFaqs, nearbyCopy, notOfferedAt, offerLine } from '../data/locationContent';
 import { reviewsFor } from '../data/reviews';
-import { locationsV2, type LocationSlug, type LocationV2 } from '../data/site';
+import { locationsV2, serviceAtSalon, type LocationSlug, type LocationV2 } from '../data/site';
 import t from './locations.module.css';
 
 export const ClockIcon = () => (
@@ -213,8 +213,9 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
         <SectionIntro id="services" title={`Services at Meraki Spa *${name}*`} lead={`Choose a family to see its services and base prices. Booking from here keeps ${name} selected.`} />
         <ul className={t.services} data-count={offered.length}>
           {offered.map((f) => {
-            const list = servicesInFamily(f.slug);
-            const from = familyFromPrice(f.slug, TILE_FROM_SERVICE[f.slug]);
+            // Only what this salon offers: its count and its lowest price (Dec 8, 2026).
+            const list = servicesInFamily(f.slug).filter((sv) => serviceAtSalon(sv.slug, slug));
+            const from = familyFromPrice(f.slug, TILE_FROM_SERVICE[f.slug], slug);
             const scene = sceneOf(slug, f.slug);
             return (
               <li key={f.slug}>

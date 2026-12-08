@@ -21,7 +21,7 @@ import { MenuV2, priceSummary, type MenuGroup } from '../components/MenuV2';
 import { photoSlots, type PhotoSlotId } from '../../data/realPhotos';
 import { DarkBand, ExpandPills, FamilyCardV2, FaqSection, HeroV2, IllustratedSteps, JournalRow, OfferBand, RatingLine, RealPhotoBand, ReviewCarousel, SceneStrip, Split, type SceneLink } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
-import { BookButton, CheckList, Crumbs, Pill, SectionIntro, TextLink } from '../components/ui';
+import { BookButton, CheckList, Crumbs, Pill, Rich, SectionIntro, TextLink } from '../components/ui';
 import { familyFacts, familyLocations, fitDescription, getFamilyContent, localTitle, serviceTitle, townList, type FamilyContent } from '../data/familyContent';
 import { mixedReviews, reviewsMentioning } from '../data/reviews';
 import { locationsV2, mainFamilies, type LocationV2 } from '../data/site';
@@ -30,24 +30,8 @@ import t from './services.module.css';
 
 const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
 
-/** Copy with [label](/path/) links, as written in familyContent.ts. */
-export function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        return link ? (
-          <a key={i} href={url(link[2])}>
-            {link[1]}
-          </a>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        );
-      })}
-    </>
-  );
-}
+// Copy with [label](/path/) links: `Rich` now lives with the other small pieces, so FAQ answers can use it too.
+export { Rich };
 
 /* ── Choose your location ─────────────────────────────── */
 

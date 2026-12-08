@@ -15,8 +15,8 @@ import type { MapPin } from '../enhance';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { OFFER_ENABLED, firstTimeOffer, type Offer } from '../data/offer';
 import { reviewMonth, reviewsFetched, type Review } from '../data/reviews';
-import { bookHref, locationsV2, offersFamily, totalReviewCount, type LocationV2 } from '../data/site';
-import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, SectionIntro, Stars, TextLink } from './ui';
+import { bookHref, locationsV2, offersFamily, serviceAtSalon, totalReviewCount, type LocationV2 } from '../data/site';
+import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, Rich, SectionIntro, Stars, TextLink } from './ui';
 import { useLaunchView } from '../../lib/launchView';
 import s from './sections.module.css';
 
@@ -68,12 +68,15 @@ export function HeroV2({ title, lead, actions, left, right, above, below, strip 
 /**
  * The "from" price for a family: the named service's price when one is given
  * (TILE_FROM_SERVICE in src/v2/data/homeSettings.ts), otherwise the lowest base
- * price in the family. Null when no service lists one.
+ * price in the family. Null when no service lists one. With `at`, only the
+ * services that salon offers count, so a salon never quotes a price for
+ * something it does not do (lash tinting is Lynnfield only, Dec 8, 2026).
  */
-export const familyFromPrice = (slug: string, fromService?: string) => {
-  const quoted = fromService ? servicesInFamily(slug).find((sv) => sv.slug === fromService)?.fromPrice : undefined;
+export const familyFromPrice = (slug: string, fromService?: string, at?: LocationV2['slug']) => {
+  const inFamily = servicesInFamily(slug).filter((sv) => !at || serviceAtSalon(sv.slug, at));
+  const quoted = fromService ? inFamily.find((sv) => sv.slug === fromService)?.fromPrice : undefined;
   if (quoted !== undefined && quoted !== null) return quoted;
-  const prices = servicesInFamily(slug)
+  const prices = inFamily
     .map((sv) => sv.fromPrice)
     .filter((p): p is number => p !== null);
   return prices.length ? Math.min(...prices) : null;
@@ -586,7 +589,7 @@ export function JournalRow({ articles, title = 'Journal', id = 'journal', allHre
 
 export interface Faq {
   question: string;
-  /** Plain text: the same copy feeds FAQPage structured data. */
+  /** Plain text, with [label](/path/) links where needed. The same copy feeds FAQPage structured data, which drops the links. */
   answer: string;
 }
 
@@ -602,7 +605,9 @@ export function FaqSection({ id = 'faq', title, lead, items, children }: { id?: 
               <span>{item.question}</span>
               <span className={s.faqIcon} aria-hidden="true" />
             </summary>
-            <p>{item.answer}</p>
+            <p>
+              <Rich text={item.answer} />
+            </p>
           </details>
         ))}
       </div>

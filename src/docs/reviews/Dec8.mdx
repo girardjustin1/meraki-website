@@ -8,8 +8,8 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
 <PageHeader
   eyebrow="Working round · Dec 8, 2026"
   title={<>The owner’s Dec 2 answers, <em>caught up on the pages</em></>}
-  lead="A copy audit on Dec 8 found the service-page drafts were behind what the owner answered on Dec 2, and that the brows pages said brow lamination was at both salons. This round corrects those facts. The drafts still show on staging and in Storybook only, until she approves each page."
-  chips={['Dec 8, 2026', 'Fact fixes', '12 draft pages', 'Not yet merged']}
+  lead="A copy audit on Dec 8 found the service-page drafts were behind what the owner answered on Dec 2, and that the brows pages said brow lamination was at both salons. This round corrects those facts, and places the copywriter’s rewrites of two service pages and four articles after their search check. The drafts still show on staging and in Storybook only, until she approves each page."
+  chips={['Dec 8, 2026', 'Fact fixes', '12 draft pages', '2 pages and 4 articles rewritten', 'Not yet merged']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
@@ -31,17 +31,25 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
 | The Journal article “Your first HydraFacial” was held on Dec 6 with the HydraFacial pages. | Published, now that the machine is confirmed. It leads the home page’s article row as the newest, the Skin topic is back in the Journal, and the first-visit article links to it again. All seven articles are live. | [Home](?path=/story/site-pages-home--desktop), [Journal](?path=/story/site-pages-journal-index--desktop) |
 | The Signature Pedicure includes a callus buff, not “callus work”. The Callus Foot Treatment is a separate add-on. | “A callus buff” in the service’s description, in the nails page’s pedicure section and in the first step of a pedicure. | [Signature Pedicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-pedicure-callus-dec-8) |
 
+| Brow tinting and lash tinting are not confirmed for Newburyport. The search check found the site still treated both as offered there. | Both are treated as Lynnfield only until the owner answers (`onlyAtSalons`). Their pages, the brows page and its title, the search data and booking all say Lynnfield, and each family’s salons FAQ tells Newburyport guests to call. One line puts either back. | [Brows](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-brows-dec-8), [Lash tinting](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-lash-tinting-lynnfield-dec-8) |
+| A salon’s page listed whole families, not what the salon can book. | One rule, `offersFamily`, decides it. Newburyport no longer shows a Brows card, a brows booking link or brow lamination among its popular services; Brows sits under “Not at this salon”. Its Lashes card counts 4 services from $85, without lash tinting. | [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-offers-dec-8) |
+| The lashes and brows pages read as templated, and carried “many guests” lines with no source. | The copywriter’s rewrite of both pages, checked for search: same facts, headings and questions, plainer wording, the unsourced lines removed. Russian volume refills are named; brows match the owner’s Dec 2 answers. | [Lashes](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes-dec-8), [Brows](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-brows-dec-8) |
+| FAQ answers could not carry a link. | They can now (`Rich`, shared with the family pages). The search data still gets the plain words. Used by the two salons FAQs and one HydraFacial article answer. | [Lashes](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes-dec-8) |
+| Three Journal articles read as templated: waxing hair length, gel aftercare and lash aftercare. | Rewritten by the copywriter and checked for search. Headings, questions and links are unchanged; some bullet lists became short paragraphs. | [An article](?path=/story/prototypes-nov-15-2026-·-new-site-journal--article) |
+| “Your first HydraFacial” was 123 words, thin for a page that search engines index. | Expanded to about 430 words in the body, with what happens, which tier to choose, add-ons, preparing and booking, and three questions in place of one. It makes no results or medical claims. | [Journal](?path=/story/prototypes-nov-15-2026-·-new-site-journal--index) |
+| Arrival time read “about 15 minutes early” on the service pages and “at least 15 minutes early” in the policy. | “At least 15 minutes early” everywhere, the policy’s own words. | [Lashes](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes-dec-8) |
+
 </DocTable>
 
 ## Still open with the owner
 
 - What a deep bikini covers. The page says it “goes further in”.
 - The Platinum HydraFacial’s added steps, and anything guests should know about the hours after one.
-- Whether brow tinting is offered in Newburyport. Until then the brows page sends Newburyport guests to call.
+- Whether brow tinting and lash tinting are offered in Newburyport. Until then both are shown as Lynnfield only, and Newburyport guests are asked to call.
 - Her approval of each of the twelve drafts.
 
-<Callout title="Coming next">
-  The copywriter is rewriting five pages by hand: the brows and lashes pages, and the waxing, gel aftercare and lash aftercare articles. Same facts and questions, plainer wording. They are checked for search first, then placed here.
+<Callout title="Still to settle">
+  The Newburyport page’s own sentences still say “lashes, brows and waxing”, which now only holds for brow waxing, and its Lashes card still mentions tinting. Those lines are with the copywriter. Whether the articles keep their “Key takeaways” box is also open.
 </Callout>
 
 </Page>

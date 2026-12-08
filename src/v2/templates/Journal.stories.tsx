@@ -32,7 +32,7 @@ const topic = () => {
   return <JournalTopicV2 topic={lashes} articles={published.filter((a) => a.category === lashes.category)} topicsWithArticles={topicsWithArticles} />;
 };
 
-/** A shortened body of the gel aftercare draft. The full text lives in src/content/journal. */
+/** A shortened body of the gel aftercare article, in its Dec 8, 2026 wording. The full text lives in src/content/journal. */
 const article = () => (
   <ArticleV2
     article={sampleArticle('gel-manicure-aftercare')}
@@ -46,53 +46,52 @@ const article = () => (
       { slug: 'when-to-book-your-next-visit', text: 'When to book your next visit' },
     ]}
     takeaways={[
-      'Gel is set under the lamp, so you can use your hands as soon as you leave.',
-      'Cuticle oil once a day and gloves for wet chores do most of the work.',
-      'Never pick or peel gel. It can take the top layer of your nail with it.',
-      'A chip in the first three days? Send us a photo and we will touch it up.',
+      'Gel is cured before you leave, so there’s no drying time.',
+      'Cuticle oil daily and gloves for wet chores cover most of it.',
+      'Picking or peeling gel can take the top layer of your nail with it.',
+      'Chipped in the first three days? Send a photo and we’ll touch it up free.',
     ]}
     faq={[
       {
         question: 'Can I wash my hands straight after a gel manicure?',
-        answer: 'Yes. Gel is cured under a lamp during your appointment, so it is set before you leave. Normal hand washing is fine.',
+        answer: 'Yes. The gel is cured under a lamp during your appointment, so it’s set before you leave. Ordinary hand washing is fine. For long, hot jobs like the dishes, wear gloves.',
       },
       {
         question: 'How often should I use cuticle oil?',
-        answer: 'Once a day is a good habit, and more often in cold or dry weather. Massage a small drop into the skin around each nail.',
+        answer: 'Once a day, and more often when the weather is cold or dry. Work a small drop into the skin around each nail.',
       },
       {
         question: 'Is it bad to peel off gel polish?',
-        answer: 'Peeling or picking can pull away layers of the natural nail along with the gel. Book a removal instead.',
+        answer: 'Yes. Peeling pulls away layers of your natural nail along with the gel and can leave nails thin and rough. Book a removal instead.',
       },
     ]}
   >
     <p>
-      A <a href="/services/nails-and-pedicures/">gel manicure</a> is made to stay glossy with very little effort from you. A few small habits at home help it last until your next appointment.
+      A <a href="/services/nails-and-pedicures/">gel manicure</a> asks very little of you once you leave. A few aftercare habits keep it glossy until your next visit.
     </p>
     <h2 id="what-should-you-do-on-the-first-day">What should you do on the first day?</h2>
-    <p>Nothing special. Gel polish is cured under a lamp during your appointment, so it is set by the time you leave.</p>
+    <p>Nothing special. Your gel is cured under a lamp before you get up from the table, so there’s no drying time. Reach for your keys, wash your hands and carry on.</p>
     <h2 id="daily-habits-that-help-gel-last">Daily habits that help gel last</h2>
     <ul>
       <li>
-        <strong>Use cuticle oil once a day.</strong> It keeps the skin around your nails soft.
+        <strong>Cuticle oil, once a day.</strong> It keeps the skin around the nail soft and the nail itself flexible.
       </li>
       <li>
-        <strong>Wear gloves for wet chores.</strong> Washing up, cleaning and gardening are hard on nails and on skin.
+        <strong>Gloves for wet work.</strong> Dishes, cleaning and gardening are hard on nails and skin alike.
       </li>
       <li>
-        <strong>Be gentle at the tips.</strong> Use the pad of your finger, not the nail, to open cans or peel labels.
+        <strong>Pads, not tips.</strong> Open cans, peel labels and press buttons with the pad of your finger rather than the nail.
       </li>
     </ul>
-    <blockquote>Never pick or peel. Book a removal instead.</blockquote>
     <h2 id="what-if-a-nail-chips-or-lifts">What if a nail chips or lifts?</h2>
     <p>
-      Leave it alone and get in touch. If a gel nail chips or lifts within three days of your service, send us a photo and we will touch up the affected nails at no charge. The details are in our{' '}
+      Don’t pull at it. If a gel nail chips or lifts within three days of your service, send us a photo and we’ll touch up the affected nails at no charge. The details are in our{' '}
       <a href="/policies/">spa policies</a>.
     </p>
     <h2 id="when-to-book-your-next-visit">When to book your next visit</h2>
     <p>
-      Book when you can see growth at the cuticle, or sooner if a nail lifts. Gel manicures are offered at both our <a href="/locations/lynnfield/">Lynnfield</a> and{' '}
-      <a href="/locations/newburyport/">Newburyport</a> salons.
+      When you can see growth at the cuticle, or sooner if a nail lifts. Gel manicures are on the menu at both our <a href="/locations/lynnfield/">Lynnfield</a> and{' '}
+      <a href="/locations/newburyport/">Newburyport</a> salons, with every price listed before you pick a time.
     </p>
   </ArticleV2>
 );

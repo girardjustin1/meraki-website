@@ -184,7 +184,8 @@ const lynnfield = locationsV2.find((l) => l.slug === 'lynnfield')!;
 
 /** These mirror src/data/policies.ts. Change both together. */
 const policy = {
-  arriveEarly: 'about 15 minutes early',
+  // The policy's own words (src/data/policies.ts), so every page gives the same time (SEO check, Dec 8, 2026).
+  arriveEarly: 'at least 15 minutes early',
   notice: 'less than 12 hours notice',
   fee: '50% of the service',
   sterilized: 'Tools are individually packaged, sealed and sterilized in a medical-grade autoclave.',
@@ -344,7 +345,7 @@ const lashes: FamilyContent = {
   metaDescription: 'Classic, light volume and Russian volume lash extensions, refills, lash lifts and tinting at Meraki Spa in Lynnfield and Newburyport, MA. From $30.',
   noun: 'lashes',
   h1: 'Lashes at *Meraki Spa*',
-  intro: 'Wake up with lashes that are already done. Choose a classic, light volume or Russian volume extension set, keep it full with refills, or lift and tint your natural lashes. Every option lists its price before you book.',
+  intro: 'Extensions that are done when you wake up, or a lift and tint for the lashes you have. Choose a classic, light volume or Russian volume set and keep it full with refills. Every option shows its price before you book.',
   bullets: [
     'Classic, light volume and Russian volume sets',
     'Refills priced at two, three and four weeks',
@@ -356,71 +357,71 @@ const lashes: FamilyContent = {
   why: {
     title: 'Lashes that suit *your eyes*',
     paragraphs: [
-      'Lash extensions are placed on your natural lashes one at a time, so the result depends on the look you want and the lashes you have. A classic set adds length and definition. Light volume adds soft fullness. Russian volume is the fullest look on our menu.',
-      'Not ready for extensions? A lash lift curls your own lashes from the root, and a tint darkens them so they show without mascara. Both are short appointments, and a good way to try a lash service before committing to a full set.',
-      'Your lash artist talks through length, curl and shape before starting, and photos are welcome. Many guests pair lashes with [brow tinting or lamination](/services/brows/), or add a [brow wax](/services/waxing/) in the same visit.',
+      'Each extension goes on one of your natural lashes, one at a time, so the result depends on the look you want and the lashes you start with. A classic set adds length and definition. Light volume adds soft fullness. Russian volume is the fullest set on our menu.',
+      'Not ready for extensions? A lash lift curls your own lashes from the root, and a lash tint darkens them so they show without mascara. Both are short appointments, and an easy way to try lashes before booking a full set.',
+      'Before anything goes on, your lash artist talks through length, curl and shape with you. Bring photos if you have them. You can add a [brow wax](/services/waxing/) in the same visit, or a [brow service](/services/brows/) in Lynnfield.',
     ],
   },
   menu: {
     title: 'Lash menu and *prices*',
-    lead: 'Full sets, refills, lifts and tinting, each with its price and time where one is published.',
+    lead: 'Full sets, refills, lifts and tinting. Each has its price, and its time where we publish one.',
   },
   expect: {
     title: 'What is the lash extension *process like?*',
-    lead: 'A full set is a long, quiet appointment. Most guests rest with their eyes closed the whole time.',
+    lead: 'A full set is a long, quiet appointment, and your eyes stay closed for nearly all of it.',
     ordered: true,
     items: [
       {
         label: 'Consultation',
-        detail: 'You and your lash artist agree on the set, length and shape. Bring photos if you have them, and mention any sensitivities or past reactions to lash adhesive.',
+        detail: 'You and your lash artist settle on the set, the length and the shape. Bring photos if you have them, and mention any sensitivity or past reaction to lash adhesive.',
       },
       {
         label: 'Cleanse and prep',
-        detail: 'Your lashes are cleansed so the adhesive bonds well. Arriving with clean lashes and no eye makeup keeps this step quick.',
+        detail: 'Your lashes are cleansed so the adhesive bonds well. Coming in with clean lashes and no eye makeup keeps this step short.',
       },
       {
         label: 'Lower lashes protected',
-        detail: 'Your lower lashes are covered so they stay out of the way, and your eyes stay closed for the rest of the application.',
+        detail: 'Your lower lashes are covered to keep them out of the way. From here on, your eyes stay closed.',
       },
       {
         label: 'Application',
-        detail: `Extensions are attached to individual natural lashes, one at a time. A classic full set is booked for ${time('classic-lash-extensions')}, light volume for ${time('light-volume-lash-extensions')} and Russian volume for ${time('russian-volume-lash-extensions')}.`,
+        detail: `Extensions go on one natural lash at a time. We book ${time('classic-lash-extensions')} for a classic full set, ${time('light-volume-lash-extensions')} for light volume and ${time('russian-volume-lash-extensions')} for Russian volume.`,
       },
       {
         label: 'Check and brush through',
-        detail: 'When the set is finished, your artist checks both eyes for balance, brushes the lashes through and shows you the result in a mirror.',
+        detail: 'Your artist checks both eyes for balance, brushes the lashes through and hands you a mirror.',
       },
       {
         label: 'Aftercare and refills',
-        detail: 'You leave with simple aftercare steps. Natural lashes shed over time, so most guests book a refill every two to four weeks to keep the set full.',
+        detail: 'You go home with a short aftercare routine. Natural lashes shed, so a refill at two, three or four weeks keeps the set full.',
       },
     ],
   },
   touch: {
-    lead: 'Lash work is close, careful work. Here is what you can count on from us.',
+    lead: 'Close, careful work, and four things you can expect at every lash appointment.',
     bullets: [
       {
         label: 'Time reserved for you',
-        text: `A full set is booked for ${time('classic-lash-extensions')} or more, and that time is held for you alone.`,
+        text: `A full set is booked for ${time('classic-lash-extensions')} or more, and that time is yours alone.`,
       },
-      { label: 'A look you choose', text: 'Your artist agrees the set, length and shape with you before any lash goes on.' },
+      { label: 'A look you choose', text: 'You and your artist agree the set, length and shape before the first lash goes on.' },
       { label: 'Clean tools', text: policy.sterilized },
-      { label: 'Clear prices', text: 'Full sets, refills, lifts and tints are all listed with a price, so you know the cost before you book.' },
+      { label: 'Clear prices', text: 'Every full set, refill, lift and tint has a listed price, so you know the cost before you book.' },
     ],
   },
   prep: [
     'Come with clean lashes: no mascara, eye makeup or strip lashes.',
-    'Skip oil-based products around your eyes on the day.',
+    'Keep oil-based products away from your eyes on the day.',
     'If you wear contact lenses, you may be more comfortable taking them out first.',
-    'Tell us if you have an eye condition or have reacted to lash adhesive or tint before.',
-    `Allow the full appointment time. A classic full set is booked for ${time('classic-lash-extensions')}.`,
+    'Tell us about any eye condition, or a past reaction to lash adhesive or tint.',
+    `Allow the full appointment time: ${time('classic-lash-extensions')} for a classic full set.`,
   ],
   aftercare: [
-    'Keep lashes dry for the first 24 to 48 hours, and avoid steam and saunas.',
-    'Avoid oil-based makeup removers and cleansers around your eyes.',
-    'Do not rub, pick or pull at extensions. Let them shed with your natural lashes.',
+    'Keep lashes dry for the first 24 to 48 hours, and stay out of steam and saunas.',
+    'Keep oil-based makeup removers and cleansers away from your eyes.',
+    'Don’t rub, pick or pull. Let extensions shed with your natural lashes.',
     'Brush through gently each day with a clean lash wand.',
-    'Book a refill every two to four weeks to keep the set full.',
+    'Book a refill at two, three or four weeks.',
   ],
   faqs: [
     {
@@ -433,7 +434,7 @@ const lashes: FamilyContent = {
     },
     {
       question: 'How long do lash extensions last?',
-      answer: 'Extensions shed with your natural lashes, so a set thins gradually over several weeks. Most guests keep theirs full with a refill every two to four weeks. How long yours last depends on your natural lash cycle and how you care for them at home.',
+      answer: 'Extensions fall out with your natural lashes as they shed, so a set thins gradually over a few weeks. A refill at two, three or four weeks keeps it full. How long yours last depends on your own lash cycle and your care at home.',
     },
     {
       question: 'What’s the difference between classic, light volume and Russian volume lashes?',
@@ -445,19 +446,19 @@ const lashes: FamilyContent = {
     },
     {
       question: 'Do lash extensions hurt?',
-      answer: 'No, the application should not hurt. Your eyes stay closed and most guests find it restful. If you feel stinging or discomfort at any point, tell your lash artist right away so they can stop and adjust.',
+      answer: 'They shouldn’t. Your eyes stay closed throughout. If you feel any stinging or discomfort, tell your lash artist straight away so they can stop and adjust.',
     },
     {
       question: 'What should I do before my lash appointment?',
-      answer: 'Arrive with clean lashes and no eye makeup, and avoid oil-based products around your eyes that day. If you wear contact lenses, you may prefer to take them out. Tell us about any sensitivities or past reactions when you book.',
+      answer: 'Come with clean lashes and no eye makeup, and keep oil-based products away from your eyes that day. If you wear contact lenses, you may prefer to take them out. Tell us about any sensitivities or past reactions when you book.',
     },
     {
       question: 'Can I get lash extensions if I have sensitive eyes?',
-      answer: 'Many guests with sensitive eyes wear extensions comfortably, but reactions to lash adhesive are possible. Tell us about any allergies, eye conditions or past reactions before your appointment so your lash artist can advise you. If you are unsure, check with your doctor first.',
+      answer: 'Reactions to lash adhesive are possible. Tell us about any allergies, eye conditions or past reactions before your appointment so your lash artist can advise you, and check with your doctor first if you’re unsure.',
     },
     {
       question: 'Are lash services available at both Lynnfield and Newburyport?',
-      answer: bothSalons('Lash extensions, lash lifts and lash tinting are'),
+      answer: 'Lash extensions and lash lifts are on the menu at both our [Lynnfield](/locations/lynnfield/) and [Newburyport](/locations/newburyport/) salons. Lash tinting is offered in Lynnfield; call [the Newburyport salon](/locations/newburyport/) to ask about it there. Booking ahead is the best way to get the time you want.',
     },
     cancellation('What is your cancellation policy for lash appointments?', 'A full set holds a long stretch of a lash artist’s day, so please give us as much notice as you can if your plans change.'),
   ],
@@ -470,7 +471,7 @@ const brows: FamilyContent = {
   slug: 'brows',
   noun: 'brows',
   h1: 'Brows at *Meraki Spa*',
-  intro: 'Brows frame everything else. A tint adds color and depth, lamination sets the hairs in a fuller, brushed-up shape, and a brow wax keeps the outline clean. Every price is listed up front.',
+  intro: 'Brows frame your face. A tint adds color and depth, lamination sets the hairs in a fuller, brushed-up shape, and a brow wax cleans up the outline. Every price is listed before you book.',
   bullets: [
     'Brow tinting for color and depth',
     'Brow lamination for a fuller, brushed-up shape',
@@ -482,57 +483,57 @@ const brows: FamilyContent = {
   why: {
     title: 'A small change, *a big difference*',
     paragraphs: [
-      'Brows are one of the quickest ways to look more put together, and the result keeps working for weeks. Tinting deepens the color of the hairs you have, which makes fair or sparse brows look fuller. Lamination relaxes the hairs and sets them in place, so they sit where you brush them.',
-      'The shape is always yours to decide. Tell your provider whether you like a soft, natural brow or a stronger one, and bring a photo if that helps. If you are new to tinting, start close to your natural color. You can always go deeper next time.',
-      'Brows pair naturally with other short services. Add a [brow wax](/services/waxing/) for shape, or book them with a [lash lift or tint](/services/lashes/) so everything around your eyes is done in one visit.',
+      'A brow appointment is short, and the result lasts for weeks. Tinting deepens the color of the hairs you already have, so fair or sparse brows look fuller. Lamination relaxes the hairs and sets them where you brush them, and the shape lasts about six to eight weeks.',
+      'You decide the shape. Tell your provider whether you want a soft, natural brow or a bolder one, and bring a photo if it helps. New to tinting? Start close to your natural color. You can go deeper next time.',
+      'Brows fit easily around other short services. Add a [brow wax](/services/waxing/) for shape, or book a [lash lift](/services/lashes/) in the same visit so everything around your eyes is done at once.',
     ],
   },
   menu: {
     title: 'Brow menu and *prices*',
     // Brow lamination is Lynnfield only (the owner, Dec 2, 2026). Wording: the copywriter, Dec 8.
-    lead: 'Two brow services. Brow lamination is offered at our Lynnfield salon. Brow waxing is on the waxing menu.',
+    lead: 'Brow tinting and brow lamination. Lamination is offered at our Lynnfield salon. Brow waxing is on the waxing menu.',
   },
   expect: {
     title: 'What’s included in your *brow appointment?*',
-    lead: 'Brow services are short, and each one follows the same simple steps.',
+    lead: 'Both brow services are short, with the same few steps.',
     ordered: false,
     items: [
-      { label: 'A quick consultation', detail: 'Your provider looks at your natural brows with you and asks how soft or bold you want the result.' },
+      { label: 'A quick consultation', detail: 'You and your provider look at your natural brows together and decide how soft or bold you want them.' },
       {
         label: 'A shade matched to you',
-        detail: 'For tinting, a shade is chosen to suit your hair and skin tone. If you want a subtle change, say so and we will stay close to your natural color.',
+        detail: 'For a tint, we choose a shade that suits your hair and skin tone. Want a subtle change? Say so, and we’ll stay close to your natural color.',
       },
-      { label: 'Clean, prepped brows', detail: 'Brows are cleansed so the tint or lamination solution works evenly. Arriving without brow makeup helps.' },
+      { label: 'Clean, prepped brows', detail: 'Your brows are cleansed so the tint or lamination solution works evenly. Coming in without brow makeup helps.' },
       {
         label: 'Tint or lamination',
-        detail: 'Tint is applied and left to develop for a few minutes. Lamination uses a setting solution to hold the hairs in a brushed-up shape.',
+        detail: 'Tint is applied and left to develop for a few minutes. For lamination, a setting solution holds the hairs in a brushed-up shape.',
       },
       {
         label: 'Shape and finish',
-        detail: 'Brows are brushed into place and checked for balance. A brow wax can be added to tidy the outline. It is priced on the waxing menu.',
+        detail: 'Your brows are brushed into place and checked for balance. You can add a brow wax to tidy the outline; it’s priced on the waxing menu.',
       },
-      { label: 'Simple aftercare', detail: 'You leave with a few steps to follow for the first day, so the result lasts.' },
+      { label: 'Simple aftercare', detail: 'You leave with a few steps for the first day, so the result lasts.' },
     ],
   },
   touch: {
-    lead: 'Brows are personal. We keep the service simple and the choices yours.',
+    lead: 'Brows are personal, so the choices stay with you.',
     bullets: [
-      { label: 'Your shape, your call', text: 'We agree the look with you first and work with your natural brow.' },
+      { label: 'Your shape, your call', text: 'We agree the look with you first, and work with your natural brow.' },
       { label: 'Clean tools', text: policy.sterilized },
-      { label: 'Easy to add on', text: 'Brow services can be booked alongside nails, lashes or waxing in the same visit.' },
+      { label: 'Easy to add on', text: 'Book a brow service alongside nails, lashes or waxing in the same visit.' },
       { label: 'Clear prices', text: `Brow tinting is ${price('brow-tinting')} and brow lamination is ${price('brow-lamination')}, listed before you book.` },
     ],
   },
   prep: [
-    'Arrive without brow makeup if you can.',
-    'If you want your brows shaped as well, let them grow for a couple of weeks first.',
-    'Pause retinol and exfoliating products around the brow area for a few days before.',
+    'Come without brow makeup if you can.',
+    'Want your brows shaped too? Let them grow for a couple of weeks first.',
+    'Pause retinol and exfoliating products around the brows for a few days beforehand.',
     'Tell us about sensitive skin, allergies or any past reaction to hair dye or tint.',
   ],
   aftercare: [
-    'Keep brows dry for the first 24 hours, and avoid steam and heavy workouts.',
-    'Skip brow makeup for the rest of the day.',
-    'Avoid oil-based cleansers and exfoliants on the brow area for a day or two.',
+    'Keep your brows dry for the first 24 hours, and skip steam and heavy workouts.',
+    'Leave brow makeup off for the rest of the day.',
+    'Keep oil-based cleansers and exfoliants off the brow area for a day or two.',
     'After lamination, brush your brows into place each morning.',
   ],
   faqs: [
@@ -546,28 +547,28 @@ const brows: FamilyContent = {
     },
     {
       question: 'How long does brow tinting last?',
-      answer: 'A brow tint typically lasts a few weeks and fades gradually. How long it lasts depends on your hair, your skincare and how often you cleanse the area. Many guests come back about once a month to keep the color fresh.',
+      answer: 'A brow tint lasts a few weeks and fades gradually. How quickly depends on your hair, your skincare and how often you cleanse the area. Your provider can suggest when to come back.',
     },
     {
       question: 'How long does brow lamination last?',
-      answer: 'Brow lamination typically holds for several weeks while your brow hairs grow through their natural cycle. Keeping the area dry for the first day and brushing your brows into place each morning helps the result last.',
+      answer: 'About six to eight weeks, as your brow hairs grow through their natural cycle. Keep the area dry for the first day, then brush your brows into place each morning to help the shape hold.',
     },
     {
       question: 'What’s the difference between brow tinting, lamination and waxing?',
-      answer: 'Tinting changes the color of your brow hairs so they look fuller and more defined. Lamination changes their direction, setting them in a brushed-up shape. Waxing removes stray hairs to clean up the outline. They work well together, and you can book more than one in a visit.',
+      answer: 'Tinting changes the color of your brow hairs, so they look fuller and more defined. Lamination changes their direction and sets them in a brushed-up shape. Waxing removes stray hairs to clean up the outline. You can book more than one in a visit.',
     },
     {
       question: 'Is brow tinting safe for sensitive skin?',
-      answer: 'Most guests have no trouble with brow tint, but reactions are possible. Tell us before your appointment if you have sensitive skin, allergies or have reacted to hair dye or tint before, so your provider can advise you. If you are unsure, check with your doctor first.',
+      answer: 'Reactions to brow tint are possible. Tell us before your appointment if you have sensitive skin or allergies, or have reacted to hair dye or tint before, so your provider can advise you. If you’re unsure, check with your doctor first.',
     },
     {
       question: 'Can I pay for brow services with a gift card?',
-      answer: 'Yes. Meraki gift certificates are accepted for services at both salons, along with cash, credit and debit cards and Apple Pay. Gift certificates cannot be used for gratuity, which is not included in service prices.',
+      answer: 'Yes. Meraki gift cards can be used for brow services, and we also accept cash, credit and debit cards and Apple Pay. Gift cards can’t be used for gratuity, which is not included in service prices.',
     },
     {
       question: 'Are brow services available at both Lynnfield and Newburyport?',
       // Brow lamination is Lynnfield only (the owner, Dec 2, 2026). Brow tinting at Newburyport is not confirmed yet.
-      answer: 'Brow lamination is offered at our Lynnfield salon, and brow tinting is on the menu in Lynnfield. Call the Newburyport salon to ask about brow tinting there.',
+      answer: 'Not all of them. Brow lamination is offered at our Lynnfield salon, and brow tinting is on the menu in Lynnfield. Call [the Newburyport salon](/locations/newburyport/) to ask about brow tinting there. Booking ahead is the best way to get the time you want.',
     },
     cancellation('What is your cancellation policy for brow appointments?', 'Brow appointments are short, but each one is still reserved for you. If you cannot make it, call, text or email us as early as you can.'),
   ],

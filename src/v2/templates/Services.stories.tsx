@@ -138,3 +138,7 @@ export const ServiceDetailBrowLaminationLynnfieldDec8: Story = { tags: ['in-revi
 export const FamilyHubBrowsDec8: Story = { tags: ['in-review'], name: 'Family hub · Brows, lamination in Lynnfield only (Dec 8)', render: hub('brows') };
 /** Dec 8: the Signature Pedicure includes "a callus buff", not "callus work" (the owner, Dec 2). The Callus Foot Treatment is a separate add-on. */
 export const ServiceDetailSignaturePedicureCallusDec8: Story = { tags: ['in-review'], name: 'Service detail · Signature Pedicure, a callus buff (Dec 8)', render: detail('signature-pedicure') };
+/** Dec 8: the lashes page in the copywriter's rewrite. Lash tinting is treated as Lynnfield only until the owner confirms it for Newburyport, and the salons FAQ says so with a link. */
+export const FamilyHubLashesDec8: Story = { tags: ['in-review'], name: 'Family hub · Lashes, rewritten (Dec 8)', render: hub('lashes') };
+/** Dec 8: lash tinting is treated as Lynnfield only until the owner confirms it for Newburyport (Justin, Dec 8). */
+export const ServiceDetailLashTintingLynnfieldDec8: Story = { tags: ['in-review'], name: 'Service detail · Lash tinting, Lynnfield only for now (Dec 8)', render: detail('lash-tinting') };
