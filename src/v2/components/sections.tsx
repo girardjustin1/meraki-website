@@ -290,15 +290,18 @@ export function ReviewCarousel({ reviews, title = 'Why people love *Meraki*', id
       <ul className={s.reviewTrack} data-carousel-track tabIndex={0} aria-label="Guest reviews">
         {reviews.map((r) => (
           <li key={r.id} className={s.reviewCard}>
-            <blockquote className={cx(s.quote, r.text.length > LONG && s.clamp)}>{r.text}</blockquote>
-            {r.text.length > LONG && (
-              <details className={s.readMore}>
-                <summary>
-                  <span className={s.moreClosed}>Read more</span>
-                  <span className={s.moreOpen}>Read less</span>
-                </summary>
-              </details>
-            )}
+            {/* The quote sits in the middle of the space above the footer, so a short review does not hang at the top of a tall card. */}
+            <div className={s.reviewBody}>
+              <blockquote className={cx(s.quote, r.text.length > LONG && s.clamp)}>{r.text}</blockquote>
+              {r.text.length > LONG && (
+                <details className={s.readMore}>
+                  <summary>
+                    <span className={s.moreClosed}>Read more</span>
+                    <span className={s.moreOpen}>Read less</span>
+                  </summary>
+                </details>
+              )}
+            </div>
             <footer className={s.reviewFoot}>
               <Stars rating={r.rating} label={`${r.rating} out of 5 stars`} />
               <span className={s.reviewSource}>Google review · {reviewMonth(r.date)}</span>

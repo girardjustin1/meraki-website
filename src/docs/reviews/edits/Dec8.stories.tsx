@@ -6,6 +6,7 @@ import * as HomeStories from '../../../v2/templates/sizes/Home.stories';
 import * as JournalIndexStories from '../../../v2/templates/sizes/Journal.Index.stories';
 import * as JournalStories from '../../../v2/templates/Journal.stories';
 import * as LocationsStories from '../../../v2/templates/Locations.stories';
+import * as SectionsStories from '../../../v2/components/sections.stories';
 import * as ServicesStories from '../../../v2/templates/Services.stories';
 import { reshow } from '../../components/reshow';
 
@@ -44,3 +45,6 @@ export const Index = { ...reshow(JournalStories, 'Index'), name: 'Journal · Ind
 export const FamilyHubWaxingDec8 = { ...reshow(ServicesStories, 'FamilyHubWaxingDec8'), name: 'Family hub · Waxing, brow pairing in Lynnfield (Dec 8)', tags: ['in-review'] };
 export const About = { ...reshow(CompanyStories, 'About'), name: 'About & visit · About' };
 export const Faqs = { ...reshow(CompanyStories, 'Faqs'), name: 'About & visit · FAQs' };
+export const ReviewsCenteredDec8 = { ...reshow(SectionsStories, 'ReviewsCenteredDec8'), name: 'ReviewCarousel · quote centered, shortest and longest (Dec 8)', tags: ['in-review'] };
+export const ReviewsCenteredTabletDec8 = { ...reshow(SectionsStories, 'ReviewsCenteredTabletDec8'), name: 'ReviewCarousel · quote centered (Dec 8, tablet)', tags: ['in-review'] };
+export const ReviewsCenteredMobileDec8 = { ...reshow(SectionsStories, 'ReviewsCenteredMobileDec8'), name: 'ReviewCarousel · quote centered (Dec 8, mobile)', tags: ['in-review'] };

@@ -7,7 +7,7 @@ import { v2Decorator } from '../../docs/components/v2Decorator';
 import { giftArt, portraits, teamPhotos } from '../data/images';
 import { familySteps } from '../data/steps';
 import { familyScenes } from '../templates/FamilyPageV2';
-import { mixedReviews, reviewsFor } from '../data/reviews';
+import { allReviews, mixedReviews, reviewsFor } from '../data/reviews';
 import { benefits, locationsV2, mainFamilies } from '../data/site';
 import {
   ChipGrid,
@@ -252,6 +252,16 @@ export const ChipsMobile: Story = {
 
 /** Real Google reviews, shown as written, with the month and the salon on every card. */
 export const Reviews: Story = { name: 'ReviewCarousel', render: () => <ReviewCarousel reviews={mixedReviews(10)} /> };
+
+/** The shortest and the longest review that the site shows, with two in between. */
+const byLength = [...allReviews].sort((a, b) => a.text.length - b.text.length);
+const shortAndLong = [byLength[0], byLength[byLength.length - 1], byLength[Math.floor(byLength.length / 2)], byLength[1]];
+const reviewsCentered = () => <ReviewCarousel reviews={shortAndLong} />;
+
+/** Dec 8: the quote is centered in the space above the footer row, so a short review no longer hangs at the top of a tall card. The cards keep one height. */
+export const ReviewsCenteredDec8: Story = { tags: ['in-review'], name: 'ReviewCarousel · quote centered, shortest and longest (Dec 8)', render: reviewsCentered };
+export const ReviewsCenteredTabletDec8: Story = { tags: ['in-review'], name: 'ReviewCarousel · quote centered (Dec 8, tablet)', globals: { viewport: { value: 'tablet768', isRotated: false } }, render: reviewsCentered };
+export const ReviewsCenteredMobileDec8: Story = { tags: ['in-review'], name: 'ReviewCarousel · quote centered (Dec 8, mobile)', globals: mobile, render: reviewsCentered };
 
 export const ReviewsForOneSalon: Story = {
   name: 'ReviewCarousel, one salon',
