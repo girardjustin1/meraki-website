@@ -19,6 +19,11 @@ export interface SiteImage {
    * decorative on the site (alt=""), so their description lives here instead.
    */
   description?: string;
+  /**
+   * Smaller copies of the picture, as a `srcset` (see src/data/imageVariants.mjs).
+   * Set by the data files; the image components add `sizes`.
+   */
+  srcSet?: string;
 }
 
 const landscape = { width: 1264, height: 848 };

@@ -22,9 +22,11 @@
  *   3. Add it to the slot's `photos` below with real alt text (what the work is:
  *      "Almond Gel X set in a sheer pink with gold foil"), its size, where it
  *      came from and who approved it.
+ *   4. Run `npm run images` to make its smaller copies, and commit them with it.
  * The slot appears on its page automatically; nothing else changes.
  */
 import { url } from '../lib/asset';
+import { srcSetFor } from './imageVariants.mjs';
 
 /**
  * STAND-INS (Nov 23, 2026; live from Dec 8, 2026). While a slot has no real
@@ -43,6 +45,8 @@ export const MERAKI_PERMISSION_NOV30 = 'Krysteen Ng (owner), Nov 30, 2026: Merak
 
 export interface StandIn {
   src: string;
+  /** Smaller copies of the picture (see src/data/imageVariants.mjs). */
+  srcSet?: string;
   alt: string;
   width: number;
   height: number;
@@ -50,6 +54,8 @@ export interface StandIn {
 
 export interface RealPhoto {
   src: string;
+  /** Smaller copies of the photo (see src/data/imageVariants.mjs). */
+  srcSet?: string;
   /** Describe the work itself: shape, color, finish, service. */
   alt: string;
   width: number;
@@ -79,11 +85,16 @@ export interface PhotoSlot {
 }
 
 // Alt text for a stand-in begins "Painting:" and then describes the look (Justin, Dec 8, 2026). It is for screen readers only: the word is never shown on the page.
-const standIn = (slot: string, name: string, alt: string): StandIn => ({ src: url(`/images/system/looks/${slot}/${name}.webp`), alt, width: 960, height: 1200 });
+const standIn = (slot: string, name: string, alt: string): StandIn => {
+  const src = url(`/images/system/looks/${slot}/${name}.webp`);
+  return { src, srcSet: srcSetFor(src, 960), alt, width: 960, height: 1200 };
+};
 
 /** Helper for entries: `real('nails-work', 'almond-gelx.webp', 'Almond Gel X…', 1200, 1500, …)`. */
 export const real = (slot: string, file: string, alt: string, width: number, height: number, source: string, permission: string): RealPhoto => ({
   src: url(`/images/real/${slot}/${file}`),
+  // `npm run images` makes the copies this names; `npm run check:images` fails if one is missing.
+  srcSet: srcSetFor(url(`/images/real/${slot}/${file}`), width),
   alt,
   width,
   height,

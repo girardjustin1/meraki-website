@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+// The display serif of every page's H1 (src/v2/v2.css). Same file the stylesheet names, so it is fetched once.
+import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import { LOOK } from '../data/look';
 import { site } from '../data/site';
 import { asset } from '../lib/asset';
@@ -20,8 +22,11 @@ export interface Props {
   /** Point the canonical (and og:url) at another page, e.g. a service page held back for its family page. A path such as /services/lashes/. */
   canonicalPath?: string;
   type?: 'website' | 'article';
-  /** The page's main (first-screen) image, preloaded so it paints sooner. */
-  preloadImage?: string;
+  /**
+   * The page's main (first-screen) image, preloaded so it paints sooner. Pass
+   * the same `srcSet` and `sizes` as its <img>, or the browser fetches two files.
+   */
+  preloadImage?: string | { src: string; srcSet?: string; sizes?: string };
 }
 
 // The picture a link shows when shared, when a page does not name its own. It follows the look, like the pages do.
@@ -31,6 +36,7 @@ const canonical = new URL(canonicalPath ? `${import.meta.env.BASE_URL.replace(/\
 // The home page names the service and both towns: it is the landing page of both Google Business Profiles.
 const fullTitle = titleOverride ?? (title === site.name ? `${site.name} | Nail Salon in Lynnfield & Newburyport, MA` : `${title} | ${site.name}`);
 const ogImage = new URL(asset(image), Astro.site);
+const preload = typeof preloadImage === 'string' ? { src: preloadImage } : preloadImage;
 // The launch switch (src/config/launch.mjs): every page is noindex unless this is the production build.
 const production = import.meta.env.PUBLIC_SITE_ENV === 'production';
 const robotsNoindex = noindex || !production;
@@ -48,8 +54,9 @@ const robotsNoindex = noindex || !production;
     <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
     <link rel="sitemap" href={asset('/sitemap-index.xml')} />
     <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#65C5C3" />
-    {preloadImage && <link rel="preload" as="image" href={asset(preloadImage)} fetchpriority="high" />}
+    {preload && <link rel="preload" as="image" href={asset(preload.src)} imagesrcset={preload.srcSet} imagesizes={preload.srcSet ? preload.sizes : undefined} fetchpriority="high" />}
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />

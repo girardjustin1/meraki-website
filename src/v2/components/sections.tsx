@@ -16,7 +16,7 @@ import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { OFFER_ENABLED, firstTimeOffer, type Offer } from '../data/offer';
 import { reviewMonth, reviewsFetched, type Review } from '../data/reviews';
 import { bookHref, locationsV2, offersFamily, serviceAtSalon, totalReviewCount, type LocationV2 } from '../data/site';
-import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, Rich, SectionIntro, Stars, TextLink } from './ui';
+import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, Rich, SectionIntro, Stars, TextLink, responsive } from './ui';
 import { useLaunchView } from '../../lib/launchView';
 import s from './sections.module.css';
 
@@ -39,11 +39,28 @@ export interface HeroV2Props {
   strip?: SiteImage[];
 }
 
-/** Centered promise between two staggered capsule portraits. Holds the page's <h1>. */
+/**
+ * How wide a hero portrait is drawn: a column of the three-column grid on a
+ * wide screen, a picture of the strip on a narrow one. The side portraits and
+ * the strip share it, so a phone fetches each file once. A page that preloads
+ * its left portrait passes the same value (see `heroPreload`).
+ */
+export const HERO_SIZES = '(max-width: 62rem) min(46vw, 13rem), min(25.75rem, 24vw)';
+
+/** The `preloadImage` for a page that opens with HeroV2: its left portrait, with the same `srcset` and `sizes` as the <img>. */
+export const heroPreload = (left: SiteImage) => ({ src: left.src, srcSet: left.srcSet, sizes: HERO_SIZES });
+
+/**
+ * Centered promise between two staggered capsule portraits. Holds the page's <h1>.
+ *
+ * Only the left portrait loads first (Dec 8, 2026). Both used to, so which of
+ * the two counted as the page's largest picture changed from one load to the
+ * next, and only one of them was preloaded.
+ */
 export function HeroV2({ title, lead, actions, left, right, above, below, strip = [] }: HeroV2Props) {
   return (
     <section className={s.hero}>
-      <MaskedImage image={left} shape="capsule" priority className={cx(s.heroSide, s.heroLeft)} />
+      <MaskedImage image={left} shape="capsule" priority sizes={HERO_SIZES} className={cx(s.heroSide, s.heroLeft)} />
       <div className={s.heroCopy}>
         {above}
         <h1>
@@ -53,10 +70,10 @@ export function HeroV2({ title, lead, actions, left, right, above, below, strip 
         <div className={s.heroActions}>{actions}</div>
         {below}
       </div>
-      <MaskedImage image={right} shape="capsule" priority className={cx(s.heroSide, s.heroRight)} />
+      <MaskedImage image={right} shape="capsule" sizes={HERO_SIZES} className={cx(s.heroSide, s.heroRight)} />
       <div className={s.heroStrip} aria-hidden="true">
         {[right, left, ...strip].map((img) => (
-          <MaskedImage key={img.src} image={{ ...img, alt: '' }} shape="capsule" />
+          <MaskedImage key={img.src} image={{ ...img, alt: '' }} shape="capsule" sizes={HERO_SIZES} />
         ))}
       </div>
     </section>
@@ -113,7 +130,7 @@ export function FamilyTiles({
           return (
             <li key={f.slug}>
               <a href={url(`/services/${f.slug}/`)} className={cx(s.tile, withPrices && s.tileRich)}>
-                {withPrices && <img className={s.tileThumb} src={f.image.src} alt="" width={64} height={64} loading="lazy" decoding="async" />}
+                {withPrices && <img className={s.tileThumb} src={f.image.src} {...responsive(f.image, { sizes: '4rem', cover: f.image.width / f.image.height })} alt="" width={64} height={64} loading="lazy" decoding="async" />}
                 <span className={s.tileText}>
                   <span className={s.tileName}>{f.name}</span>
                   {from !== null && <span className={s.tilePrice}>from {formatPrice(from)}</span>}
@@ -664,7 +681,7 @@ export function IllustratedSteps({ steps, ordered, onDark, compact }: { steps: S
         <li key={step.label} className={s.step}>
           {/* The label says what the picture shows, so the picture is decorative. */}
           <span className={s.stepArt} aria-hidden="true">
-            <img src={step.image.src} alt="" width={step.image.width} height={step.image.height} loading="lazy" decoding="async" />
+            <img src={step.image.src} {...responsive(step.image, { sizes: '6rem' })} alt="" width={step.image.width} height={step.image.height} loading="lazy" decoding="async" />
           </span>
           <div className={s.stepCopy}>
             <h3>
@@ -745,6 +762,9 @@ export function FamilyCardV2({ family, headingLevel = 'h3' }: { family: ServiceF
 
 /* ── Real photo slot ──────────────────────────────────── */
 
+/** How wide a picture in the band is drawn: two across on a phone, about five on a desktop (see `.realPhotos`). */
+const LOOKS_SIZES = '(max-width: 40rem) 44vw, 16rem';
+
 /**
  * A band of REAL photos (src/data/realPhotos.ts). With photos, a grid with real
  * alt text. Without, staging and Storybook show the slot's brief so it is clear
@@ -784,7 +804,7 @@ export function RealPhotoBand({
         <ul className={s.realPhotos}>
           {photos.map((p) => (
             <li key={p.src}>
-              <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+              <img src={p.src} {...responsive(p, { sizes: LOOKS_SIZES })} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
             </li>
           ))}
         </ul>
@@ -792,7 +812,7 @@ export function RealPhotoBand({
         <ul className={s.realPhotos}>
           {painted.map((p) => (
             <li key={p.src}>
-              <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+              <img src={p.src} {...responsive(p, { sizes: LOOKS_SIZES })} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
             </li>
           ))}
         </ul>

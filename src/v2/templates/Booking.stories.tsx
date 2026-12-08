@@ -91,4 +91,4 @@ export const MobileHandoffNov24: Story = { name: 'Book · Mobile hand-off, Book 
 export const MobileHandoffNewburyportNov24: Story = { name: 'Book · Mobile hand-off, Newburyport (Nov 24)', globals: mobile, render: page({ location: 'newburyport' }) };
 
 /** Dec 8: brow lamination is Lynnfield only (the owner, Dec 2), so the full flow does not offer it to a Newburyport guest. */
-export const BrowLaminationNewburyportDec8: Story = { tags: ['in-review'], name: 'Full flow · Brow lamination is not offered in Newburyport (Dec 8)', render: fullPage({ location: 'newburyport', service: 'brow-lamination' }) };
+export const BrowLaminationNewburyportDec8: Story = { tags: ['completed'], name: 'Full flow · Brow lamination is not offered in Newburyport (Dec 8)', render: fullPage({ location: 'newburyport', service: 'brow-lamination' }) };

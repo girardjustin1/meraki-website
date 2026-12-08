@@ -30,7 +30,7 @@ import { url } from '../../lib/asset';
 import { formatMinutes, formatPrice } from '../../lib/format';
 import { extraFamilies, getLocationV2, locationsV2, mainFamilies, onlyAtSalons, type LocationSlug, type LocationV2 } from '../data/site';
 import { MOBILE_BOOK_SLOT } from './mobileBar';
-import { Chevron, Label, PhoneIcon, Pill, Stars } from './ui';
+import { Chevron, Label, PhoneIcon, Pill, Stars, responsive } from './ui';
 import s from './bookFlow.module.css';
 // Only for the Book link this flow puts into the shell's fixed bar on phones, so it looks like the bar's own.
 import shell from './shell.module.css';
@@ -463,7 +463,7 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
     const carried = carriedTo(l);
     return (
       <li key={l.slug} className={`${s.salon} ${single ? s.salonSingle : ''}`} data-salon={l.slug} data-service={carried}>
-        <img className={s.salonPhoto} src={l.image.src} alt={l.image.alt} width={l.image.width} height={l.image.height} decoding="async" />
+        <img className={s.salonPhoto} src={l.image.src} {...responsive(l.image, { sizes: '(max-width: 40rem) 92vw, 48vw', lazy: false })} alt={l.image.alt} width={l.image.width} height={l.image.height} decoding="async" />
         <div className={s.salonBody}>
           <h3 className={s.salonName}>{single ? `Meraki Spa ${l.name}` : l.name}</h3>
           <Rating location={l} />

@@ -11,10 +11,10 @@ import { mainFamilies } from '../../v2/data/site';
 const articles = await getLiveArticles();
 
 // The finder is an island, so its props are written into the page. It only needs each picture's
-// file, size and alt text, not the notes kept beside them for the image inventory.
-const forIsland = <T extends { image: { src: string; alt: string; width: number; height: number } }>(item: T): T => ({
+// file, its smaller copies, size and alt text, not the notes kept beside them for the image inventory.
+const forIsland = <T extends { image: { src: string; srcSet?: string; alt: string; width: number; height: number } }>(item: T): T => ({
   ...item,
-  image: { src: item.image.src, alt: item.image.alt, width: item.image.width, height: item.image.height },
+  image: { src: item.image.src, srcSet: item.image.srcSet, alt: item.image.alt, width: item.image.width, height: item.image.height },
 });
 const origin = Astro.site!.origin;
 const abs = (path: string) => new URL(path, origin).toString();

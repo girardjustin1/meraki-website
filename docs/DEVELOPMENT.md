@@ -24,6 +24,9 @@ npm run dev              # website at http://localhost:4321
 npm run build            # static site into dist/
 npm run build-storybook  # static Storybook into storybook-static/
 npm run check            # type-check
+npm run images           # make the smaller copies of new or changed pictures
+npm run check:images     # fail if a picture's smaller copy is missing
+npm run brand:svg        # rewrite the small web copies of the two logo files
 ```
 
 ## Storybook categories
@@ -93,9 +96,23 @@ public/
 reference/                 the menu CSV, logo files and illustration explorations (see reference/README.md; private working files are git-ignored)
 scripts/generate-services.py   regenerate src/data/services.generated.ts from the inventory CSV
 scripts/review-edits.mjs       rebuild each review round's Edits folder from its page's story links
+scripts/image-variants.mjs     make each picture's 400, 800 and 1200 px copies (npm run images)
+scripts/brand-svg.mjs          make the small web copies of the logo files (npm run brand:svg)
 ```
 
 Files in `public/` are referenced through `asset()` from `src/lib/asset.ts`, and internal links through `url()` from the same file. Use them rather than a hard-coded `/path`, so images and links still work when the site is served from `/meraki-website/` on GitHub Pages (and in Storybook). Markdown links in journal articles are handled automatically.
+
+## Page speed
+
+Added Dec 8, 2026. The rules that keep pages light:
+
+- **Pictures come in several sizes.** `npm run images` writes `name-400w.webp`, `name-800w.webp` and `name-1200w.webp` beside each original under `public/images/system/`, `public/images/locations/` and `public/images/real/`. The rule for which copies exist is in `src/data/imageVariants.mjs`, and the data files use it to give each picture a `srcSet`. After adding or replacing a picture, run `npm run images` and commit the copies with it. `npm run check:images` fails if one is missing.
+- **Every `<img>` gets `srcset` and `sizes` from `responsive()`** (`src/lib/responsive.ts`). `MaskedImage` and `ConceptImage` call it for you. A lazy picture uses `sizes="auto"`, so the browser measures the box itself. A picture that loads at once needs a `sizes` value that says how wide it is drawn.
+- **One picture per page loads first.** Give `priority` to the page's opening picture only, and pass the same `srcSet` and `sizes` to `preloadImage` on `BaseLayout`. If the two differ, the browser fetches two files.
+- **The map loads late.** `maplibre-gl` is about 1.6 MB with its worker. `src/v2/enhance.ts` fetches it only when a map is near the screen, and never before the page has finished loading.
+- **The logo uses small copies.** `Logo.tsx` reads `meraki-swan-teal.min.svg` and `meraki-wordmark-teal.min.svg`, and `public/favicon.svg` is the same small copy of the swan. If a brand file changes, run `npm run brand:svg`.
+- **Fonts.** Figtree and the Fraunces heading font are preloaded in `BaseLayout.astro`. `src/v2/v2.css` has fallback faces sized to match Fraunces, so headings do not move when the font arrives. `src/styles/global.css` has the same for Figtree. In a CSS file every `@import` goes above every other rule: one placed lower is dropped without an error, and `npm run check:launch` fails if a page has lost the design tokens that way.
+- **Cache headers** are in `vercel.json`. Files under `/_astro/` have a hash in their name and are cached for a year. Files under `/images/` and `/brand/` have no hash, so they are cached for 30 days: a replaced picture with the same file name reaches returning visitors within a month. To change one sooner, give it a new file name.
 
 ## Edit rounds
 
@@ -103,6 +120,8 @@ Each round is recorded in Storybook under *Reviews*: what was asked, what change
 
 | Round | Branch | Record |
 | --- | --- | --- |
+| Dec 8, 2026: page speed | `dec8-speed` | *Project record → Dec 8 · Page speed* |
+| Dec 8, 2026: copy fact fixes, the looks pictures | `dec8-copy-fact-fixes` | *Project record → Dec 8 · Copy fact fixes* |
 | Nov 23–30, 2026: launch readiness, Meraki's Nov 24 answers, the owner's Nov 30 answers | `nov24-launch-readiness`, `nov24-krysteen-call`, `nov29-lynnfield-copy` | *Reviews → Nov 23 · Launch readiness* |
 | Nov 16, 2026: the painted illustration set | `nov16-round-two` | *Reviews → Nov 16 · Illustrated site* |
 | Nov 15, 2026: the new site, built from the Tend audit | `nov15-edits` | *Reviews → Nov 15 · New site* |

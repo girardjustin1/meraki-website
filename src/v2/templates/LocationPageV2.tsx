@@ -8,7 +8,7 @@ import { photoSlots } from '../../data/realPhotos';
 import { ChipGrid, DarkBand, FaqSection, LocationMap, RatingLine, RealPhotoBand, ReviewCarousel, familyFromPrice } from '../components/sections';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { ShellV2 } from '../components/ShellV2';
-import { BookButton, CheckList, Chevron, ClientTodo, Crumbs, MaskedImage, PhoneIcon, Pill, PinIcon, SectionIntro, Stars, TextLink } from '../components/ui';
+import { BookButton, CheckList, Chevron, ClientTodo, Crumbs, MaskedImage, PhoneIcon, Pill, PinIcon, SectionIntro, Stars, TextLink, responsive } from '../components/ui';
 import { serviceTitle } from '../data/familyContent';
 import { benefitsFor, familiesAt, featuredServices, hoursLine, hoursRows, locationContent, locationFaqs, nearbyCopy, notOfferedAt, offerLine } from '../data/locationContent';
 import { reviewsFor } from '../data/reviews';
@@ -89,10 +89,18 @@ const postcards: Record<LocationSlug, { key: string; title: string; line: string
 /** A spa element as a small accent. Decorative, so it is hidden from assistive technology. */
 const Element = ({ name, className }: { name: string; className?: string }) => {
   const image = painted(`elements/${name}`);
-  return <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" aria-hidden="true" className={className} />;
+  return <img src={image.src} {...responsive(image, { sizes: '12rem' })} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" aria-hidden="true" className={className} />;
 };
 
 const fullAddress = (l: LocationV2) => `${l.street}, ${l.city}, ${l.region} ${l.postalCode}`;
+
+/**
+ * How wide the first photo of a location page is drawn, by how many photos the
+ * salon has (see `.gallery` in locations.module.css). The page preloads that
+ * photo with the same value (src/pages/locations/[slug].astro).
+ */
+export const locationHeroSizes = (count: number) =>
+  count === 1 ? '(max-width: 56rem) min(24rem, 92vw), min(32rem, 44vw)' : count === 2 ? '(max-width: 56rem) 46vw, min(19.5rem, 22vw)' : '(max-width: 56rem) 92vw, min(39rem, 46vw)';
 
 export function LocationPageV2({ location }: { location: LocationV2 }) {
   const { slug, name } = location;
@@ -136,9 +144,9 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
         <div className={t.gallery} data-count={photos.length}>
           {photos.map((photo, i) =>
             photos.length === 1 ? (
-              <MaskedImage key={photo.src} image={photo} shape="card" ratio="4 / 5" priority className={t.arch} />
+              <MaskedImage key={photo.src} image={photo} shape="card" ratio="4 / 5" priority sizes={locationHeroSizes(1)} className={t.arch} />
             ) : (
-              <MaskedImage key={photo.src} image={photo} shape={i === 0 ? 'xl' : 'card'} ratio={photos.length === 2 ? '3 / 4' : i === 0 ? '3 / 2' : '4 / 3'} priority={i === 0} />
+              <MaskedImage key={photo.src} image={photo} shape={i === 0 ? 'xl' : 'card'} ratio={photos.length === 2 ? '3 / 4' : i === 0 ? '3 / 2' : '4 / 3'} priority={i === 0} sizes={i === 0 ? locationHeroSizes(photos.length) : undefined} />
             ),
           )}
         </div>

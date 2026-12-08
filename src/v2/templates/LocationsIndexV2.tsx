@@ -9,12 +9,15 @@ import { locationsV2, mainFamilies, type LocationV2 } from '../data/site';
 import { ClockIcon, RatingRow } from './LocationPageV2';
 import t from './locations.module.css';
 
+/** How wide a salon card's photo is drawn: the card's width less its padding, two across on a wide screen (see `.cards`). */
+const CARD_PHOTO_SIZES = '(max-width: 56rem) 86vw, min(36rem, 42vw)';
+
 /** Photo on top in an arch, then the facts in Tend's finder order: status, name, address, actions. */
 function LocationCard({ location, priority }: { location: LocationV2; priority?: boolean }) {
   const { slug, name } = location;
   return (
     <article className={t.locCard} aria-labelledby={`salon-${slug}`}>
-      <MaskedImage image={location.image} shape="card" ratio="6 / 5" priority={priority} className={t.arch} />
+      <MaskedImage image={location.image} shape="card" ratio="6 / 5" priority={priority} sizes={CARD_PHOTO_SIZES} className={t.arch} />
       <div className={t.cardBody}>
         <div className={t.status}>
           <p className={`${t.iconRow} ${t.statusHours}`}>
@@ -108,9 +111,10 @@ export function LocationsIndexV2() {
       <section className={`container ${t.indexHero}`}>
         <SectionIntro level="h1" title="Find your *Meraki*" lead="Two salons on the North Shore, in Lynnfield and Newburyport. Both are open seven days a week." />
         <ul className={t.cards}>
-          {locationsV2.map((l) => (
+          {locationsV2.map((l, i) => (
             <li key={l.slug}>
-              <LocationCard location={l} priority />
+              {/* Only the first photo loads first; two used to, and either could count as the page's largest picture. */}
+              <LocationCard location={l} priority={i === 0} />
             </li>
           ))}
         </ul>

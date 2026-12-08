@@ -128,6 +128,39 @@ for (const [target, dir] of Object.entries(dirs)) {
         if (!ok) broken.set(path, [...(broken.get(path) ?? []), `/${relative(dir, file)}`]);
       }
     }
+    // Every picture a page names must be in the build: each <img> src, each entry of a srcset
+    // (the smaller copies from scripts/image-variants.mjs) and each preloaded picture (Dec 8, 2026).
+    const missingPictures = new Map();
+    let pictureCount = 0;
+    for (const file of pages) {
+      const html = readFileSync(file, 'utf8');
+      const named = new Set();
+      for (const [, src] of html.matchAll(/<img\b[^>]*?\bsrc="(\/[^"]*)"/g)) named.add(src);
+      for (const [, src] of html.matchAll(/<link\b[^>]*?rel="preload"[^>]*?as="image"[^>]*?href="(\/[^"]*)"/g)) named.add(src);
+      for (const [, set] of html.matchAll(/\b(?:srcset|imagesrcset)="([^"]*)"/gi)) set.split(',').forEach((entry) => named.add(entry.trim().split(/\s+/)[0]));
+      for (const src of named) {
+        if (!src.startsWith('/') || src.startsWith('//')) continue;
+        pictureCount++;
+        if (!existsSync(join(dir, decodeURI(src.split('?')[0])))) missingPictures.set(src, [...(missingPictures.get(src) ?? []), `/${relative(dir, file)}`]);
+      }
+    }
+    for (const [src, from] of missingPictures) fail(`production: picture ${src} is not in the build (named on ${from.slice(0, 3).join(', ')}${from.length > 3 ? ` and ${from.length - 3} more` : ''}). Run "npm run images".`);
+    console.log(`pictures: ${pictureCount} picture files named on the pages, ${missingPictures.size} missing`);
+
+    // The design tokens (src/styles/tokens.css) reach every page. An @import that follows another rule in
+    // global.css is dropped without an error, and the site then falls back to the browser's default font.
+    const sheets = new Map();
+    const tokenless = pages.filter((file) => {
+      const html = readFileSync(file, 'utf8');
+      if (html.includes('--font-sans:')) return false;
+      return ![...html.matchAll(/<link\b[^>]*?rel="stylesheet"[^>]*?href="(\/[^"]*)"/g)].some(([, href]) => {
+        if (!sheets.has(href)) sheets.set(href, existsSync(join(dir, href)) && readFileSync(join(dir, href), 'utf8').includes('--font-sans:'));
+        return sheets.get(href);
+      });
+    });
+    if (tokenless.length) fail(`production: ${tokenless.length} pages do not carry the design tokens (--font-sans), e.g. /${relative(dir, tokenless[0])}. Check the order of @import in src/styles/global.css.`);
+    console.log(`design tokens: on ${pages.length - tokenless.length} of ${pages.length} pages`);
+
     // The Newburyport address reads the same everywhere: with the confirmed suite (src/data/locations.ts),
     // or with none while it is unconfirmed. Any other suite on Storey Ave (Google's old "#6") fails.
     const locationsSrc = readFileSync(join(root, 'src/data/locations.ts'), 'utf8');

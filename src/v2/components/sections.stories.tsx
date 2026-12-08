@@ -110,6 +110,13 @@ const hero = (
 export const Hero: Story = { name: 'HeroV2', render: () => hero };
 export const HeroMobile: Story = { name: 'HeroV2 (mobile)', globals: mobile, render: () => hero };
 
+/**
+ * Dec 8, page speed: only the left portrait loads first (it is the one the page preloads); the right one and the phone strip follow.
+ * Each portrait also has a 400 px copy, which is the file a phone or a standard desktop screen now gets. Nothing looks different.
+ */
+export const HeroOneLeadPictureDec8: Story = { tags: ['in-review'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8)', render: () => hero };
+export const HeroOneLeadPictureMobileDec8: Story = { tags: ['in-review'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8, mobile)', globals: mobile, render: () => hero };
+
 /** Text-only quick links to each family page, straight under the hero. */
 export const Tiles: Story = { name: 'FamilyTiles', render: () => <FamilyTiles families={mainFamilies} heading="A full menu of services, *head to toe*" /> };
 
@@ -180,12 +187,12 @@ export const RealPhotosStandInsMobile: Story = {
  * the lead reads "Popular looks", and the note for Meraki is staging only.
  */
 export const RealPhotosLooksLiveDec8: Story = {
-  tags: ['in-review'],
+  tags: ['completed'],
   name: 'RealPhotoBand · looks on the live site, no label (Dec 8)',
   render: () => <RealPhotoBand slot={photoSlots['nails-work']} title="Recent *work*" placeholders={false} standIns />,
 };
 export const RealPhotosLooksLiveLashesDec8: Story = {
-  tags: ['in-review'],
+  tags: ['completed'],
   name: 'RealPhotoBand · lash looks on the live site (Dec 8)',
   render: () => <RealPhotoBand slot={photoSlots['lashes-work']} title="Recent *work*" placeholders={false} standIns />,
 };
@@ -273,9 +280,9 @@ const shortAndLong = [byLength[0], byLength[byLength.length - 1], byLength[Math.
 const reviewsCentered = () => <ReviewCarousel reviews={shortAndLong} />;
 
 /** Dec 8: the quote is centered in the space above the footer row, so a short review no longer hangs at the top of a tall card. The cards keep one height. */
-export const ReviewsCenteredDec8: Story = { tags: ['in-review'], name: 'ReviewCarousel · quote centered, shortest and longest (Dec 8)', render: reviewsCentered };
-export const ReviewsCenteredTabletDec8: Story = { tags: ['in-review'], name: 'ReviewCarousel · quote centered (Dec 8, tablet)', globals: { viewport: { value: 'tablet768', isRotated: false } }, render: reviewsCentered };
-export const ReviewsCenteredMobileDec8: Story = { tags: ['in-review'], name: 'ReviewCarousel · quote centered (Dec 8, mobile)', globals: mobile, render: reviewsCentered };
+export const ReviewsCenteredDec8: Story = { tags: ['completed'], name: 'ReviewCarousel · quote centered, shortest and longest (Dec 8)', render: reviewsCentered };
+export const ReviewsCenteredTabletDec8: Story = { tags: ['completed'], name: 'ReviewCarousel · quote centered (Dec 8, tablet)', globals: { viewport: { value: 'tablet768', isRotated: false } }, render: reviewsCentered };
+export const ReviewsCenteredMobileDec8: Story = { tags: ['completed'], name: 'ReviewCarousel · quote centered (Dec 8, mobile)', globals: mobile, render: reviewsCentered };
 
 export const ReviewsForOneSalon: Story = {
   name: 'ReviewCarousel, one salon',
