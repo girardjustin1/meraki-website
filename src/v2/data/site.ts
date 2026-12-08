@@ -12,6 +12,15 @@ import { locations as reviewLocations } from './reviews.json';
 
 export type LocationSlug = Location['slug'];
 
+/**
+ * Single services offered at one salon only, although their family is offered at both.
+ * Brow lamination: Lynnfield only (the owner, Dec 2, 2026). Read by the service pages, the menus
+ * and the booking flow, so a Newburyport guest is never offered it.
+ */
+export const onlyAtSalons: Record<string, LocationSlug[]> = {
+  'brow-lamination': ['lynnfield'],
+};
+
 /** Families shown as primary navigation and tiles, in menu order. Unpublished ones (src/data/services.ts) are left out. */
 export const mainFamilySlugs = ['nails-and-pedicures', 'lashes', 'brows', 'facials', 'hydrafacials', 'waxing', 'massage'] as const;
 export const mainFamilies = mainFamilySlugs.filter(isPublishedFamily).map((slug) => families.find((f) => f.slug === slug)!);

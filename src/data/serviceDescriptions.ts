@@ -28,7 +28,8 @@ export const serviceDescriptions: Record<string, string> = {
   'seasonal-spa-manicure': 'Our signature manicure with a seasonal soak, scrub and mask.',
   // Gel application and gel manicure are different services (the owner, Nov 30, 2026). Wording: copywriter, draft 3.
   'gel-application-on-nails': 'Shaping, filing, buffing and gel polish on your natural nails, without the soak, cuticle care, hot towel or massage of a gel manicure.',
-  'signature-pedicure': 'A warm soak, nail and cuticle care, callus work, massage and polish.',
+  // A callus buff, not "callus work": the Callus Foot Treatment is a separate add-on (the owner, Dec 2, 2026).
+  'signature-pedicure': 'A warm soak, nail and cuticle care, a callus buff, massage and polish.',
   'express-pedicure': 'A quick soak, nail shaping and polish to freshen up your feet.',
   'seasonal-spa-pedicure': 'Our signature pedicure with a seasonal soak, scrub and mask.',
   'structured-gel': 'A strengthening gel overlay that adds structure to natural nails.',

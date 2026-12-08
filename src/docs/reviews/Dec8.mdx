@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 8 · Copy fact fixes" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 8, 2026"
+  title={<>The owner’s Dec 2 answers, <em>caught up on the pages</em></>}
+  lead="A copy audit on Dec 8 found the service-page drafts were behind what the owner answered on Dec 2, and that the brows pages said brow lamination was at both salons. This round corrects those facts. The drafts still show on staging and in Storybook only, until she approves each page."
+  chips={['Dec 8, 2026', 'Fact fixes', '12 draft pages', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Nov 23 · Launch readiness')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| The fact | Done | Where |
+| --- | --- | --- |
+| The service-page drafts were the Nov 30 text. The copywriter rewrote them on Dec 4 from the owner’s Dec 2 answers. | All twelve drafts now carry the Dec 4 text. Lines that were wrong: Gel X no longer says every nail has “the same even shape” (guests choose their shape); dip powder no longer says it needs no lamp (the top coat is cured under one) and has the 5-day window; classic lashes are no longer singled out for a first visit; Russian volume drops “longest”; brow lamination says about six to eight weeks; bikini and lash lift name both salons. Acrylic nails and light volume are unchanged. | [Brazilian](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-brazilian-nov-30), [Gel X](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-gel-x-nov-30), [Dip](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-dip-nov-30), [Classic](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-classic-lash-nov-30), [Russian volume](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-russian-volume-nov-30), [Lash lift](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-lash-lift-nov-30), [Brow lamination](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-brow-lamination-nov-30) |
+| The three HydraFacial pages were held: “HydraFacial” is a trademark. The owner confirmed on Dec 2 that the salon uses a genuine HydraFacial machine. | The hold is lifted for the service pages. Signature, Clarifying and Platinum each have their draft, on staging and in Storybook only like the others. | [Signature](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-signature-hydra-facial-dec-8), [Clarifying](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-clarifying-hydra-facial-dec-8), [Platinum](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-platinum-hydra-facial-dec-8) |
+| The staging notes on the drafts still asked questions the owner had answered. | Each note now lists only what is open. Two pages have open questions: the bikini page (what a deep bikini covers) and the Platinum HydraFacial (its added steps, and the hours after). The other ten say only that the copy waits for approval. | [Brazilian](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-brazilian-nov-30), [Platinum](?path=/story/prototypes-nov-15-2026-·-new-site-services--draft-platinum-hydra-facial-dec-8) |
+| Brow lamination is offered in Lynnfield only. The brows page and the brow lamination page said both salons. | A single service can now be limited to one salon (`onlyAtSalons` in `src/v2/data/site.ts`). The brow lamination page, its title and its FAQ say Lynnfield; the booking flow does not offer it for Newburyport. The brows menu lead and the both-salons FAQ are reworded, as an interim fix: the copywriter is rewriting the brows page. | [Brow lamination](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-brow-lamination-lynnfield-dec-8), [Brows](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-brows-dec-8), [Booking](?path=/story/prototypes-nov-15-2026-·-new-site-booking--brow-lamination-newburyport-dec-8) |
+| The Signature Pedicure includes a callus buff, not “callus work”. The Callus Foot Treatment is a separate add-on. | “A callus buff” in the service’s description, in the nails page’s pedicure section and in the first step of a pedicure. | [Signature Pedicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-pedicure-callus-dec-8) |
+
+</DocTable>
+
+## Still open with the owner
+
+- What a deep bikini covers. The page says it “goes further in”.
+- The Platinum HydraFacial’s added steps, and anything guests should know about the hours after one.
+- Whether brow tinting is offered in Newburyport. Until then the brows page sends Newburyport guests to call.
+- Her approval of each of the twelve drafts.
+
+<Callout title="Coming next">
+  The copywriter is rewriting five pages by hand: the brows and lashes pages, and the waxing, gel aftercare and lash aftercare articles. Same facts and questions, plainer wording. They are checked for search first, then placed here.
+</Callout>
+
+</Page>

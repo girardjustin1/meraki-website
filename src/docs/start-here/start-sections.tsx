@@ -98,7 +98,7 @@ export const CaseLines = () => (
             <b>Reviewed</b>
           </td>
           <td>
-            Five rounds of work between October 29 and November 30, 2026, shaped by the owner’s reviews. Each round is <a href={docs('Project record/About this record')}>written up</a>: what was asked, what changed and what is still open.
+            Six rounds of work between October 29 and December 8, 2026, shaped by the owner’s reviews. Each round is <a href={docs('Project record/About this record')}>written up</a>: what was asked, what changed and what is still open.
           </td>
         </tr>
         <tr>
@@ -197,7 +197,7 @@ const folders: { root: string; holds: string; open: [string, string] }[] = [
   { root: 'Marketing', holds: 'Campaign briefs, landing pages, ads, social posts, email and print, built from the same components and the same menu data.', open: ['The kit', docs('Marketing/Overview')] },
   { root: 'Related work', holds: 'The inventory app for the salons’ supplies: a separate working prototype with its own code and Storybook, shown here in six pictures with links to try it.', open: ['The inventory app', docs('Related work/Inventory app')] },
   { root: 'Research', holds: 'The audit of hellotend.com and what came out of it: the sitemap, the content strategy, the internal-link rules, the booking flow, and how reviews and maps are handled.', open: ['The audit', docs('Research/Tend audit/Overview')] },
-  { root: 'Project record', holds: 'The working pages used with the client: where each piece of work stands, how to review, the roadmap, and a page for each of the five review rounds with the stories it changed.', open: ['About this record', docs('Project record/About this record')] },
+  { root: 'Project record', holds: 'The working pages used with the client: where each piece of work stands, how to review, the roadmap, and a page for each of the six review rounds with the stories it changed.', open: ['About this record', docs('Project record/About this record')] },
   { root: 'Archive', holds: 'Work that has been replaced and is kept for comparison: the Nov 13 prototype, the first-design components and the kickoff checklist.', open: ['About the archive', docs('Archive/About the archive')] },
 ];
 
@@ -240,7 +240,7 @@ export const AtAGlance = () => (
       ['26', 'Pages, each at three widths'],
       [String(serviceRecords.length), 'Services with prices and times'],
       [String(mainFamilies.length), 'Service families'],
-      ['5', 'Rounds of work, each written up'],
+      ['6', 'Rounds of work, each written up'],
     ]}
   />
 );

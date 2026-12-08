@@ -123,3 +123,18 @@ export const DraftLightVolumeNov30: Story = { tags: ['waiting-on-client'], name:
 export const DraftRussianVolumeNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Russian volume lashes, linked to classic (Nov 30)', render: detail('russian-volume-lash-extensions') };
 export const DraftLashLiftNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · ElleeBana lash lift (Nov 30)', render: detail('elleebana-lash-lift') };
 export const DraftBrowLaminationNov30: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Brow lamination (Nov 30)', render: detail('brow-lamination') };
+
+/**
+ * Dec 8: the three HydraFacial pages are no longer held. The owner confirmed a genuine HydraFacial machine
+ * (Dec 2), so the names can be used. Draft copy from the copywriter (Dec 4), staging and Storybook only.
+ */
+export const DraftSignatureHydraFacialDec8: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Signature HydraFacial (Dec 8)', render: detail('signature-hydrafacial') };
+export const DraftClarifyingHydraFacialDec8: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Clarifying HydraFacial (Dec 8)', render: detail('clarifying-hydrafacial') };
+/** Still open with the owner: what the Platinum's added steps are, and anything to know about the hours after one. */
+export const DraftPlatinumHydraFacialDec8: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Platinum HydraFacial, two questions open (Dec 8)', render: detail('platinum-hydrafacial') };
+/** Dec 8: brow lamination is offered in Lynnfield only (the owner, Dec 2). The page, its title and its FAQ say so, and it cannot be booked for Newburyport. */
+export const ServiceDetailBrowLaminationLynnfieldDec8: Story = { tags: ['in-review'], name: 'Service detail · Brow lamination, Lynnfield only (Dec 8)', render: detail('brow-lamination') };
+/** Dec 8: the brows menu lead and the both-salons FAQ no longer say brow lamination is at both salons. Brow tinting at Newburyport is not confirmed. */
+export const FamilyHubBrowsDec8: Story = { tags: ['in-review'], name: 'Family hub · Brows, lamination in Lynnfield only (Dec 8)', render: hub('brows') };
+/** Dec 8: the Signature Pedicure includes "a callus buff", not "callus work" (the owner, Dec 2). The Callus Foot Treatment is a separate add-on. */
+export const ServiceDetailSignaturePedicureCallusDec8: Story = { tags: ['in-review'], name: 'Service detail · Signature Pedicure, a callus buff (Dec 8)', render: detail('signature-pedicure') };

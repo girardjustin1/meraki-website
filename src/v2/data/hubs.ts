@@ -109,7 +109,7 @@ export const nailsHub: ServiceHub = {
         {
           id: 'pedicures',
           title: 'Pedicures',
-          summary: 'A warm soak in a pipeless basin with a fresh single-use liner, nail and cuticle care and polish. Signature and seasonal pedicures add callus work, a scrub and a longer massage.',
+          summary: 'A warm soak in a pipeless basin with a fresh single-use liner, nail and cuticle care and polish. Signature and seasonal pedicures add a callus buff, a scrub and a longer massage.',
           services: ['express-pedicure', 'signature-pedicure', 'seasonal-spa-pedicure'],
         },
         {

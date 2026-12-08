@@ -77,10 +77,17 @@ export const statusItems: StatusItem[] = [
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
-    title: 'Draft copy for nine service pages',
+    title: 'Dec 8 copy fact fixes',
+    status: 'in-review',
+    detail: 'The service-page drafts brought up to the owner’s Dec 2 answers, the three HydraFacial pages released from their hold, brow lamination shown as Lynnfield only, and “a callus buff” in the pedicure wording.',
+    where: 'Branch dec8-copy-fact-fixes.',
+    links: [['What changed', docs('Project record/Dec 8 · Copy fact fixes')]],
+  },
+  {
+    title: 'Draft copy for twelve service pages',
     status: 'waiting-on-client',
     detail:
-      'Acrylic nails, Bikini & Brazilian waxing, Gel X, dip powder, classic, light volume and Russian volume lashes, lash lift and brow lamination. The copy shows on staging and here only; each page lists what the owner is asked to check, and goes live when she approves it.',
+      'Acrylic nails, Bikini & Brazilian waxing, Gel X, dip powder, classic, light volume and Russian volume lashes, lash lift, brow lamination and the three HydraFacials. The copy shows on staging and here only, and each page goes live when the owner approves it. Three questions are still open: what a deep bikini covers, and the Platinum HydraFacial’s added steps and aftercare.',
     where: 'The checks are batched on the approvals board.',
     links: [
       ['Acrylic nails', story(services, 'Service Detail Acrylic Draft Nov 30')],
@@ -92,6 +99,9 @@ export const statusItems: StatusItem[] = [
       ['Russian volume', story(services, 'Draft Russian Volume Nov 30')],
       ['Lash lift', story(services, 'Draft Lash Lift Nov 30')],
       ['Brow lamination', story(services, 'Draft Brow Lamination Nov 30')],
+      ['Signature HydraFacial', story(services, 'Draft Signature Hydra Facial Dec 8')],
+      ['Clarifying HydraFacial', story(services, 'Draft Clarifying Hydra Facial Dec 8')],
+      ['Platinum HydraFacial', story(services, 'Draft Platinum Hydra Facial Dec 8')],
     ],
   },
   {
@@ -124,9 +134,9 @@ export const statusItems: StatusItem[] = [
     links: [['About, owner note draft', story(`${NOV15}/About & visit`, 'Owner Note Draft')]],
   },
   {
-    title: 'HydraFacial service pages',
+    title: 'HydraFacial article',
     status: 'on-hold',
-    detail: 'The copy for the three HydraFacial pages is held. "HydraFacial" and its tier names are trademarks, so the pages wait until Meraki confirms the salon uses a genuine HydraFacial device.',
+    detail: 'The Journal article “Your first HydraFacial” was held as a draft on Dec 6 with the HydraFacial pages. The owner has confirmed a genuine HydraFacial machine, so the service pages are released; publishing the article is the next decision.',
     links: [['HydraFacials page', story('Site pages/Services/HydraFacials', 'Desktop')]],
   },
   {

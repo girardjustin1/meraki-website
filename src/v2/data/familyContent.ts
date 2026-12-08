@@ -36,7 +36,7 @@ import { getService, isPublishedFamily, publishedServices, servicesInFamily, typ
 import { formatPrice } from '../../lib/format';
 import type { JournalCategory } from '../../journal/types';
 import { portraits } from './images';
-import { locationsV2, type LocationV2 } from './site';
+import { locationsV2, onlyAtSalons, type LocationV2 } from './site';
 
 export interface FaqItem {
   question: string;
@@ -163,7 +163,11 @@ const dependsOn: Record<string, string> = {
 const offering = (familySlug: string) => locationsV2.filter((l) => !l.unavailableFamilies.includes(familySlug));
 
 /** Salons where a service can be booked today. Empty for massage. */
-export const serviceLocations = (service: Service): LocationV2[] => offering(dependsOn[service.slug] ?? service.family);
+export const serviceLocations = (service: Service): LocationV2[] => {
+  const salons = offering(dependsOn[service.slug] ?? service.family);
+  const only = onlyAtSalons[service.slug];
+  return only ? salons.filter((l) => only.includes(l.slug)) : salons;
+};
 
 /** Salons that offer at least one service in the family. */
 export const familyLocations = (familySlug: string): LocationV2[] => {
@@ -254,7 +258,7 @@ const nails: FamilyContent = {
       },
       {
         label: 'A warm soak for pedicures',
-        detail: 'A signature pedicure starts with a warm soak in a pipeless basin with a fresh, single-use liner, followed by nail and cuticle care and callus work.',
+        detail: 'A signature pedicure starts with a warm soak in a pipeless basin with a fresh, single-use liner, followed by nail and cuticle care and a callus buff.',
       },
       {
         label: 'A relaxing massage',
@@ -466,7 +470,7 @@ const brows: FamilyContent = {
   slug: 'brows',
   noun: 'brows',
   h1: 'Brows at *Meraki Spa*',
-  intro: 'Brows frame everything else. A tint adds color and depth, lamination sets the hairs in a fuller, brushed-up shape, and a brow wax keeps the outline clean. Every price is listed up front, at both of our salons.',
+  intro: 'Brows frame everything else. A tint adds color and depth, lamination sets the hairs in a fuller, brushed-up shape, and a brow wax keeps the outline clean. Every price is listed up front.',
   bullets: [
     'Brow tinting for color and depth',
     'Brow lamination for a fuller, brushed-up shape',
@@ -484,7 +488,8 @@ const brows: FamilyContent = {
   },
   menu: {
     title: 'Brow menu and *prices*',
-    lead: 'Two brow services, offered at both salons. Brow waxing is on the waxing menu.',
+    // Brow lamination is Lynnfield only (the owner, Dec 2, 2026). Wording: the copywriter, Dec 8.
+    lead: 'Two brow services. Brow lamination is offered at our Lynnfield salon. Brow waxing is on the waxing menu.',
   },
   expect: {
     title: 'What’s included in your *brow appointment?*',
@@ -560,7 +565,8 @@ const brows: FamilyContent = {
     },
     {
       question: 'Are brow services available at both Lynnfield and Newburyport?',
-      answer: bothSalons('Brow tinting and brow lamination are'),
+      // Brow lamination is Lynnfield only (the owner, Dec 2, 2026). Brow tinting at Newburyport is not confirmed yet.
+      answer: 'Brow lamination is offered at our Lynnfield salon, and brow tinting is on the menu in Lynnfield. Call the Newburyport salon to ask about brow tinting there.',
     },
     cancellation('What is your cancellation policy for brow appointments?', 'Brow appointments are short, but each one is still reserved for you. If you cannot make it, call, text or email us as early as you can.'),
   ],
