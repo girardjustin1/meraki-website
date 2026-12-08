@@ -1,6 +1,7 @@
 // Written by scripts/review-edits.mjs from the story links in src/docs/reviews/Dec8.mdx. Do not edit by hand.
 import type { Meta } from '@storybook/react-vite';
 import * as BookingStories from '../../../v2/templates/Booking.stories';
+import * as CompanyStories from '../../../v2/templates/Company.stories';
 import * as HomeStories from '../../../v2/templates/sizes/Home.stories';
 import * as JournalIndexStories from '../../../v2/templates/sizes/Journal.Index.stories';
 import * as JournalStories from '../../../v2/templates/Journal.stories';
@@ -40,3 +41,5 @@ export const NewburyportOffersDec8 = { ...reshow(LocationsStories, 'NewburyportO
 export const FamilyHubLashesDec8 = { ...reshow(ServicesStories, 'FamilyHubLashesDec8'), name: 'Family hub · Lashes, rewritten (Dec 8)', tags: ['in-review'] };
 export const Article = { ...reshow(JournalStories, 'Article'), name: 'Journal · Article' };
 export const Index = { ...reshow(JournalStories, 'Index'), name: 'Journal · Index' };
+export const FamilyHubWaxingDec8 = { ...reshow(ServicesStories, 'FamilyHubWaxingDec8'), name: 'Family hub · Waxing, brow pairing in Lynnfield (Dec 8)', tags: ['in-review'] };
+export const About = { ...reshow(CompanyStories, 'About'), name: 'About & visit · About' };

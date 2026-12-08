@@ -142,3 +142,5 @@ export const ServiceDetailSignaturePedicureCallusDec8: Story = { tags: ['in-revi
 export const FamilyHubLashesDec8: Story = { tags: ['in-review'], name: 'Family hub · Lashes, rewritten (Dec 8)', render: hub('lashes') };
 /** Dec 8: lash tinting is treated as Lynnfield only until the owner confirms it for Newburyport (Justin, Dec 8). */
 export const ServiceDetailLashTintingLynnfieldDec8: Story = { tags: ['in-review'], name: 'Service detail · Lash tinting, Lynnfield only for now (Dec 8)', render: detail('lash-tinting') };
+/** Dec 8: the waxing page no longer suggests brow tinting or lamination at both salons; that pairing is named for Lynnfield. */
+export const FamilyHubWaxingDec8: Story = { tags: ['in-review'], name: 'Family hub · Waxing, brow pairing in Lynnfield (Dec 8)', render: hub('waxing') };

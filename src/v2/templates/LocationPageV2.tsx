@@ -71,6 +71,7 @@ const sceneFor: Record<string, string> = {
 
 /** Where one salon shows a different scene, so the two pages do not look the same. */
 const sceneAt: Partial<Record<LocationSlug, Record<string, string>>> = {
+  // `brows` is unused while both brow services are Lynnfield only (`onlyAtSalons`); it comes back if the owner confirms Newburyport.
   newburyport: { 'nails-and-pedicures': 'service-scenes/pedicure-polish', lashes: 'service-scenes/lash-lift-tint', brows: 'service-scenes/brow-tint', waxing: 'service-scenes/wax-face' },
 };
 

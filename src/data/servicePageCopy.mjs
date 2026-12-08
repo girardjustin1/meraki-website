@@ -77,9 +77,10 @@ export const servicePageCopyDraft = {
     'Regular refills keep your fans full. Book one at 2, 3 or 4 weeks after your last visit, and your lash artist will go over the options with you. Both our Lynnfield and Newburyport salons offer Russian volume lashes.',
   ],
   // Dec 4. Offered at both salons; a lash tint can be added in the same visit (the owner, Dec 2).
+  // Dec 8: the tint line names Lynnfield, since lash tinting is Lynnfield only until the owner confirms Newburyport.
   'elleebana-lash-lift': [
     'An ElleeBana lash lift curls your natural lashes from the root and sets them in place, so they look longer and more open without extensions. There’s nothing to refill: the curl grows out with your natural lashes. Both our Lynnfield and Newburyport salons offer lash lifts.',
-    'It suits you if you like your own lashes but want them to show more, without reaching for a lash curler every morning. You can add a lash tint in the same visit, to darken your lashes as well as lift them.',
+    'It suits you if you like your own lashes but want them to show more, without reaching for a lash curler every morning. At our Lynnfield salon, you can add a lash tint in the same visit, to darken your lashes as well as lift them.',
     'For the first 24 hours after your lift, keep your lashes dry, stay away from steam and don’t use a lash curler. Your lash artist will go over aftercare with you before you leave and answer any questions.',
   ],
   // Dec 4. Lasts about six to eight weeks and is offered in Lynnfield only (the owner, Dec 2).

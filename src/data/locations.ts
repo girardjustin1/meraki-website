@@ -114,7 +114,7 @@ export const locations: Location[] = [
     postalCode: '01950',
     phone: '(978) 255-1179',
     hours: ['Monday to Friday: 9:30 AM to 7 PM', 'Saturday: 9 AM to 6 PM', 'Sunday & holidays: 10 AM to 5 PM'],
-    summary: 'Nails, lashes, brows and waxing. Facials and HydraFacials are offered at our Lynnfield salon.',
+    summary: 'Nails, lashes and waxing. Facials, HydraFacials, tinting and brow lamination are offered at our Lynnfield salon.',
     unavailableFamilies: ['facials', 'hydrafacials', 'massage'],
     availabilityNote: 'Facials and HydraFacials are offered in Lynnfield.',
     image: newburyportPhotos[0],

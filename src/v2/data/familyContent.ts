@@ -815,7 +815,7 @@ const waxing: FamilyContent = {
     paragraphs: [
       'Waxing removes hair from the root, so skin stays smooth for longer than it does after shaving, and regrowth tends to feel softer. It is also one of the easiest services to fit around something else. Because each area is priced on its own, you can start small with a brow or lip and add areas as you get comfortable.',
       'If it is your first time, tell us. Your provider explains each step, checks that the wax is a comfortable temperature and works at a pace that suits you. Bikini and Brazilian waxing is done privately, and you are always in charge of how much is removed.',
-      'Many guests add a brow wax to [brow tinting or lamination](/services/brows/), or book waxing before a [pedicure](/services/nails-and-pedicures/) so legs and feet are finished together.',
+      'At our Lynnfield salon, you can add a brow wax to [brow tinting or lamination](/services/brows/). At either salon, book waxing before a [pedicure](/services/nails-and-pedicures/) so legs and feet are finished together.',
     ],
   },
   menu: {

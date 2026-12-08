@@ -46,7 +46,7 @@ const familyList: ServiceFamily[] = [
     slug: 'lashes',
     name: 'Lashes',
     headline: 'Lashes with *lift.*',
-    summary: 'Classic, light volume and Russian volume sets, refills, lifts and tinting.',
+    summary: 'Classic, light volume and Russian volume sets, refills and lash lifts, plus lash tinting in Lynnfield.',
     image: images.lashEditorial,
   },
   {
