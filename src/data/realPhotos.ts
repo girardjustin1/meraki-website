@@ -78,6 +78,7 @@ export interface PhotoSlot {
   standInTitle?: string;
 }
 
+// Alt text for a stand-in begins "Painting:" and then describes the look (Justin, Dec 8, 2026). It is for screen readers only: the word is never shown on the page.
 const standIn = (slot: string, name: string, alt: string): StandIn => ({ src: url(`/images/system/looks/${slot}/${name}.webp`), alt, width: 960, height: 1200 });
 
 /** Helper for entries: `real('nails-work', 'almond-gelx.webp', 'Almond Gel X…', 1200, 1500, …)`. */
@@ -102,12 +103,12 @@ export const photoSlots = {
     photos: [],
     standInTitle: 'Nail looks *to ask for*',
     standIns: [
-      standIn('nails-work', 'gel-manicure', 'Short natural nails with a sheer pink gel manicure, resting on a folded towel.'),
-      standIn('nails-work', 'pedicure', 'A pedicure with toenails in glossy deep teal.'),
-      standIn('nails-work', 'gel-x-almond', 'Medium almond soft-gel extensions in milky white with a thin aqua French tip.'),
-      standIn('nails-work', 'dip-aqua', 'Short squoval nails in an aqua dip-powder finish.'),
-      standIn('nails-work', 'structured-gel', 'Natural-length nails strengthened with a clear nude structured gel.'),
-      standIn('nails-work', 'nail-art', 'Short blush-pink nails with minimal nail art, white dots and a fine teal line.'),
+      standIn('nails-work', 'gel-manicure', 'Painting: short natural nails with a sheer pink gel manicure, resting on a folded towel.'),
+      standIn('nails-work', 'pedicure', 'Painting: a pedicure with toenails in glossy deep teal.'),
+      standIn('nails-work', 'gel-x-almond', 'Painting: medium almond soft-gel extensions in milky white with a thin aqua French tip.'),
+      standIn('nails-work', 'dip-aqua', 'Painting: short squoval nails in an aqua dip-powder finish.'),
+      standIn('nails-work', 'structured-gel', 'Painting: natural-length nails strengthened with a clear nude structured gel.'),
+      standIn('nails-work', 'nail-art', 'Painting: short blush-pink nails with minimal nail art, white dots and a fine teal line.'),
     ],
   },
   'lashes-work': {
@@ -120,9 +121,9 @@ export const photoSlots = {
     photos: [],
     standInTitle: 'Lash looks *to ask for*',
     standIns: [
-      standIn('lashes-work', 'classic', 'Closed eyes with a natural classic lash set.'),
-      standIn('lashes-work', 'volume', 'Closed eyes with a full, fluffy volume lash set.'),
-      standIn('lashes-work', 'lift', 'Natural lashes curled and lifted after a lash lift.'),
+      standIn('lashes-work', 'classic', 'Painting: closed eyes with a natural classic lash set.'),
+      standIn('lashes-work', 'volume', 'Painting: closed eyes with a full, fluffy volume lash set.'),
+      standIn('lashes-work', 'lift', 'Painting: natural lashes curled and lifted after a lash lift.'),
     ],
   },
   'brows-work': {
@@ -135,9 +136,9 @@ export const photoSlots = {
     photos: [],
     standInTitle: 'Brow looks *to ask for*',
     standIns: [
-      standIn('brows-work', 'lamination', 'Full brows brushed up and set after brow lamination.'),
-      standIn('brows-work', 'tint', 'Softly tinted, defined brows with a natural arch.'),
-      standIn('brows-work', 'shaping', 'Clean, neatly shaped brows with a soft arch.'),
+      standIn('brows-work', 'lamination', 'Painting: full brows brushed up and set after brow lamination.'),
+      standIn('brows-work', 'tint', 'Painting: softly tinted, defined brows with a natural arch.'),
+      standIn('brows-work', 'shaping', 'Painting: clean, neatly shaped brows with a soft arch.'),
     ],
   },
   'hydrafacial-machine': {
