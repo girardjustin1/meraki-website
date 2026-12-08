@@ -48,3 +48,5 @@ export const Faqs = { ...reshow(CompanyStories, 'Faqs'), name: 'About & visit ·
 export const ReviewsCenteredDec8 = { ...reshow(SectionsStories, 'ReviewsCenteredDec8'), name: 'ReviewCarousel · quote centered, shortest and longest (Dec 8)', tags: ['in-review'] };
 export const ReviewsCenteredTabletDec8 = { ...reshow(SectionsStories, 'ReviewsCenteredTabletDec8'), name: 'ReviewCarousel · quote centered (Dec 8, tablet)', tags: ['in-review'] };
 export const ReviewsCenteredMobileDec8 = { ...reshow(SectionsStories, 'ReviewsCenteredMobileDec8'), name: 'ReviewCarousel · quote centered (Dec 8, mobile)', tags: ['in-review'] };
+export const LynnfieldPostcardCaptionDec8 = { ...reshow(LocationsStories, 'LynnfieldPostcardCaptionDec8'), name: 'Lynnfield · Postcard caption, link only (Dec 8)', tags: ['in-review'] };
+export const IndexSceneLeadDec8 = { ...reshow(ServicesStories, 'IndexSceneLeadDec8'), name: 'Index · Scene strip lead (Dec 8)', tags: ['in-review'] };

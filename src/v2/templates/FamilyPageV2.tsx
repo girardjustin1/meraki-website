@@ -352,7 +352,7 @@ export function FamilyPageV2({ family, articles = [], offerPreview }: FamilyPage
       <SceneStrip
         id="scenes"
         title="A look at the *treatments*"
-        lead="Illustrations of services on this page. Choose one for its price, time and details."
+        lead="Services on this page. Choose one for its price, time and details."
         scenes={familyScenes(family.slug)}
       />
 

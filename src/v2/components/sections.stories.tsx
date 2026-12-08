@@ -391,7 +391,7 @@ export const Steps: Story = {
 /** A row of painted treatment scenes, each a link to the service it shows (Nov 16). Painted look only. */
 export const Scenes: Story = {
   name: 'SceneStrip',
-  render: () => <SceneStrip id="scene-strip" title="A look at the *treatments*" lead="Illustrations of services on this page. Choose one for its price, time and details." scenes={familyScenes('nails-and-pedicures')} />,
+  render: () => <SceneStrip id="scene-strip" title="A look at the *treatments*" lead="Services on this page. Choose one for its price, time and details." scenes={familyScenes('nails-and-pedicures')} />,
 };
 
 /** A family as a card: photo, summary, "from" price, and its two actions. Massage has no Book button. */

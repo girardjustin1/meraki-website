@@ -80,7 +80,7 @@ const sceneOf = (location: LocationSlug, family: string) => {
   return illustrated && key ? painted(key) : undefined;
 };
 
-/** A painted picture of each town. An illustration, and the caption says so: it is not a real view. */
+/** A painted picture of each town, titled “as we picture it”. The caption no longer explains how it was made (Justin, Dec 8). */
 const postcards: Record<LocationSlug, { key: string; title: string; line: string }> = {
   lynnfield: { key: 'locations/lynnfield-pond', title: 'Lynnfield, *as we picture it*', line: 'Still water, a bench under the trees and nowhere to be for an hour.' },
   newburyport: { key: 'locations/newburyport-harbour', title: 'Newburyport, *as we picture it*', line: 'Calm water, a few sails out and nowhere to be for an hour.' },
@@ -303,7 +303,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
                 </h2>
                 <p>{postcard.line}</p>
                 <p className={t.postcardSmall}>
-                  An illustration in our own style, not a real view of {name}. <a href="#visit">Find the salon</a>
+                  <a href="#visit">Find the salon</a>
                 </p>
               </div>
             </figcaption>

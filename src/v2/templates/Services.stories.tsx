@@ -144,3 +144,5 @@ export const FamilyHubLashesDec8: Story = { tags: ['in-review'], name: 'Family h
 export const ServiceDetailLashTintingLynnfieldDec8: Story = { tags: ['in-review'], name: 'Service detail · Lash tinting, Lynnfield only for now (Dec 8)', render: detail('lash-tinting') };
 /** Dec 8: the waxing page no longer suggests brow tinting or lamination at both salons; that pairing is named for Lynnfield. */
 export const FamilyHubWaxingDec8: Story = { tags: ['in-review'], name: 'Family hub · Waxing, brow pairing in Lynnfield (Dec 8)', render: hub('waxing') };
+/** Dec 8: the scene strip’s lead reads “Four services on the menu”, with no word on how the pictures were made (Justin, Dec 8). */
+export const IndexSceneLeadDec8: Story = { tags: ['in-review'], name: 'Index · Scene strip lead (Dec 8)', render: index };
