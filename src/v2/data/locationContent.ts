@@ -8,7 +8,7 @@ import { newburyportStreet } from '../../data/locations';
 import { policies } from '../../data/policies';
 import { getService, isPublishedService, type Service, type ServiceFamily } from '../../data/services';
 import type { Faq } from '../components/sections';
-import { benefits, locationsV2, mainFamilies, type LocationSlug, type LocationV2 } from './site';
+import { benefits, locationsV2, mainFamilies, offersFamily, serviceAtSalon, type LocationSlug, type LocationV2 } from './site';
 
 /* ── Hours ─────────────────────────────────────────────── */
 
@@ -79,7 +79,7 @@ export interface FamilyStatus {
 }
 
 export const familyStatus = (location: LocationV2, familySlug: string): FamilyStatus => {
-  if (!location.unavailableFamilies.includes(familySlug)) return { state: 'offered', label: 'Offered' };
+  if (offersFamily(location, familySlug)) return { state: 'offered', label: 'Offered' };
   const soon = returning[location.slug]?.[familySlug];
   return soon ? { state: 'soon', label: soon } : { state: 'none', label: 'Not offered' };
 };
@@ -126,7 +126,7 @@ const hiddenBenefits: Partial<Record<LocationSlug, string[]>> = {
 /** The shared benefit chips, minus any that point at a family this salon does not offer. */
 export const benefitsFor = (location: LocationV2) =>
   benefits.filter(
-    (b) => !location.unavailableFamilies.some((slug) => b.href === `/services/${slug}/`) && !(hiddenBenefits[location.slug] ?? []).includes(b.label),
+    (b) => !mainFamilies.some((f) => b.href === `/services/${f.slug}/` && !offersFamily(location, f.slug)) && !(hiddenBenefits[location.slug] ?? []).includes(b.label),
   );
 
 /* ── Per-location copy ─────────────────────────────────── */
@@ -220,7 +220,7 @@ const featuredSlugs: Record<LocationSlug, string[]> = {
 export const featuredServices = (location: LocationV2): Service[] =>
   featuredSlugs[location.slug]
     .map((slug) => getService(slug))
-    .filter((s): s is Service => !!s && isPublishedService(s) && !location.unavailableFamilies.includes(s.family));
+    .filter((s): s is Service => !!s && isPublishedService(s) && offersFamily(location, s.family) && serviceAtSalon(s.slug, location.slug));
 
 /* ── FAQs ──────────────────────────────────────────────── */
 

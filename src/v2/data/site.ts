@@ -6,7 +6,7 @@
 import { journalVisible } from '../../config/launch.mjs';
 import { locations, type Location } from '../../data/locations';
 import { bookingUrlFor, site } from '../../data/site';
-import { families, isPublishedFamily } from '../../data/services';
+import { families, isPublishedFamily, isPublishedService, servicesInFamily } from '../../data/services';
 // Named import, so only the ratings reach the browser bundles, not the review text (Nov 30, 2026).
 import { locations as reviewLocations } from './reviews.json';
 
@@ -16,9 +16,14 @@ export type LocationSlug = Location['slug'];
  * Single services offered at one salon only, although their family is offered at both.
  * Brow lamination: Lynnfield only (the owner, Dec 2, 2026). Read by the service pages, the menus
  * and the booking flow, so a Newburyport guest is never offered it.
+ *
+ * Brow tinting: not confirmed for Newburyport. Justin, Dec 8, 2026: treat it as Lynnfield only until
+ * the owner answers (the question is on her approvals board, with lash tinting). If she confirms
+ * Newburyport, delete its line here and change the brows FAQ in familyContent.ts back to both salons.
  */
 export const onlyAtSalons: Record<string, LocationSlug[]> = {
   'brow-lamination': ['lynnfield'],
+  'brow-tinting': ['lynnfield'],
 };
 
 /** Families shown as primary navigation and tiles, in menu order. Unpublished ones (src/data/services.ts) are left out. */
@@ -160,3 +165,14 @@ export const benefits: { label: string; href: string; only?: LocationSlug }[] = 
   { label: 'Gel, dip, Gel X and structured gel', href: '/services/nails-and-pedicures/' },
   { label: 'Apple Pay and cards accepted', href: '/policies/' },
 ];
+
+/** Whether a salon offers a single service: not limited to another salon in `onlyAtSalons`. */
+export const serviceAtSalon = (slug: string, location: LocationSlug) => !onlyAtSalons[slug] || onlyAtSalons[slug].includes(location);
+
+/**
+ * Whether a salon offers a service family today: the family is not switched off for the salon, and at
+ * least one of its published services can be booked there. Brows has two services, both Lynnfield only
+ * for now, so Newburyport does not list the Brows family (Dec 8, 2026).
+ */
+export const offersFamily = (location: { slug: LocationSlug; unavailableFamilies: string[] }, familySlug: string) =>
+  !location.unavailableFamilies.includes(familySlug) && servicesInFamily(familySlug).some((s) => isPublishedService(s) && serviceAtSalon(s.slug, location.slug));

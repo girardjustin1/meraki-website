@@ -15,7 +15,7 @@ import type { MapPin } from '../enhance';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { OFFER_ENABLED, firstTimeOffer, type Offer } from '../data/offer';
 import { reviewMonth, reviewsFetched, type Review } from '../data/reviews';
-import { bookHref, locationsV2, totalReviewCount, type LocationV2 } from '../data/site';
+import { bookHref, locationsV2, offersFamily, totalReviewCount, type LocationV2 } from '../data/site';
 import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, SectionIntro, Stars, TextLink } from './ui';
 import { useLaunchView } from '../../lib/launchView';
 import s from './sections.module.css';
@@ -465,7 +465,7 @@ export function OfferBand({
   if (family && !offer.families.includes(family.slug)) return null;
   // The live site never shows an offer Meraki has not written.
   if (production && !offer.title) return null;
-  const salons = family ? locationsV2.filter((l) => !l.unavailableFamilies.includes(family.slug)) : locationsV2;
+  const salons = family ? locationsV2.filter((l) => offersFamily(l, family.slug)) : locationsV2;
   const names = offer.families.map((slug) => getFamily(slug)?.name.toLowerCase()).filter(Boolean);
   return (
     <section className={`container ${s.section}`} aria-labelledby={id}>
@@ -710,7 +710,7 @@ export function FamilyCardV2({ family, headingLevel = 'h3' }: { family: ServiceF
   const from = familyFromPrice(family.slug, TILE_FROM_SERVICE[family.slug]);
   const paused = family.slug === 'massage';
   // Offered at one salon only: pre-select it in the booking link.
-  const offeredAt = locationsV2.filter((l) => !l.unavailableFamilies.includes(family.slug));
+  const offeredAt = locationsV2.filter((l) => offersFamily(l, family.slug));
   const onlyAt = offeredAt.length === 1 ? offeredAt[0].slug : undefined;
   return (
     <article className={s.famCard}>

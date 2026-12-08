@@ -475,7 +475,8 @@ const brows: FamilyContent = {
     'Brow tinting for color and depth',
     'Brow lamination for a fuller, brushed-up shape',
     'Pair with a [brow wax](/services/waxing/) for a clean outline',
-    'Offered in [Lynnfield and Newburyport](/locations/)',
+    // Not "offered in Lynnfield and Newburyport": brow lamination is Lynnfield only (SEO check, Dec 8, 2026; wording from the copywriter).
+    'Brow lamination at our [Lynnfield salon](/locations/lynnfield/)',
   ],
   hero: [portraits.brows, portraits.relaxed],
   why: {
