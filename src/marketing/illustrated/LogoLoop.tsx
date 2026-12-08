@@ -3,9 +3,9 @@
  * brushes on beneath it, holds as the full lockup, and brushes away again.
  *
  * Made on Nov 16, 2026. Both resting frames are the real logo files; the
- * movement between them was generated from those two frames with Higgsfield.
- * A concept for review, not a final asset: the in-between frames are drawn by
- * the model, so the letters are only exact while the logo is at rest.
+ * movement between them was made from those two frames. A concept for review,
+ * not a final asset: the in-between frames are approximate, so the letters are
+ * only exact while the logo is at rest.
  */
 import { useEffect, useRef } from 'react';
 import { asset } from '../../lib/asset';
@@ -86,14 +86,14 @@ export const LoopFrames = ({ tone = 'deep' }: { tone?: LoopTone }) => <Frames pr
 
 /**
  * Three looping concepts from the Nov 16 brief: a flat white goose swims, then
- * becomes the lockup, then swims again. The start frames are generated drawings;
+ * becomes the lockup, then swims again. The start frames are concept drawings;
  * the lockup frame is the real logo file. Files are in public/brand/motion/.
  */
 export const gooseLoops = [
   {
     key: 'flutter',
     title: '1 · Swim and wing flutter',
-    model: 'Wan 3.0, one clip run in and out · 7.8 s',
+    model: 'One clip run in and out · 7.8 s',
     note: 'The goose beats its wings, folds into the mark, and the name writes on. The return is the same movement in reverse, so the join is exact.',
     frames: [
       ['0.0 s', 'Wings up', 'The goose on the water, wings raised. The loop starts and ends here.'],
@@ -110,7 +110,7 @@ export const gooseLoops = [
   {
     key: 'ripple',
     title: '2 · Ripple-driven',
-    model: 'Kling 4.0, one continuous clip · 8.0 s',
+    model: 'One continuous clip · 8.0 s',
     note: 'Ripple rings carry the change: they spread as the goose tightens into the mark and close in as it comes back. The cleanest loop of the three.',
     frames: [
       ['0.0 s', 'Mid-stroke', 'The goose swims inside its ripple rings. The loop starts and ends here.'],
@@ -127,7 +127,7 @@ export const gooseLoops = [
   {
     key: 'arc',
     title: '3 · Big neck arc',
-    model: 'Kling 4.0, one continuous clip · 8.0 s',
+    model: 'One continuous clip · 8.0 s',
     note: 'One large sweep of the neck becomes the curve of the mark, then unfurls again. The roughest of the three in its in-between frames.',
     frames: [
       ['0.0 s', 'Gliding', 'Neck high, wings half open, ripples trailing. The loop starts and ends here.'],

@@ -7,7 +7,7 @@
  */
 import vercel from '../../../vercel.json';
 import { AI_CRAWLER_POLICY, CLARITY_ID, GA4_ID, JOURNAL_HOMEPAGE_THREE, JOURNAL_LAUNCH, PRODUCTION_ORIGIN } from '../../config/launch.mjs';
-import { allPhotoSlots } from '../../data/realPhotos';
+import { allPhotoSlots, STAND_INS_IN_PRODUCTION } from '../../data/realPhotos';
 import { NEWBURYPORT_SUITE_CONFIRMED } from '../../data/locations';
 import { SERVICE_COPY_FIRST, SERVICE_PAGES_WITHOUT_COPY } from '../../data/servicePageCopy.mjs';
 import { BOOK_FLOW, BOOK_INTERSTITIAL, BOOK_INTERSTITIAL_SECONDS, site } from '../../data/site';
@@ -215,7 +215,7 @@ export function PhotoSlotTable() {
             <td>{slot.count}</td>
             <td>{slot.brief}</td>
             <td>{slot.priority}</td>
-            <td>{slot.photos.length ? `${slot.photos.length} added` : slot.standIns?.length ? `Empty: ${slot.standIns.length} illustrated stand-ins on staging` : 'Empty: hidden in production'}</td>
+            <td>{slot.photos.length ? `${slot.photos.length} added` : slot.standIns?.length ? `Empty: ${slot.standIns.length} stand-ins, ${STAND_INS_IN_PRODUCTION ? 'on the live site too' : 'on staging only'}` : 'Empty: hidden in production'}</td>
           </tr>
         ))}
       </tbody>

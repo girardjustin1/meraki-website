@@ -124,7 +124,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Real photos',
     status: 'waiting-on-client',
-    detail: 'A photo set is coming from Meraki, with the original Lynnfield salon photos. The slots are ready in src/data/realPhotos.ts; painted stand-ins fill them on staging until then.',
+    detail: 'A photo set is coming from Meraki, with the original Lynnfield salon photos. The slots are ready in src/data/realPhotos.ts; painted stand-ins fill the nails, lashes and brows slots until then, on the live site too since Dec 8, with no label.',
     links: [['Image inventory', docs('Brand/Image inventory')]],
   },
   {

@@ -23,8 +23,8 @@
  * was replaced by three new ones (`manicureArt`), each with the two people side
  * by side or facing each other, cut out so they sit on any ground.
  *
- * Studies for review, made on Nov 16, 2026. The pictures were generated with
- * Higgsfield for these compositions; every person is invented.
+ * Studies for review, made on Nov 16, 2026. The pictures were made for these
+ * compositions; every person is invented.
  */
 import type { CSSProperties } from 'react';
 import { painted } from '../../data/painted';
@@ -224,7 +224,7 @@ export function LivelyPoster({ version = 'manicure', art: pick = 'standing', ...
           <span>{two}</span>
           <span className={s.livLast}>
             <em>{three}</em>
-            {/* A brushed underline, drawn here and not generated. */}
+            {/* A brushed underline, drawn here, not part of the picture. */}
             <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
               <path d="M4 15c40-9 84-11 128-7 46 4 92 7 164-2" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
             </svg>

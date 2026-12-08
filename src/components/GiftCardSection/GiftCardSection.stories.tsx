@@ -4,8 +4,8 @@ import { asset } from '../../lib/asset';
 import { GiftCardSection } from './GiftCardSection';
 
 /**
- * Nov 13, 2026: five Higgsfield options for a hand holding the real Meraki
- * gift card (generated with the card artwork as a reference image). Pick one
+ * Nov 13, 2026: five options for a hand holding the real Meraki
+ * gift card (made from the card artwork). Pick one
  * before it replaces the product shot on the home page.
  */
 const option = (n: number, alt: string): SiteImage => ({

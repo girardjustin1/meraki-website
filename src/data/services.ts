@@ -1,5 +1,5 @@
 import { images, type SiteImage } from './images';
-import { familyImage, serviceImage } from './generatedImages';
+import { familyImage, serviceImage } from './lookImages';
 import { serviceDescriptions } from './serviceDescriptions';
 import { serviceRecords } from './services.generated';
 
@@ -127,7 +127,7 @@ const timeRanges: Record<string, Service['timeRange']> = {
   'structured-gel': { low: 45, high: 60, note: 'depending on your technician' },
 };
 
-/** Each family uses its own generated photo when there is one. */
+/** Each family uses its own photo when there is one. */
 export const families: ServiceFamily[] = familyList.map((f) => ({ ...f, image: familyImage(f.slug) ?? f.image }));
 
 const familyBySlug = new Map(families.map((f) => [f.slug, f]));

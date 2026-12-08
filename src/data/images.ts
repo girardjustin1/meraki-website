@@ -1,10 +1,10 @@
 /**
- * Concept imagery carried over from the pitch. Every image here was AI-generated
+ * Concept imagery carried over from the pitch. Every image here was made
  * for the concept phase. It is not real Meraki staff, guests, rooms or results,
  * and must be replaced with approved photography before launch.
  */
 import { asset } from '../lib/asset';
-import { generatedImages, photoGeneratedImages } from './generatedImages';
+import { lookImages, photoLookImages } from './lookImages';
 import { inLook } from './painted';
 
 export interface SiteImage {
@@ -12,7 +12,7 @@ export interface SiteImage {
   alt: string;
   width: number;
   height: number;
-  /** True for generated concept art that must be replaced before launch. */
+  /** True for concept art that must be replaced before launch. */
   concept?: boolean;
   /**
    * What the picture shows, for captions and galleries. Painted illustrations are
@@ -34,8 +34,8 @@ const img = (file: string, alt: string, size: { width: number; height: number })
 /** The pitch photographs, whatever the look. */
 export const photoImages = {
   // These two replace beauty-hero.jpg (removed Nov 13, 2026).
-  selfCare: photoGeneratedImages['home/self-care-hero'],
-  nailsGelDip: photoGeneratedImages['services/dip-powder'],
+  selfCare: photoLookImages['home/self-care-hero'],
+  nailsGelDip: photoLookImages['services/dip-powder'],
   beautyConsult: img('beauty-consult.jpg', 'A provider in a black apron talks with a guest across a white consultation table.', landscape),
   beautyProvider: img('beauty-provider.jpg', 'A provider in a black Meraki apron smiles, holding a folded white towel.', portrait),
   browEditorial: img('brow-editorial.jpg', 'A guest in a white robe smiles and touches her freshly shaped brow.', portrait),
@@ -50,7 +50,7 @@ export const photoImages = {
   waxLeg: img('wax-leg.jpg', 'A gloved provider applies wax to a guest’s lower leg on a treatment bed.', portrait),
   waxStill: img('wax-still.jpg', 'A wax warmer, wooden spatulas and a folded aqua towel on a white counter.', portrait),
   waxingStillLife: img('waxing-still-life.jpg', 'Rolled towels, spatulas and a wax pot arranged beside aqua glass panels.', landscape),
-  // Journal heroes generated Nov 15, 2026 (files in public/images/nov15/).
+  // Journal heroes made Nov 15, 2026 (files in public/images/nov15/).
   nailCare: { src: asset('/images/nov15/journal-cuticle-oil.jpg'), alt: 'Hands with a nude gel manicure apply cuticle oil from a dropper bottle.', width: 1400, height: 940, concept: true },
   reception: { src: asset('/images/nov15/journal-reception.jpg'), alt: 'A receptionist in a black apron welcomes a guest at a bright salon desk.', width: 1400, height: 940, concept: true },
   // Hero of the first-HydraFacial article. The painted look shows an esthetician and a customer mid-facial;
@@ -86,8 +86,8 @@ export const images = {
     reception: 'scenes/front-desk',
     firstFacial: 'journal/first-facial',
   }),
-  selfCare: generatedImages['home/self-care-hero'],
-  nailsGelDip: generatedImages['services/dip-powder'],
+  selfCare: lookImages['home/self-care-hero'],
+  nailsGelDip: lookImages['services/dip-powder'],
 };
 
 export type ImageKey = keyof typeof images;

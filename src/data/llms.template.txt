@@ -2,13 +2,13 @@
 
 > Meraki Spa (sometimes called Meraki Nails; not connected to Cisco Meraki) is a nail salon with two Massachusetts locations: Lynnfield (28 Broadway, Lynnfield, MA 01940, (781) 502-1994) and Newburyport ({{NEWBURYPORT_STREET}}, Newburyport, MA 01950, (978) 255-1179). Services include manicures, pedicures, gel and nail enhancements, lash extensions and lifts, brow tinting and lamination, facials, HydraFacials and waxing. Both salons are open seven days a week.
 
-Facials, HydraFacials, brow lamination, brow tinting and lash tinting are offered in Lynnfield only. Massage is not offered at present. Prices and availability on this site are confirmed by Meraki before publication. Booking starts at /book/ and finishes in Meraki's online booking system.
+Facials, HydraFacials and brow lamination are offered in Lynnfield only. Brow tinting and lash tinting are booked in Lynnfield; ask the Newburyport salon about tinting there. Massage is not offered at present. Prices and availability on this site are confirmed by Meraki before publication. Booking starts at /book/ and finishes in Meraki's online booking system.
 
 ## Services
 - [All services](/services/): every service family, with a searchable menu of base prices and times
 - [Nails & pedicures](/services/nails-and-pedicures/)
-- [Lashes](/services/lashes/): extensions and lash lifts at both salons; lash tinting in Lynnfield only
-- [Brows](/services/brows/): brow tinting and lamination, Lynnfield only
+- [Lashes](/services/lashes/): extensions and lash lifts at both salons; lash tinting in Lynnfield
+- [Brows](/services/brows/): brow tinting and lamination in Lynnfield; brow lamination is Lynnfield only
 - [Facials](/services/facials/): Lynnfield only
 - [HydraFacials](/services/hydrafacials/): Lynnfield only
 - [Waxing](/services/waxing/)

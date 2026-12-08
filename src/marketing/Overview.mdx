@@ -48,7 +48,7 @@ These are the site's copy rules, applied to paid and organic creative.
 7. **Reviews are shown exactly as written,** credited as "Google review" with the reviewer's first name and the salon. Do not trim, correct or combine them. The picks in `data/picks.ts` do not name staff, so a creative stays true if the team changes. Ask the reviewer before using a review in a paid ad.
 8. **Voice.** Warm, plain and short. "We" and "you". Sentence case. No exclamation marks, no em dashes, no jargon in headlines. Wrap the closing words of a headline in `*asterisks*` for the italic accent.
 9. **Text on flat color, never over a photograph,** and always at AA contrast. Where a photo fills the frame, as on the 9:16 Menu price boards and the seasonal gift card post, the copy sits on a solid panel laid over a quiet part of it. Aqua is a fill, not a text color. The tones in the components (white, mint, blush, aqua, deep) each pair a ground with text colors that pass.
-10. **Generated images are placeholders.** They are never evidence of a result, a room or a member of staff. Replace them with real photography before a campaign runs.
+10. **Concept images are placeholders.** They are never evidence of a result, a room or a member of staff. Replace them with real photography before a campaign runs.
 
 ## Links and UTM tags
 
@@ -113,13 +113,13 @@ Creatives use the image sets the site already has. People go in capsules; spaces
 | `portraits` | `src/v2/data/images.ts` | Studio portraits on pastel backdrops, for capsule masks. Eleven faces: use a different one on each creative in a set |
 | `verticals` | `src/v2/data/images.ts` | 9:16 service photos for Story, Reel and TikTok. `MenuPriceAd` picks one automatically on a 1080 × 1920 board when it shows that service |
 | `stills` | `src/v2/data/images.ts` | The gift card still life and the winter still life, for gifting and seasonal creative |
-| Service photos | `src/data/generatedImages.ts` | One 4:3 photo per service |
+| Service photos | `src/data/lookImages.ts` | One 4:3 photo per service |
 | Salon photos | `locations[..].photos` | Real photos of each salon |
 | `images.giftCards` | `src/data/images.ts` | Meraki's real gift card photo |
 
 The gift card in the still life and in the gift card portrait is blank, so the real card art can be added. Meraki's own card photo reads "Nails | Massage | Beauty"; massage is not offered now, so gift card creative defaults to the still life.
 
-All portraits and service photos are generated placeholders marked `concept: true`. See [Brand › Image inventory](?path=/docs/brand-image-inventory--docs) for the rules.
+All portraits and service photos are placeholders marked `concept: true`. See [Brand › Image inventory](?path=/docs/brand-image-inventory--docs) for the rules.
 
 ## What is where
 

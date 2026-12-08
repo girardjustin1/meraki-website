@@ -160,7 +160,7 @@ export const RealAndNot = () => (
         <tr>
           <td>Portraits, painted scenes and illustrations</td>
           <td>
-            Generated, and labeled as such. Nobody shown is a Meraki guest or team member. The <a href={docs('Brand/Image inventory')}>image inventory</a> lists every image and marks which are real.
+            Made for this project. Nobody shown is a Meraki guest or team member. The <a href={docs('Brand/Image inventory')}>image inventory</a> lists every image and marks which are real.
           </td>
         </tr>
         <tr>

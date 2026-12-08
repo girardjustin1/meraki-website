@@ -25,7 +25,7 @@ export interface Props {
 }
 
 // The picture a link shows when shared, when a page does not name its own. It follows the look, like the pages do.
-const defaultShare = LOOK === 'painted' ? '/images/system/swan/with-customer.jpg' : '/images/generated/home/self-care-hero.jpg';
+const defaultShare = LOOK === 'painted' ? '/images/system/swan/with-customer.jpg' : '/images/photo-look/home/self-care-hero.jpg';
 const { title, fullTitle: titleOverride, description, image = defaultShare, jsonLd = [], noindex = false, type = 'website', preloadImage, canonicalPath } = Astro.props;
 const canonical = new URL(canonicalPath ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${canonicalPath}` : Astro.url.pathname, Astro.site);
 // The home page names the service and both towns: it is the landing page of both Google Business Profiles.

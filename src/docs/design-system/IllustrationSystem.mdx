@@ -24,7 +24,7 @@ import { AllSteps, Customers, Elements, OneHand, ProviderPicker, Scenes, Service
 <SystemFacts />
 
 <Callout tone="note" title="Now switched on across the site and the Marketing kit">
-  From Nov 16, 2026 the website pages and every Marketing piece draw their pictures from this set in place of the generated photographs. It is one setting (`LOOK` in `src/data/look.ts`): change `painted` to `photo` and everything goes back. Real photographs of the salons and the Meraki gift card are the same in both. Every person shown is invented, and the set is here for Meraki to review, not approved.
+  From Nov 16, 2026 the website pages and every Marketing piece draw their pictures from this set in place of the concept photographs. It is one setting (`LOOK` in `src/data/look.ts`): change `painted` to `photo` and everything goes back. Real photographs of the salons and the Meraki gift card are the same in both. Every person shown is invented, and the set is here for Meraki to review, not approved.
 </Callout>
 
 ## What changed, and why
@@ -109,15 +109,15 @@ No scene: {sceneCounts.without.join(' and ')}. No child is drawn for the junior 
 
 ## Stand-ins for real photos (Nov 23)
 
-There are no real photos of Meraki's nails, lashes or brows yet, so {standInCount} painted stand-ins fill those "recent work" slots for now, to try a direction. They are made in this same hand (Higgsfield, GPT Image 2.6, with the stills and the nail scene as style references). They show popular looks, hands and faces only, with no team member.
+There are no real photos of Meraki's nails, lashes or brows yet, so {standInCount} painted stand-ins fill those "recent work" slots for now, to try a direction. They are made in this same hand, with the stills and the nail scene as style references. They show popular looks, hands and faces only, with no team member.
 
-On the page each one is labeled "Illustration", and the section is called "Nail looks to ask for", not "Recent work". Real photos replace them as soon as a slot has any. They are {standInsLive ? 'on the live site too' : 'shown on staging and in Storybook only; production hides them'} (`STAND_INS_IN_PRODUCTION` in `src/data/realPhotos.ts`). The HydraFacial machine and the Newburyport salon have no stand-in, because a painted machine or room would claim to be Meraki's own.
+On the page the section is called "Nail looks to ask for", not "Recent work", and the pictures carry no label (since Dec 8, 2026). Real photos replace them as soon as a slot has any. They are {standInsLive ? 'on the live site too' : 'shown on staging and in Storybook only; production hides them'} (`STAND_INS_IN_PRODUCTION` in `src/data/realPhotos.ts`). The HydraFacial machine and the Newburyport salon have no stand-in, because a painted machine or room would claim to be Meraki's own.
 
 <StandInGallery />
 
 ## Gift cards
 
-One card design in every picture: plain deep teal, the Meraki swan in the middle, a bow on top, no line. The swan is the real logo file. Each picture is painted with a blank card, and the mark is then placed on it from `public/brand/meraki-swan-teal.svg`, so the model never draws the logo.
+One card design in every picture: plain deep teal, the Meraki swan in the middle, a bow on top, no line. The swan is the real logo file. Each picture is painted with a blank card, and the mark is then placed on it from `public/brand/meraki-swan-teal.svg`, so the logo is never redrawn.
 
 <GiftSet />
 
@@ -162,7 +162,7 @@ The painted swan is not the logo. The logo is always the real file, and the two 
 </DocTable>
 
 <Callout tone="caution" title="What these are not">
-  Generated concepts for choosing a direction, not finished artwork. Colors are close to the brand palette but not exact. Every person shown is invented.
+  Concepts for choosing a direction, not finished artwork. Colors are close to the brand palette but not exact. Every person shown is invented.
 </Callout>
 
 </Page>

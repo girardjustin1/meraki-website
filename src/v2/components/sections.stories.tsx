@@ -148,9 +148,8 @@ export const HeroEyebrowRating: Story = {
 };
 
 /**
- * Nov 23, 2026: a slot for REAL photos (src/data/realPhotos.ts), never
- * generated ones. Empty, staging and Storybook show the brief; production
- * shows nothing.
+ * Nov 23, 2026: a slot for REAL photos (src/data/realPhotos.ts). Empty,
+ * staging and Storybook show the brief; production shows nothing.
  */
 export const RealPhotos: Story = {
   name: 'RealPhotoBand · empty slot (Nov 23)',
@@ -159,8 +158,8 @@ export const RealPhotos: Story = {
 
 /**
  * Nov 23, 2026: while a slot has no real photos, painted stand-ins in the
- * site's style fill it, each labeled "Illustration", under a "looks to ask
- * for" title. Staging only unless STAND_INS_IN_PRODUCTION is switched on.
+ * site's style fill it under a "looks to ask for" title. They carry no label,
+ * and show on the live site too since Dec 8, 2026 (STAND_INS_IN_PRODUCTION).
  */
 export const RealPhotosStandIns: Story = {
   name: 'RealPhotoBand · illustrated stand-ins (Nov 23)',
@@ -174,6 +173,21 @@ export const RealPhotosStandInsMobile: Story = {
   name: 'RealPhotoBand · stand-ins (Nov 23, mobile)',
   globals: mobile,
   render: () => <RealPhotoBand slot={photoSlots['nails-work']} title="Recent *work*" placeholders />,
+};
+
+/**
+ * Dec 8, 2026: the band as the live site shows it. The pictures carry no label,
+ * the lead reads "Popular looks", and the note for Meraki is staging only.
+ */
+export const RealPhotosLooksLiveDec8: Story = {
+  tags: ['in-review'],
+  name: 'RealPhotoBand · looks on the live site, no label (Dec 8)',
+  render: () => <RealPhotoBand slot={photoSlots['nails-work']} title="Recent *work*" placeholders={false} standIns />,
+};
+export const RealPhotosLooksLiveLashesDec8: Story = {
+  tags: ['in-review'],
+  name: 'RealPhotoBand · lash looks on the live site (Dec 8)',
+  render: () => <RealPhotoBand slot={photoSlots['lashes-work']} title="Recent *work*" placeholders={false} standIns />,
 };
 
 /** The same band once photos are added. Shown here with the real Lynnfield salon photos, only to preview the layout. */

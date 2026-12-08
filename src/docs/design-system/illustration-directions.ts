@@ -1,9 +1,9 @@
 /**
- * Three illustration directions, concepted on Nov 16, 2026 with Higgsfield
- * (GPT Image 2.6). Review material only: nothing here is used by the site.
- * Every image is a generated concept, not a commissioned drawing, and none of
- * the people are Meraki guests. The debate notes, prompts and rejected tests
- * are in `reference/illustration-directions/` (private).
+ * Three illustration directions, concepted on Nov 16, 2026. Review material
+ * only: nothing here is used by the site. Every image is a concept, not
+ * finished artwork, and none of the people are Meraki guests. The working
+ * notes and rejected tests are in `reference/illustration-directions/`, which
+ * is kept on the working computer and not in this repo.
  */
 import type { SiteImage } from '../../data/images';
 import { asset } from '../../lib/asset';
@@ -102,5 +102,5 @@ export const ruledOut: { image: SiteImage; name: string; why: string }[] = [
   { image: out('line-face', 'A woman’s profile drawn in sweeping teal brush lines.'), name: 'A face in brush line', why: 'Came out as the logo of a hair salon. Meraki does not do hair, and any salon could use it.' },
   { image: out('flat-vector-figure', 'A flat vector woman with curly hair and closed eyes.'), name: 'Flat vector figure', why: 'Reads as an app avatar. The white top disappears into the mint ground.' },
   { image: out('turned-away', 'A woman with a gray bun seen from behind, a towel on her shoulders.'), name: 'Figure turned away', why: 'Honest but cold. With no face there is nothing to warm to.' },
-  { image: out('painted-scene', 'A person in a white robe kneeling, seen from behind, against an aqua wall.'), name: 'Painted scene, no face', why: 'The model invented a robe, a floor pose, clasped fingers and teal hair. None of it is Meraki.' },
+  { image: out('painted-scene', 'A person in a white robe kneeling, seen from behind, against an aqua wall.'), name: 'Painted scene, no face', why: 'It shows a robe, a floor pose, clasped fingers and teal hair that nobody asked for. None of it is Meraki.' },
 ];

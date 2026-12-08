@@ -1,8 +1,8 @@
 /**
  * Design System › Imagery: every image the site uses, read from the data
- * files, shown in the mask it should be used in, and marked real or generated.
+ * files, shown in the mask it should be used in, and marked real or placeholder.
  */
-import { photoGeneratedImages as generatedImages } from '../../data/generatedImages';
+import { photoLookImages as lookImages } from '../../data/lookImages';
 import { photoImages as images, type SiteImage } from '../../data/images';
 import { locations } from '../../data/locations';
 import { photoPortraits as portraits, photoTeamPhotos as teamPhotos } from '../../v2/data/images';
@@ -10,13 +10,13 @@ import { Facts, ImageGrid, ImageTile, type Mask } from '../components';
 
 const entries = <T extends Record<string, SiteImage>>(set: T) => Object.entries(set) as [string, SiteImage][];
 
-const generated = entries(generatedImages);
-const inFolder = (folder: string) => generated.filter(([key]) => key.startsWith(`${folder}/`));
+const lookSet = entries(lookImages);
+const inFolder = (folder: string) => lookSet.filter(([key]) => key.startsWith(`${folder}/`));
 const salonPhotos = locations.flatMap((l) => l.photos.map((photo): [string, SiteImage] => [l.name, photo]));
 /** The pitch set: everything in `images` that lives in public/images/concepts. */
 const pitch = entries(images).filter(([, image]) => image.src.includes('/images/concepts/'));
 
-const all: SiteImage[] = [...generated.map(([, i]) => i), ...pitch.map(([, i]) => i), ...Object.values(portraits), ...Object.values(teamPhotos), ...salonPhotos.map(([, i]) => i), images.giftCards];
+const all: SiteImage[] = [...lookSet.map(([, i]) => i), ...pitch.map(([, i]) => i), ...Object.values(portraits), ...Object.values(teamPhotos), ...salonPhotos.map(([, i]) => i), images.giftCards];
 const real = all.filter((i) => !i.concept).length;
 
 export const ImageFacts = () => (
@@ -24,7 +24,7 @@ export const ImageFacts = () => (
     items={[
       [String(all.length), 'Images in the data files'],
       [String(real), 'Real: salon photos and Meraki’s gift card image'],
-      [String(all.length - real), 'Generated placeholders to replace before launch'],
+      [String(all.length - real), 'Placeholders to replace before launch'],
       ['3', 'Kinds of photo, never mixed in one frame'],
     ]}
   />

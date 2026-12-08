@@ -5,7 +5,7 @@
  * one repeated laugh), add a team for booking, add standalone
  * spa elements to dress pages, and illustrate the steps on service pages.
  *
- * Generated with Higgsfield (GPT Image 2.6). Review material only. The people
+ * Review material only. The people
  * are invented: none is a Meraki guest or team member, and no name is attached
  * to any of them.
  */

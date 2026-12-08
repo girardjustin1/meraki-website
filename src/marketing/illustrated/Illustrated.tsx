@@ -1,7 +1,7 @@
 /**
  * Illustrated collateral: ads, deck slides and logo treatments built from the
  * painted illustration system (customers, team, elements,
- * steps and service scenes). Review material, generated on Nov 16, 2026.
+ * steps and service scenes). Review material, made on Nov 16, 2026.
  *
  * Every person shown is invented. The logo is always the real file, drawn as a
  * mask by BrandLogo or StackedLogo; nothing here redraws the swan.

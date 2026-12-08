@@ -54,7 +54,7 @@ Designed and built by [Justin Girard](https://girardjustin.com).
 ## What is real, and what is not
 
 - **Real:** service names, prices and times from Meraki’s menu; addresses, hours and phone numbers; Google reviews, quoted as written; photos of the salons; the gift card.
-- **Generated, and labeled as such:** every portrait, painted scene and illustration. Nobody shown is a Meraki guest or team member.
+- **Made for this project:** every portrait, painted scene and illustration. Nobody shown is a Meraki guest or team member.
 - **Not on the pages you see first:** copy that still waits for the owner’s approval. It is kept apart and marked as a draft.
 
 ## Sister project

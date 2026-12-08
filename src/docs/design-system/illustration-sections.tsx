@@ -17,7 +17,7 @@ export const IlloFacts = () => (
   <Facts
     items={[
       ['3', 'Illustration directions, each a different technique'],
-      [String(total), 'Concept images, generated on Nov 16, 2026'],
+      [String(total), 'Concept images, made on Nov 16, 2026'],
       ['0', 'In use on the site. This is review material'],
       ['8', 'Recipes tested before these three were chosen'],
     ]}
@@ -98,7 +98,7 @@ export const SwanStrokeInUse = () => (
         <img src={swanStroke.wake.src} alt="" width={swanStroke.wake.width} height={swanStroke.wake.height} loading="lazy" />
       </div>
     </V2Stage>
-    <figcaption className={t.note}>In use: three numbered steps (sample wording) and the closing band with its real headline. The band is tinted to the drawing’s own ground, which the model renders a shade off the brand color.</figcaption>
+    <figcaption className={t.note}>In use: three numbered steps (sample wording) and the closing band with its real headline. The band is tinted to the drawing’s own ground, which comes out a shade off the brand color.</figcaption>
   </figure>
 );
 
@@ -125,7 +125,7 @@ export const HeroSample = ({ left, right }: { left: SiteImage; right: SiteImage 
 export const PaintedInUse = () => (
   <figure className={`sb-unstyled ${t.inUse}`}>
     <HeroSample left={paintedRegulars.silverBob} right={paintedRegulars.coils} />
-    <figcaption className={t.note}>In use: the home page hero, with its real heading and buttons. Today these two capsules hold generated photographs.</figcaption>
+    <figcaption className={t.note}>In use: the home page hero, with its real heading and buttons. Today these two capsules hold concept photographs.</figcaption>
   </figure>
 );
 

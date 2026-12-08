@@ -4,10 +4,10 @@
  * it would replace, so the comparison is one to one. Review material only:
  * nothing here is wired into the site.
  *
- * Generated on Nov 16, 2026 with Higgsfield (GPT Image 2.6). The people are
+ * Made on Nov 16, 2026. The people are
  * invented and the tools drawn are not yet checked against Meraki's own.
  */
-import { photoGeneratedImages as generatedImages } from '../../data/generatedImages';
+import { photoLookImages as lookImages } from '../../data/lookImages';
 import { photoImages as images, type SiteImage } from '../../data/images';
 import { locations } from '../../data/locations';
 import { families, services } from '../../data/services';
@@ -34,7 +34,7 @@ export interface Pair {
   current: SiteImage;
   next: SiteImage;
   kind: Kind;
-  /** Carried over from the first concept sets instead of generated again. */
+  /** Carried over from the first concept sets instead of made again. */
   reused: boolean;
 }
 
@@ -61,7 +61,7 @@ function pair(key: string, label: string, current: SiteImage): Pair {
 
 const fromSet = (folder: string, set: Record<string, SiteImage>) => Object.entries(set).map(([name, image]) => pair(`${folder}/${kebab(name)}`, `${folder}.${name}`, image));
 
-const gen = generatedImages as Record<string, SiteImage>;
+const gen = lookImages as Record<string, SiteImage>;
 
 export const homeGroup: Group = {
   id: 'home',

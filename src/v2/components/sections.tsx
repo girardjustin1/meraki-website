@@ -4,7 +4,7 @@
  */
 import type { ReactNode } from 'react';
 import type { SiteImage } from '../../data/images';
-import { familyCardImage } from '../../data/generatedImages';
+import { familyCardImage } from '../../data/lookImages';
 import { availabilityLabel, getFamily, servicesInFamily, type ServiceFamily } from '../../data/services';
 import { STAND_INS_IN_PRODUCTION, type PhotoSlot } from '../../data/realPhotos';
 import type { ArticleSummary } from '../../journal/types';
@@ -748,7 +748,7 @@ export function FamilyCardV2({ family, headingLevel = 'h3' }: { family: ServiceF
 /**
  * A band of REAL photos (src/data/realPhotos.ts). With photos, a grid with real
  * alt text. Without, staging and Storybook show the slot's brief so it is clear
- * what to send; production shows nothing. Never filled with generated images.
+ * what to send; production shows nothing unless the slot has stand-ins.
  */
 export function RealPhotoBand({
   slot,
@@ -774,11 +774,11 @@ export function RealPhotoBand({
   const painted = !photos.length && standIns && slot.standIns?.length ? slot.standIns : [];
   if (!photos.length && !painted.length && !placeholders) return null;
   return (
-    <section className={`container ${s.section}`} aria-labelledby={id} data-photo-slot={slot.id} data-stand-ins={painted.length ? 'true' : undefined}>
+    <section className={`container ${s.section}`} aria-labelledby={id} data-photo-slot={slot.id}>
       <SectionIntro
         id={id}
         title={painted.length ? (slot.standInTitle ?? title) : title}
-        lead={photos.length ? lead : painted.length ? 'Illustrations of popular looks. Bring a photo of what you like and your provider will talk it through with you.' : undefined}
+        lead={photos.length ? lead : painted.length ? 'Popular looks. Bring a photo of what you like and your provider will talk it through with you.' : undefined}
       />
       {photos.length ? (
         <ul className={s.realPhotos}>
@@ -791,9 +791,8 @@ export function RealPhotoBand({
       ) : painted.length ? (
         <ul className={s.realPhotos}>
           {painted.map((p) => (
-            <li key={p.src} className={s.standIn}>
+            <li key={p.src}>
               <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
-              <span className={s.standInTag}>Illustration</span>
             </li>
           ))}
         </ul>
@@ -803,7 +802,7 @@ export function RealPhotoBand({
           <ClientTodo>
             real photos for this section ({slot.count}). {slot.brief} Add them in <code>src/data/realPhotos.ts</code> under “{slot.id}”.{' '}
             {painted.length
-              ? `Until then the illustrations above stand in (${STAND_INS_IN_PRODUCTION ? 'also on the live site' : 'staging only; hidden in production'}).`
+              ? `Until then the pictures above fill the section (${STAND_INS_IN_PRODUCTION ? 'on the live site too' : 'staging only; hidden in production'}).`
               : 'Hidden in production until then.'}
           </ClientTodo>
         </div>

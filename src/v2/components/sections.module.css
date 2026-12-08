@@ -1258,24 +1258,6 @@ details[open] > summary .moreOpen {
   margin: 1.5rem auto 0;
 }
 
-.standIn {
-  position: relative;
-}
-
-.standInTag {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.9);
-  color: var(--color-deep-700);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 /* ── First-time offer band (OfferBand, Nov 24, 2026) ── */
 .offer {
   display: grid;
