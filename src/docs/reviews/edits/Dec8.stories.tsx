@@ -1,6 +1,8 @@
 // Written by scripts/review-edits.mjs from the story links in src/docs/reviews/Dec8.mdx. Do not edit by hand.
 import type { Meta } from '@storybook/react-vite';
 import * as BookingStories from '../../../v2/templates/Booking.stories';
+import * as HomeStories from '../../../v2/templates/sizes/Home.stories';
+import * as JournalIndexStories from '../../../v2/templates/sizes/Journal.Index.stories';
 import * as ServicesStories from '../../../v2/templates/Services.stories';
 import { reshow } from '../../components/reshow';
 
@@ -28,4 +30,6 @@ export const DraftPlatinumHydraFacialDec8 = { ...reshow(ServicesStories, 'DraftP
 export const ServiceDetailBrowLaminationLynnfieldDec8 = { ...reshow(ServicesStories, 'ServiceDetailBrowLaminationLynnfieldDec8'), name: 'Service detail · Brow lamination, Lynnfield only (Dec 8)', tags: ['in-review'] };
 export const FamilyHubBrowsDec8 = { ...reshow(ServicesStories, 'FamilyHubBrowsDec8'), name: 'Family hub · Brows, lamination in Lynnfield only (Dec 8)', tags: ['in-review'] };
 export const BrowLaminationNewburyportDec8 = { ...reshow(BookingStories, 'BrowLaminationNewburyportDec8'), name: 'Full flow · Brow lamination is not offered in Newburyport (Dec 8)', tags: ['in-review'] };
+export const Desktop = { ...reshow(HomeStories, 'Desktop'), name: 'Home · Desktop 1440' };
+export const JournalIndexStoriesDesktop = { ...reshow(JournalIndexStories, 'Desktop'), name: 'Index · Desktop 1440' };
 export const ServiceDetailSignaturePedicureCallusDec8 = { ...reshow(ServicesStories, 'ServiceDetailSignaturePedicureCallusDec8'), name: 'Service detail · Signature Pedicure, a callus buff (Dec 8)', tags: ['in-review'] };

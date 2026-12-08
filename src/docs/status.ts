@@ -73,13 +73,13 @@ export const statusItems: StatusItem[] = [
   {
     title: 'The Journal at launch',
     status: 'completed',
-    detail: 'The Journal is on, with six of its seven articles published. The owner has seen them, and the decision to publish was made on Dec 6, 2026. The HydraFacial article is held with the HydraFacial service pages.',
+    detail: 'The Journal is on, with all seven articles published. The owner has seen them. Six went live on Dec 6, 2026; the HydraFacial article followed on Dec 8, once she had confirmed a genuine HydraFacial machine.',
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
     title: 'Dec 8 copy fact fixes',
     status: 'in-review',
-    detail: 'The service-page drafts brought up to the owner’s Dec 2 answers, the three HydraFacial pages released from their hold, brow lamination shown as Lynnfield only, and “a callus buff” in the pedicure wording.',
+    detail: 'The service-page drafts brought up to the owner’s Dec 2 answers, the three HydraFacial pages released from their hold, brow lamination shown as Lynnfield only, “a callus buff” in the pedicure wording, and the HydraFacial article published.',
     where: 'Branch dec8-copy-fact-fixes.',
     links: [['What changed', docs('Project record/Dec 8 · Copy fact fixes')]],
   },
@@ -132,12 +132,6 @@ export const statusItems: StatusItem[] = [
     status: 'waiting-on-client',
     detail: 'The About page has a draft owner note. It stays off the live site until the owner picks or rewrites the words.',
     links: [['About, owner note draft', story(`${NOV15}/About & visit`, 'Owner Note Draft')]],
-  },
-  {
-    title: 'HydraFacial article',
-    status: 'on-hold',
-    detail: 'The Journal article “Your first HydraFacial” was held as a draft on Dec 6 with the HydraFacial pages. The owner has confirmed a genuine HydraFacial machine, so the service pages are released; publishing the article is the next decision.',
-    links: [['HydraFacials page', story('Site pages/Services/HydraFacials', 'Desktop')]],
   },
   {
     title: 'Massage menu',

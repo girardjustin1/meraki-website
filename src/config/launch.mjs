@@ -76,8 +76,9 @@ export const AI_CRAWLERS = [
  *                     frontmatter says draft: false, and /journal/ is indexed.
  */
 // Nov 30, 2026: the owner thinks articles are valuable at launch ("teach more about each service").
-// Dec 6, 2026: she has seen the articles, and Justin decided to publish them, so the Journal is live. One
-// stays a draft: the HydraFacial article, held with the HydraFacial service pages over the trademark question.
+// Dec 6, 2026: she has seen the articles, and Justin decided to publish them, so the Journal is live.
+// Dec 8, 2026: the HydraFacial article, held over the trademark question, is published too: she confirmed
+// on Dec 2 that the salon uses a genuine HydraFacial machine.
 export const JOURNAL_LAUNCH = /** @type {'hidden' | 'homepage-three' | 'live'} */ ('live');
 
 /** The three newest articles, the ones the home page shows. Used by 'homepage-three'. */
