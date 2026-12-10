@@ -1,0 +1,417 @@
+/*
+ * Job posts (/careers/…, Dec 9, 2026). The page head, section rhythm and FAQ
+ * come from company.module.css and the shared sections. This file adds the key facts,
+ * the salon card, the lists and the apply card.
+ */
+
+/* A [placeholder]: marked, so nobody mistakes it for final copy. Dark text on pale amber passes AA anywhere, the dark band included. */
+.placeholder {
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  outline: 1.5px dashed #b7791f;
+  outline-offset: -1.5px;
+  background: #fff4d6;
+  color: #3b2f12;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.draftNote {
+  max-width: 38rem;
+  margin-inline: auto;
+  text-align: left;
+}
+
+/* ── Key facts ─────────────────────────────────────────── */
+/* The page head sizes its copy to the content; with the facts in it, it fills the panel so they can wrap on a phone. */
+*:has(> .facts) {
+  justify-self: stretch;
+}
+
+/* A wrapping flex row, not an auto-fit grid: with a max width, the grid counts four columns as its minimum size. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 56rem;
+  margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+  text-align: left;
+}
+
+/* Four facts: all in a row on a wide screen, two by two on a tablet, one column on a phone. */
+.fact {
+  flex: 1 1 calc(50% - 0.375rem);
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  background: var(--color-white);
+}
+
+.fact dt {
+  color: var(--v2-heading);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--v2-body);
+  line-height: 1.45;
+}
+
+.factsDark {
+  flex-direction: column;
+  margin: 0;
+}
+
+.factsDark .fact {
+  background: var(--v2-band-soft);
+}
+
+.factsDark .fact dt {
+  color: var(--color-aqua-100);
+}
+
+.factsDark .fact dd {
+  color: var(--color-white);
+}
+
+/* ── Why Meraki ────────────────────────────────────────── */
+/* Four reasons: four across on a wide screen, two by two on a tablet, one column on a phone (below). Never three and one. */
+.reasons:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 64rem) {
+  .reasons:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .reasons:has(> :nth-child(4):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v2-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reason {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.reason h3 {
+  font-weight: var(--weight-regular);
+}
+
+.reason p {
+  margin: 0;
+}
+
+/* ── The role, beside the salon ────────────────────────── */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.splitCopy {
+  display: grid;
+  gap: 1rem;
+}
+
+.splitCopy h2 {
+  margin-bottom: 0.25rem;
+}
+
+.splitCopy p {
+  margin: 0;
+}
+
+.salonCard {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+}
+
+.salonCard p {
+  margin: 0;
+}
+
+.salonHoursTitle {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-heading);
+}
+
+.salonHours {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Duties and requirements ───────────────────────────── */
+.panel {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-soft);
+}
+
+.panel h3 {
+  font-weight: var(--weight-regular);
+}
+
+.panelQuiet {
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--v2-line);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--v2-gap);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.columns .panel {
+  max-width: none;
+  margin: 0;
+}
+
+/* ── Pay and perks (dark band) ─────────────────────────── */
+.payGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.perksTitle {
+  margin-bottom: 1rem;
+  color: var(--color-white);
+  font-weight: var(--weight-regular);
+}
+
+/* ── How to apply ──────────────────────────────────────── */
+.applyCard {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+  text-align: center;
+}
+
+.applyCard p {
+  margin: 0;
+}
+
+.applyOr {
+  font-size: 0.9375rem;
+}
+
+.emailBox {
+  width: 100%;
+}
+
+.emailRows {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  text-align: left;
+}
+
+.emailRow {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border-radius: 14px;
+  background: var(--color-white);
+}
+
+.emailRow dt {
+  color: var(--v2-heading);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.emailRow dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+}
+
+/* On a phone the Copy button drops below the address before the address breaks; a very long one may still break. */
+.emailValue {
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--color-ink-900);
+  font-weight: var(--weight-semibold);
+  user-select: all;
+}
+
+.copy {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--v2-heading);
+  border-radius: var(--v2-radius-pill);
+  background: transparent;
+  color: var(--v2-heading);
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: var(--v2-heading);
+  color: var(--color-white);
+}
+
+.copy[hidden] {
+  display: none;
+}
+
+.applyNote {
+  color: var(--v2-body);
+}
+
+/* ── Several salons beside the role ────────────────────── */
+.salons {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ── The hub ───────────────────────────────────────────── */
+.roleCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--v2-gap);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.roleCard {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-mint);
+}
+
+.roleCard h3 {
+  font-weight: var(--weight-regular);
+}
+
+.roleCard p {
+  margin: 0;
+}
+
+.roleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.roleLink:hover {
+  text-decoration: underline;
+}
+
+.roleWhere {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+  color: var(--v2-heading);
+}
+
+/* Stacked facts (pay band): one per line, at their own height. */
+.factsDark {
+  flex-wrap: nowrap;
+}
+
+.factsDark .fact {
+  flex: none;
+}
+
+.noRoles {
+  max-width: 38rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+@media (max-width: 56rem) {
+  .reasons,
+  .split,
+  .columns,
+  .payGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .facts:not(.factsDark) .fact {
+    flex-basis: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .fact {
+    flex-basis: 100%;
+  }
+
+  .emailRow {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .emailRow dd {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

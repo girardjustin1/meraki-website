@@ -534,6 +534,12 @@
     cursor: pointer;
   }
 
+  /* A page's own action in place of Book now and Call (a job post's "Email your application"). */
+  .mobileOwn {
+    background: var(--color-white);
+    color: var(--v2-band);
+  }
+
   /* Booking page: the chooser's "Book now" link lands in this slot and sits in the bar like Book now. */
   .mobileSlot {
     display: contents;

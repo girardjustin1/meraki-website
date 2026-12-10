@@ -616,8 +616,8 @@ export interface Faq {
   answer: string;
 }
 
-/** Pill-row accordion on native <details>. Answers stay in the HTML. */
-export function FaqSection({ id = 'faq', title, lead, items, children }: { id?: string; title: string; lead?: ReactNode; items: Faq[]; children?: ReactNode }) {
+/** Pill-row accordion on native <details>. Answers stay in the HTML. `answer` renders an answer's text another way (the careers draft marks its placeholders). */
+export function FaqSection({ id = 'faq', title, lead, items, children, answer }: { id?: string; title: string; lead?: ReactNode; items: Faq[]; children?: ReactNode; answer?: (text: string) => ReactNode }) {
   return (
     <section className={`container ${s.section}`} aria-labelledby={id}>
       <SectionIntro id={id} title={title} lead={lead} />
@@ -628,9 +628,7 @@ export function FaqSection({ id = 'faq', title, lead, items, children }: { id?: 
               <span>{item.question}</span>
               <span className={s.faqIcon} aria-hidden="true" />
             </summary>
-            <p>
-              <Rich text={item.answer} />
-            </p>
+            <p>{answer ? answer(item.answer) : <Rich text={item.answer} />}</p>
           </details>
         ))}
       </div>

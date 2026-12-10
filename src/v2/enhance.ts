@@ -1,7 +1,7 @@
 /**
  * Progressive enhancement for the Nov 15 version. Every page works without
- * this script; it only adds carousel buttons, the interactive map and the
- * GA4 click events (src/lib/analytics.ts).
+ * this script; it only adds carousel buttons, the interactive map, copy
+ * buttons and the GA4 click events (src/lib/analytics.ts).
  *   - Astro pages: BaseLayout runs it once on load.
  *   - Storybook: ShellV2 runs it in an effect.
  */
@@ -170,6 +170,39 @@ function maps(root: ParentNode) {
   });
 }
 
+/**
+ * Copy buttons beside text a visitor may want to paste elsewhere, such as the
+ * apply address on a job post (Dec 9, 2026). They are hidden in the HTML and
+ * shown only where the clipboard works, so a button never does nothing. A status
+ * line in the same [data-copy-group] tells screen readers it worked.
+ */
+function copyButtons(root: ParentNode) {
+  if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return;
+  root.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((button) => {
+    if (done.has(button)) return;
+    done.add(button);
+    const label = button.textContent;
+    const status = button.closest('[data-copy-group]')?.querySelector<HTMLElement>('[data-copy-status]');
+    let timer: number | undefined;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = 'Copied';
+        if (status) status.textContent = `Copied ${value}`;
+      } catch {
+        button.textContent = 'Select and copy';
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = label;
+        if (status) status.textContent = '';
+      }, 2500);
+    });
+  });
+}
+
 export function enhance(root: ParentNode = document) {
   // Staging and Storybook have no GA4 tag: log events to the console instead (see BaseLayout).
   if (typeof window !== 'undefined' && !window.gtag) window.gtag = (...args: unknown[]) => console.info('[analytics]', ...args);
@@ -177,4 +210,5 @@ export function enhance(root: ParentNode = document) {
   trackClicks(document, openHandoff);
   carousels(root);
   maps(root);
+  copyButtons(root);
 }

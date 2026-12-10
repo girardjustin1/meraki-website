@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CAREERS_LIVE } from '../../config/launch.mjs';
+import { careersHub, jobs, placeholdersIn, type Job } from '../../data/jobs';
+import { getLocation } from '../../data/locations';
+import { breadcrumbSchema, jobPostingSchema } from '../../lib/seo';
+import { CareerRoleV2, CareersV2, careersCrumbs, jobCrumbs } from '../../v2/templates/CareerRoleV2';
+
+/**
+ * /careers/ and one page per job (Dec 9, 2026). Until the owner approves the
+ * posts (CAREERS_LIVE in src/config/launch.mjs), the production build leaves
+ * every one of these pages out. Staging and Storybook still build them for
+ * review, noindex.
+ */
+export function getStaticPaths() {
+  const production = import.meta.env.PUBLIC_SITE_ENV === 'production';
+  if (production && !CAREERS_LIVE) return [];
+  if (production) {
+    // A live post with a [placeholder] left in it stops the build rather than publishing it.
+    const left = placeholdersIn([careersHub, ...jobs.filter((job) => job.open)]);
+    if (left.length) throw new Error(`/careers/ still has ${left.length} placeholders, e.g. ${left[0]}`);
+    // Without datePosted the JobPosting is left out (Google requires it), so a live open role must have one.
+    const undated = jobs.filter((job) => job.open && !job.datePosted);
+    if (undated.length) throw new Error(`Open jobs need a datePosted before CAREERS_LIVE: ${undated.map((j) => j.slug).join(', ')}`);
+  }
+  return [{ params: { page: undefined }, props: { job: undefined } }, ...jobs.map((job) => ({ params: { page: job.slug }, props: { job } }))];
+}
+
+const { job } = Astro.props as { job?: Job };
+const origin = Astro.site!.origin;
+// JobPosting only for an open role on the live site, and only with the facts that are confirmed (jobPostingSchema).
+const posting = job && CAREERS_LIVE ? jobPostingSchema(job, job.locations.map((slug) => getLocation(slug)!), origin) : null;
+const jsonLd = job ? [...(posting ? [posting] : []), breadcrumbSchema(jobCrumbs(job), origin)] : [breadcrumbSchema(careersCrumbs, origin)];
+const meta = job ? job.copy.meta : careersHub.meta;
+---
+
+<BaseLayout title={meta.title} fullTitle={meta.fullTitle} description={meta.description} jsonLd={jsonLd} noindex={!CAREERS_LIVE || (job && !job.open)}>
+  {job ? <CareerRoleV2 job={job} /> : <CareersV2 />}
+</BaseLayout>

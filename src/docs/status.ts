@@ -77,6 +77,13 @@ export const statusItems: StatusItem[] = [
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
+    title: 'Dec 9 careers page',
+    status: 'in-review',
+    detail: 'The Front Desk Receptionist post and a careers hub: apply by email, with the address, cc and subject written out; the apply button in the phone bar; the copywriter’s draft copy (Dec 10), with the facts the owner has not confirmed marked as placeholders. Kept off the live site until she approves the post.',
+    where: 'Branch careers-front-desk.',
+    links: [['What changed', docs('Project record/Dec 9 · Careers page')]],
+  },
+  {
     title: 'Dec 10 photo descriptions',
     status: 'in-review',
     detail: 'The tops of the service pages, and the row of pictures a phone shows at the top of a page, now carry each picture’s own description, so a real photo is described for screen readers. The painted pictures stay decoration. Nothing a guest sees changes.',
