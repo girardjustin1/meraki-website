@@ -44,7 +44,7 @@ export const ReviewQuotePost: StoryObj<{ review: string; tone: 'deep' | 'mint' |
   ),
 };
 
-const hoursArgTypes = { today: { control: 'inline-radio', options: [0, 1, 2], description: '0 weekdays, 1 Saturday, 2 Sunday and holidays' }, view } as const;
+const hoursArgTypes = { today: { control: 'inline-radio', options: [0, 1, 2], description: '0 weekdays, 1 Saturday, 2 Sunday' }, view } as const;
 
 export const OpenTodayLynnfield: StoryObj<{ today: 0 | 1 | 2; view: string }> = {
   name: 'Open today · Lynnfield',

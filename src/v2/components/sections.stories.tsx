@@ -114,8 +114,8 @@ export const HeroMobile: Story = { name: 'HeroV2 (mobile)', globals: mobile, ren
  * Dec 8, page speed: only the left portrait loads first (it is the one the page preloads); the right one and the phone strip follow.
  * Each portrait also has a 400 px copy, which is the file a phone or a standard desktop screen now gets. Nothing looks different.
  */
-export const HeroOneLeadPictureDec8: Story = { tags: ['in-review'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8)', render: () => hero };
-export const HeroOneLeadPictureMobileDec8: Story = { tags: ['in-review'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8, mobile)', globals: mobile, render: () => hero };
+export const HeroOneLeadPictureDec8: Story = { tags: ['completed'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8)', render: () => hero };
+export const HeroOneLeadPictureMobileDec8: Story = { tags: ['completed'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8, mobile)', globals: mobile, render: () => hero };
 
 /** Text-only quick links to each family page, straight under the hero. */
 export const Tiles: Story = { name: 'FamilyTiles', render: () => <FamilyTiles families={mainFamilies} heading="A full menu of services, *head to toe*" /> };

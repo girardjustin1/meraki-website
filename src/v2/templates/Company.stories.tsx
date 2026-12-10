@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { sampleArticles } from '../../journal/sample-articles';
-import { ownerNote } from '../data/aboutContent';
-import { AboutV2, OwnerNoteBlock } from './AboutV2';
+import { ownerNote, type OwnerNote } from '../data/aboutContent';
+import { AboutV2, OwnerNoteBlock, StepInside } from './AboutV2';
 import { BeforeYouBookV2 } from './BeforeYouBookV2';
 import { FaqsV2 } from './FaqsV2';
 import { GiftCardsV2 } from './GiftCardsV2';
@@ -30,25 +30,73 @@ const mobile = { viewport: { value: 'mobile', isRotated: false } };
 
 export const About: Story = { render: () => <AboutV2 /> };
 export const AboutMobile: Story = { name: 'About (mobile)', globals: mobile, render: () => <AboutV2 /> };
-/** Unpublished from Nov 23, 2026: the team prefer not to be shown (owner, Nov 15). Kept here for reference only. */
-/** The owner block with the draft quote (Nov 24, 2026): staging and Storybook only until the owner approves the words. */
-export const OwnerNoteDraft: Story = { name: 'About · Owner note, draft quote (Nov 24)', render: () => <OwnerNoteBlock note={ownerNote} /> };
-export const OwnerNoteDraftMobile: Story = { name: 'About · Owner note, draft quote (mobile)', globals: mobile, render: () => <OwnerNoteBlock note={ownerNote} /> };
-/** What the live site shows while the note is a draft: nothing. */
+/**
+ * How the owner block marks a draft (Nov 24, 2026). The words here are a sample:
+ * the draft quote of Nov 24 was replaced on Dec 8 by the one the owner chose.
+ */
+const draftNote: OwnerNote = {
+  ...ownerNote,
+  quote: '“Sample words, to show how a draft is marked. They are not the owner’s, and they are not on the site.”',
+  draft: true,
+};
+export const OwnerNoteDraft: Story = { name: 'About · Owner note, draft quote (Nov 24)', render: () => <OwnerNoteBlock note={draftNote} /> };
+export const OwnerNoteDraftMobile: Story = { name: 'About · Owner note, draft quote (mobile)', globals: mobile, render: () => <OwnerNoteBlock note={draftNote} /> };
+/** What the live site shows while a note is a draft: nothing. */
 export const OwnerNoteProduction: Story = {
   name: 'About · Owner note on the live site (hidden while a draft)',
   render: () => (
     <>
-      <OwnerNoteBlock note={ownerNote} production />
+      <OwnerNoteBlock note={draftNote} production />
       <p style={{ maxWidth: '36rem', margin: '3rem auto', padding: '0 1.5rem', color: '#3d5158', textAlign: 'center' }}>
-        Nothing shows above, on purpose. While the owner’s note is a draft, the live site leaves the whole block out.
+        Nothing shows above, on purpose. While an owner’s note is a draft, the live site leaves the whole block out.
       </p>
     </>
   ),
 };
+/** The quote the owner chose on Dec 2, 2026, as the live site shows it. Her initials stand in until there is a photo. */
+export const OwnerNoteChosenDec8: Story = { tags: ['in-review'], name: 'About · Owner note, the owner’s own quote (Dec 8)', render: () => <OwnerNoteBlock note={ownerNote} production /> };
+export const OwnerNoteChosenMobileDec8: Story = {
+  tags: ['in-review'],
+  name: 'About · Owner note, the owner’s own quote (Dec 8, mobile)',
+  globals: mobile,
+  render: () => <OwnerNoteBlock note={ownerNote} production />,
+};
 
+/** Her title under the quote, as she asked on Dec 9, 2026. */
+export const OwnerTitleDec9: Story = { tags: ['in-review'], name: 'About · Owner note, Founder and CEO (Dec 9)', render: () => <OwnerNoteBlock note={ownerNote} production /> };
+/** The founding story, approved by the owner Dec 9, 2026, at the top of "What Meraki means". Scroll to the section under the hero. */
+export const AboutFoundingStoryDec9: Story = { tags: ['in-review'], name: 'About · The founding story (Dec 9)', render: () => <AboutV2 /> };
+/** The general hours answer ("What are your opening hours?") ends with the holiday sentence, from the same field as the location pages. */
+export const FaqsHolidayHoursDec9: Story = { tags: ['in-review'], name: 'FAQs · Hours answer with holidays (Dec 9)', render: () => <FaqsV2 /> };
+export const AboutFoundingStoryMobileDec9: Story = { tags: ['in-review'], name: 'About · The founding story (Dec 9, mobile)', globals: mobile, render: () => <AboutV2 /> };
+
+/** The row of salon photos, with Newburyport’s four from Dec 8, 2026 after Lynnfield’s three. Scroll the row sideways to reach them. */
+export const StepInsideNewburyportDec8: Story = {
+  tags: ['in-review'],
+  name: 'About · Step inside, with Newburyport’s photos (Dec 8)',
+  // The site's colors live under .v2 (ShellV2 adds it on every page), so the band needs it when shown alone.
+  render: () => (
+    <div className="v2">
+      <StepInside />
+    </div>
+  ),
+};
+
+/** Unpublished from Nov 23, 2026: the team prefer not to be shown (owner, Nov 15). Kept here for reference only. */
 export const Team: Story = { name: 'Team (unpublished)', render: () => <TeamV2 /> };
 export const Faqs: Story = { name: 'FAQs', render: () => <FaqsV2 /> };
+/** Dec 8, 2026: the autoclave is “medical-grade”, no longer “FDA-approved”, in the tools answer and the sanitation list; the ventilation point is left out. */
+export const FaqsAutoclaveDec8: Story = { tags: ['in-review'], name: 'FAQs · Tools answer, medical-grade autoclave (Dec 8)', render: () => <FaqsV2 /> };
+export const PoliciesSanitationDec8: Story = { tags: ['in-review'], name: 'Spa policies · Four sanitation points (Dec 8)', render: () => <PoliciesV2 /> };
+export const AboutFiveAmenitiesDec8: Story = {
+  tags: ['in-review'],
+  name: 'About · Step inside, five amenities (Dec 8)',
+  render: () => (
+    <div className="v2">
+      <StepInside />
+    </div>
+  ),
+};
 export const FaqsMobile: Story = { name: 'FAQs (mobile)', globals: mobile, render: () => <FaqsV2 /> };
 export const GiftCards: Story = { render: () => <GiftCardsV2 /> };
 export const PlanYourVisit: Story = { render: () => <PlanVisitV2 /> };

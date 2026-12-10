@@ -117,7 +117,7 @@ export function ReviewQuote({ review = creativeReviews[1], tone = 'deep', ...fra
 
 export interface HoursCardProps extends PostFrameProps {
   location?: LocationSlug;
-  /** Which row of the salon's hours is "today". 0 weekdays, 1 Saturday, 2 Sunday and holidays. */
+  /** Which row of the salon's hours is "today". 0 weekdays, 1 Saturday, 2 Sunday. */
   today?: 0 | 1 | 2;
   kicker?: string;
   image?: SiteImage;

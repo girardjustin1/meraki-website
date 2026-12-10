@@ -139,6 +139,12 @@ export const FamilyHubBrowsDec8: Story = { tags: ['completed'], name: 'Family hu
 /** Dec 8: the Signature Pedicure includes "a callus buff", not "callus work" (the owner, Dec 2). The Callus Foot Treatment is a separate add-on. */
 export const ServiceDetailSignaturePedicureCallusDec8: Story = { tags: ['completed'], name: 'Service detail · Signature Pedicure, a callus buff (Dec 8)', render: detail('signature-pedicure') };
 /** Dec 8: the lashes page in the copywriter's rewrite. Lash tinting is treated as Lynnfield only until the owner confirms it for Newburyport, and the salons FAQ says so with a link. */
+/** Dec 8, 2026: answers that leaned on “many guests” or gave health reassurance are reworded. Questions are unchanged; pregnancy answers start with the doctor. */
+export const FamilyHubFacialsClaimsDec8: Story = { tags: ['in-review'], name: 'Family hub · Facials, answers without unsupported claims (Dec 8)', render: hub('facials') };
+export const FamilyHubHydraFacialsClaimsDec8: Story = { tags: ['in-review'], name: 'Family hub · HydraFacials, answers without unsupported claims (Dec 8)', render: hub('hydrafacials') };
+export const FamilyHubWaxingClaimsDec8: Story = { tags: ['in-review'], name: 'Family hub · Waxing, answers without unsupported claims (Dec 8)', render: hub('waxing') };
+/** Dec 8, 2026: the “Clean air” point is left out until the owner confirms the ventilation system, so the list has three. */
+export const ServiceHubNailsThreePointsDec8: Story = { tags: ['in-review'], name: 'Service hub · Nails, three points we hold ourselves to (Dec 8)', render: nails(false) };
 export const FamilyHubLashesDec8: Story = { tags: ['completed'], name: 'Family hub · Lashes, rewritten (Dec 8)', render: hub('lashes') };
 /** Dec 8: lash tinting is treated as Lynnfield only until the owner confirms it for Newburyport (Justin, Dec 8). */
 export const ServiceDetailLashTintingLynnfieldDec8: Story = { tags: ['completed'], name: 'Service detail · Lash tinting, Lynnfield only for now (Dec 8)', render: detail('lash-tinting') };

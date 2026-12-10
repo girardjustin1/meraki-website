@@ -4,7 +4,7 @@
  * `site.ts`; nothing is invented. Where Meraki has to supply a detail the copy
  * stays neutral and a TODO(client) says what is missing.
  */
-import { newburyportStreet } from '../../data/locations';
+import { NEWBURYPORT_STREET, newburyportStreet } from '../../data/locations';
 import { policies } from '../../data/policies';
 import { getService, isPublishedService, type Service, type ServiceFamily } from '../../data/services';
 import type { Faq } from '../components/sections';
@@ -66,6 +66,10 @@ const hoursSentence = (location: LocationV2) => {
   const parts = hoursRows(location).map((r) => `${r.days.replace('&', 'and')} ${r.hours}`);
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}` : (parts[0] ?? '');
 };
+
+/** The holiday sentence that follows the hours in a location's hours FAQ (the owner, Dec 9, 2026). */
+const holidaySentence = ({ holidays }: LocationV2) =>
+  holidays ? ` We are closed on ${holidays.closed}, and open ${holidays.short}.` : '';
 
 /* ── What is offered where ─────────────────────────────── */
 
@@ -167,12 +171,12 @@ export const locationContent: Record<LocationSlug, LocationContent> = {
     intro:
       `Our Newburyport salon at ${newburyportStreet} is the place for nails and pedicures, lash extensions and lash lifts, and waxing, from brow waxing to a Brazilian. Settle into a pedicure chair, choose a color for your manicure, or book time for a lash set. Every service lists its base price and time before you book, and your appointment is reserved just for you. For facials, HydraFacials, tinting and brow lamination, visit our Lynnfield salon.`,
     bullets: ['Nails and pedicures, lashes and waxing', 'Open seven days, weekdays until 7 PM', 'Prices and times listed before you book', 'Tools sterilized in a medical-grade autoclave'],
-    // TODO(client): Newburyport wayfinding. Name of the plaza or building, how
-    // to find Ste 5, signage, and neighbouring shops guests can look for.
+    // Newburyport wayfinding (the owner, Dec 9, 2026): the plaza doors show no suite numbers, so guests look
+    // for the Meraki name on the door. The postal address stays Ste 5 (address block, schema, Google).
     // Newburyport parking: a shopping plaza with plenty of parking (the owner, Nov 30, 2026), shown in the
     // Parking block from src/data/locations.ts. TODO(client): whether it is free, and accessible spaces.
     wayfinding:
-      `You will find us at ${newburyportStreet} in Newburyport. The directions links below open turn-by-turn directions in Google Maps or Apple Maps. If you are not sure which door is ours when you arrive, call us and we will point you the right way.`,
+      `You will find us at ${NEWBURYPORT_STREET} in Newburyport. The doors here don’t show suite numbers, so look for Meraki on the door. The directions links below open turn-by-turn directions in Google Maps or Apple Maps. If you are still not sure which door is ours, call us and we will point you the right way.`,
     closing: 'A little time for you, *right here in Newburyport.*',
   },
 };
@@ -250,7 +254,7 @@ export const locationFaqs = (location: LocationV2): Faq[] => {
       },
       {
         question: 'When is the Lynnfield salon open?',
-        answer: `We are open seven days a week: ${hoursSentence(location)}.`,
+        answer: `We are open seven days a week: ${hoursSentence(location)}.${holidaySentence(location)}`,
       },
       {
         question: 'How do I book an appointment in Lynnfield?',
@@ -292,7 +296,7 @@ export const locationFaqs = (location: LocationV2): Faq[] => {
     },
     {
       question: 'What are the Newburyport opening hours?',
-      answer: `The salon is open every day of the week. Hours are ${hoursSentence(location)}.`,
+      answer: `The salon is open every day of the week. Hours are ${hoursSentence(location)}.${holidaySentence(location)}`,
     },
     {
       question: 'How do I book in Newburyport?',
@@ -312,7 +316,8 @@ export const locationFaqs = (location: LocationV2): Faq[] => {
 /** Locations index: which salon offers what, hours, booking and gift cards. */
 export const indexFaqs = (): Faq[] => {
   const [lynnfield, newburyport] = locationsV2;
-  const sameHours = JSON.stringify(lynnfield.hours) === JSON.stringify(newburyport.hours);
+  const sameHours = JSON.stringify([lynnfield.hours, lynnfield.holidays]) === JSON.stringify([newburyport.hours, newburyport.holidays]);
+  const holidays = lynnfield.holidays;
   return [
     {
       question: 'Which Meraki salon should I book?',
@@ -321,8 +326,8 @@ export const indexFaqs = (): Faq[] => {
     {
       question: 'Are the two salons open the same hours?',
       answer: sameHours
-        ? `Yes. Both salons are open seven days a week: ${hoursSentence(lynnfield)}.`
-        : `Lynnfield: ${hoursSentence(lynnfield)}. Newburyport: ${hoursSentence(newburyport)}.`,
+        ? `Yes. Both salons are open seven days a week: ${hoursSentence(lynnfield)}.${holidays ? ` Both close on ${holidays.closed}, and both are open ${holidays.short}.` : ''}`
+        : `Lynnfield: ${hoursSentence(lynnfield)}.${holidaySentence(lynnfield)} Newburyport: ${hoursSentence(newburyport)}.${holidaySentence(newburyport)}`,
     },
     {
       question: 'How do I book at a specific salon?',

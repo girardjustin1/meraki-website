@@ -17,16 +17,18 @@ export const aboutHero = {
   leadStrong: 'an appointment that is yours alone.',
 };
 
-/** "Meraki" is a Greek word; this is its general meaning, not a founding story. */
+/**
+ * The founding story opens the section, so the meaning of the word is said once, under the heading that names it.
+ * The story's facts and wording approved by the owner, Dec 9, 2026; the general meaning of the Greek word is unchanged.
+ */
 export const meaning = {
   title: 'What *Meraki* means',
   paragraphs: [
-    'Meraki is a Greek word for doing something with soul, creativity and love, and leaving a little of yourself in the work.',
+    'Meraki opened in 2016 on the North Shore of Massachusetts. Its name is a Greek word for doing something with soul, creativity and love, and leaving a little of yourself in the work. That’s the spirit of every visit: a beauty salon for nails, lashes and waxing, where you can step away from your day, take time for yourself and leave feeling better. Meraki is owned by Krysteen Ng, with two salons, in Lynnfield and Newburyport.',
     'In our salons that looks like simple things done properly. A spotless station. A provider who asks what you want and listens to the answer. Time that is not shared with anyone else.',
     'It is why we publish our prices, keep to our schedule and sterilize our tools for every guest. Care shows up in the details.',
   ],
 };
-// TODO(client): a short founding story (who started Meraki, when and why). None is written here on purpose.
 
 export type ValueIcon = 'shield' | 'price' | 'clock' | 'pin' | 'calendar' | 'gift';
 
@@ -95,10 +97,9 @@ export const amenities = [
   'Pedicure chairs at both salons',
   'Treatment rooms in Lynnfield',
   'Polish and dip powder colors to choose from',
-  'Ventilation that helps keep the air fresh',
   'A single-use liner for every pedicure',
 ];
-// TODO(client): more interior photos, especially Newburyport (one photo so far), with permission to publish them.
+// TODO(client): the original Lynnfield photos with permission to publish them, and a storefront photo of each salon. Newburyport has four interiors from Dec 8, 2026.
 
 export interface OwnerNote {
   /** Leave empty until the owner supplies it; the page then shows a placeholder. */
@@ -124,26 +125,19 @@ const OWNER_PORTRAIT_READY = false;
 
 const ownerPortrait: SiteImage = {
   src: asset('/images/about/owner.jpg'),
-  alt: 'Krysteen Ng, owner of Meraki Spa, smiling outdoors on a sunny autumn day.',
+  alt: 'Krysteen Ng, founder and CEO of Meraki Spa, smiling outdoors on a sunny autumn day.',
   width: 512,
   height: 512,
 };
 
-/*
- * TODO(client): DRAFT, written Nov 24, 2026 to set a direction for the block,
- * not the owner's words. It reuses only what the site already says (the meaning
- * of "meraki", a calm and clean salon, providers who listen, time reserved for
- * you): no history, dates or claims. The owner rewrites or approves it, confirms
- * her title, and confirms she is happy for her photo to appear; then set
- * draft: false.
- */
+/** Chosen by the owner, Dec 2, 2026. Her own words: change them only on her say. Her title as she asked, Dec 9, 2026. */
 export const ownerNote: OwnerNote = {
   quote:
-    '“Meraki is a Greek word for putting a piece of yourself into what you do. That is what I want every visit to feel like: a calm, spotless room, a provider who really listens, and an hour that is truly yours. I hope you leave feeling looked after, and a little more like yourself.”',
+    '“We all carry a lot of responsibilities. I want Meraki to be the place where you can put them down for a while, take care of yourself, and walk out feeling better than when you came in.”',
   name: 'Krysteen Ng',
-  role: 'Owner, Meraki Spa',
+  role: 'Founder and CEO',
   portrait: OWNER_PORTRAIT_READY ? ownerPortrait : undefined,
-  draft: true,
+  draft: false,
 };
 
 // TODO(client): open roles and how to apply. Until then this only invites people to get in touch.

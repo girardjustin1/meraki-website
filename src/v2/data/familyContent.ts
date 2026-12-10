@@ -276,7 +276,6 @@ const nails: FamilyContent = {
     bullets: [
       { label: 'Sterilized tools', text: 'Metal tools are individually packaged, sealed and sterilized in a medical-grade autoclave before your service.' },
       { label: 'Single-use supplies', text: 'Files, buffers, pumice bars and wooden sticks are thrown away after one use, and every pedicure gets a fresh disposable liner.' },
-      { label: 'Clean air', text: 'A ventilation system helps maintain air quality in the salon.' },
       { label: 'A touch-up promise', text: 'If a nail chips or lifts, send us a photo. We touch it up at no charge within the window for your service.' },
     ],
   },
@@ -658,7 +657,7 @@ const facials: FamilyContent = {
     },
     {
       question: 'How often should I get a facial?',
-      answer: `Many guests come about once a month, but there is no fixed rule. Your esthetician can suggest a rhythm that suits your skin and budget. Booking your next visit before you leave is the easiest way to keep the time you want.`,
+      answer: `There is no fixed rule. Your esthetician can suggest a schedule that suits your skin and budget. Booking your next visit before you leave is the easiest way to keep the time you want.`,
     },
     {
       question: 'What’s the difference between a facial and a HydraFacial?',
@@ -666,7 +665,7 @@ const facials: FamilyContent = {
     },
     {
       question: 'Is a facial safe during pregnancy?',
-      answer: 'Many facial steps are suitable during pregnancy, but some ingredients and techniques are best avoided. Tell us you are pregnant when you book so your esthetician can tailor the treatment, and check with your doctor if you have any concerns.',
+      answer: 'Check with your doctor first. If you go ahead, tell us you are pregnant when you book, and your esthetician can tailor the treatment or suggest a different one.',
     },
     {
       question: 'What should I avoid after a facial?',
@@ -718,7 +717,7 @@ const hydrafacials: FamilyContent = {
       },
       {
         label: 'Cleanse and exfoliate',
-        detail: 'The wand sweeps across your skin to cleanse it and lift away dead surface cells. Most guests describe it as a light, cool suction.',
+        detail: 'The wand uses suction as it sweeps across your skin, to cleanse it and lift away dead surface cells.',
       },
       { label: 'Extraction', detail: 'Gentle suction clears congestion from pores, without manual squeezing.' },
       { label: 'Hydration', detail: 'Serums are delivered into the skin as the wand passes, leaving it feeling hydrated.' },
@@ -764,15 +763,15 @@ const hydrafacials: FamilyContent = {
     },
     {
       question: 'Does a HydraFacial hurt?',
-      answer: 'No. Most guests describe a HydraFacial as a light suction or a cool, gliding feeling on the skin. If any step is uncomfortable, tell your esthetician and they will adjust the treatment.',
+      answer: 'It is not meant to hurt. The wand uses suction as it moves over your skin, and if any step feels uncomfortable, tell your esthetician and they will adjust the treatment.',
     },
     {
       question: 'How long do HydraFacial results last?',
-      answer: 'Skin often looks brighter and feels smoother straight after a HydraFacial, and many guests enjoy that for about a week. Results vary with your skin and your routine. Regular treatments, gentle daily skincare and sunscreen help the effect last.',
+      answer: 'Skin often looks brighter and feels smoother straight after a HydraFacial. How long that lasts varies with your skin and your routine. Regular treatments, gentle daily skincare and sunscreen help the effect last.',
     },
     {
       question: 'How often should I get a HydraFacial?',
-      answer: `Many guests come about once a month. Your esthetician can suggest a rhythm for your skin and goals. Booking your next visit before you leave is the easiest way to keep the time you want.`,
+      answer: `There is no fixed rule. Your esthetician can suggest a schedule for your skin and goals. Booking your next visit before you leave is the easiest way to keep the time you want.`,
     },
     {
       question: 'What’s the difference between the Signature, Clarifying and Platinum HydraFacial?',
@@ -784,7 +783,7 @@ const hydrafacials: FamilyContent = {
     },
     {
       question: 'Is a HydraFacial safe for sensitive skin or during pregnancy?',
-      answer: 'HydraFacials are gentle and suit many skin types, but they are not right for everyone. Tell us about sensitive skin, active irritation, prescription skincare and pregnancy before you book. Your esthetician will tailor the treatment or suggest an alternative, and your doctor can advise if you are unsure.',
+      answer: 'If you are pregnant, check with your doctor first. If you have sensitive skin or active irritation, or use prescription skincare, tell us before you book. Your esthetician will tailor the treatment or suggest an alternative.',
     },
     {
       question: 'Are HydraFacials available at both Lynnfield and Newburyport?',
@@ -872,11 +871,11 @@ const waxing: FamilyContent = {
     },
     {
       question: 'Does waxing hurt?',
-      answer: 'There is a brief sting as the wax is removed, and it eases within seconds. Many guests find it more comfortable than they expected, and it tends to get easier with regular appointments. If you are nervous, tell your provider and they will go at your pace.',
+      answer: 'There is a brief sting as the wax is removed, and it eases within seconds. If you are nervous, tell your provider and they will go at your pace.',
     },
     {
       question: 'How long does waxing last?',
-      answer: 'Results typically last three to six weeks, depending on the area and your hair growth cycle. Hair often grows back finer and softer with regular waxing. Most guests rebook every four to six weeks.',
+      answer: 'Results typically last three to six weeks, depending on the area and your hair growth cycle. Your provider can suggest when to book your next wax.',
     },
     {
       question: 'How long does my hair need to be for waxing?',
@@ -892,7 +891,7 @@ const waxing: FamilyContent = {
     },
     {
       question: 'Is waxing safe during pregnancy?',
-      answer: 'Waxing is generally considered fine during pregnancy, though skin can be more sensitive than usual. Tell us you are pregnant when you book so we can make you comfortable, and check with your doctor if you have any concerns.',
+      answer: 'Check with your doctor first. If you go ahead, tell us you are pregnant when you book so we can make you comfortable.',
     },
     {
       question: 'Is waxing available at both Lynnfield and Newburyport?',

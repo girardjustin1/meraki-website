@@ -37,6 +37,7 @@ import { srcSetFor } from './imageVariants.mjs';
  *   STAND_INS_IN_PRODUCTION = false  staging and Storybook only
  * Not made on purpose: the HydraFacial machine (the owner wants their actual
  * machine shown) and the Newburyport salon (a picture of a room that is not theirs).
+ * The Newburyport salon has real photos from Dec 8, 2026: see src/data/locations.ts.
  */
 export const STAND_INS_IN_PRODUCTION = true;
 
@@ -165,9 +166,10 @@ export const photoSlots = {
     id: 'newburyport-salon',
     page: 'Newburyport location page, "Inside the salon"',
     href: '/locations/newburyport/',
-    brief: 'The Newburyport salon (the owner asked for better photos): the storefront with its sign as you arrive, the room in daylight, the pedicure chairs and a nail station. No staff faces.',
-    count: '3 to 4',
-    priority: 'Before launch',
+    // Four photos arrived on Dec 8, 2026 (front desk, lobby, polish wall, pedicure row) and lead the page: src/data/locations.ts.
+    brief: 'Still wanted for the Newburyport salon: the storefront with its sign as you arrive, a nail station, and the lobby without the holiday tree. No staff faces.',
+    count: '2 to 3',
+    priority: 'Soon after launch',
     photos: [],
   },
   team: {

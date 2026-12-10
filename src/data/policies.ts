@@ -3,10 +3,12 @@
  * Nov 13, 2026) with light copy editing. Confirmed by Justin on Nov 29, 2026:
  * the four sanitation points below, at both salons, and the touch-up windows
  * exactly as written. Meraki still to confirm the fees and grace periods.
+ *
+ * Dec 8, 2026: the autoclave is described as medical-grade only, and a fifth
+ * point, about ventilation, is left out until the owner confirms it.
  */
 export const sanitation = [
-  'Tools are individually packaged, sealed and sterilized in a medical-grade, FDA-approved autoclave.',
-  'A ventilation system helps maintain air quality.',
+  'Tools are individually packaged, sealed and sterilized in a medical-grade autoclave.',
   'Single-use supplies (nail files, buffers, pumice bars, wooden sticks, cotton balls and sponges) are thrown away after each use.',
   'Every pedicure uses a disposable, single-use liner.',
   'Scrubs are portioned into single-use containers, and pipeless foot spa basins are cleaned and disinfected following EPA recommendations.',
