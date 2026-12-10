@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 9 · Campaign tracking" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 9, 2026"
+  title={<>Campaign tags, <em>from the first click to the booking</em></>}
+  lead="Every link we put out (the Google Business Profile buttons, the review stands, Instagram, Facebook, job posts and Google Ads) carries tags that tell GA4 where a visit came from. This round makes sure those tags survive every redirect on the new site, that a booking or a call still knows which campaign brought the guest, and that the tags never travel on to Meevo. Nothing a guest sees has changed."
+  chips={['Dec 9, 2026', 'No copy changes', 'Tested on staging', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Marketing/Overview')}>The tagged links</Cta>
+      <Cta href={docs('Project record/Dec 9 · Answers from the owner')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What could be lost | Done | Where |
+| --- | --- | --- |
+| A tagged link to an old Wix address is sent on to the new page. If a redirect dropped the address’s tags, GA4 would count the visit as “direct”. | Every redirect from the old site, and the step that adds a missing slash at the end of an address, keeps everything after the `?`. The launch check now fails if a redirect to the site’s own pages sets its own `?` or depends on one, which is what would drop the tags. | `npm run check:launch` |
+| A redirect could still behave differently on the live host than in this check. | A second check visits every redirect on a running copy of the site with test tags added, follows it to the end, and fails if a tag is missing, if it lands anywhere but the redirect’s own page, or if that page is not found. It also checks that the old forum and member pages answer “gone” (410) and tell search engines to skip them. Run on the launch host’s preview on Dec 10, and again on launch day against the real address. | `npm run check:redirects -- <address>` |
+| A tagged address could be treated by Google as a separate page. | Each page’s canonical address and sharing address leave the tags out. The launch check fails if either contains a `?` or a `#`. | `npm run check:launch` |
+| A guest who lands from an ad, browses, then books has moved on from the tagged page. The booking click alone said nothing about the campaign. | The tags a visit landed with are kept for that browser tab, and every booking click and phone click now carries them as `landing_source`, `landing_medium` and `landing_campaign`. A Google Ads click with only a `gclid` counts as Google, paid. The tags are never added to a Meevo link. They are not stored anywhere else, and they are gone when the tab closes. | [Campaign tags on book and phone clicks](?path=/story/design-system-site-components-·-nov-15-analytics-events--campaign-tags-dec-9) |
+| The booking page’s own address changes as a guest picks a salon and a service. | Checked, nothing to change: the booking page keeps the tags in its address at every step. | [Booking](?path=/story/site-pages-booking-book--desktop) |
+| Each channel had its tags written by hand, in different places. | One table lists the link for every place we control, with the tags each one carries and the links that carry none on purpose. | [Marketing overview](?path=/docs/marketing-overview--docs) |
+
+</DocTable>
+
+## Tested on staging
+
+A browser test opened the staging site from a tagged link and followed a guest through it. On staging the events are written to the browser console instead of being sent to GA4.
+
+- The canonical and sharing addresses had no tags, and the tags stayed in the address bar.
+- A phone click on another page carried the landing tags: Google, organic, `gbp-website`.
+- A Google Ads link to the booking page kept its tags after the salon chooser loaded, and each step of the chooser was recorded.
+- The booking click carried the salon, the service and the landing tags: Google, paid (`cpc`), `pedi-q1-lynnfield`.
+- The Meevo address the guest was sent to had no tags.
+
+The redirect check, run on Dec 10 against a preview on the launch host: all 22 redirects land on their page with all four test tags, and all 9 old forum and member paths answer 410 with the skip header. On the preview before the Dec 10 redirect fix, it caught the old blog and forum addresses ending on a “not found” page.
+
+## To do in GA4 before launch
+
+These are settings in GA4 itself, not in the site. On Dec 9 the property had no custom dimensions, no Google Ads link, and neither `book_click` nor `phone_click` as a key event. The referral and channel settings were not checked.
+
+<DocTable>
+
+| Setting | Where in GA4 | Why |
+| --- | --- | --- |
+| Add `meevo.com` and `login.meevo.com` as unwanted referrals | Admin → Data streams → the web stream → Configure tag settings → List unwanted referrals | A guest who comes back from Meevo would otherwise start a new visit credited to Meevo, not to the campaign that brought them. |
+| Register `salon`, `service`, `step`, `landing_source`, `landing_medium` and `landing_campaign` as custom dimensions, each scoped to the event | Admin → Custom definitions | GA4 receives these but only shows them in reports once they are registered. Not applied to past data. |
+| Mark `book_click` and `phone_click` as key events | Admin → Events | So bookings and calls count as results in GA4 and can be sent to Google Ads. |
+| Link Google Ads, with auto-tagging on | Admin → Product links → Google Ads; then in Google Ads, Admin → Account settings → Auto-tagging | Ad clicks arrive with a `gclid`, and GA4 shows the campaign, ad group and keyword. Each salon’s ads also need the final URL suffix listed in the [Marketing overview](?path=/docs/marketing-overview--docs). |
+| Add a custom channel group with a “QR code” channel (medium `qr`) and a “Job boards” channel (medium `job-board`) | Admin → Data display → Channel groups | GA4’s own grouping files these two under “Unassigned”. |
+
+</DocTable>
+
+<Callout title="Still to come" tone="caution">
+  The redirect check runs again on launch day, against the real address, once the domain points at the new site. The Google Business Profile Appointment button moves to the site’s booking page only once the booking deep-link fix ships after launch. Until then it stays on Meevo with no tags, because GA4 cannot see Meevo.
+</Callout>
+
+</Page>

@@ -77,6 +77,13 @@ export const statusItems: StatusItem[] = [
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
+    title: 'Dec 9 campaign tracking',
+    status: 'in-review',
+    detail: 'Campaign tags survive every redirect from the old site and the trailing-slash redirect; canonical addresses leave them out; booking and phone clicks carry the campaign the visit landed with, never passed on to Meevo; one table of tagged links for every channel; a redirect check to run on the launch host. Five GA4 settings are done by hand before launch.',
+    where: 'Branch utm-attribution.',
+    links: [['What changed, and the GA4 settings', docs('Project record/Dec 9 · Campaign tracking')]],
+  },
+  {
     title: 'Dec 9 answers from the owner',
     status: 'in-review',
     detail: 'Holiday hours at both salons, under the hours table and in the four hours answers; Sunday no longer says “& holidays”. The Newburyport directions say to look for Meraki on the door, since the plaza doors show no suite numbers. Her title under the quote reads “Founder and CEO”, and the About page opens “What Meraki means” with the founding story she approved.',

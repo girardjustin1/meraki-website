@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { FormatsTable, UtmTable } from './OverviewBlocks';
+import { FormatsTable, TrackedLinksTable, UtmTable } from './OverviewBlocks';
 
 <Meta title="Marketing/Overview" />
 
@@ -70,7 +70,7 @@ Every creative points to a landing page or to a booking deep link, and every lin
 | Tag | What it says | Rule | Examples |
 | --- | --- | --- | --- |
 | `utm_source` | Where the click came from | The platform or the list | `instagram`, `facebook`, `tiktok`, `google`, `newsletter`, `print` |
-| `utm_medium` | The kind of traffic | One of five words | `paid-social`, `social`, `organic`, `email`, `qr` |
+| `utm_medium` | The kind of traffic | One of seven words | `paid-social`, `social`, `organic`, `email`, `qr`, `cpc` (Google Ads), `job-board` (job posts) |
 | `utm_campaign` | The campaign | One slug shared by every creative in it. Prefix a dated campaign with its year | `hydrafacial-lynnfield`, `new-guests-nails`, `2026-holiday-gift-cards`, `in-salon` |
 | `utm_content` | The creative | Format, then layout, then anything that tells two versions apart | `feed-1080x1350-portrait-capsule`, `story-1080x1920-review-card`, `table-card` |
 
@@ -86,6 +86,14 @@ Two rules that protect the numbers:
 <UtmTable />
 
 Each brief lists the tagged links for its own campaign, ready to paste.
+
+### The links for every place we control
+
+Copy these as they are into each profile, ad and printed piece (added Dec 9, 2026). Two kinds of link carry no tags: anything that opens Google’s review form or Meevo, because GA4 never sees those pages, and the Google Ads final URL, which uses Google’s own auto-tagging (gclid).
+
+GA4’s standard channel groups have no place for the media `qr` and `job-board`, so those visits show as *Unassigned* until a custom channel group is set up in GA4.
+
+<TrackedLinksTable />
 
 ## Exporting a creative
 

@@ -3,8 +3,9 @@
  * and calling a salon. One delegated click listener covers every link on the
  * page, so a new button needs no tracking code of its own.
  *
- *   book_click   any link to Meevo online booking. Params: salon, service, link_url.
- *   phone_click  any tel: link. Params: salon, phone.
+ *   book_click   any link to Meevo online booking. Params: salon, service, link_url,
+ *                plus the landing campaign (below).
+ *   phone_click  any tel: link. Params: salon, phone, plus the landing campaign.
  *   book_interstitial  the screen between a Book link and Meevo (src/v2/handoff.ts).
  *                Params: action (shown, continue, auto, stay), salon, service.
  *                With it on, book_click is sent when the guest leaves for Meevo.
@@ -13,6 +14,14 @@
  *                step is one of: salon, handoff, family, service, option, review.
  *                Comparing the counts per step shows where guests drop off; the
  *                Meevo click that follows is still the book_click above.
+ *
+ * Campaign tags (Dec 9, 2026). GA4 reads the UTM tags and gclid from the page
+ * address itself, by session. Every booking or phone click also carries the
+ * tags the visit landed with, as landing_source, landing_medium and
+ * landing_campaign, so a Meevo booking can later be matched to its campaign.
+ * They are kept in sessionStorage (this tab only, gone when it closes) and are
+ * never added to Meevo links. Not named campaign_*: gtag treats those as
+ * overrides of its own campaign fields.
  *
  * Salon and service come from data attributes on the link or its nearest
  * ancestor (data-salon="lynnfield", data-service="gel-x-full-set"). A salon's
@@ -47,9 +56,53 @@ export const isBookingUrl = (href: string) => /(^|\.)meevo\.com\//i.test(href.re
 const fromContext = (el: Element, attr: 'salon' | 'service') =>
   (el.closest(`[data-${attr}]`) as HTMLElement | null)?.dataset[attr] || undefined;
 
+/* ── Campaign the visit landed with ─────────────────────────────────────── */
+
+const LANDING_KEY = 'meraki:landing';
+/** Events that carry the landing campaign: the two actions that lead to a booking. */
+const WITH_LANDING = new Set(['book_click', 'phone_click']);
+
+export interface LandingCampaign {
+  landing_source?: string;
+  landing_medium?: string;
+  landing_campaign?: string;
+}
+
+/** The campaign in a query string, or null when it has no tags. A Google Ads click with only a gclid counts as google / cpc. Exported for tests and stories. */
+export function campaignFrom(search: string): LandingCampaign | null {
+  const q = new URLSearchParams(search);
+  // GA4 keeps parameter values to 100 characters.
+  const get = (key: string) => q.get(key)?.trim().slice(0, 100) || undefined;
+  const tagged = { landing_source: get('utm_source'), landing_medium: get('utm_medium'), landing_campaign: get('utm_campaign') };
+  if (tagged.landing_source || tagged.landing_medium || tagged.landing_campaign) return tagged;
+  if (get('gclid')) return { landing_source: 'google', landing_medium: 'cpc' };
+  return null;
+}
+
+/** Remember the landing campaign for this visit. A later tagged landing replaces it; an untagged page keeps it. */
+export function rememberCampaign(search = typeof window === 'undefined' ? '' : window.location.search) {
+  const campaign = campaignFrom(search);
+  if (!campaign) return;
+  try {
+    window.sessionStorage.setItem(LANDING_KEY, JSON.stringify(campaign));
+  } catch {
+    /* Storage blocked: GA4 still has the session's source; only these extra params are lost. */
+  }
+}
+
+/** The campaign remembered for this visit, or an empty object. */
+export function landingCampaign(): LandingCampaign {
+  try {
+    return JSON.parse(window.sessionStorage.getItem(LANDING_KEY) ?? '{}') as LandingCampaign;
+  } catch {
+    return {};
+  }
+}
+
 export function track(event: string, params: Params) {
   if (typeof window === 'undefined') return;
-  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v));
+  const withLanding = WITH_LANDING.has(event) ? { ...params, ...landingCampaign() } : params;
+  const clean = Object.fromEntries(Object.entries(withLanding).filter(([, v]) => v));
   window.gtag?.('event', event, clean);
 }
 
@@ -117,6 +170,8 @@ let beforeBookingHook: ((link: HTMLAnchorElement, params: Params) => boolean) | 
 export function trackClicks(root: Document = document, beforeBooking?: (link: HTMLAnchorElement, params: Params) => boolean) {
   // Kept outside the listener, so a later caller (Storybook moving between stories) can add it.
   if (beforeBooking) beforeBookingHook = beforeBooking;
+  // Every page calls this on load, so a tagged landing on any page is remembered.
+  rememberCampaign();
   if (listening) return;
   listening = true;
   root.addEventListener(

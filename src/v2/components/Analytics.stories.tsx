@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { v2Decorator } from '../../docs/components/v2Decorator';
-import { bookStepEvent, eventFor, type BookStep } from '../../lib/analytics';
+import { bookStepEvent, eventFor, landingCampaign, rememberCampaign, type BookStep } from '../../lib/analytics';
 import { locationsV2 } from '../data/site';
 import { Pill } from './ui';
 
@@ -141,3 +141,69 @@ function EventsDemo() {
 }
 
 export const Events: Story = { render: () => <EventsDemo /> };
+
+/** Landing addresses to try, from the tagged links in src/marketing/data/utm.ts. */
+const landings = [
+  { label: 'Instagram bio', search: '?utm_source=instagram&utm_medium=social&utm_campaign=profile&utm_content=bio-link' },
+  { label: 'Google profile, Website button', search: '?utm_source=google&utm_medium=organic&utm_campaign=gbp-website&utm_content=lynnfield' },
+  { label: 'Google Ads, gclid only', search: '?gclid=TEST' },
+  { label: 'Google Ads, gclid and Final URL suffix', search: '?utm_source=google&utm_medium=cpc&utm_campaign=pedi-q1-newburyport&utm_term=pedicure&gclid=TEST' },
+];
+
+function CampaignDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [landed, setLanded] = useState('No landing yet: pick one above.');
+  const [last, setLast] = useState('Land with a tagged address, then click a link.');
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('a[href]') as HTMLAnchorElement | null;
+      if (!link) return;
+      e.preventDefault();
+      const event = eventFor(link);
+      // The same merge track() does for book_click and phone_click.
+      if (event) setLast(gtagLine(event.name, { ...event.params, ...landingCampaign() }));
+    };
+    el.addEventListener('click', onClick);
+    return () => el.removeEventListener('click', onClick);
+  }, []);
+  return (
+    <div ref={ref} style={{ maxWidth: 760 }}>
+      <h3 style={{ margin: '0 0 0.75rem' }}>1. Land on the site</h3>
+      <div style={row}>
+        {landings.map((l) => (
+          <button key={l.label} type="button" style={stepButton} onClick={() => {
+              window.sessionStorage.removeItem('meraki:landing');
+              rememberCampaign(l.search);
+              setLanded(`${l.search}\n→ remembered for this visit: ${JSON.stringify(landingCampaign())}`);
+            }}>
+            {l.label}
+          </button>
+        ))}
+      </div>
+      <pre style={{ ...log, marginTop: 0 }}>{landed}</pre>
+      <h3 style={{ margin: '1.5rem 0 0.75rem' }}>2. Click to book or call, later in the visit</h3>
+      <div style={row} data-salon="lynnfield">
+        <Pill href={lynnfield.bookingUrl} variant="book">
+          Book online in Lynnfield
+        </Pill>
+        <Pill href={lynnfield.tel} variant="outline">
+          {lynnfield.phone}
+        </Pill>
+      </div>
+      <pre style={log} aria-live="polite">
+        {last}
+      </pre>
+    </div>
+  );
+}
+
+/**
+ * Dec 9, 2026. GA4 reads UTM tags and the Google Ads gclid from the address a
+ * visit lands on, and keeps them for the session. book_click and phone_click
+ * also carry the landing campaign as landing_source, landing_medium and
+ * landing_campaign, kept in sessionStorage for the visit, so a Meevo booking
+ * can later be matched to its campaign. Nothing is added to Meevo links.
+ */
+export const CampaignTagsDec9: Story = { name: 'Campaign tags on book and phone clicks (Dec 9)', tags: ['in-review'], render: () => <CampaignDemo /> };

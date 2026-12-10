@@ -12,7 +12,7 @@ export const SITE_ORIGIN = 'https://www.merakispainc.com';
 export interface Utm {
   /** Where the click came from: instagram, facebook, tiktok, google, newsletter, print. */
   source: string;
-  /** The kind of traffic: paid-social, social, organic, email, qr. */
+  /** The kind of traffic: paid-social, social, organic, email, qr, cpc (Google Ads), job-board (job posts). */
   medium: string;
   /** The campaign slug, shared by every creative in the campaign. */
   campaign: string;
@@ -67,4 +67,71 @@ export const channelTags: ChannelTag[] = [
   { channel: 'Google Business Profile post', source: 'google', medium: 'organic', content: 'gbp-post-menu-price', note: 'Tagging the post button separates profile clicks from ordinary search visits.' },
   { channel: 'Email', source: 'newsletter', medium: 'email', content: 'hero-button', note: 'Use the name of the send as the campaign for one-off emails.' },
   { channel: 'Print with QR code', source: 'print', medium: 'qr', content: 'letter-flyer-front-desk' },
+];
+
+export interface TrackedLink {
+  /** Where the link lives. */
+  place: string;
+  /** The URL to paste there, or null when it must not carry tags. */
+  url: string | null;
+  /** When to use it, or why there are no tags. */
+  note?: string;
+}
+
+const salons = ['lynnfield', 'newburyport'] as const;
+const gbp = (campaign: 'gbp-website' | 'gbp-appointment', salon: (typeof salons)[number]) =>
+  utmUrl(campaign === 'gbp-website' ? `/locations/${salon}/` : `/book/?location=${salon}`, { source: 'google', medium: 'organic', campaign, content: salon });
+const careers = (source: string, medium: string, content: string) =>
+  utmUrl('/careers/front-desk-receptionist/', { source, medium, campaign: 'hiring-fdr', content });
+
+/**
+ * The exact links for every place Meraki controls (SEO's values, Dec 9, 2026).
+ * The Overview page renders this table so each URL can be copied as is.
+ * GA4's default channel groups have no slot for the media "qr" and
+ * "job-board", so those visits show as Unassigned until a custom channel group
+ * is set up in GA4.
+ */
+export const trackedLinks: TrackedLink[] = [
+  ...salons.map((salon) => ({
+    place: `Google profile, Website button (${salon === 'lynnfield' ? 'Lynnfield' : 'Newburyport'})`,
+    url: gbp('gbp-website', salon),
+    note: 'Still counts as Organic Search in GA4; the campaign separates profile clicks from ordinary search visits.',
+  })),
+  ...salons.map((salon) => ({
+    place: `Google profile, Appointment button (${salon === 'lynnfield' ? 'Lynnfield' : 'Newburyport'})`,
+    url: gbp('gbp-appointment', salon),
+    note: 'Only once the /book/ deep-link fix ships after launch. Until then the button stays on Meevo with no tags: GA4 cannot see Meevo, so a tag there does nothing.',
+  })),
+  {
+    place: 'Review stand QR code to the Google review form',
+    url: null,
+    note: 'No tags. The QR opens Google’s review form (via /review/<salon>/), which GA4 never sees.',
+  },
+  ...salons.map((salon) => ({
+    place: `Review stand QR code to the site, if a stand has one (${salon === 'lynnfield' ? 'Lynnfield' : 'Newburyport'})`,
+    url: utmUrl(`/locations/${salon}/`, { source: 'print', medium: 'qr', campaign: 'review-stand', content: salon }),
+  })),
+  {
+    place: 'Instagram bio link',
+    url: utmUrl('/', { source: 'instagram', medium: 'social', campaign: 'profile', content: 'bio-link' }),
+    note: 'Source “instagram”, not “ig”: Instagram’s in-app browser already sends “ig / social”, so the tag keeps bio clicks apart.',
+  },
+  { place: 'Facebook page, Website button', url: utmUrl('/', { source: 'facebook', medium: 'social', campaign: 'profile', content: 'page-button' }) },
+  {
+    place: 'Careers: Indeed post',
+    url: careers('indeed', 'job-board', 'company-link'),
+    note: 'Only if Indeed shows a link at all; with Indeed Apply or email apply it may not. For when the careers page is live.',
+  },
+  { place: 'Careers: Google profile post (Newburyport)', url: careers('google', 'organic', 'gbp-post-newburyport'), note: 'For when the careers page is live.' },
+  {
+    place: 'Careers: school and MassHire emails',
+    url: careers('masshire-merrimack-valley', 'email', 'outreach-4b'),
+    note: 'The source is the school’s or office’s own slug; MassHire Merrimack Valley is the example.',
+  },
+  { place: 'Careers: note to a passive candidate', url: careers('outreach', 'email', 'outreach-4a') },
+  ...salons.map((salon) => ({
+    place: `Google Ads, pedicure campaign from Jan 5 (${salon === 'lynnfield' ? 'Lynnfield' : 'Newburyport'})`,
+    url: `${SITE_ORIGIN}/locations/${salon}/`,
+    note: `Final URL is the clean page. Turn on auto-tagging (gclid), and set the campaign’s Final URL suffix to utm_source=google&utm_medium=cpc&utm_campaign=pedi-q1-${salon}&utm_term={keyword}.`,
+  })),
 ];
