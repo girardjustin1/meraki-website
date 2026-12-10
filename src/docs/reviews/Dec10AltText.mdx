@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 10 · Photo descriptions" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 10, 2026"
+  title={<>Real photos, <em>described everywhere they appear</em></>}
+  lead="Every picture on the site has a text description for screen readers, or is marked as decoration so they skip it. The painted pictures are decoration on purpose. A check on Dec 10 found two places that would have dropped a real photo’s description: the top of the service pages, and the top of any page on a phone. This round fixes both, ahead of the real photos that will replace the paintings."
+  chips={['Dec 10, 2026', 'Nothing a guest sees changes', 'Ready for real photos', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 9 · Campaign tracking')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was found | Done | Where |
+| --- | --- | --- |
+| The pictures at the top of each service page (Nails and pedicures, Lashes, Facials and so on) were always marked as decoration, whatever they were. A real photo put there would have had no description. | They now use the description stored with each picture. The painted pictures are stored without one, so they are still skipped. | [Nails and pedicures](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails) · [Nails and pedicures, phone](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-mobile) |
+| On a phone or a small tablet, the top of a page shows a row of the same pictures in place of the two large ones, and that row was hidden from screen readers. A real photo there would have gone unannounced. | The row now carries the two pictures’ descriptions. Any extra picture in the row is decoration. On a larger screen the row is hidden, so nothing is read twice. | [Real photos, desktop](?path=/story/design-system-site-components-·-nov-15-sections--hero-real-photos-alt-dec-10) · [Real photos, phone](?path=/story/design-system-site-components-·-nov-15-sections--hero-real-photos-alt-mobile-dec-10) · [Painted, phone](?path=/story/design-system-site-components-·-nov-15-sections--hero-mobile) |
+
+</DocTable>
+
+## Checked
+
+- On every page of the production build, before and after: the same 39 pictures have a description and the same 1,176 are marked as decoration, because every page top still shows painted pictures. No picture is missing the attribute.
+- With two of the Newburyport salon photos at the top of a page, both descriptions are present on a desktop and on a phone, and none is hidden from screen readers.
+
+<Callout title="When the real photos arrive">
+  Each photo needs its own description where it is stored, as the Newburyport photos have. The page tops then read it out with no further change.
+</Callout>
+
+</Page>

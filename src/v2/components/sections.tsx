@@ -71,9 +71,12 @@ export function HeroV2({ title, lead, actions, left, right, above, below, strip 
         {below}
       </div>
       <MaskedImage image={right} shape="capsule" sizes={HERO_SIZES} className={cx(s.heroSide, s.heroRight)} />
-      <div className={s.heroStrip} aria-hidden="true">
-        {[right, left, ...strip].map((img) => (
-          <MaskedImage key={img.src} image={{ ...img, alt: '' }} shape="capsule" sizes={HERO_SIZES} />
+      {/* Below 62rem the two side pictures are hidden and this strip shows instead, so it carries their
+          alt text: a photo keeps its description on a phone. Painted pictures are alt="" in their data, and the
+          strip's extra pictures are always decoration. Above 62rem the strip is hidden, so nothing is read twice. */}
+      <div className={s.heroStrip}>
+        {[right, left, ...strip].map((img, i) => (
+          <MaskedImage key={img.src} image={i < 2 ? img : { ...img, alt: '' }} shape="capsule" sizes={HERO_SIZES} />
         ))}
       </div>
     </section>

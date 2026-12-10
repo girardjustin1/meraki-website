@@ -36,9 +36,6 @@ import h from './serviceHub.module.css';
 
 const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
 
-/** The painted look and stock portraits are decoration here, not information. */
-const decorative = (image: SiteImage): SiteImage => ({ ...image, alt: '' });
-
 const published = (section: HubSection) => sectionServices(section).filter(isPublishedService);
 
 /** Lowest published "from" price of a section's services. */
@@ -189,8 +186,8 @@ export function ServiceHubV2({ hub, articles = [], photos = [], placeholders: sh
         }
         title={hub.h1}
         lead={<span className={t.heroIntro}>{hub.what}</span>}
-        left={decorative(content.hero[0])}
-        right={decorative(content.hero[1])}
+        left={content.hero[0]}
+        right={content.hero[1]}
         actions={
           <>
             {where.map((l) => (

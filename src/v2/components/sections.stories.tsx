@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { getLocation } from '../../data/locations';
 import { photoSlots } from '../../data/realPhotos';
 import { getFamily } from '../../data/services';
 import { site } from '../../data/site';
@@ -116,6 +117,25 @@ export const HeroMobile: Story = { name: 'HeroV2 (mobile)', globals: mobile, ren
  */
 export const HeroOneLeadPictureDec8: Story = { tags: ['completed'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8)', render: () => hero };
 export const HeroOneLeadPictureMobileDec8: Story = { tags: ['completed'], name: 'HeroV2 · one lead picture, smaller copies (Dec 8, mobile)', globals: mobile, render: () => hero };
+
+/**
+ * Dec 10, alt text: a real photo in the hero keeps its description, on a desktop and on a phone, where the strip
+ * stands in for the two side pictures. Painted pictures stay alt="" (their data says so). Shown here with two of
+ * the Newburyport salon photos; no page puts real photos in a hero yet.
+ */
+const [firstPhoto, secondPhoto] = getLocation('newburyport')!.photos;
+const photoHero = (
+  <HeroV2
+    title="Self-care you’ll *look forward to*"
+    lead="The same hero, with two of the Newburyport salon photos in place of the painted portraits."
+    left={firstPhoto}
+    right={secondPhoto}
+    strip={[portraits.silver]}
+    actions={<BookButton />}
+  />
+);
+export const HeroRealPhotosAltDec10: Story = { tags: ['in-review'], name: 'HeroV2 · real photos keep their alt text (Dec 10)', render: () => photoHero };
+export const HeroRealPhotosAltMobileDec10: Story = { tags: ['in-review'], name: 'HeroV2 · real photos keep their alt text (Dec 10, mobile)', globals: mobile, render: () => photoHero };
 
 /** Text-only quick links to each family page, straight under the hero. */
 export const Tiles: Story = { name: 'FamilyTiles', render: () => <FamilyTiles families={mainFamilies} heading="A full menu of services, *head to toe*" /> };

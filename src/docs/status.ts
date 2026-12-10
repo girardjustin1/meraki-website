@@ -77,6 +77,11 @@ export const statusItems: StatusItem[] = [
     links: [['Journal index', story('Site pages/Journal/Index', 'Desktop')]],
   },
   {
+    title: 'Dec 10 photo descriptions',
+    status: 'in-review',
+    detail: 'The tops of the service pages, and the row of pictures a phone shows at the top of a page, now carry each picture’s own description, so a real photo is described for screen readers. The painted pictures stay decoration. Nothing a guest sees changes.',
+    where: 'Branch hero-alt-text.',
+    links: [['What changed', docs('Project record/Dec 10 · Photo descriptions')]],
     title: 'Dec 9 campaign tracking',
     status: 'in-review',
     detail: 'Campaign tags survive every redirect from the old site and the trailing-slash redirect; canonical addresses leave them out; booking and phone clicks carry the campaign the visit landed with, never passed on to Meevo; one table of tagged links for every channel; a redirect check to run on the launch host. Five GA4 settings are done by hand before launch.',
