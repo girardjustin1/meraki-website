@@ -5,7 +5,8 @@
  *   - a production page that should be indexed carries noindex, or a
  *     canonical / og:url / sitemap / robots.txt URL points anywhere but
  *     https://www.merakispainc.com;
- *   - a redirect in vercel.json points at a page the build does not have.
+ *   - a redirect in vercel.json points at a page the build does not have, or a
+ *     redirect or rewrite has no twin ending in a slash (see "trailing slash" below).
  *
  *   npm run check:launch            build both, then check
  *   npm run check:launch -- --no-build   check existing dist-staging/ and dist-production/
@@ -102,6 +103,27 @@ for (const [target, dir] of Object.entries(dirs)) {
       if (!dest.endsWith('/') && !/\.[a-z]+$/.test(dest)) fail(`redirect ${r.source} → ${r.destination}: no trailing slash`);
     }
     console.log(`redirects: ${vercel.redirects.length} rules checked against the production build`);
+
+    // With "trailingSlash": true, Vercel adds the slash (a 308) before it reads redirects and
+    // rewrites, so a rule only ever sees /blog/old-post/, never /blog/old-post. Sources match
+    // strictly: /blog/:path* does not match /blog/old-post/. So every page-like source needs a
+    // twin that ends in a slash. Exempt: files (a dot in the last segment, which Vercel leaves
+    // alone), the host rule, and /about → /about/, which only adds the slash itself.
+    // Checked against @vercel/routing-utils on Dec 10, 2026.
+    if (vercel.trailingSlash) {
+      let twins = 0;
+      for (const [kind, rules] of [['redirect', vercel.redirects], ['rewrite', vercel.rewrites ?? []]]) {
+        const sources = new Set(rules.map((r) => r.source));
+        for (const r of rules) {
+          const last = r.source.split('/').pop();
+          if (r.source.endsWith('/') || last.includes('.') || r.has || r.destination === `${r.source}/`) continue;
+          // /blog/:path*/ also matches /blog/, so it is /blog's twin as well.
+          if (!sources.has(`${r.source}/`) && !sources.has(`${r.source}/:path*/`)) fail(`${kind} ${r.source}: no twin ${r.source}/, so it never matches on Vercel (the slash is added first)`);
+          else twins++;
+        }
+      }
+      console.log(`trailing slash: ${twins} redirect and rewrite sources each have a twin ending in /`);
+    }
 
     // Review shortcuts (/review/<salon>/): a 302 to Google's review form for that salon's own place ID, never in the sitemap.
     const places = JSON.parse(readFileSync(join(root, 'src/v2/data/reviews.json'), 'utf8')).locations;
