@@ -98,7 +98,7 @@ export const CaseLines = () => (
             <b>Reviewed</b>
           </td>
           <td>
-            Twelve rounds of work between October 29 and December 9, 2026, shaped by the owner’s reviews. Each round is <a href={docs('Project record/About this record')}>written up</a>: what was asked, what changed and what is still open.
+            Thirteen rounds of work between October 29 and December 10, 2026, shaped by the owner’s reviews. Each round is <a href={docs('Project record/About this record')}>written up</a>: what was asked, what changed and what is still open.
           </td>
         </tr>
         <tr>
