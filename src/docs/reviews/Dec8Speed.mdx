@@ -9,7 +9,7 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
   eyebrow="Working round · Dec 8, 2026"
   title={<>Faster pages, <em>and headings that hold still</em></>}
   lead="A speed check on Dec 8 found three slow spots: the photo at the top of the Locations page took about five seconds to show on a phone, and the titles on the Newburyport page and on the Journal articles moved as the fonts loaded. This round fixes those three and applies the same fixes to every page. Nothing a guest reads has changed."
-  chips={['Dec 8, 2026', 'No copy changes', 'Measured before and after', 'Not yet merged']}
+  chips={['Dec 8, 2026', 'No copy changes', 'Measured before and after', 'Merged Dec 8']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
@@ -63,6 +63,24 @@ Each page was measured three times before and three times after with Lighthouse,
 Nothing on any page blocked the screen from responding, before or after. The site’s own code is the same size: a page loads 6 KB of scripts, and the map’s code only when a map is near the screen.
 
 On a phone the first picture still takes 2.5 to 2.9 seconds in this test, a little over the 2.5 seconds that counts as good. The pictures are no longer the cause: what is left is mostly the three font files, 166 KB together.
+
+## Measured again, on the preview host
+
+After the merge, all 74 pages were measured once each on the preview host, on the same simulated phone and on a desktop. This is closer to what a guest will see, because the test computer sends files one at a time and a real host does not.
+
+<DocTable>
+
+| On a phone | That morning | After this round |
+| --- | --- | --- |
+| Pages that took over 2.5 seconds to show their first picture | Not counted | 0 of 74 |
+| Slowest first picture | 5.0 s | 2.1 s |
+| Lowest score, of 100 | 82 | 98 |
+| Pages that moved by more than 0.1 | 1 | 0 |
+| Weight of all the pages together | 35.1 MB | 21.7 MB |
+
+</DocTable>
+
+The last four rows compare the 72 pages measured both times. On a desktop the lowest score went from 91 to 100, and the three pages that moved by more than 0.1 no longer do. No page got slower by more than the test’s own variation, about 3 points. So the fonts do not keep any page over 2.5 seconds on a real host. The cache rules can only be checked on the launch host, after launch.
 
 ## Looked at, and left
 

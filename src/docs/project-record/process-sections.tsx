@@ -15,7 +15,7 @@ export const ProcessHero = () => (
       </>
     }
     lead="Each round ends with something Meraki can click through and a dated record of what was decided. This page shows the rounds so far, what is being built now, what is left before launch, and what we are waiting on."
-    chips={['Seven rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
+    chips={['Eleven rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
     actions={
       <CtaRow>
         <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>
@@ -107,10 +107,41 @@ export const Rounds = () => (
       {
         date: 'Dec 8, 2026',
         title: 'Round 7 · Page speed',
-        status: 'now',
-        statusLabel: 'In review',
+        status: 'done',
         body: 'Smaller copies of every picture, one first picture on each page, and headings that hold still while the fonts load. Measured before and after on phone and desktop.',
         links: [['Review page', docs('Project record/Dec 8 · Page speed')]],
+      },
+      {
+        date: 'Dec 8, 2026',
+        title: 'Round 8 · Owner quote',
+        status: 'now',
+        statusLabel: 'In review',
+        body: 'The words the owner chose for the About page, placed exactly as she chose them, in place of the draft.',
+        links: [['Review page', docs('Project record/Dec 8 · Owner quote')]],
+      },
+      {
+        date: 'Dec 8, 2026',
+        title: 'Round 9 · Newburyport photos',
+        status: 'now',
+        statusLabel: 'In review',
+        body: 'Four photos of the Newburyport salon in place of the one older photo, on the Newburyport, Locations, Booking and About pages.',
+        links: [['Review page', docs('Project record/Dec 8 · Newburyport photos')]],
+      },
+      {
+        date: 'Dec 8, 2026',
+        title: 'Round 10 · Answers without claims',
+        status: 'now',
+        statusLabel: 'In review',
+        body: 'Ten answers on the Facials, HydraFacials and Waxing pages reworded: nothing said for “many guests” without figures, and no health reassurance.',
+        links: [['Review page', docs('Project record/Dec 8 · Answers without claims')]],
+      },
+      {
+        date: 'Dec 9, 2026',
+        title: 'Round 11 · Answers from the owner',
+        status: 'now',
+        statusLabel: 'In review',
+        body: 'Holiday hours at both salons, the door to look for in Newburyport, her title under the quote, and the founding story on the About page.',
+        links: [['Review page', docs('Project record/Dec 9 · Answers from the owner')]],
       },
       {
         date: 'After that',

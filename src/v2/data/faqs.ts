@@ -22,8 +22,11 @@ const phones = `Lynnfield at ${lynnfield.phone} or Newburyport at ${newburyport.
 /** "Monday to Friday: 9:30 AM to 7 PM" → "Monday to Friday 9:30 AM to 7 PM", joined into a sentence. */
 const hoursLine = (hours: string[] = []) => hours.map((h) => h.replace(':', '').replace('&', 'and')).join(', ');
 const sameHours = lynnfield.hours?.join() === newburyport.hours?.join();
+// Holiday days from the shared field in locations.ts, so this answer, the location pages and their schema agree (Dec 9, 2026).
+const sameHolidays = JSON.stringify(lynnfield.holidays) === JSON.stringify(newburyport.holidays);
+const holidays = sameHolidays ? lynnfield.holidays : undefined;
 const hoursAnswer = sameHours
-  ? `Both salons keep the same hours: ${hoursLine(lynnfield.hours)}.`
+  ? `Both salons keep the same hours: ${hoursLine(lynnfield.hours)}.${holidays ? ` Both close on ${holidays.closed}, and are open ${holidays.short}.` : ''}`
   : `Lynnfield: ${hoursLine(lynnfield.hours)}. Newburyport: ${hoursLine(newburyport.hours)}.`;
 
 export interface FaqCategory {
@@ -139,7 +142,7 @@ export const faqCategories: FaqCategory[] = [
       {
         question: 'How do you keep tools clean?',
         answer:
-          'Tools are individually packaged, sealed and sterilized in a medical-grade, FDA-approved autoclave. Files, buffers, pumice bars and wooden sticks are single-use, and every pedicure uses a disposable liner.',
+          'Tools are individually packaged, sealed and sterilized in a medical-grade autoclave. Files, buffers, pumice bars and wooden sticks are single-use, and every pedicure uses a disposable liner.',
       },
       {
         question: 'Can I use my phone in the salon?',

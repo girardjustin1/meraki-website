@@ -163,22 +163,30 @@ for (const [target, dir] of Object.entries(dirs)) {
 
     // The Newburyport address reads the same everywhere: with the confirmed suite (src/data/locations.ts),
     // or with none while it is unconfirmed. Any other suite on Storey Ave (Google's old "#6") fails.
+    // One exception: the Newburyport directions name the street without the suite on purpose, because the
+    // plaza doors show no suite numbers (the owner, Dec 9, 2026). Only that sentence may leave it out.
     const locationsSrc = readFileSync(join(root, 'src/data/locations.ts'), 'utf8');
     const suiteConfirmed = /NEWBURYPORT_SUITE_CONFIRMED = true/.test(locationsSrc);
     const suite = locationsSrc.match(/NEWBURYPORT_SUITE = '([^']+)'/)?.[1] ?? '';
     const builtText = [...pages, join(dir, 'llms.txt')].filter(existsSync);
     const escaped = suite.replace(/[.*+?^${}()|[\]\\#]/g, '\\$&');
     const expected = suiteConfirmed ? new RegExp(`Storey Ave ${escaped}\\b`) : null;
+    const wayfinding = 'Storey Ave in Newburyport. The doors here don';
     let checked = 0;
+    let directions = 0;
     for (const file of builtText) {
       const text = readFileSync(file, 'utf8');
-      for (const [mention] of text.matchAll(/Storey Ave(nue)?[^,<"\n]{0,8}/g)) {
+      for (const { 0: mention, index } of text.matchAll(/Storey Ave(nue)?[^,<"\n]{0,8}/g)) {
+        if (text.startsWith(wayfinding, index)) {
+          directions++;
+          continue;
+        }
         checked++;
         const ok = expected ? expected.test(mention) : !/(#|Ste|Suite)\s*\d/.test(mention);
         if (!ok) fail(`production: /${relative(dir, file)} prints "${mention.trim()}", expected ${suiteConfirmed ? `"Storey Ave ${suite}"` : 'no suite'}`);
       }
     }
-    console.log(`newburyport address: ${checked} mentions, all "${suiteConfirmed ? `25 Storey Ave ${suite}` : '25 Storey Ave'}"`);
+    console.log(`newburyport address: ${checked} mentions, all "${suiteConfirmed ? `25 Storey Ave ${suite}` : '25 Storey Ave'}" (plus ${directions} in the directions, street only)`);
 
     // Meraki is a nail salon, not a "day spa" (the owner, Nov 24, 2026): the phrase must not ship anywhere.
     const textFiles = (d) =>

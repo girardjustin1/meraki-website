@@ -499,7 +499,12 @@
 
 .quickHours .hours {
   width: auto;
-  margin: 0 1.5rem 1.25rem 4.35rem;
+  margin: 0 1.5rem 0 4.35rem;
+}
+
+.quickHours .holidays {
+  margin: 0.5rem 1.5rem 0 4.35rem;
+  padding-bottom: 1.25rem;
 }
 
 @media (max-width: 62rem) {
@@ -531,6 +536,16 @@
 .hours tr + tr th,
 .hours tr + tr td {
   border-top: 1px solid var(--v2-line);
+}
+
+/* Holiday line under the table: the closed days and short days (Dec 9, 2026). */
+.holidays {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--v2-line);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-slate-600);
 }
 
 /* ── Detail: services at this salon ────────────────────── */

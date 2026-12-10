@@ -1,4 +1,5 @@
 import { LOOK } from '../../data/look';
+import { holidayLine } from '../../data/locations';
 import { painted } from '../../data/painted';
 import { servicesInFamily } from '../../data/services';
 import { Accent } from '../../lib/Accent';
@@ -38,20 +39,23 @@ export const RatingRow = ({ location }: { location: LocationV2 }) => (
   </p>
 );
 
-/** The data's own rows ("Monday to Friday"), so the table cannot disagree with it. */
+/** The data's own rows ("Monday to Friday"), so the table cannot disagree with it. The holiday line sits under it (Dec 9, 2026). */
 export function HoursTable({ location }: { location: LocationV2 }) {
   return (
-    <table className={t.hours}>
-      <caption className="visually-hidden">Meraki Spa {location.name} opening hours</caption>
-      <tbody>
-        {hoursRows(location).map((row) => (
-          <tr key={row.days}>
-            <th scope="row">{row.days}</th>
-            <td>{row.hours}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <>
+      <table className={t.hours}>
+        <caption className="visually-hidden">Meraki Spa {location.name} opening hours</caption>
+        <tbody>
+          {hoursRows(location).map((row) => (
+            <tr key={row.days}>
+              <th scope="row">{row.days}</th>
+              <td>{row.hours}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {location.holidays && <p className={t.holidays}>{holidayLine(location.holidays)}</p>}
+    </>
   );
 }
 
@@ -197,7 +201,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
         </ul>
       </div>
 
-      {/* Newburyport needs better real photos (owner, Nov 15): the brief on staging until they arrive, nothing in production. */}
+      {/* Newburyport's own photos lead the page from Dec 8, 2026. This band holds what is still wanted (the storefront, a nail station): the brief on staging, nothing in production. */}
       {slug === 'newburyport' && <RealPhotoBand slot={photoSlots['newburyport-salon']} title="Inside the *salon*" lead={`Meraki Spa Newburyport at ${location.street}.`} />}
 
       {/* 3. Reviews for this salon only */}

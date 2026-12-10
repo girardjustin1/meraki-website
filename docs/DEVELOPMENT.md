@@ -120,6 +120,10 @@ Each round is recorded in Storybook under *Reviews*: what was asked, what change
 
 | Round | Branch | Record |
 | --- | --- | --- |
+| Dec 9, 2026: the owner's answers (holiday hours, the Newburyport door, her title, the founding story) | `dec8-record` | *Project record → Dec 9 · Answers from the owner* |
+| Dec 8, 2026: answers without unsupported claims | `dec8-record` | *Project record → Dec 8 · Answers without claims* |
+| Dec 8, 2026: Newburyport's own photos | `dec8-record` | *Project record → Dec 8 · Newburyport photos* |
+| Dec 8, 2026: the owner's quote on the About page | `dec8-record` | *Project record → Dec 8 · Owner quote* |
 | Dec 8, 2026: page speed | `dec8-speed` | *Project record → Dec 8 · Page speed* |
 | Dec 8, 2026: copy fact fixes, the looks pictures | `dec8-copy-fact-fixes` | *Project record → Dec 8 · Copy fact fixes* |
 | Nov 23–30, 2026: launch readiness, Meraki's Nov 24 answers, the owner's Nov 30 answers | `nov24-launch-readiness`, `nov24-krysteen-call`, `nov29-lynnfield-copy` | *Reviews → Nov 23 · Launch readiness* |

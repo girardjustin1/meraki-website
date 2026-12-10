@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 8 · Answers without claims" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 8, 2026"
+  title={<>Answers that say <em>only what is known</em></>}
+  lead="A copy audit on Dec 8 found answers on the Facials, HydraFacials and Waxing pages that spoke for “many guests” with no figures behind them, or reassured guests about their health. This round rewords ten of them. Every question is unchanged, and the search data for each page changes with its answers. It also corrects how the autoclave is described and takes out a line about ventilation that has no source yet."
+  chips={['Dec 8, 2026', '10 answers', '2 sanitation lines', 'Checked for search', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 8 · Newburyport photos')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| The answer said | Now | Where |
+| --- | --- | --- |
+| “Many guests come about once a month” for facials and for HydraFacials. Nobody has counted how often guests come. | “There is no fixed rule. Your esthetician can suggest a schedule…” on both pages. | [Facials](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-facials-claims-dec-8) · [HydraFacials](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-hydra-facials-claims-dec-8) |
+| That many facial steps suit pregnancy, that HydraFacials are gentle and suit many skin types, and that waxing is generally fine during pregnancy. These are health statements the salon cannot stand behind. | Each pregnancy answer starts with “check with your doctor first”, then asks the guest to say so when booking. The HydraFacial answer still covers sensitive skin and prescription skincare. | [Facials](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-facials-claims-dec-8) · [HydraFacials](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-hydra-facials-claims-dec-8) · [Waxing](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-waxing-claims-dec-8) |
+| That a HydraFacial does not hurt, and what “most guests” say it feels like, in a step of the treatment and in an answer. | The plain fact stays: the wand uses suction. “It is not meant to hurt”, and the esthetician adjusts any step that is uncomfortable. | [HydraFacials](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-hydra-facials-claims-dec-8) |
+| That “many guests enjoy” HydraFacial results “for about a week”. | Skin often looks brighter and feels smoother straight after; how long that lasts varies with the guest’s skin and routine. | [HydraFacials](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-hydra-facials-claims-dec-8) |
+| That many guests find waxing more comfortable than they expected, that it gets easier with regular appointments, that hair grows back finer and softer, and that most guests rebook every four to six weeks. | A brief sting that eases within seconds; results that typically last three to six weeks; and the provider can suggest when to book the next wax. | [Waxing](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-waxing-claims-dec-8) |
+
+</DocTable>
+
+The wording is the copywriter’s, checked for search before it was placed, and put on the pages exactly as written. The data is in `src/v2/data/familyContent.ts`.
+
+## Sanitation wording
+
+<DocTable>
+
+| The page said | Now | Where |
+| --- | --- | --- |
+| Tools are sterilized in a “medical-grade, FDA-approved autoclave”, in the FAQ on keeping tools clean and in the sanitation list of the Spa policies page. “FDA-approved” is not the right term for an autoclave. | “A medical-grade autoclave”, as every other page already said. The FAQ’s search data changes with it. | [FAQs](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-autoclave-dec-8) · [Spa policies](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--policies-sanitation-dec-8) |
+| “A ventilation system helps maintain air quality”, in the sanitation list, among the points on the Nails page and among the amenities on the About page. Nothing on file says what the system is, or at which salon. | The line is left out in all three places until the owner confirms it: four sanitation points, three points on the Nails page, five amenities on the About page. | [Spa policies](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--policies-sanitation-dec-8) · [Nails](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-three-points-dec-8) · [About](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-five-amenities-dec-8) |
+
+</DocTable>
+
+<Callout title="Still to settle">
+  One line from the same audit is still open: what a deep bikini covers, which waits for the owner. The ventilation line can come back, in her words, once she confirms what the system is and at which salons.
+</Callout>
+
+</Page>

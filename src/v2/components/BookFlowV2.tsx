@@ -449,7 +449,8 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
   );
 
   /** A salon's facts, so the guest can pick the right one, and its action: Book in Meevo, or Choose to go on. */
-  const salonCard = (l: LocationV2, single = false) => {
+  // `lead` marks the first photo on the screen, the page's largest picture: the browser fetches it ahead of the rest (Dec 8, 2026).
+  const salonCard = (l: LocationV2, single = false, lead = single) => {
     const direct = !long(l);
     const offered = mainFamilies.filter((f) => familyOfferedAt(l, f.slug));
     const elsewhere = new Map<string, string[]>();
@@ -463,7 +464,7 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
     const carried = carriedTo(l);
     return (
       <li key={l.slug} className={`${s.salon} ${single ? s.salonSingle : ''}`} data-salon={l.slug} data-service={carried}>
-        <img className={s.salonPhoto} src={l.image.src} {...responsive(l.image, { sizes: '(max-width: 40rem) 92vw, 48vw', lazy: false })} alt={l.image.alt} width={l.image.width} height={l.image.height} decoding="async" />
+        <img className={s.salonPhoto} src={l.image.src} {...responsive(l.image, { sizes: '(max-width: 40rem) 92vw, 48vw', lazy: false })} alt={l.image.alt} width={l.image.width} height={l.image.height} decoding="async" fetchPriority={lead ? 'high' : 'auto'} />
         <div className={s.salonBody}>
           <h3 className={s.salonName}>{single ? `Meraki Spa ${l.name}` : l.name}</h3>
           <Rating location={l} />
@@ -518,7 +519,7 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
         {wanted ? `${wanted.name} ${be(wanted.name)} offered at both salons.` : 'Both salons are open seven days a week, with evening hours on weekdays.'}
         {!longFlow && ` ${meevoLine()}`}
       </p>
-      <ul className={s.salons}>{locationsV2.map((l) => salonCard(l))}</ul>
+      <ul className={s.salons}>{locationsV2.map((l, i) => salonCard(l, false, i === 0))}</ul>
     </>
   );
 

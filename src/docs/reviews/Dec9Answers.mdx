@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 9 · Answers from the owner" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 9, 2026"
+  title={<>Holiday hours, the door, her title <em>and the story</em></>}
+  lead="On Dec 9 the owner answered four open questions: which holidays the salons close, how guests find the Newburyport salon in its plaza, how her title should read under her quote, and the founding story for the About page. This round puts her answers on the site, in the copywriter’s wording, checked for search before it was placed."
+  chips={['Dec 9, 2026', 'Both salons', 'Checked for search', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 8 · Answers without claims')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| The site said | Now | Where |
+| --- | --- | --- |
+| “Sunday & holidays: 10 AM to 5 PM” at both salons, so every holiday looked like a Sunday. | “Sunday: 10 AM to 5 PM”. Under the hours table, in the hours pill and the Visit section: “Closed on Thanksgiving, Christmas Day, New Year’s Day and Easter Sunday. Open 9:30 AM to 5 PM on Christmas Eve and New Year’s Eve.” No dates, so nothing goes stale. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-holiday-hours-dec-9) · [Newburyport, mobile](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-holiday-hours-mobile-dec-9) |
+| The hours answers in the FAQs listed the weekly hours only. | The same holiday sentence follows the hours in all four: Lynnfield, Newburyport, the Locations page and the general FAQs page. The search data changes with them. The short hours lists (salon cards, booking, service pages) stay as they are and link through to the location pages. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-holiday-hours-dec-9) · [Locations](?path=/story/prototypes-nov-15-2026-·-new-site-locations--index-hours-faq-dec-9) · [FAQs](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-holiday-hours-dec-9) |
+| “You will find us at 25 Storey Ave Ste 5”, then a suggestion to call if the door was unclear. | The plaza doors show no suite numbers, so the directions say “look for Meraki on the door”. The address block, the search data and Google keep Ste 5. | [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-door-dec-9) |
+| “Owner, Meraki Spa” under her quote on the About page. | “Founder and CEO”, as she asked. The heading “A word from our owner” stays. | [About](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-title-dec-9) |
+| “What Meraki means” opened with the meaning of the word only. The site had no founding story. | The story opens the section: Meraki opened in 2016 on the North Shore, what the name means, “a beauty salon for nails, lashes and waxing”, and that the owner runs two salons. The meaning is said once. The page title, headings and search data still say “nail salon”, and the business’s search data now gives 2016 as the year it opened. | [About](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-founding-story-dec-9) · [About, mobile](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-founding-story-mobile-dec-9) |
+
+</DocTable>
+
+The holiday days live once in `src/data/locations.ts` and feed the table line and the four answers, so they cannot disagree. They are kept out of the search data on purpose: Google takes special hours from the Business Profile, where dated hours can be set each year.
+
+<Callout title="Still to settle">
+  The owner’s answer does not cover July 4 or Labor Day, so the site says nothing about them; that question is with her. In 2028 Christmas Eve falls on a Sunday, so the short-day hours need a check that year.
+</Callout>
+
+</Page>

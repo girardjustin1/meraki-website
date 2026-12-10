@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 8 · Owner quote" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 8, 2026"
+  title={<>A word from the owner, <em>in her own words</em></>}
+  lead="On Dec 2 the owner chose the words for “A word from our owner” on the About page. This round puts them there, exactly as she chose them, in place of the draft that had held the spot since Nov 24. It also closes the record of the page-speed round."
+  chips={['Dec 8, 2026', 'One quote', 'About page', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 8 · Page speed')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was there | Done | Where |
+| --- | --- | --- |
+| The About page’s “A word from our owner” held a draft quote, written on Nov 24 to show the direction. It was marked Draft and left out of the live site. | The quote the owner chose on Dec 2 is in the block, word for word, and was checked for search before it was placed. The block is no longer a draft, so the live site shows it, with her name and title under the quote. It is plain text: the page’s search data does not mark it up as a review. | [The owner’s quote](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-chosen-dec-8) · [mobile](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-chosen-mobile-dec-8) · [About](?path=/story/site-pages-about-visit-about--desktop) |
+| The stories that show how a draft is marked carried the Nov 24 draft quote. | They now carry sample words, marked as a sample. The Nov 24 draft is not kept anywhere. | [Draft](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-draft) · [Hidden on the live site](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-production) |
+| The page-speed round was merged on Dec 8, and its record still said “in review”. | Marked as merged on the status board, in the timeline and on its stories. Its page also has the second measurement, taken on the preview host after the merge: on a phone, none of the 74 pages took over 2.5 seconds to show its first picture. | `src/docs/status.ts` |
+
+</DocTable>
+
+<Callout title="Still to settle">
+  Her portrait: the block shows her initials until there is a photo she is happy to use, or a decision to show none. Her title and the founding story were answered on Dec 9: see <a href={docs('Project record/Dec 9 · Answers from the owner')}>Dec 9 · Answers from the owner</a>.
+</Callout>
+
+</Page>

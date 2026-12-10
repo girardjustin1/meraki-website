@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 8 · Newburyport photos" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 8, 2026"
+  title={<>Newburyport, <em>in its own photos</em></>}
+  lead="The Newburyport salon had one small photo, and the owner had asked for better ones. Four photos of the salon arrived on Dec 8. This round puts them on the site, wherever the Newburyport salon is shown. No Lynnfield page uses them for Lynnfield."
+  chips={['Dec 8, 2026', '4 real photos', 'Newburyport only', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 8 · Owner quote')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was there | Done | Where |
+| --- | --- | --- |
+| The Newburyport page opened with one photo, 750 pixels wide, taken from a listings site. | It opens with three of the salon’s own photos, laid out as the Lynnfield page is: the pedicure row, the front desk and the polish wall. The older photo is retired. | [Newburyport](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-photos-dec-8) · [mobile](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-photos-mobile-dec-8) |
+| The Locations page, the booking page and the Newburyport card on the Lynnfield page showed that same older photo. | They show the pedicure row. It is also the picture a link to the Newburyport page carries when it is shared. | [Locations](?path=/story/prototypes-nov-15-2026-·-new-site-locations--index-newburyport-photo-dec-8) · [Booking](?path=/story/site-pages-booking-book--desktop) |
+| The About page’s row of salon photos had three of Lynnfield and one of Newburyport. | It has all four of Newburyport, each under the salon’s name. The lobby photo is only here: it has the holiday tree in it, so it is kept off the top of the Newburyport page. | [Step inside](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--step-inside-newburyport-dec-8) |
+| The photos came straight from a phone: large, and with a stroller, a brand’s display stand and two people in the distance in frame. | Each is cropped and saved for the web without camera data, with smaller copies for phones (`npm run images`). The crops take out the stroller, the display stand and the nearer person; nobody who remains can be recognised. The originals stay outside the repo. Four other photos in the set show guests or staff and are not used. | [Image inventory, the rooms](?path=/docs/brand-image-inventory--docs) |
+| On the booking page the first salon photo is the largest thing on a phone’s first screen, and the browser left it waiting behind other files: about 0.8 seconds in the search check of this round. | That one photo is marked to be fetched first. The second salon’s photo is not, so the two do not compete. | [Booking](?path=/story/site-pages-booking-book--desktop) |
+| The alt text described the older photo. | Each photo is described plainly, as a photo of the salon: “The front desk at Meraki Spa Newburyport, under a white arch with lit columns.” | `src/data/locations.ts` |
+
+</DocTable>
+
+Nothing painted was taken away. The Newburyport salon never had a painted stand-in, because a painting of a room that is not theirs would mislead. The town postcard and the treatment scenes on the page are not pictures of the salon, and they stay.
+
+<Callout title="Still to settle">
+  Still wanted for Newburyport: the storefront with its sign, a nail station, and the lobby without the holiday tree. The four photos that show guests or staff wait until each person has agreed.
+</Callout>
+
+</Page>

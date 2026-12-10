@@ -20,7 +20,7 @@ const valueIcons: Record<ValueIcon, IconName> = { shield: 'shield', price: 'pric
 /**
  * A word from the owner. Until `ownerNote` is filled in (see aboutContent.ts)
  * this renders a clearly marked empty slot, so nobody mistakes filler for a quote.
- * A note marked `draft` (words written to show the direction, Nov 24, 2026) is
+ * A note marked `draft` (words written to show the direction, not the owner's) is
  * tagged "Draft" on staging and left out of production entirely.
  */
 const initials = (name: string) =>
@@ -77,7 +77,7 @@ export function OwnerNoteBlock({ note, production: asProduction }: { note: Owner
 }
 
 /** Real salon photos in a swipeable row on the page's one dark band. */
-function StepInside() {
+export function StepInside() {
   const photos = locationsV2.flatMap((l) => l.photos.map((image) => ({ image, salon: l.name })));
   return (
     <section className={c.band} aria-labelledby="inside" data-carousel>

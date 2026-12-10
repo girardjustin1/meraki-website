@@ -3,9 +3,17 @@ import type { SiteImage } from './images';
 import { srcSetFor } from './imageVariants.mjs';
 
 /**
- * Real photos of each salon, found through Google Maps (Lynnfield cover photo),
- * Yelp and Wheree listings (Nov 13, 2026). Fine for mocks; before launch get the
- * originals and permission from Meraki, since some may be guest uploads.
+ * Real photos of each salon.
+ *
+ * Lynnfield: found through Google Maps (the cover photo), Yelp and Wheree
+ * listings (Nov 13, 2026). Fine for mocks; before launch get the originals and
+ * permission from Meraki, since some may be guest uploads.
+ *
+ * Newburyport: four photos of the salon supplied for the website on Dec 8, 2026,
+ * with no guest or staff member who can be recognised. They are cropped and
+ * saved without camera data; the originals are not in the repo. The lobby photo
+ * has the holiday tree in it, so it comes last: a location page shows the first
+ * three, and the About page shows all four.
  */
 const photo = (file: string, alt: string, width: number, height: number): SiteImage => {
   const src = asset(`/images/locations/${file}`);
@@ -20,7 +28,10 @@ const lynnfieldPhotos = [
 ];
 
 const newburyportPhotos = [
-  photo('newburyport-pedicure.jpg', 'A row of tan leather pedicure chairs under a sky mural in the Newburyport salon.', 750, 1000),
+  photo('newburyport-pedicure-row.jpg', 'The pedicure row at Meraki Spa Newburyport: black pedicure chairs and stools along one wall.', 1600, 1067),
+  photo('newburyport-front-desk.jpg', 'The front desk at Meraki Spa Newburyport, under a white arch with lit columns.', 1600, 1200),
+  photo('newburyport-polish-wall.jpg', 'The polish wall at Meraki Spa Newburyport: shelves of nail polish along the hallway.', 1200, 1600),
+  photo('newburyport-lobby.jpg', 'The lobby at Meraki Spa Newburyport: cream sofas, a Christmas tree and white arches.', 1600, 1067),
 ];
 
 /**
@@ -40,6 +51,25 @@ const showSuite = NEWBURYPORT_SUITE_CONFIRMED || import.meta.env.PUBLIC_SITE_ENV
 
 /** The Newburyport street line as this build prints it, e.g. in article copy. */
 export const newburyportStreet = showSuite ? `${NEWBURYPORT_STREET} ${NEWBURYPORT_SUITE}` : NEWBURYPORT_STREET;
+
+export interface Holidays {
+  /** The days the salon is closed, as a list for a sentence. */
+  closed: string;
+  /** The short days, as "9:30 AM to 5 PM on …". */
+  short: string;
+}
+
+/**
+ * The same at both salons (the owner, Dec 9, 2026). Monday holidays keep the weekday hours, so they are not
+ * listed. Recheck in 2028: Christmas Eve falls on a Sunday that year.
+ */
+const HOLIDAYS: Holidays = {
+  closed: 'Thanksgiving, Christmas Day, New Year’s Day and Easter Sunday',
+  short: '9:30 AM to 5 PM on Christmas Eve and New Year’s Eve',
+};
+
+/** The line under the hours table. */
+export const holidayLine = ({ closed, short }: Holidays) => `Closed on ${closed}. Open ${short}.`;
 
 export interface Location {
   slug: 'lynnfield' | 'newburyport';
@@ -64,6 +94,11 @@ export interface Location {
   phone: string;
   /** From merakispainc.com (Nov 13, 2026). Owner to confirm they are current. */
   hours?: string[];
+  /**
+   * Holiday closures and short days, shown under the hours table and added to the hours FAQs. No dates, so
+   * nothing goes stale. Kept out of the schema: Google takes special hours from the Business Profile.
+   */
+  holidays?: Holidays;
   summary: string;
   /** Service family slugs not offered here, per the Oct 28, 2026 menu snapshot. */
   unavailableFamilies: string[];
@@ -89,7 +124,8 @@ export const locations: Location[] = [
     postalCode: '01940',
     phone: '(781) 502-1994',
     // Hours confirmed for both salons, Monday included (the owner, Nov 30, 2026).
-    hours: ['Monday to Friday: 9:30 AM to 7 PM', 'Saturday: 9 AM to 6 PM', 'Sunday & holidays: 10 AM to 5 PM'],
+    hours: ['Monday to Friday: 9:30 AM to 7 PM', 'Saturday: 9 AM to 6 PM', 'Sunday: 10 AM to 5 PM'],
+    holidays: HOLIDAYS,
     summary: 'The full Meraki menu: nails, lashes, brows, facials, HydraFacials and waxing.',
     unavailableFamilies: ['massage'],
     // Massage returns to Lynnfield in January 2027 (Meraki, Nov 24, 2026); not bookable until then.
@@ -113,7 +149,8 @@ export const locations: Location[] = [
     region: 'MA',
     postalCode: '01950',
     phone: '(978) 255-1179',
-    hours: ['Monday to Friday: 9:30 AM to 7 PM', 'Saturday: 9 AM to 6 PM', 'Sunday & holidays: 10 AM to 5 PM'],
+    hours: ['Monday to Friday: 9:30 AM to 7 PM', 'Saturday: 9 AM to 6 PM', 'Sunday: 10 AM to 5 PM'],
+    holidays: HOLIDAYS,
     summary: 'Nails, lashes and waxing. Facials, HydraFacials, tinting and brow lamination are offered at our Lynnfield salon.',
     unavailableFamilies: ['facials', 'hydrafacials', 'massage'],
     availabilityNote: 'Facials and HydraFacials are offered in Lynnfield.',

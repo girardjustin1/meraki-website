@@ -348,7 +348,7 @@ export const setupChecklist: ChecklistSection[] = [
       {
         id: 'hours',
         title: 'Hours and holiday schedule for both locations',
-        detail: 'Regular hours confirmed Nov 30 for both salons: Monday to Friday 9:30 AM to 7 PM, Saturday 9 AM to 6 PM, Sunday 10 AM to 5 PM. Still open: holiday closures, and how changes will be shared.',
+        detail: 'Regular hours confirmed Nov 30 for both salons: Monday to Friday 9:30 AM to 7 PM, Saturday 9 AM to 6 PM, Sunday 10 AM to 5 PM. Holiday closures answered Dec 9 (the owner): closed on Thanksgiving, Christmas Day, New Year’s Day and Easter Sunday; 9:30 AM to 5 PM on Christmas Eve and New Year’s Eve. Still open: July 4 and Labor Day, and how changes will be shared.',
         owner: 'Meraki',
         status: 'in-progress',
       },
