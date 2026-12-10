@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 9 · Careers page" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 9 to 10, 2026"
+  title={<>A careers page, <em>with its draft copy</em></>}
+  lead="Meraki is hiring a Front Desk Receptionist. This round builds the job post and a small careers hub. On Dec 10 the copywriter’s draft went in, as checked by SEO and against the role brief, with every fact the owner has not confirmed still marked as a placeholder. Nothing here is on the live site: the pages are left out of the production build until the owner approves the post, and then only her edits and the confirmed facts change."
+  chips={['Dec 9 to 10, 2026', 'Draft copy, open facts marked', 'Hidden until approved', 'Not yet merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 10 · Photo descriptions')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was asked | Done | Where |
+| --- | --- | --- |
+| A page for the Front Desk Receptionist role, in the copywriter’s outline: a hero, why work at Meraki, the role, what you’ll do, what we’re looking for, pay and perks, how to apply, and questions. | Built at `/careers/front-desk-receptionist/`. The job title, the salon’s address and its opening hours are real; the address and hours come from the same place as the location pages. On Dec 9 everything else showed as a marked [placeholder]; the copy followed on Dec 10 (below). Headings run in order, one H1, then H2 and H3, and the questions open and close with the keyboard. | [Desktop](?path=/story/site-pages-states-options-careers--front-desk-receptionist-dec-9) · [Tablet](?path=/story/site-pages-states-options-careers--front-desk-receptionist-tablet-dec-9) · [Mobile](?path=/story/site-pages-states-options-careers--front-desk-receptionist-mobile-dec-9) |
+| Apply by email only, no upload form. Show the addresses and the subject line too, for people without a mail app. | “Email your application” opens a new message to the apply address, with the cc and the subject line already filled in. Below it, the address, the cc and the subject are written out, each with a Copy button. The buttons appear only where copying works, and a screen reader hears “Copied”. The page asks for a resume and cover letter, and says “No phone calls, please.” | [Desktop](?path=/story/site-pages-states-options-careers--front-desk-receptionist-dec-9) |
+| The apply button within reach on a phone without long scrolling. | On a phone the fixed bar at the bottom of the screen carries “Email your application” in place of Book now and Call, so it is one tap away at any point on the page. Call is left out there because the post asks for no phone calls. The button is also in the first screen, after How to apply, and in the closing band. | [Mobile](?path=/story/site-pages-states-options-careers--front-desk-receptionist-mobile-dec-9) · [The phone bar](?path=/story/design-system-site-components-·-nov-15-page-shell--mobile-bar-own-action-dec-9) |
+| SEO’s plan: a careers hub, one file for the job’s facts, JobPosting markup only with confirmed facts, and a “filled” state. | A hub at `/careers/` lists open roles, or says none are open. One file holds the job’s facts and copy. The JobPosting markup is ready, but it leaves out any fact nobody has confirmed, and it is printed only on the live site, for an open role. When a role is filled, the page shows a notice in place of the apply buttons and leaves the sitemap. | [Hub](?path=/story/site-pages-states-options-careers--hub-dec-9) · [Hub, mobile](?path=/story/site-pages-states-options-careers--hub-mobile-dec-9) · [No open roles](?path=/story/site-pages-states-options-careers--hub-no-open-roles-dec-9) · [Filled](?path=/story/site-pages-states-options-careers--front-desk-receptionist-filled-dec-9) |
+| The copy, built now and kept hidden, so the owner’s approval changes only her edits (Dec 10). | The copywriter’s draft is in, word for word, on both pages: the headings, the lead, why work at Meraki, the role, the duties, what we’re looking for, pay and perks, how to apply and five questions, plus SEO’s page titles and descriptions. The hub card says where and how many hours, and what the job is. Facts the owner has not confirmed (full or part time, which salon, pay, shifts, the discount, the closing date and a few more) stay in the text as marked placeholders, inside sentences where the copy needs them, and the build stops if a live post still has one. The address uses the site’s form, “25 Storey Ave Ste 5”. The page has no closing band: the copy has no line for one. | [Desktop](?path=/story/site-pages-states-options-careers--front-desk-receptionist-dec-9) · [Mobile](?path=/story/site-pages-states-options-careers--front-desk-receptionist-mobile-dec-9) · [Hub](?path=/story/site-pages-states-options-careers--hub-dec-9) |
+| Keep it off the live site, out of the menus and the sitemap, and out of search, until the owner approves the post. | A switch, off for now, keeps every careers page out of the production build. On the preview the pages are marked for search engines to skip, left out of the sitemap, and not linked from anywhere. The launch check fails if a careers page reaches the production build while the switch is off, and the build stops if a live post still holds a placeholder. | `npm run check:launch` |
+
+</DocTable>
+
+<Callout tone="caution" title="Still to come">
+
+- **The owner’s approval of the copy**, and her edits, if any.
+- **Facts the owner has not confirmed:** full or part time, which salon, pay, shifts and weekends, the discount, paid time off, growth, retail sales, the booking system, working alone and the closing date. They stay as placeholders, and out of the markup, until she answers.
+- **The links**, once the post is approved: a Careers link in the footer, a line on the About page, and a “We’re hiring” link on the Newburyport page while the role is open.
+- **Before launch:** run the page through Google’s Rich Results Test.
+
+</Callout>
+
+</Page>

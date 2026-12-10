@@ -84,6 +84,16 @@ export const JOURNAL_LAUNCH = /** @type {'hidden' | 'homepage-three' | 'live'} *
 /** The three newest articles, the ones the home page shows. Used by 'homepage-three'. */
 export const JOURNAL_HOMEPAGE_THREE = ['your-first-hydrafacial', 'your-first-visit-to-meraki-spa', 'how-long-should-hair-be-before-waxing'];
 
+/**
+ * CAREERS PAGES. NEEDS THE OWNER'S APPROVAL of each job post (Dec 9, 2026).
+ *   false  The default. Staging and Storybook build /careers/… for review, noindex
+ *          and out of the sitemap, and nothing links to it. The production build
+ *          leaves the pages out entirely, so a draft can never reach the live site.
+ *   true   The owner has approved the post and every [placeholder] is filled in:
+ *          production builds the pages, they are indexed and listed in the sitemap.
+ */
+export const CAREERS_LIVE = false;
+
 /** Whether the site links to the Journal at all (menu, footer, help links, article rows). */
 export const journalVisible = JOURNAL_LAUNCH !== 'hidden';
 

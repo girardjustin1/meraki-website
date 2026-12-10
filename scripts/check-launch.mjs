@@ -14,7 +14,7 @@
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { PRODUCTION_ORIGIN, GA4_ID } from '../src/config/launch.mjs';
+import { CAREERS_LIVE, PRODUCTION_ORIGIN, GA4_ID } from '../src/config/launch.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const dirs = { staging: join(root, 'dist-staging'), production: join(root, 'dist-production') };
@@ -92,6 +92,18 @@ for (const [target, dir] of Object.entries(dirs)) {
       if (/\/services\/(packages|massage-availability)/.test(path) || path === '/team/') fail(`production: sitemap lists unpublished ${path}`);
     }
     console.log(`production: sitemap lists ${locs.filter((l) => !l.endsWith('.xml')).length} pages, all on ${PRODUCTION_ORIGIN}`);
+    // Job posts stay off the live site until the owner approves them (CAREERS_LIVE, Dec 9, 2026).
+    if (!CAREERS_LIVE && existsSync(join(dir, 'careers'))) fail('production: /careers/ was built, but CAREERS_LIVE is false');
+    if (!CAREERS_LIVE && locs.some((l) => l.includes('/careers/'))) fail('production: sitemap lists a /careers/ page, but CAREERS_LIVE is false');
+    // A live, open role carries its JobPosting markup; without it the post would ship without the Google jobs listing.
+    if (CAREERS_LIVE && existsSync(join(dir, 'careers'))) {
+      for (const role of readdirSync(join(dir, 'careers')).filter((d) => existsSync(join(dir, 'careers', d, 'index.html')))) {
+        const html = readFileSync(join(dir, 'careers', role, 'index.html'), 'utf8');
+        const open = html.includes('mailto:');
+        if (open && !html.includes('"@type":"JobPosting"')) fail(`production: /careers/${role}/ is open but has no JobPosting`);
+      }
+    }
+    console.log(`careers: ${CAREERS_LIVE ? 'live' : 'not built for production (CAREERS_LIVE is false)'}`);
     const robots = readFileSync(join(dir, 'robots.txt'), 'utf8');
     if (!robots.includes(`Sitemap: ${PRODUCTION_ORIGIN}/sitemap-index.xml`)) fail('production: robots.txt does not point at the production sitemap');
 

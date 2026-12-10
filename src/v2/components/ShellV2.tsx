@@ -24,6 +24,11 @@ export interface ShellV2Props {
   closing?: string | null;
   /** Replaces the Book now button in the closing band, e.g. "Buy a gift card". */
   closingAction?: ReactNode;
+  /**
+   * Replaces Book now and Call in the phone bar with the page's own action, e.g.
+   * "Email your application" on a job post, where the post asks for no phone calls.
+   */
+  mobileAction?: { href: string; label: string };
   children: ReactNode;
 }
 
@@ -196,7 +201,16 @@ function Header({ currentPath = '/', location }: Pick<ShellV2Props, 'currentPath
  * position. It replaces the header's location-and-booking band there; the menu
  * stays in the header, so there is one menu control.
  */
-function MobileBar({ location, booking }: { location?: LocationSlug; booking?: boolean }) {
+function MobileBar({ location, booking, action }: { location?: LocationSlug; booking?: boolean; action?: ShellV2Props['mobileAction'] }) {
+  if (action)
+    return (
+      <div className={s.mobileBar}>
+        {/* White on the dark bar, not cobalt: cobalt is kept for booking. */}
+        <a className={`${s.mobileBook} ${s.mobileOwn}`} href={url(action.href)}>
+          {action.label}
+        </a>
+      </div>
+    );
   return (
     <div className={s.mobileBar}>
       {/*
@@ -375,7 +389,7 @@ function Footer({ joined }: { joined: boolean }) {
 }
 
 /** Wrapper for every page of the Nov 15 version: scoped tokens, header, main, closing band and footer. */
-export function ShellV2({ currentPath, location, closing = 'A little time for you *is never wasted.*', closingAction, children }: ShellV2Props) {
+export function ShellV2({ currentPath, location, closing = 'A little time for you *is never wasted.*', closingAction, mobileAction, children }: ShellV2Props) {
   // Storybook only: Astro pages are static HTML and run enhance() from BaseLayout.
   useEffect(() => enhance(), []);
   return (
@@ -389,7 +403,7 @@ export function ShellV2({ currentPath, location, closing = 'A little time for yo
       </main>
       {closing && <ClosingCta title={closing} location={location} action={closingAction} />}
       <Footer joined={Boolean(closing)} />
-      <MobileBar location={location} booking={currentPath === '/book/'} />
+      <MobileBar location={location} booking={currentPath === '/book/'} action={mobileAction} />
       {/* Explains Meevo before a guest leaves for it (BOOK_INTERSTITIAL in src/data/site.ts). */}
       <HandoffDialog />
     </div>

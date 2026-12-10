@@ -23,7 +23,7 @@ Designed and built by [Justin Girard](https://girardjustin.com).
 - **Problem.** The salon’s site ran on Wix, and booking could be reached from the home page only.
 - **Researched.** An [audit of hellotend.com](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/research-tend-audit-overview--docs), a booking-led brand with the same job to do, set the structure. The design, brand and words are Meraki’s own.
 - **Built.** [Every page](https://girardjustin1.github.io/meraki-website/storybook/?path=/story/site-pages-home--desktop) as fast, static HTML. Prices, times and salon details come from one menu file. One color, cobalt, is kept for [booking](https://girardjustin1.github.io/meraki-website/storybook/?path=/story/site-pages-booking-book--desktop) and used for nothing else.
-- **Reviewed.** Thirteen rounds of work between October 29 and December 10, 2026, shaped by the owner’s reviews and [each written up](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/project-record-about-this-record--docs).
+- **Reviewed.** Fourteen rounds of work between October 29 and December 10, 2026, shaped by the owner’s reviews and [each written up](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/project-record-about-this-record--docs).
 - **Status.** The [working preview](https://girardjustin1.github.io/meraki-website/) is live. Launch on merakispainc.com waits on the owner’s last approvals, so that address still shows the previous site.
 
 ## Where to look

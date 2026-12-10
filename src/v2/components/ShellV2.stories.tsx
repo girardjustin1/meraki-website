@@ -116,3 +116,20 @@ export const UtilityBarMobileNov24: Story = {
   globals: mobile,
   render: () => <ShellV2 currentPath="/">{body()}</ShellV2>,
 };
+
+/**
+ * Dec 9, 2026. A page can put its own action in the phone bar in place of
+ * Book now and Call. The job post uses it for "Email your application"; the
+ * post asks for no phone calls, so Call is left out there. White on the dark
+ * bar, since cobalt is kept for booking.
+ */
+export const MobileBarOwnActionDec9: Story = {
+  name: 'Phone bar · A page’s own action (Dec 9)',
+  tags: ['in-review'],
+  globals: mobile,
+  render: () => (
+    <ShellV2 currentPath="/careers/front-desk-receptionist/" mobileAction={{ href: 'mailto:dixi@merakispainc.com?cc=justin@merakispainc.com&subject=Front%20Desk%20Receptionist', label: 'Email your application' }}>
+      {body()}
+    </ShellV2>
+  ),
+};

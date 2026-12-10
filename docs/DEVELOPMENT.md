@@ -121,6 +121,7 @@ Each round is recorded in Storybook under *Reviews*: what was asked, what change
 
 | Round | Branch | Record |
 | --- | --- | --- |
+| Dec 9 to 10, 2026: careers page | `careers-front-desk` | *Project record → Dec 9 · Careers page* |
 | Dec 10, 2026: photo descriptions at the top of a page | `hero-alt-text` | *Project record → Dec 10 · Photo descriptions* |
 | Dec 9, 2026: campaign tracking | `utm-attribution` | *Project record → Dec 9 · Campaign tracking* |
 | Dec 9, 2026: the owner's answers (holiday hours, the Newburyport door, her title, the founding story) | `dec8-record` | *Project record → Dec 9 · Answers from the owner* |

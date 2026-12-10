@@ -6,6 +6,7 @@
 import { site } from '../data/site';
 import type { Location } from '../data/locations';
 import type { Service } from '../data/services';
+import { jobDescriptionHtml, type Job } from '../data/jobs';
 import { isoDuration } from './format';
 
 type JsonLd = Record<string, unknown>;
@@ -121,5 +122,46 @@ export function articleSchema(
     author: { '@type': 'Organization', name: a.author },
     publisher: { '@type': 'Organization', name: site.name, url: origin },
     ...(a.image && { image: abs(origin, a.image) }),
+  };
+}
+
+/**
+ * JobPosting for one role page (Dec 9, 2026; SEO's notes). Facts nobody has
+ * confirmed are left out, never filled with a guess. Without a datePosted
+ * (required by Google) there is no markup at all. The page prints it only for
+ * an open role on the live site (CAREERS_LIVE).
+ */
+export function jobPostingSchema(job: Job, salons: Location[], origin: string): JsonLd | null {
+  if (!job.open || !job.datePosted) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: job.title,
+    description: jobDescriptionHtml(job),
+    identifier: { '@type': 'PropertyValue', name: site.name, value: job.roleId },
+    datePosted: job.datePosted,
+    // End of the closing day, Eastern time. -05:00 is standard time (November to March); a closing
+    // date in daylight saving time (March to November) needs -04:00.
+    ...(job.validThrough && { validThrough: `${job.validThrough}T23:59:59-05:00` }),
+    ...(job.employmentType && { employmentType: job.employmentType.length === 1 ? job.employmentType[0] : job.employmentType }),
+    directApply: true,
+    hiringOrganization: {
+      '@type': 'Organization',
+      '@id': abs(origin, '/#organization'),
+      name: site.name,
+      sameAs: abs(origin, '/'),
+      logo: abs(origin, '/brand/meraki-swan-teal@2x.png'),
+    },
+    jobLocation: salons.map((l) => ({
+      '@type': 'Place',
+      address: { '@type': 'PostalAddress', streetAddress: l.street, addressLocality: l.city, addressRegion: l.region, postalCode: l.postalCode, addressCountry: 'US' },
+    })),
+    ...(job.pay && {
+      baseSalary: {
+        '@type': 'MonetaryAmount',
+        currency: 'USD',
+        value: { '@type': 'QuantitativeValue', ...(job.pay.max ? { minValue: job.pay.min, maxValue: job.pay.max } : { value: job.pay.min }), unitText: 'HOUR' },
+      },
+    }),
   };
 }
