@@ -15,7 +15,7 @@ export const ProcessHero = () => (
       </>
     }
     lead="Each round ends with something Meraki can click through and a dated record of what was decided. This page shows the rounds so far, what is being built now, what is left before launch, and what we are waiting on."
-    chips={['Eleven rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
+    chips={['Twelve rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
     actions={
       <CtaRow>
         <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>
@@ -142,6 +142,14 @@ export const Rounds = () => (
         statusLabel: 'In review',
         body: 'Holiday hours at both salons, the door to look for in Newburyport, her title under the quote, and the founding story on the About page.',
         links: [['Review page', docs('Project record/Dec 9 · Answers from the owner')]],
+      },
+      {
+        date: 'Dec 9, 2026',
+        title: 'Round 12 · Campaign tracking',
+        status: 'now',
+        statusLabel: 'In review',
+        body: 'Campaign tags survive every redirect and reach GA4, booking and phone clicks carry the campaign a visit landed with, and one table lists the tagged link for every channel.',
+        links: [['Review page', docs('Project record/Dec 9 · Campaign tracking')]],
       },
       {
         date: 'After that',

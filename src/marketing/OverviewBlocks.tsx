@@ -4,7 +4,7 @@
  */
 import type { CSSProperties } from 'react';
 import { formats, sizeLabel, type Format } from './data/formats';
-import { channelTags, utmUrl } from './data/utm';
+import { channelTags, trackedLinks, utmUrl } from './data/utm';
 
 const table: CSSProperties = { width: '100%', borderCollapse: 'collapse', margin: '16px 0 24px', fontSize: 14, lineHeight: 1.5 };
 const th: CSSProperties = { padding: '8px 12px 8px 0', textAlign: 'left', verticalAlign: 'bottom', borderBottom: '2px solid #d0e0e4' };
@@ -78,6 +78,31 @@ export function UtmTable({ campaign = 'hydrafacial-lynnfield', path = '/book/?lo
             <td style={td}>
               <code style={code}>{utmUrl(path, { source: c.source, medium: c.medium, campaign, content: c.content })}</code>
             </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/** The exact links for every place Meraki controls (data/utm.ts, trackedLinks), to copy as they are. */
+export function TrackedLinksTable() {
+  return (
+    <table style={table}>
+      <thead>
+        <tr>
+          <th style={th}>Where</th>
+          <th style={th}>Link to paste</th>
+        </tr>
+      </thead>
+      <tbody>
+        {trackedLinks.map((l) => (
+          <tr key={l.place}>
+            <td style={{ ...td, width: '32%' }}>
+              <strong>{l.place}</strong>
+              {l.note && <div style={{ color: '#536970', fontSize: 13 }}>{sentence(l.note)}</div>}
+            </td>
+            <td style={td}>{l.url ? <code style={code}>{l.url}</code> : <span style={{ color: '#536970' }}>No tags</span>}</td>
           </tr>
         ))}
       </tbody>

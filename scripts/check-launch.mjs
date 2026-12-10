@@ -73,6 +73,8 @@ for (const [target, dir] of Object.entries(dirs)) {
       if (!canonical?.startsWith(`${PRODUCTION_ORIGIN}/`)) fail(`production: ${page} canonical is ${canonical}`);
       const ogUrl = meta(html, 'property', 'og:url');
       if (!ogUrl?.startsWith(`${PRODUCTION_ORIGIN}/`)) fail(`production: ${page} og:url is ${ogUrl}`);
+      // A visit tagged with UTMs or a gclid must not become a second URL for search engines or shares.
+      if (/[?#]/.test(canonical ?? '') || /[?#]/.test(ogUrl ?? '')) fail(`production: ${page} canonical or og:url carries a query: ${canonical}`);
     }
   }
   console.log(`\n${target}: ${pages.length} pages checked${target === 'production' ? `, ${indexable} indexable` : ', all noindex'}`);
@@ -96,13 +98,19 @@ for (const [target, dir] of Object.entries(dirs)) {
     // Every internal redirect destination must exist in the build.
     const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
     for (const r of vercel.redirects) {
+      // Campaign tags and gclid ride through a redirect only if the rule leaves the query alone: Vercel
+      // passes the visitor's query string to the destination unless the destination sets its own
+      // (Dec 9, 2026). Rules into the site must not set one, or match on one.
+      const onSite = !/^https?:/.test(r.destination) || r.destination.startsWith(PRODUCTION_ORIGIN);
+      if (onSite && r.destination.includes('?')) fail(`redirect ${r.source} → ${r.destination}: sets its own query, which would mix with campaign tags`);
+      if (onSite && [...(r.has ?? []), ...(r.missing ?? [])].some((c) => c.type === 'query')) fail(`redirect ${r.source}: matches on the query string`);
       if (/^https?:/.test(r.destination)) continue;
       const dest = r.destination.split('?')[0];
       const target = dest.endsWith('/') ? join(dir, dest, 'index.html') : join(dir, dest);
       if (!existsSync(target)) fail(`redirect ${r.source} → ${r.destination}: destination not in the build`);
       if (!dest.endsWith('/') && !/\.[a-z]+$/.test(dest)) fail(`redirect ${r.source} → ${r.destination}: no trailing slash`);
     }
-    console.log(`redirects: ${vercel.redirects.length} rules checked against the production build`);
+    console.log(`redirects: ${vercel.redirects.length} rules checked against the production build, none sets or matches a query (campaign tags pass through)`);
 
     // With "trailingSlash": true, Vercel adds the slash (a 308) before it reads redirects and
     // rewrites, so a rule only ever sees /blog/old-post/, never /blog/old-post. Sources match
