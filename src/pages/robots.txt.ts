@@ -8,19 +8,15 @@ import { AI_CRAWLER_POLICY, AI_CRAWLERS } from '../config/launch.mjs';
 
 export const GET: APIRoute = ({ site }) => {
   const sitemap = new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}sitemap-index.xml`, site).toString();
-  const aiRules =
-    AI_CRAWLER_POLICY === 'block'
-      ? AI_CRAWLERS.map((agent) => `User-agent: ${agent}\nDisallow: /`).join('\n\n')
-      : `# AI crawlers (${AI_CRAWLERS.join(', ')}) are allowed, like everyone else.`;
+  const block = AI_CRAWLER_POLICY === 'block';
   const body = [
     '# Meraki Spa',
-    `# AI crawler policy: ${AI_CRAWLER_POLICY.toUpperCase()}. Set in src/config/launch.mjs (AI_CRAWLER_POLICY); awaiting Meraki's decision.`,
+    block ? '# The AI crawlers listed below are not allowed.' : '# AI crawlers are allowed.',
     '',
     'User-agent: *',
     'Allow: /',
     '',
-    aiRules,
-    '',
+    ...(block ? [AI_CRAWLERS.map((agent) => `User-agent: ${agent}\nDisallow: /`).join('\n\n'), ''] : []),
     `Sitemap: ${sitemap}`,
     '',
   ].join('\n');
