@@ -9,7 +9,7 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
   eyebrow="Working round · Dec 11, 2026"
   title={<>The first picture <em>loads first</em></>}
   lead="On the pages that open with two portraits, the largest picture on the first screen was one the browser was told to load last. This round makes that picture the one the page asks for first, on a phone and on a wide screen, without fetching anything extra. The pages look the same, except that one portrait trades places on a phone."
-  chips={['Dec 11, 2026', 'Speed', 'In review']}
+  chips={['Dec 11, 2026', 'Speed', 'Live']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
@@ -48,8 +48,8 @@ On a slow phone connection with a slowed processor, timed in Chrome, before and 
 
 The page layout does not move as pictures arrive (a layout shift of 0 on every page tested).
 
-<Callout title="The Google speed test’s phone score">
-  Google’s PageSpeed test estimates a phone load from a model rather than timing it, and on the home page that estimate stays at about 2.8 seconds. Testing shows the estimate is set by the size of the two web fonts, not by the pictures: with the fonts left out it drops to about 1.7 seconds. Making the fonts smaller is a separate change, proposed for a later round.
+<Callout title="Google’s speed test, after the change went live">
+  Google’s PageSpeed test on the live site, on a phone: the home page went from 2.8 seconds to 1.9 seconds for its largest picture, and its score from 96 to 100. About scores 99, and the services and nails pages score 100. The picture each page leads with is the one it now asks for first. Trimming the web fonts was considered as a next step and left out: with these scores, the small saving was not worth keeping custom font files.
 </Callout>
 
 ## Checked

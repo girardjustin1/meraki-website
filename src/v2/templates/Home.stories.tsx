@@ -74,5 +74,5 @@ export const HomeReviewsNoStaffNov30: Story = { name: 'Home · Reviews that name
 
 // Dec 11: the right portrait is the hero's main picture. It is preloaded and loads first, and the phone strip puts
 // it in the higher of the two pictures a phone sees first (it was a lazy-loaded extra picture before).
-export const HeroPictureDec11: Story = { tags: ['in-review'], name: 'Home · Hero picture loads first (Dec 11)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
-export const HeroPictureMobileDec11: Story = { tags: ['in-review'], name: 'Home · Hero picture loads first (Dec 11, mobile)', globals: mobile, render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+export const HeroPictureDec11: Story = { tags: ['completed'], name: 'Home · Hero picture loads first (Dec 11)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+export const HeroPictureMobileDec11: Story = { tags: ['completed'], name: 'Home · Hero picture loads first (Dec 11, mobile)', globals: mobile, render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
