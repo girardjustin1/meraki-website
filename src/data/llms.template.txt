@@ -30,3 +30,6 @@ Facials, HydraFacials and brow lamination are offered in Lynnfield only. Brow ti
 - [About Meraki](/about/)
 - [Journal](/journal/): care guides and service comparisons
 - [Sitemap](/sitemap/)
+
+## Optional
+- [Full text](/llms-full.txt): the text of every public page on this site, in one file

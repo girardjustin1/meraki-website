@@ -42,6 +42,13 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 11 agent-readable pages',
+    status: 'in-review',
+    detail: 'A Markdown copy of every public page, made from the page itself when the site is built, with /llms-full.txt and an updated /llms.txt. The build stops if a copy and its page ever disagree on a price, time, phone number, email or which salon offers what.',
+    where: 'Branch agent-readable-pages, local until approved.',
+    links: [['What changed', docs('Project record/Dec 11 · Agent-readable pages')]],
+  },
+  {
     title: 'Dec 11 Newburyport tinting',
     status: 'completed',
     detail: 'Brow tinting and lash tinting offered at both salons, as the owner confirmed on Dec 10, with every line that said Lynnfield only updated from the copywriter’s fixes as SEO cleared them. Brow lamination stays in Lynnfield.',

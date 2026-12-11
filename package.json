@@ -15,6 +15,7 @@
     "build-storybook": "storybook build -o storybook-static",
     "check:launch": "node scripts/check-launch.mjs",
     "check:seo": "node scripts/check-seo.mjs",
+    "check:agent-pages": "node scripts/check-agent-pages.mjs",
     "check:redirects": "node scripts/check-redirects-live.mjs",
     "review:edits": "node scripts/review-edits.mjs",
     "images": "node scripts/image-variants.mjs",
@@ -40,6 +41,10 @@
     "@storybook/react-vite": "^10.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "rehype-parse": "^9.0.1",
+    "rehype-remark": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-stringify": "^11.0.0",
     "sharp": "0.35.5",
     "storybook": "^10.6.5",
     "typescript": "^6.0.3"
