@@ -12,8 +12,8 @@ export default {
   title: 'Project record/Dec 9 · Campaign tracking/Edits',
   // Pinned to the folder's first sidebar path ("Reviews/…"), so links to these stories still work.
   id: 'reviews-dec-9-·-campaign-tracking-edits',
-  tags: ['in-review'],
+  tags: ['completed'],
 } satisfies Meta;
 
-export const CampaignTagsDec9 = { ...reshow(AnalyticsStories, 'CampaignTagsDec9'), name: 'Analytics events · Campaign tags on book and phone clicks (Dec 9)', tags: ['in-review'] };
+export const CampaignTagsDec9 = { ...reshow(AnalyticsStories, 'CampaignTagsDec9'), name: 'Analytics events · Campaign tags on book and phone clicks (Dec 9)', tags: ['completed'] };
 export const Desktop = { ...reshow(BookingBookStories, 'Desktop'), name: 'Book · Desktop 1440' };

@@ -13,11 +13,11 @@ export default {
   title: 'Project record/Dec 8 · Newburyport photos/Edits',
   // Pinned to the folder's first sidebar path ("Reviews/…"), so links to these stories still work.
   id: 'reviews-dec-8-·-newburyport-photos-edits',
-  tags: ['in-review'],
+  tags: ['completed'],
 } satisfies Meta;
 
-export const NewburyportPhotosDec8 = { ...reshow(LocationsStories, 'NewburyportPhotosDec8'), name: 'Newburyport · The salon’s own photos (Dec 8)', tags: ['in-review'] };
-export const NewburyportPhotosMobileDec8 = { ...reshow(LocationsStories, 'NewburyportPhotosMobileDec8'), name: 'Newburyport · The salon’s own photos (Dec 8, mobile)', tags: ['in-review'] };
-export const IndexNewburyportPhotoDec8 = { ...reshow(LocationsStories, 'IndexNewburyportPhotoDec8'), name: 'Index · Newburyport card, new photo (Dec 8)', tags: ['in-review'] };
+export const NewburyportPhotosDec8 = { ...reshow(LocationsStories, 'NewburyportPhotosDec8'), name: 'Newburyport · The salon’s own photos (Dec 8)', tags: ['completed'] };
+export const NewburyportPhotosMobileDec8 = { ...reshow(LocationsStories, 'NewburyportPhotosMobileDec8'), name: 'Newburyport · The salon’s own photos (Dec 8, mobile)', tags: ['completed'] };
+export const IndexNewburyportPhotoDec8 = { ...reshow(LocationsStories, 'IndexNewburyportPhotoDec8'), name: 'Index · Newburyport card, new photo (Dec 8)', tags: ['completed'] };
 export const Desktop = { ...reshow(BookingBookStories, 'Desktop'), name: 'Book · Desktop 1440' };
-export const StepInsideNewburyportDec8 = { ...reshow(CompanyStories, 'StepInsideNewburyportDec8'), name: 'About · Step inside, with Newburyport’s photos (Dec 8)', tags: ['in-review'] };
+export const StepInsideNewburyportDec8 = { ...reshow(CompanyStories, 'StepInsideNewburyportDec8'), name: 'About · Step inside, with Newburyport’s photos (Dec 8)', tags: ['completed'] };
