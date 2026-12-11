@@ -57,8 +57,8 @@ export const NewburyportHolidayHoursMobileDec9: Story = { tags: ['completed'], n
 /** The plaza doors show no suite numbers, so the directions say to look for Meraki on the door. The address block keeps Ste 5. */
 export const NewburyportDoorDec9: Story = { tags: ['completed'], name: 'Newburyport · Look for Meraki on the door (Dec 9)', render: () => <LocationPageV2 location={newburyport} /> };
 /** Dec 11: brow and lash tinting are offered at Newburyport too (the owner, Dec 10). The page lists the Brows family, links both tint pages, and its intro, nearby-towns line, bullet and FAQ say so. Brow lamination stays in Lynnfield. */
-export const NewburyportTintingDec11: Story = { tags: ['in-review'], name: 'Newburyport · Brow and lash tinting (Dec 11)', render: () => <LocationPageV2 location={newburyport} /> };
-export const NewburyportTintingMobileDec11: Story = { tags: ['in-review'], name: 'Newburyport · Brow and lash tinting (Dec 11, mobile)', globals: mobile, render: () => <LocationPageV2 location={newburyport} /> };
+export const NewburyportTintingDec11: Story = { tags: ['completed'], name: 'Newburyport · Brow and lash tinting (Dec 11)', render: () => <LocationPageV2 location={newburyport} /> };
+export const NewburyportTintingMobileDec11: Story = { tags: ['completed'], name: 'Newburyport · Brow and lash tinting (Dec 11, mobile)', globals: mobile, render: () => <LocationPageV2 location={newburyport} /> };
 /** Dec 11: the Newburyport card's summary names brow tinting, and leaves only facials, HydraFacials and brow lamination to Lynnfield. */
-export const IndexNewburyportTintingDec11: Story = { tags: ['in-review'], name: 'Index · Newburyport card, brow tinting (Dec 11)', render: () => <LocationsIndexV2 /> };
+export const IndexNewburyportTintingDec11: Story = { tags: ['completed'], name: 'Index · Newburyport card, brow tinting (Dec 11)', render: () => <LocationsIndexV2 /> };
 export const IndexHoursFaqDec9: Story = { tags: ['completed'], name: 'Index · Hours answer with holidays (Dec 9)', render: () => <LocationsIndexV2 /> };

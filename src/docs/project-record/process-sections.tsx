@@ -170,8 +170,7 @@ export const Rounds = () => (
       {
         date: 'Dec 11, 2026',
         title: 'Round 16 · Newburyport tinting',
-        status: 'now',
-        statusLabel: 'In review',
+        status: 'done',
         body: 'Brow and lash tinting offered at both salons, as the owner confirmed on Dec 10. Brow lamination stays in Lynnfield.',
         links: [['Review page', docs('Project record/Dec 11 · Newburyport tinting')]],
       },

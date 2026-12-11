@@ -153,14 +153,14 @@ export const FamilyHubWaxingDec8: Story = { tags: ['completed'], name: 'Family h
 /** Dec 8: the scene strip’s lead reads “Four services on the menu”, with no word on how the pictures were made (Justin, Dec 8). */
 export const IndexSceneLeadDec8: Story = { tags: ['completed'], name: 'Index · Scene strip lead (Dec 8)', render: index };
 /** Dec 11: lash tinting is offered at both salons (the owner, Dec 10). The page lists both salons and both can be booked. */
-export const ServiceDetailLashTintingBothDec11: Story = { tags: ['in-review'], name: 'Service detail · Lash tinting, both salons (Dec 11)', render: detail('lash-tinting') };
+export const ServiceDetailLashTintingBothDec11: Story = { tags: ['completed'], name: 'Service detail · Lash tinting, both salons (Dec 11)', render: detail('lash-tinting') };
 /** Dec 11: brow tinting is offered at both salons (the owner, Dec 10). */
-export const ServiceDetailBrowTintingBothDec11: Story = { tags: ['in-review'], name: 'Service detail · Brow tinting, both salons (Dec 11)', render: detail('brow-tinting') };
+export const ServiceDetailBrowTintingBothDec11: Story = { tags: ['completed'], name: 'Service detail · Brow tinting, both salons (Dec 11)', render: detail('brow-tinting') };
 /** Dec 11: the lash lift page no longer names a salon for adding a lash tint. */
-export const ServiceDetailLashLiftTintDec11: Story = { tags: ['in-review'], name: 'Service detail · Lash lift, add a tint at either salon (Dec 11)', render: detail('elleebana-lash-lift') };
+export const ServiceDetailLashLiftTintDec11: Story = { tags: ['completed'], name: 'Service detail · Lash lift, add a tint at either salon (Dec 11)', render: detail('elleebana-lash-lift') };
 /** Dec 11: the lashes summary and the both-salons answer include lash tinting at both salons. */
-export const FamilyHubLashesTintingDec11: Story = { tags: ['in-review'], name: 'Family hub · Lashes, tinting at both salons (Dec 11)', render: hub('lashes') };
+export const FamilyHubLashesTintingDec11: Story = { tags: ['completed'], name: 'Family hub · Lashes, tinting at both salons (Dec 11)', render: hub('lashes') };
 /** Dec 11: the brows summary and the both-salons answer: brow tinting at both salons, brow lamination in Lynnfield. */
-export const FamilyHubBrowsTintingDec11: Story = { tags: ['in-review'], name: 'Family hub · Brows, tinting at both salons (Dec 11)', render: hub('brows') };
+export const FamilyHubBrowsTintingDec11: Story = { tags: ['completed'], name: 'Family hub · Brows, tinting at both salons (Dec 11)', render: hub('brows') };
 /** Dec 11: the brow wax pairing names brow tinting at either salon and brow lamination in Lynnfield. */
-export const FamilyHubWaxingTintingDec11: Story = { tags: ['in-review'], name: 'Family hub · Waxing, brow pairing at either salon (Dec 11)', render: hub('waxing') };
+export const FamilyHubWaxingTintingDec11: Story = { tags: ['completed'], name: 'Family hub · Waxing, brow pairing at either salon (Dec 11)', render: hub('waxing') };

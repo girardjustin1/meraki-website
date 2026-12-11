@@ -43,9 +43,9 @@ const services = `${NOV15}/Services`;
 export const statusItems: StatusItem[] = [
   {
     title: 'Dec 11 Newburyport tinting',
-    status: 'in-review',
+    status: 'completed',
     detail: 'Brow tinting and lash tinting offered at both salons, as the owner confirmed on Dec 10, with every line that said Lynnfield only updated from the copywriter’s fixes as SEO cleared them. Brow lamination stays in Lynnfield.',
-    where: 'Branch newburyport-lash-tint, local until approved.',
+    where: 'Merged Dec 11, 2026.',
     links: [['What changed', docs('Project record/Dec 11 · Newburyport tinting')]],
   },
   {
