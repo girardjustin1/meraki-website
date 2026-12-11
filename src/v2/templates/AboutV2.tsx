@@ -121,6 +121,9 @@ export function StepInside() {
   );
 }
 
+/** The about hero's pictures. The page preloads the right one (`heroPreload`). */
+export const aboutHeroPictures = { left: portraits.silver, right: portraits.relaxed, strip: [portraits.nails, portraits.brows] };
+
 export function AboutV2() {
   const lynnfield = locationsV2[0];
   return (
@@ -133,9 +136,7 @@ export function AboutV2() {
             {aboutHero.lead} <strong>{aboutHero.leadStrong}</strong>
           </>
         }
-        left={portraits.silver}
-        right={portraits.relaxed}
-        strip={[portraits.nails, portraits.brows]}
+        {...aboutHeroPictures}
         actions={
           <>
             <BookButton />

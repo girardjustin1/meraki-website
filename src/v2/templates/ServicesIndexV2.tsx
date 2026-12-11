@@ -76,6 +76,9 @@ function ExtraCard({ family }: { family: ServiceFamily }) {
   );
 }
 
+/** The services index hero's pictures. The page preloads the right one (`heroPreload`). */
+export const servicesHero = { left: portraits.nails, right: portraits.lashes, strip: [portraits.brows, portraits.glow] };
+
 export interface ServicesIndexV2Props {
   /**
    * The ServiceFinder island. Astro passes it in with client:visible so only
@@ -96,9 +99,7 @@ export function ServicesIndexV2({ finder, articles = [] }: ServicesIndexV2Props)
             already know what you want.
           </span>
         }
-        left={portraits.nails}
-        right={portraits.lashes}
-        strip={[portraits.brows, portraits.glow]}
+        {...servicesHero}
         actions={
           <>
             <BookButton />

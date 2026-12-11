@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 11 · Hero pictures load first" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 11, 2026"
+  title={<>The first picture <em>loads first</em></>}
+  lead="On the pages that open with two portraits, the largest picture on the first screen was one the browser was told to load last. This round makes that picture the one the page asks for first, on a phone and on a wide screen, without fetching anything extra. The pages look the same, except that one portrait trades places on a phone."
+  chips={['Dec 11, 2026', 'Speed', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 11 · Agent-readable pages')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was found | Done | Where |
+| --- | --- | --- |
+| On a wide screen, the largest picture on the first screen is the right portrait, but it loaded lazily, after the left one, which the page asked for first. This was true on the home page, the services page, About, Plan your visit and every service family page. | The right portrait is now the page’s main picture: the page asks for it before anything else, at high priority. The left one also loads at once, at the usual priority. | [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--hero-picture-dec-11) |
+| On a phone, the home and About pages show a strip of four portraits, and the largest one a phone sees first was one of the extra pictures, loaded lazily. | The strip now puts the right portrait in that place, with the left one beside it, so a phone and a wide screen lead with the same picture. The extra pictures still load only when they are needed. The pages with two portraits keep their order. | [Home, phone](?path=/story/prototypes-nov-15-2026-·-new-site-home--hero-picture-mobile-dec-11) · [About, phone](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-hero-picture-mobile-dec-11) |
+| Nothing extra should load. | Each portrait is drawn twice in the page (once for a wide screen, once in the phone strip) at the same size, so each screen still fetches one file for both. The number of pictures each page loads did not change. | On the site |
+
+</DocTable>
+
+## Measured
+
+On a slow phone connection with a slowed processor, timed in Chrome, before and after:
+
+<DocTable>
+
+| Page | Phone | Wide screen |
+| --- | --- | --- |
+| Home | 1.27 s → 0.93 s | 0.98 s → 0.58 s |
+| About | 1.64 s → 0.94 s | 1.31 s → 0.55 s |
+| Services | Text leads, unchanged | 1.25 s → 0.59 s |
+| Nails & pedicures | Text leads, unchanged | 0.97 s → 0.48 s |
+| Waxing | Text leads, unchanged | 1.05 s → 0.59 s |
+
+</DocTable>
+
+The page layout does not move as pictures arrive (a layout shift of 0 on every page tested).
+
+<Callout title="The Google speed test’s phone score">
+  Google’s PageSpeed test estimates a phone load from a model rather than timing it, and on the home page that estimate stays at about 2.8 seconds. Testing shows the estimate is set by the size of the two web fonts, not by the pictures: with the fonts left out it drops to about 1.7 seconds. Making the fonts smaller is a separate change, proposed for a later round.
+</Callout>
+
+## Checked
+
+- Every page that opens with two portraits asks for the right one first, and its preload matches the picture the page draws, so it is fetched once.
+- No picture below the first screen loads any earlier than before.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

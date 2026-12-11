@@ -119,3 +119,6 @@ export const FaqsTintingDec11: Story = { tags: ['completed'], name: 'FAQs · Bro
 /** Dec 11: the two-salons line says Newburyport offers brow and lash tinting. */
 export const AboutTintingDec11: Story = { tags: ['completed'], name: 'About · Newburyport offers brow and lash tinting (Dec 11)', render: () => <AboutV2 /> };
 export const NotFound: Story = { name: '404', render: () => <NotFoundV2 /> };
+
+// Dec 11: the hero's right portrait is preloaded and loads first; on a phone it is the higher of the two first pictures.
+export const AboutHeroPictureMobileDec11: Story = { tags: ['in-review'], name: 'About · Hero picture loads first (Dec 11, mobile)', globals: mobile, render: () => <AboutV2 /> };
