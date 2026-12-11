@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { HomeV2 } from '../v2/templates/HomeV2';
+import { HomeV2, homeHero } from '../v2/templates/HomeV2';
 import { site } from '../data/site';
 import { locations } from '../data/locations';
 import { getLiveArticles } from '../lib/journal';
 import { heroPreload } from '../v2/components/sections';
-import { portraits } from '../v2/data/images';
 import { salonSchema } from '../v2/data/salonSchema';
 import { locationsV2 } from '../v2/data/site';
 
@@ -35,6 +34,6 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={site.name} description={site.description} jsonLd={jsonLd} preloadImage={heroPreload(portraits.nails)}>
+<BaseLayout title={site.name} description={site.description} jsonLd={jsonLd} preloadImage={heroPreload(homeHero.right)}>
   <HomeV2 articles={articles} />
 </BaseLayout>

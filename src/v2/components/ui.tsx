@@ -121,6 +121,8 @@ export interface MaskedImageProps {
   ratio?: string;
   /** Loads at once and first: for the one picture a page opens with. Give it `sizes` too. */
   priority?: boolean;
+  /** Loads at once, at the usual priority: for a picture on the first screen that is not the main one. Give it `sizes` too. */
+  eager?: boolean;
   /** How wide the picture is drawn, as a `sizes` value (see `responsive`). */
   sizes?: string;
   focus?: string;
@@ -128,7 +130,8 @@ export interface MaskedImageProps {
 }
 
 /** Photo in one of the four masks. No image on this site has a square corner. */
-export function MaskedImage({ image, shape = 'card', ratio, priority, sizes, focus, className }: MaskedImageProps) {
+export function MaskedImage({ image, shape = 'card', ratio, priority, eager, sizes, focus, className }: MaskedImageProps) {
+  const now = priority || eager;
   const fallback = shape === 'capsule' ? '2 / 3' : shape === 'circle' ? '1 / 1' : `${image.width} / ${image.height}`;
   // A wide picture in a tall mask is scaled up to fill it, so it is drawn wider than the mask.
   const [boxW, boxH] = (ratio ?? fallback).split('/').map(Number);
@@ -137,11 +140,11 @@ export function MaskedImage({ image, shape = 'card', ratio, priority, sizes, foc
     <figure className={cx(s.masked, s[shape], className)} style={{ aspectRatio: ratio ?? fallback }}>
       <img
         src={image.src}
-        {...responsive(image, { sizes, lazy: !priority, cover })}
+        {...responsive(image, { sizes, lazy: !now, cover })}
         alt={image.alt}
         width={image.width}
         height={image.height}
-        loading={priority ? 'eager' : 'lazy'}
+        loading={now ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
         style={focus ? { objectPosition: focus } : undefined}

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AboutV2, aboutCrumbs } from '../v2/templates/AboutV2';
+import { AboutV2, aboutCrumbs, aboutHeroPictures } from '../v2/templates/AboutV2';
+import { heroPreload } from '../v2/components/sections';
 import { breadcrumbSchema } from '../lib/seo';
 
 const origin = Astro.site!.origin;
@@ -11,6 +12,7 @@ const origin = Astro.site!.origin;
   title="About Meraki: North Shore Nail Salon"
   description="Meraki means doing something with soul, creativity and love. See what that looks like at our nail salons in Lynnfield and Newburyport, MA."
   jsonLd={[breadcrumbSchema(aboutCrumbs, origin)]}
+  preloadImage={heroPreload(aboutHeroPictures.right)}
 >
   <AboutV2 />
 </BaseLayout>

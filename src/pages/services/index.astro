@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ServicesIndexV2 } from '../../v2/templates/ServicesIndexV2';
+import { ServicesIndexV2, servicesHero } from '../../v2/templates/ServicesIndexV2';
+import { heroPreload } from '../../v2/components/sections';
 import { ServiceFinder } from '../../components/ServiceFinder/ServiceFinder';
 import { isPublishedFamily, publishedFamilies, publishedServices } from '../../data/services';
 import { site } from '../../data/site';
@@ -32,6 +33,7 @@ const familyList = {
   title="Spa & Nail Services in Lynnfield & Newburyport"
   description="Nails and pedicures, lashes, brows, facials, HydraFacials and waxing at Meraki Spa in Lynnfield and Newburyport, MA. See pricing and book online."
   jsonLd={[breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }], origin), familyList]}
+  preloadImage={heroPreload(servicesHero.right)}
 >
   <ServicesIndexV2 articles={articles}>
     <ServiceFinder slot="finder" client:visible services={publishedServices.map(forIsland)} families={publishedFamilies.map(forIsland)} />

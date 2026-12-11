@@ -38,6 +38,9 @@ const features = [
   },
 ];
 
+/** The home hero's pictures. The page preloads the right one (`heroPreload`). */
+export const homeHero = { left: portraits.nails, right: portraits.glow, strip: [portraits.silver, portraits.lashes] };
+
 export interface HomeV2Props {
   articles?: ArticleSummary[];
   /** Service tile order. Defaults to HOME_TILE_ORDER (src/v2/data/homeSettings.ts). */
@@ -87,9 +90,7 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
             Whether it’s a quick manicure or a slow afternoon, we make it easy to step away, with prices up front and <strong>time reserved just for you.</strong>
           </>
         }
-        left={portraits.nails}
-        right={portraits.glow}
-        strip={[portraits.silver, portraits.lashes]}
+        {...homeHero}
         actions={
           <>
             <BookButton />

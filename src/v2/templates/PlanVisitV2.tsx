@@ -49,6 +49,9 @@ export const IconCircle = ({ name }: { name: IconName }) => (
   </span>
 );
 
+/** The plan-your-visit hero's pictures. The page preloads the right one (`heroPreload`). */
+export const planVisitHero = { left: portraits.lashes, right: portraits.brows, strip: [portraits.glow, portraits.silver] };
+
 export interface PageHeadProps {
   crumbs?: Crumb[];
   /** Wrap words in *asterisks* for the italic accent. */
@@ -205,9 +208,7 @@ export function PlanVisitV2() {
             A first visit is easier when you know what to expect. Here is everything in one place, so you can book with confidence and <strong>arrive ready to relax.</strong>
           </>
         }
-        left={portraits.lashes}
-        right={portraits.brows}
-        strip={[portraits.glow, portraits.silver]}
+        {...planVisitHero}
         actions={
           <>
             <BookButton />

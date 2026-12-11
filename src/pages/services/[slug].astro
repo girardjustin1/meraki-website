@@ -51,7 +51,7 @@ const meta = hub ? hubMeta(hub) : family ? familyMeta(family) : serviceMeta(serv
 const held = !family && serviceHeldBack(service.slug);
 // The page's opening picture, preloaded with the same `srcset` and `sizes` as its <img>.
 const first = family ? undefined : serviceHero(service);
-const preloadImage = family ? heroPreload(getFamilyContent(family.slug).hero[0]) : { src: first!.src, srcSet: first!.srcSet, sizes: SERVICE_HERO_SIZES };
+const preloadImage = family ? heroPreload(getFamilyContent(family.slug).hero[1]) : { src: first!.src, srcSet: first!.srcSet, sizes: SERVICE_HERO_SIZES };
 
 const provider = { '@type': 'Organization', '@id': `${origin}/#organization`, name: site.name, url: `${origin}/` };
 // Only the towns that offer it, and the salons that perform it.
