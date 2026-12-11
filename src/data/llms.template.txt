@@ -32,4 +32,4 @@ Facials, HydraFacials and brow lamination are offered in Lynnfield only. Brow ti
 - [Sitemap](/sitemap/)
 
 ## Optional
-- [Full text](/llms-full.txt): every page above in one file
+- [Full text](/llms-full.txt): the text of every public page on this site, in one file

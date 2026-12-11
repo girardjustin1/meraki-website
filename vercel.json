@@ -55,8 +55,23 @@
       "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
     },
     {
+      "source": "/index.md",
+      "headers": [{ "key": "Link", "value": "<https://www.merakispainc.com/>; rel=\"canonical\"" }]
+    },
+    {
+      "source": "/:page((?!index\\.md$).+)\\.md",
+      "headers": [{ "key": "Link", "value": "<https://www.merakispainc.com/:page/>; rel=\"canonical\"" }]
+    },
+    {
       "source": "/llms-full.txt",
-      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
       "source": "/_astro/(.*)",

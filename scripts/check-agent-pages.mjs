@@ -15,7 +15,15 @@
  *   - a salon page links to no service that salon does not offer;
  * and on every copy:
  *   - no phone number but the two salons', no email but info@merakispainc.com,
- *     and no label about how pictures were made.
+ *     and no label about how pictures were made;
+ * and for the files as served (vercel.json and robots.txt):
+ *   - each copy's Link header is one rel=canonical to its own page, which is in the sitemap;
+ *   - /llms.txt and /llms-full.txt are X-Robots-Tag: noindex;
+ *   - robots.txt does not block the copies or the llms files for everyone;
+ * and for /llms-full.txt, which keeps sections repeated across pages once:
+ *   - every copy appears once, and putting its shared sections back where its
+ *     reference lines stand gives exactly the text of its copy; every shared
+ *     section is used by at least one page.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -121,12 +129,137 @@ const links = (text, re) =>
       .filter((h) => h && !h.startsWith('/_astro/') && !h.startsWith('/images/')),
   );
 
+/** @typedef {{ re: RegExp, headers: { key: string, value: string }[] }} HeaderRule */
+
+/** vercel.json's header rules as regular expressions, the way Vercel matches a `source`. @returns {HeaderRule[]} */
+const headerRules = () =>
+  JSON.parse(read('vercel.json')).headers.map((/** @type {{ source: string, headers: { key: string, value: string }[] }} */ rule) => ({
+    re: new RegExp(
+      `^${rule.source
+        .replace(/:(\w+)\(/g, '(?<$1>')
+        .replace(/:(\w+)\*/g, '(?<$1>.*)')
+        .replace(/:(\w+)/g, '(?<$1>[^/]+)')}$`,
+    ),
+    headers: rule.headers,
+  }));
+
+/** The headers Vercel would send for a path, with :params filled in. @param {HeaderRule[]} rules @param {string} path @returns {{ key: string, value: string }[]} */
+const headersFor = (rules, path) =>
+  rules.flatMap(({ re, headers }) => {
+    const m = path.match(re);
+    if (!m) return [];
+    const groups = m.groups ?? {};
+    return headers.map((h) => ({ key: h.key.toLowerCase(), value: h.value.replace(/:(\w+)/g, (/** @type {string} */ s, /** @type {string} */ k) => groups[k] ?? s) }));
+  });
+
+/** The served-file checks: headers from vercel.json, the sitemap and robots.txt. @param {string} dir @param {{ path: string, mdFile: string }[]} copies */
+const checkServing = (dir, copies) => {
+  const problems = [];
+  const rules = headerRules();
+  const sitemap = new Set(
+    readdirSync(dir)
+      .filter((f) => /^sitemap-\d+\.xml$/.test(f))
+      .flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])),
+  );
+  for (const { path, mdFile } of copies) {
+    const served = `/${relative(dir, mdFile)}`;
+    const own = readFileSync(mdFile, 'utf8').match(/^url: (.+)$/m)?.[1];
+    const hs = headersFor(rules, served);
+    const links = hs.filter((h) => h.key === 'link');
+    const canonical = links.map((h) => h.value.match(/^<([^>]+)>;\s*rel="canonical"$/)?.[1] ?? '').filter(Boolean);
+    if (links.length !== 1 || canonical.length !== 1) problems.push(`${served}: expected one Link rel=canonical header, got ${JSON.stringify(links.map((h) => h.value))}`);
+    else if (canonical[0] !== own) problems.push(`${served}: canonical header ${canonical[0]} is not its page ${own}`);
+    else if (!sitemap.has(canonical[0])) problems.push(`${served}: canonical ${canonical[0]} is not in the sitemap`);
+    if (hs.some((h) => h.key === 'x-robots-tag')) problems.push(`${served}: a copy must not be noindex (its canonical says where to index)`);
+    if (!hs.some((h) => h.key === 'content-type' && h.value.startsWith('text/markdown'))) problems.push(`${served}: not served as text/markdown (${path})`);
+  }
+  for (const file of ['/llms.txt', '/llms-full.txt']) {
+    if (!headersFor(rules, file).some((h) => h.key === 'x-robots-tag' && /noindex/.test(h.value))) problems.push(`${file}: missing X-Robots-Tag: noindex`);
+  }
+  // robots.txt: the group for every crawler must not disallow the site, the copies or the llms files.
+  const robots = readFileSync(join(dir, 'robots.txt'), 'utf8');
+  const everyone = robots.split(/\n\s*\n/).find((g) => /^User-agent:\s*\*\s*$/m.test(g)) ?? '';
+  for (const m of everyone.matchAll(/^Disallow:\s*(\S+)/gm)) {
+    const rule = m[1];
+    if (rule === '/' || /\.md|llms|\*/.test(rule)) problems.push(`robots.txt: "Disallow: ${rule}" for every crawler blocks the copies or the llms files`);
+  }
+  return problems;
+};
+
+/** The body of a copy, without its front matter. @param {string} md */
+const bodyOf = (md) => md.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+const tidy = (/** @type {string} */ s) => s.replace(/\n{3,}/g, '\n\n').trim();
+
 /**
+ * /llms-full.txt: each page section, with its shared sections put back, is its copy word for word.
+ * Parsed here on its own terms rather than with the generator's code, so a fault in one does not hide in the other.
+ * @param {string} dir @param {{ path: string, mdFile: string }[]} copies
+ */
+const checkFull = (dir, copies) => {
+  /** @type {string[]} */
+  const problems = [];
+  const full = readFileSync(join(dir, 'llms-full.txt'), 'utf8');
+  const SEP = '\n\n---\n\nSource: ';
+  const first = full.indexOf(SEP);
+  if (first === -1) return ['llms-full.txt: no page sections'];
+  const intro = full.slice(0, first);
+  const sharedStart = intro.indexOf('\n# Shared across pages\n');
+  /** @type {Map<number, string>} */
+  const shared = new Map();
+  if (sharedStart !== -1) {
+    const pieces = intro.slice(sharedStart).split(/^\*\*Shared section (\d+)\*\*$/m);
+    for (let i = 1; i < pieces.length; i += 2) shared.set(Number(pieces[i]), pieces[i + 1].replace(/\n\n---\n*$/, '').trim());
+  }
+  const REF = /^\(Shared section (\d+), “(.*)”, appears here on this page\. Its text is under “Shared across pages” at the top of this file\.\)$/;
+  const used = new Set();
+  /** @type {Map<string, string>} */
+  const sections = new Map();
+  for (const piece of full.slice(first + SEP.length).split(SEP)) {
+    const nl = piece.indexOf('\n');
+    const url = piece.slice(0, nl).trim();
+    if (sections.has(url)) problems.push(`llms-full.txt: ${url} appears twice`);
+    sections.set(url, piece.slice(nl));
+  }
+  for (const { path, mdFile } of copies) {
+    const url = `https://www.merakispainc.com${path}`;
+    const section = sections.get(url);
+    if (section === undefined) {
+      problems.push(`llms-full.txt: no section for ${url}`);
+      continue;
+    }
+    sections.delete(url);
+    const expanded = section
+      .split('\n')
+      .map((line) => {
+        const m = REF.exec(line);
+        if (!m) return line;
+        const n = Number(m[1]);
+        used.add(n);
+        const text = shared.get(n);
+        if (text === undefined) problems.push(`llms-full.txt ${path}: refers to shared section ${n}, which is not there`);
+        else if (!text.startsWith('#') || text.split('\n')[0].replace(/^#+ /, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') !== m[2]) problems.push(`llms-full.txt ${path}: shared section ${n} is not “${m[2]}”`);
+        return text ?? line;
+      })
+      .join('\n');
+    if (tidy(expanded) !== tidy(bodyOf(readFileSync(mdFile, 'utf8')))) {
+      const a = tidy(expanded).split('\n');
+      const b = tidy(bodyOf(readFileSync(mdFile, 'utf8'))).split('\n');
+      const at = a.findIndex((l, i) => l !== b[i]);
+      problems.push(`llms-full.txt ${path}: differs from its copy at line ${at + 1}: "${(a[at] ?? '(end)').slice(0, 80)}" vs "${(b[at] ?? '(end)').slice(0, 80)}"`);
+    }
+  }
+  for (const url of sections.keys()) problems.push(`llms-full.txt: section for ${url}, which has no copy`);
+  for (const n of shared.keys()) if (!used.has(n)) problems.push(`llms-full.txt: shared section ${n} is used by no page`);
+  return problems;
+};
+
+/**
+ * @param {string} dir the built site
  * @param {{ path: string, htmlFile: string, mdFile: string }[]} copies
  * @returns {string[]} problems
  */
-export function checkAgentPages(copies) {
-  const problems = [];
+export function checkAgentPages(dir, copies) {
+  const problems = [...checkServing(dir, copies), ...checkFull(dir, copies)];
   const { services, unavailable } = salonData();
   for (const { path, htmlFile, mdFile } of copies) {
     const md = readFileSync(mdFile, 'utf8');
@@ -198,7 +331,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   };
   walk(dir);
-  const problems = checkAgentPages(copies);
+  const problems = checkAgentPages(dir, copies);
   for (const p of problems) console.error(`✗ ${p}`);
   if (problems.length) process.exit(1);
   console.log(`✓ ${copies.length} Markdown copies match their pages.`);
