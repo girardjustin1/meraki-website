@@ -19,7 +19,7 @@
  * is null, the preview shows a marked placeholder and the production build
  * stops with an error.
  */
-export const LEGAL_EFFECTIVE_DATE: string | null = null;
+export const LEGAL_EFFECTIVE_DATE: string | null = '2026-12-11';
 
 /** A paragraph, or a bulleted list. */
 export type LegalBlock = string | { list: string[] };
@@ -130,9 +130,9 @@ export const privacyPolicy: LegalPage = {
       id: 'how-long',
       heading: 'How long we keep information',
       blocks: [
-        // TODO(client): the GA4 data-retention setting (Admin → Data retention, property 564295245), for the
-        // Privacy Policy's "How long we keep information", and how long application emails are kept.
-        'Google keeps Analytics data for the period set in our Analytics account. Emails are kept for as long as we need them to reply to you or to consider your application.',
+        // GA4 keeps event and user data for 14 months, with "Reset on new user activity" on (checked Dec 11, 2026).
+        // TODO(client): how long application emails are kept, for the Privacy Policy's "How long we keep information".
+        'Google Analytics keeps detailed information about visits for 14 months, then deletes it. If you come back to the site, the 14 months start over for the identifier linked to your browser. Emails are kept for as long as we need them to reply to you or to consider your application.',
       ],
     },
     {

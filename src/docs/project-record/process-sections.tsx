@@ -163,9 +163,8 @@ export const Rounds = () => (
       {
         date: 'Dec 11, 2026',
         title: 'Round 15 · Privacy and terms',
-        status: 'now',
-        statusLabel: 'In review',
-        body: 'A Privacy Policy and Terms of Use in plain language, linked from the footer, with one effective date set on the day they go live. Waiting on the owner’s approval.',
+        status: 'done',
+        body: 'A Privacy Policy and Terms of Use in plain language, linked from the footer, effective Dec 11, 2026.',
         links: [['Review page', docs('Project record/Dec 11 · Privacy and terms')]],
       },
       {

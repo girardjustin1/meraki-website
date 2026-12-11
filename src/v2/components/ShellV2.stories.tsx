@@ -137,6 +137,6 @@ export const MobileBarOwnActionDec9: Story = {
 /** Dec 11, 2026. The footer's legal row links the Privacy Policy and Terms of Use, beside Spa policies. */
 export const FooterLegalRowDec11: Story = {
   name: 'Footer · Privacy, Terms and Spa policies (Dec 11)',
-  tags: ['in-review'],
+  tags: ['completed'],
   render: () => <ShellV2 currentPath="/privacy/">{body()}</ShellV2>,
 };
