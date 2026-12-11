@@ -23,8 +23,6 @@
     { "source": "/blog/:path*/", "destination": "/journal/", "statusCode": 301 },
     { "source": "/post/:path*", "destination": "/journal/", "statusCode": 301 },
     { "source": "/post/:path*/", "destination": "/journal/", "statusCode": 301 },
-    { "source": "/terms", "destination": "/policies/", "statusCode": 301 },
-    { "source": "/terms/", "destination": "/policies/", "statusCode": 301 },
     { "source": "/faq", "destination": "/faqs/", "statusCode": 301 },
     { "source": "/faq/", "destination": "/faqs/", "statusCode": 301 },
     { "source": "/services", "destination": "/services/", "statusCode": 301 },

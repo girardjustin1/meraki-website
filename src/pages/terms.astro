@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LEGAL_EFFECTIVE_DATE, termsOfUse as page } from '../data/legal';
+import { TermsV2, legalCrumbs } from '../v2/templates/LegalPageV2';
+import { breadcrumbSchema } from '../lib/seo';
+
+/**
+ * /terms/ (Dec 11, 2026). Linked from the footer only: not in the main menu or
+ * llms.txt. The schema is the breadcrumb alone, as on /policies/. The production
+ * build stops until the shared effective date is set in src/data/legal.ts, on
+ * the day the page goes live.
+ */
+if (import.meta.env.PUBLIC_SITE_ENV === 'production' && !/^\d{4}-\d{2}-\d{2}$/.test(LEGAL_EFFECTIVE_DATE ?? '')) {
+  throw new Error(`${page.path}: set LEGAL_EFFECTIVE_DATE in src/data/legal.ts to the go-live day (YYYY-MM-DD) before a production build`);
+}
+
+const origin = Astro.site!.origin;
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={[breadcrumbSchema(legalCrumbs(page), origin)]}>
+  <TermsV2 />
+</BaseLayout>

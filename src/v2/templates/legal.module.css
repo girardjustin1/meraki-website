@@ -1,0 +1,54 @@
+/* Privacy Policy and Terms of Use (Dec 11, 2026): one readable column of plain text, left-aligned. */
+
+.effective {
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+}
+
+/* Shown only until the effective date is set; the production build refuses to run without it. */
+.pending {
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  outline: 1.5px dashed #b7791f;
+  outline-offset: -1.5px;
+  background: #fff4d6;
+  color: #3b2f12;
+  font-weight: var(--weight-regular, 400);
+}
+
+.body {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5.5rem);
+}
+
+.text {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+  margin-inline: auto;
+  font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  line-height: 1.6;
+}
+
+.text h2 {
+  margin-top: 1.75rem;
+  font-size: clamp(1.4rem, 1.25rem + 0.7vw, 1.85rem);
+  scroll-margin-top: 6.5rem;
+}
+
+.text ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.text strong {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+.text a {
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}

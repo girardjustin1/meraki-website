@@ -129,6 +129,16 @@ export function SitemapV2({ articles = [] }: SitemapV2Props) {
           </div>
         </Group>
         )}
+
+        {/* Dec 11, 2026: the footer's legal pages. Spa policies stays under Plan your visit. */}
+        <Group
+          id="map-legal"
+          title="Legal"
+          links={[
+            { label: 'Privacy Policy', href: '/privacy/' },
+            { label: 'Terms of Use', href: '/terms/' },
+          ]}
+        />
       </div>
     </ShellV2>
   );

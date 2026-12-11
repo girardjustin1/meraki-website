@@ -10,6 +10,7 @@ import * as BookingStories from '../Booking.stories';
 import { FamilyPageV2 } from '../FamilyPageV2';
 import { FaqsV2 } from '../FaqsV2';
 import { GiftCardsV2 } from '../GiftCardsV2';
+import { PrivacyV2, TermsV2 } from '../LegalPageV2';
 import * as HomeStories from '../Home.stories';
 import * as JournalStories from '../Journal.stories';
 import { LocationPageV2 } from '../LocationPageV2';
@@ -63,6 +64,8 @@ export const pages = {
   planYourVisit: (() => <PlanVisitV2 />) as Render,
   beforeYouBook: (() => <BeforeYouBookV2 />) as Render,
   policies: (() => <PoliciesV2 />) as Render,
+  privacy: (() => <PrivacyV2 />) as Render,
+  terms: (() => <TermsV2 />) as Render,
   faqs: (() => <FaqsV2 />) as Render,
   giftCards: (() => <GiftCardsV2 />) as Render,
   sitemap: (() => <SitemapV2 articles={sampleArticles} />) as Render,

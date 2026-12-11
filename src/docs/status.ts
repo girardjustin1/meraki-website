@@ -42,6 +42,13 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 11 privacy and terms',
+    status: 'completed',
+    detail: 'A Privacy Policy and Terms of Use from the copywriter’s draft as SEO cleared it, linked from the footer and listed on the sitemap page; /terms/ opens the new page instead of the Spa Policies. Effective Dec 11, 2026. The open notes for the owner stay in the code.',
+    where: 'Merged Dec 11, 2026.',
+    links: [['What changed', docs('Project record/Dec 11 · Privacy and terms')]],
+  },
+  {
     title: 'Nov 29 and Nov 30 site changes',
     status: 'completed',
     detail:

@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 11 · Privacy and terms" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 11, 2026"
+  title={<>A Privacy Policy and <em>Terms of Use</em></>}
+  lead="Google Analytics is live on the site, and Google’s terms for it require a privacy policy; the Google Ads campaign starts on January 5. This round adds the two pages in plain language, from the copywriter’s draft as SEO cleared it, and links them from the footer. They went live on Dec 11. The few open notes for the owner, and her adviser if she wants one, stay in the code."
+  chips={['Dec 11, 2026', 'Copy cleared by SEO', 'Effective Dec 11, 2026', 'Live']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 9 · Careers page')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was asked | Done | Where |
+| --- | --- | --- |
+| A Privacy Policy at /privacy/: what the site collects, why, the services it uses, and how to ask about it. | Built from the copy word for word, as one readable column of text. Links to the Terms of Use, Google’s Analytics opt-out add-on and Google’s page on how it uses information from sites like ours are on the words, never printed as addresses. | [Desktop](?path=/story/site-pages-about-visit-privacy--desktop) · [Phone](?path=/story/site-pages-about-visit-privacy--mobile) · [Staging view](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--privacy-dec-11) |
+| Terms of Use at /terms/, short, pointing to the Spa Policies rather than repeating them. | Built the same way, linking to the Spa Policies and the Privacy Policy. /terms/ used to send visitors to the Spa Policies; that redirect is removed, so the address now opens the new page. The Spa Policies page is unchanged. | [Desktop](?path=/story/site-pages-about-visit-terms--desktop) · [Phone](?path=/story/site-pages-about-visit-terms--mobile) · [Staging view](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--terms-dec-11) |
+| Link both from the footer only. | The footer’s bottom row now reads Privacy · Terms · Spa policies · Sitemap. They are not in the main menu. | [Footer](?path=/story/design-system-site-components-·-nov-15-page-shell--footer-legal-row-dec-11) |
+| SEO, Dec 11: the sitemap page lists every page on the site, so it lists these too. | A last group, Legal, with the Privacy Policy and Terms of Use. Spa policies stays under Plan your visit. | [Sitemap](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--sitemap-legal-dec-11) |
+| An effective date on both pages, the day they go live. | One date shared by both pages, shown at the top: December 11, 2026. If it is ever cleared, the page shows a marked placeholder and a build for the live site stops with an error, so neither page can go live without it. | [Privacy Policy](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--privacy-dec-11) |
+| How long Google Analytics keeps data. | The Analytics account keeps visit data for 14 months, and the clock restarts when a visitor comes back. The Privacy Policy says so in two sentences, cleared by SEO. | |
+| SEO’s notes. | Titles “Privacy Policy \| Meraki Spa” and “Terms of Use \| Meraki Spa” with the descriptions from the copy. Both pages can be found in search and are in the sitemap. Their structured data is the breadcrumb alone, as on the Spa Policies page. Neither is in the menu or in the summary file for AI assistants. | |
+
+</DocTable>
+
+## Open notes for the owner
+
+The pages went live as drafted. These are notes in the code beside the sentence they belong to, and appear in the list on *Process & roadmap*. None is shown on the page, and every sentence reads complete without it.
+
+- How long application emails are kept, and who can see them.
+- Massachusetts as the governing law, and the legal name “Meraki, Inc.”.
+- The wording of “No warranties” and “Limits on our responsibility”, for her adviser.
+- If Microsoft Clarity or Google Ads remarketing is ever switched on, the Privacy Policy is updated first.
+
+## Checked
+
+- The text of both pages matches the copy, with nothing bracketed showing.
+- A check before launch now fails if a redirect would hide a page the site has, which is what the old /terms/ redirect would have done.
+
+<Callout title="When the text changes">
+  Update the pages, then set the effective date in `src/data/legal.ts` to the day the new text goes live, as YYYY-MM-DD. Both pages show it.
+</Callout>
+
+</Page>
