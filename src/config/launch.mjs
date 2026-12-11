@@ -37,8 +37,8 @@ export const GA4_ID = 'G-DZWX8424F7';
 export const CLARITY_ID = '';
 
 /**
- * AI crawler policy for robots.txt. NEEDS MERAKI'S DECISION before launch.
- *   'allow'  AI search and training crawlers may read the site (the default).
+ * AI crawler policy for robots.txt. Decided Dec 11, 2026: allow.
+ *   'allow'  AI search and training crawlers may read the site.
  *   'block'  The crawlers listed in AI_CRAWLERS are disallowed.
  * Ordinary search engines (Googlebot, Bingbot) are allowed either way.
  */
