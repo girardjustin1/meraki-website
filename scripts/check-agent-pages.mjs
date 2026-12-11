@@ -26,7 +26,7 @@
  *     section is used by at least one page.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 
 const root = new URL('..', import.meta.url);
 const read = (/** @type {string} */ file) => readFileSync(new URL(file, root), 'utf8');
@@ -40,6 +40,8 @@ const must = (text, re, what) => {
 
 const SALON_PHONES = new Set(['(781) 502-1994', '(978) 255-1179']);
 const EMAIL = 'info@merakispainc.com';
+/** The real site. Canonical headers always name it, whichever deployment serves the copy. */
+const PRODUCTION_ORIGIN = 'https://www.merakispainc.com';
 
 /** @param {string} s */
 const decode = (s) =>
@@ -119,13 +121,17 @@ const NAME = { lynnfield: 'Lynnfield', newburyport: 'Newburyport' };
 /** The page's <main>, without scripts, styles, icons or hidden elements' markup. @param {string} html */
 const mainHtml = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<(script|style|svg|template|noscript)\b[\s\S]*?<\/\1>/gi, ' ');
 
-/** Site paths a text links to, without #fragments. @param {string} text @param {RegExp} re */
-const links = (text, re) =>
+/**
+ * Site paths a text links to, without #fragments. Links to the build's own origin (a preview's URL on a Vercel
+ * preview) count as site paths too. @param {string} text @param {RegExp} re @param {string} origin
+ */
+const links = (text, re, origin) =>
   new Set(
     [...text.matchAll(re)]
       .map((m) => decode(m[1]).replace(/\\([&_*()])/g, '$1'))
-      .filter((h) => h.startsWith('/') || h.startsWith('https://www.merakispainc.com/'))
-      .map((h) => h.replace('https://www.merakispainc.com', '').replace(/#.*$/, ''))
+      .map((h) => [origin, PRODUCTION_ORIGIN].reduce((x, o) => (x.startsWith(`${o}/`) ? x.slice(o.length) : x), h))
+      .filter((h) => h.startsWith('/'))
+      .map((h) => h.replace(/#.*$/, ''))
       .filter((h) => h && !h.startsWith('/_astro/') && !h.startsWith('/images/')),
   );
 
@@ -152,30 +158,36 @@ const headersFor = (rules, path) =>
     return headers.map((h) => ({ key: h.key.toLowerCase(), value: h.value.replace(/:(\w+)/g, (/** @type {string} */ s, /** @type {string} */ k) => groups[k] ?? s) }));
   });
 
-/** The served-file checks: headers from vercel.json, the sitemap and robots.txt. @param {string} dir @param {{ path: string, mdFile: string }[]} copies */
-const checkServing = (dir, copies) => {
+/**
+ * The served-file checks: headers from vercel.json, the sitemap and robots.txt. vercel.json is the same for every
+ * deployment, so a copy's canonical header always names its page on the real site; robots.txt is only checked on a
+ * production build (staging blocks every crawler on purpose).
+ * @param {string} dir @param {{ path: string, mdFile: string }[]} copies @param {boolean} production
+ */
+const checkServing = (dir, copies, production) => {
   const problems = [];
   const rules = headerRules();
   const sitemap = new Set(
     readdirSync(dir)
       .filter((f) => /^sitemap-\d+\.xml$/.test(f))
-      .flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])),
+      .flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)),
   );
   for (const { path, mdFile } of copies) {
     const served = `/${relative(dir, mdFile)}`;
-    const own = readFileSync(mdFile, 'utf8').match(/^url: (.+)$/m)?.[1];
+    const own = `${PRODUCTION_ORIGIN}${path}`;
     const hs = headersFor(rules, served);
     const links = hs.filter((h) => h.key === 'link');
     const canonical = links.map((h) => h.value.match(/^<([^>]+)>;\s*rel="canonical"$/)?.[1] ?? '').filter(Boolean);
     if (links.length !== 1 || canonical.length !== 1) problems.push(`${served}: expected one Link rel=canonical header, got ${JSON.stringify(links.map((h) => h.value))}`);
     else if (canonical[0] !== own) problems.push(`${served}: canonical header ${canonical[0]} is not its page ${own}`);
-    else if (!sitemap.has(canonical[0])) problems.push(`${served}: canonical ${canonical[0]} is not in the sitemap`);
+    else if (!sitemap.has(path)) problems.push(`${served}: canonical ${canonical[0]} is not in the sitemap`);
     if (hs.some((h) => h.key === 'x-robots-tag')) problems.push(`${served}: a copy must not be noindex (its canonical says where to index)`);
     if (!hs.some((h) => h.key === 'content-type' && h.value.startsWith('text/markdown'))) problems.push(`${served}: not served as text/markdown (${path})`);
   }
   for (const file of ['/llms.txt', '/llms-full.txt']) {
     if (!headersFor(rules, file).some((h) => h.key === 'x-robots-tag' && /noindex/.test(h.value))) problems.push(`${file}: missing X-Robots-Tag: noindex`);
   }
+  if (!production) return problems;
   // robots.txt: the group for every crawler must not disallow the site, the copies or the llms files.
   const robots = readFileSync(join(dir, 'robots.txt'), 'utf8');
   const everyone = robots.split(/\n\s*\n/).find((g) => /^User-agent:\s*\*\s*$/m.test(g)) ?? '';
@@ -218,16 +230,15 @@ const checkFull = (dir, copies) => {
     const nl = piece.indexOf('\n');
     const url = piece.slice(0, nl).trim();
     if (sections.has(url)) problems.push(`llms-full.txt: ${url} appears twice`);
-    sections.set(url, piece.slice(nl));
+    sections.set(new URL(url).pathname, piece.slice(nl));
   }
   for (const { path, mdFile } of copies) {
-    const url = `https://www.merakispainc.com${path}`;
-    const section = sections.get(url);
+    const section = sections.get(path);
     if (section === undefined) {
-      problems.push(`llms-full.txt: no section for ${url}`);
+      problems.push(`llms-full.txt: no section for ${path}`);
       continue;
     }
-    sections.delete(url);
+    sections.delete(path);
     const expanded = section
       .split('\n')
       .map((line) => {
@@ -248,7 +259,7 @@ const checkFull = (dir, copies) => {
       problems.push(`llms-full.txt ${path}: differs from its copy at line ${at + 1}: "${(a[at] ?? '(end)').slice(0, 80)}" vs "${(b[at] ?? '(end)').slice(0, 80)}"`);
     }
   }
-  for (const url of sections.keys()) problems.push(`llms-full.txt: section for ${url}, which has no copy`);
+  for (const p of sections.keys()) problems.push(`llms-full.txt: section for ${p}, which has no copy`);
   for (const n of shared.keys()) if (!used.has(n)) problems.push(`llms-full.txt: shared section ${n} is used by no page`);
   return problems;
 };
@@ -258,8 +269,9 @@ const checkFull = (dir, copies) => {
  * @param {{ path: string, htmlFile: string, mdFile: string }[]} copies
  * @returns {string[]} problems
  */
-export function checkAgentPages(dir, copies) {
-  const problems = [...checkServing(dir, copies), ...checkFull(dir, copies)];
+export function checkAgentPages(dir, copies, { origin = PRODUCTION_ORIGIN, production = true } = {}) {
+  origin = origin.replace(/\/$/, '');
+  const problems = [...checkServing(dir, copies, production), ...checkFull(dir, copies)];
   const { services, unavailable } = salonData();
   for (const { path, htmlFile, mdFile } of copies) {
     const md = readFileSync(mdFile, 'utf8');
@@ -289,8 +301,8 @@ export function checkAgentPages(dir, copies) {
     }
 
     // The copy links to the same pages as the page's <main>.
-    const pageLinks = links(mainHtml(readFileSync(htmlFile, 'utf8')), /href="([^"]+)"/g);
-    const copyLinks = links(md, /\]\(([^)\s]+)\)/g);
+    const pageLinks = links(mainHtml(readFileSync(htmlFile, 'utf8')), /href="([^"]+)"/g, origin);
+    const copyLinks = links(md, /\]\(([^)\s]+)\)/g, origin);
     const lost = [...pageLinks].filter((x) => !copyLinks.has(x));
     const added = [...copyLinks].filter((x) => !pageLinks.has(x));
     if (lost.length) problems.push(`${path}: links on the page but not in the copy: ${lost.join(', ')}`);
@@ -315,7 +327,7 @@ export function checkAgentPages(dir, copies) {
 
 // On its own: check every copy in a built site.
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const dir = join(new URL('..', import.meta.url).pathname, process.argv[2] ?? 'dist-production');
+  const dir = resolve(new URL('..', import.meta.url).pathname, process.argv[2] ?? 'dist-production');
   /** @type {{ path: string, htmlFile: string, mdFile: string }[]} */
   const copies = [];
   const walk = (/** @type {string} */ d) => {
@@ -331,7 +343,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   };
   walk(dir);
-  const problems = checkAgentPages(dir, copies);
+  // The origin the copies were built for, from the home page's copy; production unless it is another host.
+  const origin = new URL(readFileSync(join(dir, 'index.md'), 'utf8').match(/^url: (.+)$/m)?.[1] ?? `${PRODUCTION_ORIGIN}/`).origin;
+  const problems = checkAgentPages(dir, copies, { origin, production: origin === PRODUCTION_ORIGIN });
   for (const p of problems) console.error(`✗ ${p}`);
   if (problems.length) process.exit(1);
   console.log(`✓ ${copies.length} Markdown copies match their pages.`);

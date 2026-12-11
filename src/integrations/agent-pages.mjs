@@ -298,7 +298,11 @@ export default function agentPages({ include, production }) {
           [head, [SHARED_HEADING, SHARED_INTRO, ...shared].join('\n\n'), ...sorted.map((c, i) => `Source: ${c.url}\n\n${bodies[i]}`)].join('\n\n---\n\n') + '\n';
         writeFileSync(join(out, 'llms-full.txt'), full);
 
-        const problems = checkAgentPages(out, copies.map((c) => ({ path: c.path, htmlFile: c.htmlFile, mdFile: c.mdFile })));
+        const problems = checkAgentPages(
+          out,
+          copies.map((c) => ({ path: c.path, htmlFile: c.htmlFile, mdFile: c.mdFile })),
+          { origin: new URL(site).origin, production },
+        );
         if (problems.length) {
           for (const p of problems) logger.error(p);
           throw new Error(`agent-pages: ${problems.length} difference(s) between the Markdown copies and their pages`);
