@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import agentPages from './src/integrations/agent-pages.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 import { CAREERS_LIVE, isArticleLive, journalIndexIndexable, resolveLaunch } from './src/config/launch.mjs';
 import { serviceHeldBack } from './src/data/servicePageCopy.mjs';
@@ -60,6 +61,8 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({ filter: (page) => !excluded(withoutBase(new URL(page).pathname)) }),
+    // A Markdown copy of every page in the sitemap, plus /llms-full.txt (src/integrations/agent-pages.mjs).
+    agentPages({ include: (path) => !excluded(path), production: SITE_ENV === 'production' }),
   ],
   vite: {
     // Pages and client scripts read the launch switch as import.meta.env.PUBLIC_SITE_ENV.

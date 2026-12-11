@@ -15,7 +15,7 @@ export const ProcessHero = () => (
       </>
     }
     lead="Each round ends with something Meraki can click through and a dated record of what was decided. This page shows the rounds so far, what is being built now, what is left before launch, and what we are waiting on."
-    chips={['Sixteen rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
+    chips={['Seventeen rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
     actions={
       <CtaRow>
         <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>
@@ -173,6 +173,14 @@ export const Rounds = () => (
         status: 'done',
         body: 'Brow and lash tinting offered at both salons, as the owner confirmed on Dec 10. Brow lamination stays in Lynnfield.',
         links: [['Review page', docs('Project record/Dec 11 · Newburyport tinting')]],
+      },
+      {
+        date: 'Dec 11, 2026',
+        title: 'Round 17 · Agent-readable pages',
+        status: 'now',
+        statusLabel: 'In review',
+        body: 'A Markdown copy of every page for AI assistants and search agents, made from the page itself, with a check that they never disagree.',
+        links: [['Review page', docs('Project record/Dec 11 · Agent-readable pages')]],
       },
       {
         date: 'After that',

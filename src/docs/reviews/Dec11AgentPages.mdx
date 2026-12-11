@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 11 · Agent-readable pages" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 11, 2026"
+  title={<>Every page, <em>in plain text</em></>}
+  lead="AI assistants and search agents read plain text more reliably than a designed page. This round gives every public page a Markdown copy at the same address ending in .md, made from the page itself each time the site is built, so the two can never say different things. Visitors see no change."
+  chips={['Dec 11, 2026', 'No change for visitors', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 11 · Newburyport tinting')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was asked | Done |
+| --- | --- |
+| A Markdown copy of every public page, from the same content as the page. | Each page in the sitemap gets one, for example /locations/lynnfield.md beside /locations/lynnfield/. The copy is made from the finished page’s main content, after the site is built: its headings, text, lists, prices, hours and links. The menu, footer and pictures are left out. Nothing in a copy is written by hand. |
+| Tell agents where the copy is. | Each page names its copy in its head, the standard way (a “text/markdown” alternate link). |
+| /llms-full.txt, the whole site in one file. | The summary from /llms.txt, then every page’s copy in reading order: home, locations, services, visit pages, about, Journal, then the legal pages. |
+| /llms.txt links to the copies and lists the Journal. | Its links now open the copies. The Journal articles were already listed there from the live articles; a last line points to /llms-full.txt. The booking page keeps its usual link. |
+| Served as text, kept out of search results’ way. | The copies are served as text/markdown and /llms-full.txt as text/plain, both in UTF-8. Neither is in the sitemap, and the pages themselves can still be found in search as before. |
+| The build fails if a copy drifts from its page. | Each copy is compared with its own page: the same prices, times of day, phone numbers and email addresses, and never one more often than the page shows it. Each service page’s “Where” must match the salons in the site’s data: brow lamination, facials and HydraFacials in Lynnfield only; brow and lash tinting at both. On a salon page, any service that salon does not offer must be named with where it is offered instead. Only the two salon numbers and info@merakispainc.com may appear. Any difference stops the build, so the live site cannot go out with a copy that disagrees with its page. |
+
+</DocTable>
+
+## Checked
+
+- 76 copies, one for each page in the sitemap, all matching their pages.
+- A copy changed on purpose (a price, a time, a phone number, an email, a salon) is caught every time.
+- No trackers or scripts are added; the copies are plain text.
+
+<Callout title="When a page changes">
+  Nothing to do: the copies are rebuilt from the pages on every build. If the check stops a build, the message names the page and the fact that differs.
+</Callout>
+
+</Page>
