@@ -122,6 +122,13 @@ for (const [target, dir] of Object.entries(dirs)) {
       if (!existsSync(target)) fail(`redirect ${r.source} → ${r.destination}: destination not in the build`);
       if (!dest.endsWith('/') && !/\.[a-z]+$/.test(dest)) fail(`redirect ${r.source} → ${r.destination}: no trailing slash`);
     }
+    // A redirect runs before the page is served, so one whose source is a built page hides that page
+    // (Dec 11, 2026: /terms/ redirected to /policies/ until the Terms of Use page was added).
+    for (const r of vercel.redirects) {
+      if (r.source.includes(':') || r.has || r.missing) continue;
+      const path = r.source.endsWith('/') ? r.source : `${r.source}/`;
+      if (r.destination !== path && existsSync(join(dir, path, 'index.html'))) fail(`redirect ${r.source} → ${r.destination}: hides the built page ${path}`);
+    }
     console.log(`redirects: ${vercel.redirects.length} rules checked against the production build, none sets or matches a query (campaign tags pass through)`);
 
     // With "trailingSlash": true, Vercel adds the slash (a 308) before it reads redirects and

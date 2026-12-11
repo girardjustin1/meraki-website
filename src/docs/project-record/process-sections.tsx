@@ -15,7 +15,7 @@ export const ProcessHero = () => (
       </>
     }
     lead="Each round ends with something Meraki can click through and a dated record of what was decided. This page shows the rounds so far, what is being built now, what is left before launch, and what we are waiting on."
-    chips={['Fourteen rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
+    chips={['Fifteen rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
     actions={
       <CtaRow>
         <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>
@@ -159,6 +159,14 @@ export const Rounds = () => (
         status: 'done',
         body: 'The Front Desk Receptionist post and a careers hub, with the draft copy in and the owner’s open facts marked as placeholders. Kept off the live site until she approves the post.',
         links: [['Review page', docs('Project record/Dec 9 · Careers page')]],
+      },
+      {
+        date: 'Dec 11, 2026',
+        title: 'Round 15 · Privacy and terms',
+        status: 'now',
+        statusLabel: 'In review',
+        body: 'A Privacy Policy and Terms of Use in plain language, linked from the footer, with one effective date set on the day they go live. Waiting on the owner’s approval.',
+        links: [['Review page', docs('Project record/Dec 11 · Privacy and terms')]],
       },
       {
         date: 'After that',

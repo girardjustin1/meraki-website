@@ -368,6 +368,12 @@ function Footer({ joined }: { joined: boolean }) {
         <div className={s.legal}>
           <ul>
             <li>
+              <a href={url('/privacy/')}>Privacy</a>
+            </li>
+            <li>
+              <a href={url('/terms/')}>Terms</a>
+            </li>
+            <li>
               <a href={url('/policies/')}>Spa policies</a>
             </li>
             <li>

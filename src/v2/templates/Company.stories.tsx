@@ -5,6 +5,7 @@ import { AboutV2, OwnerNoteBlock, StepInside } from './AboutV2';
 import { BeforeYouBookV2 } from './BeforeYouBookV2';
 import { FaqsV2 } from './FaqsV2';
 import { GiftCardsV2 } from './GiftCardsV2';
+import { PrivacyV2, TermsV2 } from './LegalPageV2';
 import { NotFoundV2 } from './NotFoundV2';
 import { PlanVisitV2 } from './PlanVisitV2';
 import { PoliciesV2 } from './PoliciesV2';
@@ -103,4 +104,16 @@ export const PlanYourVisit: Story = { render: () => <PlanVisitV2 /> };
 export const BeforeYouBook: Story = { render: () => <BeforeYouBookV2 /> };
 export const Policies: Story = { name: 'Spa policies', render: () => <PoliciesV2 /> };
 export const Sitemap: Story = { render: () => <SitemapV2 articles={sampleArticles} /> };
+/**
+ * Dec 11, 2026. The Privacy Policy and Terms of Use: the copywriter's draft as
+ * SEO cleared it, waiting on the owner's approval. The effective date is a marked
+ * placeholder until the day the pages go live; the owner's open questions are
+ * TODO(client) notes in src/data/legal.ts, never shown on the page.
+ */
+export const PrivacyDec11: Story = { tags: ['in-review'], name: 'Privacy Policy (Dec 11)', render: () => <PrivacyV2 /> };
+export const PrivacyMobileDec11: Story = { tags: ['in-review'], name: 'Privacy Policy (Dec 11, mobile)', globals: mobile, render: () => <PrivacyV2 /> };
+export const TermsDec11: Story = { tags: ['in-review'], name: 'Terms of Use (Dec 11)', render: () => <TermsV2 /> };
+export const TermsMobileDec11: Story = { tags: ['in-review'], name: 'Terms of Use (Dec 11, mobile)', globals: mobile, render: () => <TermsV2 /> };
+/** How both pages read once the effective date is set, with a sample date. The real one is set on the go-live day. */
+export const PrivacyDateSetDec11: Story = { tags: ['in-review'], name: 'Privacy Policy, effective date set (sample date, Dec 11)', render: () => <PrivacyV2 effectiveDate="2026-12-31" /> };
 export const NotFound: Story = { name: '404', render: () => <NotFoundV2 /> };
