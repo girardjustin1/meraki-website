@@ -40,6 +40,12 @@ const must = (text, re, what) => {
 
 const SALON_PHONES = new Set(['(781) 502-1994', '(978) 255-1179']);
 const EMAIL = 'info@merakispainc.com';
+/**
+ * A site path without the base path the site was built under ("/meraki-website" for the GitHub Pages mirror),
+ * so it can be matched with a page's own path. @param {string} path @param {string} base
+ */
+const unbase = (path, base) => (base && (path === base || path.startsWith(`${base}/`)) ? path.slice(base.length) || '/' : path);
+
 /** The real site. Canonical headers always name it, whichever deployment serves the copy. */
 const PRODUCTION_ORIGIN = 'https://www.merakispainc.com';
 
@@ -163,14 +169,15 @@ const headersFor = (rules, path) =>
  * deployment, so a copy's canonical header always names its page on the real site; robots.txt is only checked on a
  * production build (staging blocks every crawler on purpose).
  * @param {string} dir @param {{ path: string, mdFile: string }[]} copies @param {boolean} production
+ * @param {string} base the base path the site was built under, '' at the domain root
  */
-const checkServing = (dir, copies, production) => {
+const checkServing = (dir, copies, production, base) => {
   const problems = [];
   const rules = headerRules();
   const sitemap = new Set(
     readdirSync(dir)
       .filter((f) => /^sitemap-\d+\.xml$/.test(f))
-      .flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)),
+      .flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => unbase(new URL(m[1]).pathname, base))),
   );
   for (const { path, mdFile } of copies) {
     const served = `/${relative(dir, mdFile)}`;
@@ -205,9 +212,9 @@ const tidy = (/** @type {string} */ s) => s.replace(/\n{3,}/g, '\n\n').trim();
 /**
  * /llms-full.txt: each page section, with its shared sections put back, is its copy word for word.
  * Parsed here on its own terms rather than with the generator's code, so a fault in one does not hide in the other.
- * @param {string} dir @param {{ path: string, mdFile: string }[]} copies
+ * @param {string} dir @param {{ path: string, mdFile: string }[]} copies @param {string} base
  */
-const checkFull = (dir, copies) => {
+const checkFull = (dir, copies, base) => {
   /** @type {string[]} */
   const problems = [];
   const full = readFileSync(join(dir, 'llms-full.txt'), 'utf8');
@@ -230,7 +237,7 @@ const checkFull = (dir, copies) => {
     const nl = piece.indexOf('\n');
     const url = piece.slice(0, nl).trim();
     if (sections.has(url)) problems.push(`llms-full.txt: ${url} appears twice`);
-    sections.set(new URL(url).pathname, piece.slice(nl));
+    sections.set(unbase(new URL(url).pathname, base), piece.slice(nl));
   }
   for (const { path, mdFile } of copies) {
     const section = sections.get(path);
@@ -269,9 +276,10 @@ const checkFull = (dir, copies) => {
  * @param {{ path: string, htmlFile: string, mdFile: string }[]} copies
  * @returns {string[]} problems
  */
-export function checkAgentPages(dir, copies, { origin = PRODUCTION_ORIGIN, production = true } = {}) {
+export function checkAgentPages(dir, copies, { origin = PRODUCTION_ORIGIN, base = '', production = true } = {}) {
   origin = origin.replace(/\/$/, '');
-  const problems = [...checkServing(dir, copies, production), ...checkFull(dir, copies)];
+  base = base.replace(/\/$/, '');
+  const problems = [...checkServing(dir, copies, production, base), ...checkFull(dir, copies, base)];
   const { services, unavailable } = salonData();
   for (const { path, htmlFile, mdFile } of copies) {
     const md = readFileSync(mdFile, 'utf8');
@@ -344,8 +352,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   };
   walk(dir);
   // The origin the copies were built for, from the home page's copy; production unless it is another host.
-  const origin = new URL(readFileSync(join(dir, 'index.md'), 'utf8').match(/^url: (.+)$/m)?.[1] ?? `${PRODUCTION_ORIGIN}/`).origin;
-  const problems = checkAgentPages(dir, copies, { origin, production: origin === PRODUCTION_ORIGIN });
+  // The origin and base path the copies were built for, from the home page's copy (the GitHub Pages mirror is
+  // built under /meraki-website). Production is the real domain at its root.
+  const home = new URL(readFileSync(join(dir, 'index.md'), 'utf8').match(/^url: (.+)$/m)?.[1] ?? `${PRODUCTION_ORIGIN}/`);
+  const base = home.pathname.replace(/\/$/, '');
+  const problems = checkAgentPages(dir, copies, { origin: home.origin, base, production: home.origin === PRODUCTION_ORIGIN && !base });
   for (const p of problems) console.error(`✗ ${p}`);
   if (problems.length) process.exit(1);
   console.log(`✓ ${copies.length} Markdown copies match their pages.`);

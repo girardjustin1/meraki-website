@@ -301,7 +301,7 @@ export default function agentPages({ include, production }) {
         const problems = checkAgentPages(
           out,
           copies.map((c) => ({ path: c.path, htmlFile: c.htmlFile, mdFile: c.mdFile })),
-          { origin: new URL(site).origin, production },
+          { origin: new URL(site).origin, base: prefix, production },
         );
         if (problems.length) {
           for (const p of problems) logger.error(p);
