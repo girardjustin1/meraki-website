@@ -169,8 +169,8 @@ export const locationContent: Record<LocationSlug, LocationContent> = {
   },
   newburyport: {
     intro:
-      `Our Newburyport salon at ${newburyportStreet} is the place for nails and pedicures, lash extensions and lash lifts, and waxing, from brow waxing to a Brazilian. Settle into a pedicure chair, choose a color for your manicure, or book time for a lash set. Every service lists its base price and time before you book, and your appointment is reserved just for you. For facials, HydraFacials, tinting and brow lamination, visit our Lynnfield salon.`,
-    bullets: ['Nails and pedicures, lashes and waxing', 'Open seven days, weekdays until 7 PM', 'Prices and times listed before you book', 'Tools sterilized in a medical-grade autoclave'],
+      `Our Newburyport salon at ${newburyportStreet} is the place for nails and pedicures, lash extensions and lash lifts, brow and lash tinting, and waxing, from brow waxing to a Brazilian. Settle into a pedicure chair, choose a color for your manicure, or book time for a lash set. Every service lists its base price and time before you book, and your appointment is reserved just for you. For facials, HydraFacials and brow lamination, visit our Lynnfield salon.`,
+    bullets: ['Nails and pedicures, lashes, brows and waxing', 'Open seven days, weekdays until 7 PM', 'Prices and times listed before you book', 'Tools sterilized in a medical-grade autoclave'],
     // Newburyport wayfinding (the owner, Dec 9, 2026): the plaza doors show no suite numbers, so guests look
     // for the Meraki name on the door. The postal address stays Ste 5 (address block, schema, Google).
     // Newburyport parking: a shopping plaza with plenty of parking (the owner, Nov 30, 2026), shown in the
@@ -206,7 +206,7 @@ export const nearbyCopy: Record<LocationSlug, { title: string; paragraphs: strin
     title: 'Close to *Amesbury, Newbury and Salisbury*',
     paragraphs: [
       `Meraki Spa Newburyport is at ${newburyportStreet}, ten to fifteen minutes from Amesbury, Newbury, Salisbury and West Newbury, and about the same from Seabrook, New Hampshire. From Haverhill it is about twenty-five minutes.`,
-      'Come for a manicure or pedicure, a lash set or lift, or waxing. For facials, HydraFacials, tinting and brow lamination, our Lynnfield salon is about half an hour down Route 95.',
+      'Come for a manicure or pedicure, a lash set or lift, a brow or lash tint, or waxing. For facials, HydraFacials and brow lamination, our Lynnfield salon is about half an hour down Route 95.',
     ],
   },
 };

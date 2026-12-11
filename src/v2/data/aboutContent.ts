@@ -67,7 +67,7 @@ export const values: ValueCard[] = [
   {
     title: 'Two salons, one standard',
     bold: 'Lynnfield and Newburyport, seven days a week.',
-    body: 'Both salons are open every day, with weekday evenings until 7. Lynnfield offers the full menu, including facials and HydraFacials. Newburyport offers nails, lash extensions, lash lifts and waxing.',
+    body: 'Both salons are open every day, with weekday evenings until 7. Lynnfield offers the full menu, including facials and HydraFacials. Newburyport offers nails, lash extensions, lash lifts, brow and lash tinting, and waxing.',
     icon: 'pin',
     link: { label: 'Find a salon', href: '/locations/' },
   },

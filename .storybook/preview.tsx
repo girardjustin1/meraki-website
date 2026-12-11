@@ -64,6 +64,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 11 · Newburyport tinting',
+            ['Docs', 'Edits'],
             'Dec 11 · Privacy and terms',
             ['Docs', 'Edits'],
             'Dec 9 · Careers page',

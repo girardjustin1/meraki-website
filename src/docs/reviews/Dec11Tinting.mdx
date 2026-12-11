@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 11 · Newburyport tinting" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 11, 2026"
+  title={<>Brow and lash tinting <em>at both salons</em></>}
+  lead="The owner confirmed on Dec 10 that Newburyport offers brow tinting and lash tinting. Since Dec 8 the site had treated both as Lynnfield only, so this round opens them to Newburyport and brings every line that said otherwise into line, word for word from the copywriter’s fixes as SEO cleared them. Brow lamination, facials and HydraFacials stay in Lynnfield."
+  chips={['Dec 11, 2026', 'Copy cleared by SEO', 'Live']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 11 · Privacy and terms')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was asked | Done | Where |
+| --- | --- | --- |
+| The owner, Dec 10: Newburyport offers brow tinting and lash tinting. | Both services are no longer marked Lynnfield only. Their pages list both salons, both can be booked at either salon, and their structured data names both. Brow lamination is still Lynnfield only. | [Lash tinting](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-lash-tinting-both-dec-11) · [Brow tinting](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-brow-tinting-both-dec-11) |
+| The Newburyport page. | Brows now appears in its list of services, with links to both tint pages. The intro, the nearby-towns line and the first point under the photo name brow and lash tinting, and its answer about services reads “nails and pedicures, lashes, brows and waxing”. | [Desktop](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-tinting-dec-11) · [Phone](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-tinting-mobile-dec-11) |
+| The Newburyport card on the locations page. | “Nails, lashes, brow tinting and waxing. Facials, HydraFacials and brow lamination are offered at our Lynnfield salon.” | [Locations](?path=/story/prototypes-nov-15-2026-·-new-site-locations--index-newburyport-tinting-dec-11) |
+| The lashes, brows and waxing pages. | The summaries, the answers about both salons and the brow wax pairing now match: tinting at both salons, lamination in Lynnfield. | [Lashes](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes-tinting-dec-11) · [Brows](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-brows-tinting-dec-11) · [Waxing](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-waxing-tinting-dec-11) |
+| The lash lift page. | Adding a lash tint in the same visit no longer names a salon. | [Lash lift](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-lash-lift-tint-dec-11) |
+| The FAQs and About pages. | Both answers about each salon’s services, and the About page’s line on Newburyport, add brow and lash tinting. | [FAQs](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-tinting-dec-11) · [About](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-tinting-dec-11) |
+| Two Journal articles and the summary file for AI assistants. | “Lash lift or extensions” and “Your first visit” say tinting is at both salons. The summary file says the same for lashes and brows. | On the site |
+
+</DocTable>
+
+## Checked
+
+- Every changed line matches the copywriter’s fixes, as SEO cleared them.
+- No page offers brow lamination, facials or HydraFacials at Newburyport.
+
+<Callout title="If a service changes salons again">
+  Change `onlyAtSalons` in `src/v2/data/site.ts`. The service pages, the booking flow, the salon pages and their structured data follow it. Sentences written by hand that name a salon still need the copywriter.
+</Callout>
+
+</Page>

@@ -15,7 +15,7 @@ export const ProcessHero = () => (
       </>
     }
     lead="Each round ends with something Meraki can click through and a dated record of what was decided. This page shows the rounds so far, what is being built now, what is left before launch, and what we are waiting on."
-    chips={['Fifteen rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
+    chips={['Sixteen rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
     actions={
       <CtaRow>
         <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>
@@ -166,6 +166,13 @@ export const Rounds = () => (
         status: 'done',
         body: 'A Privacy Policy and Terms of Use in plain language, linked from the footer, effective Dec 11, 2026.',
         links: [['Review page', docs('Project record/Dec 11 · Privacy and terms')]],
+      },
+      {
+        date: 'Dec 11, 2026',
+        title: 'Round 16 · Newburyport tinting',
+        status: 'done',
+        body: 'Brow and lash tinting offered at both salons, as the owner confirmed on Dec 10. Brow lamination stays in Lynnfield.',
+        links: [['Review page', docs('Project record/Dec 11 · Newburyport tinting')]],
       },
       {
         date: 'After that',

@@ -90,7 +90,7 @@ export function HeroV2({ title, lead, actions, left, right, above, below, strip 
  * (TILE_FROM_SERVICE in src/v2/data/homeSettings.ts), otherwise the lowest base
  * price in the family. Null when no service lists one. With `at`, only the
  * services that salon offers count, so a salon never quotes a price for
- * something it does not do (lash tinting is Lynnfield only, Dec 8, 2026).
+ * something it does not do (brow lamination is Lynnfield only, Dec 2, 2026).
  */
 export const familyFromPrice = (slug: string, fromService?: string, at?: LocationV2['slug']) => {
   const inFamily = servicesInFamily(slug).filter((sv) => !at || serviceAtSalon(sv.slug, at));
