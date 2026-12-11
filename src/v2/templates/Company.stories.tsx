@@ -114,4 +114,8 @@ export const PrivacyMobileDec11: Story = { tags: ['completed'], name: 'Privacy P
 export const TermsDec11: Story = { tags: ['completed'], name: 'Terms of Use (Dec 11)', render: () => <TermsV2 /> };
 export const TermsMobileDec11: Story = { tags: ['completed'], name: 'Terms of Use (Dec 11, mobile)', globals: mobile, render: () => <TermsV2 /> };
 export const SitemapLegalDec11: Story = { tags: ['completed'], name: 'Sitemap · Legal group, Privacy Policy and Terms of Use (Dec 11)', render: () => <SitemapV2 articles={sampleArticles} /> };
+/** Dec 11: both answers about which services are at each salon add brow and lash tinting to the both-salons list. */
+export const FaqsTintingDec11: Story = { tags: ['in-review'], name: 'FAQs · Brow and lash tinting at both salons (Dec 11)', render: () => <FaqsV2 /> };
+/** Dec 11: the two-salons line says Newburyport offers brow and lash tinting. */
+export const AboutTintingDec11: Story = { tags: ['in-review'], name: 'About · Newburyport offers brow and lash tinting (Dec 11)', render: () => <AboutV2 /> };
 export const NotFound: Story = { name: '404', render: () => <NotFoundV2 /> };

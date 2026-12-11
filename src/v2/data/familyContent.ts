@@ -457,7 +457,7 @@ const lashes: FamilyContent = {
     },
     {
       question: 'Are lash services available at both Lynnfield and Newburyport?',
-      answer: 'Lash extensions and lash lifts are on the menu at both our [Lynnfield](/locations/lynnfield/) and [Newburyport](/locations/newburyport/) salons. Lash tinting is offered in Lynnfield; call [the Newburyport salon](/locations/newburyport/) to ask about it there. Booking ahead is the best way to get the time you want.',
+      answer: 'Yes. Lash extensions, lash lifts and lash tinting are on the menu in both Lynnfield and Newburyport. Availability depends on provider schedules at each salon, so booking ahead is the best way to get the time you want.',
     },
     cancellation('What is your cancellation policy for lash appointments?', 'A full set holds a long stretch of a lash artist’s day, so please give us as much notice as you can if your plans change.'),
   ],
@@ -566,8 +566,8 @@ const brows: FamilyContent = {
     },
     {
       question: 'Are brow services available at both Lynnfield and Newburyport?',
-      // Brow lamination is Lynnfield only (the owner, Dec 2, 2026). Brow tinting at Newburyport is not confirmed yet.
-      answer: 'Not all of them. Brow lamination is offered at our Lynnfield salon, and brow tinting is on the menu in Lynnfield. Call [the Newburyport salon](/locations/newburyport/) to ask about brow tinting there. Booking ahead is the best way to get the time you want.',
+      // Brow lamination is Lynnfield only (the owner, Dec 2, 2026). Brow tinting is at both salons (the owner, Dec 10, 2026).
+      answer: 'Not all of them. Brow tinting is on the menu at both our [Lynnfield](/locations/lynnfield/) and [Newburyport](/locations/newburyport/) salons, and brow lamination is offered at our Lynnfield salon. Booking ahead is the best way to get the time you want.',
     },
     cancellation('What is your cancellation policy for brow appointments?', 'Brow appointments are short, but each one is still reserved for you. If you cannot make it, call, text or email us as early as you can.'),
   ],
@@ -814,7 +814,7 @@ const waxing: FamilyContent = {
     paragraphs: [
       'Waxing removes hair from the root, so skin stays smooth for longer than it does after shaving, and regrowth tends to feel softer. It is also one of the easiest services to fit around something else. Because each area is priced on its own, you can start small with a brow or lip and add areas as you get comfortable.',
       'If it is your first time, tell us. Your provider explains each step, checks that the wax is a comfortable temperature and works at a pace that suits you. Bikini and Brazilian waxing is done privately, and you are always in charge of how much is removed.',
-      'At our Lynnfield salon, you can add a brow wax to [brow tinting or lamination](/services/brows/). At either salon, book waxing before a [pedicure](/services/nails-and-pedicures/) so legs and feet are finished together.',
+      'At either salon, you can add a brow wax to [brow tinting](/services/brow-tinting/), or book waxing before a [pedicure](/services/nails-and-pedicures/) so legs and feet are finished together. At our Lynnfield salon, you can also add a brow wax to [brow lamination](/services/brow-lamination/).',
     ],
   },
   menu: {

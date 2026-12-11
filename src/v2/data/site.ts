@@ -17,15 +17,10 @@ export type LocationSlug = Location['slug'];
  * Brow lamination: Lynnfield only (the owner, Dec 2, 2026). Read by the service pages, the menus
  * and the booking flow, so a Newburyport guest is never offered it.
  *
- * Brow tinting and lash tinting: not confirmed for Newburyport. Justin, Dec 8, 2026: treat both as
- * Lynnfield only until the owner answers (the question is on her approvals board). If she confirms
- * Newburyport, delete the line here and change that family's salons FAQ in familyContent.ts back to
- * bothSalons(...).
+ * Brow tinting and lash tinting are offered at both salons (the owner, Dec 10, 2026).
  */
 export const onlyAtSalons: Record<string, LocationSlug[]> = {
   'brow-lamination': ['lynnfield'],
-  'brow-tinting': ['lynnfield'],
-  'lash-tinting': ['lynnfield'],
 };
 
 /** Families shown as primary navigation and tiles, in menu order. Unpublished ones (src/data/services.ts) are left out. */
@@ -173,8 +168,8 @@ export const serviceAtSalon = (slug: string, location: LocationSlug) => !onlyAtS
 
 /**
  * Whether a salon offers a service family today: the family is not switched off for the salon, and at
- * least one of its published services can be booked there. Brows has two services, both Lynnfield only
- * for now, so Newburyport does not list the Brows family (Dec 8, 2026).
+ * least one of its published services can be booked there. Brows lists at both salons, since brow tinting
+ * is offered at both (the owner, Dec 10, 2026); brow lamination stays Lynnfield only.
  */
 export const offersFamily = (location: { slug: LocationSlug; unavailableFamilies: string[] }, familySlug: string) =>
   !location.unavailableFamilies.includes(familySlug) && servicesInFamily(familySlug).some((s) => isPublishedService(s) && serviceAtSalon(s.slug, location.slug));
