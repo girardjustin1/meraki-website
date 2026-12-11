@@ -206,4 +206,4 @@ function CampaignDemo() {
  * landing_campaign, kept in sessionStorage for the visit, so a Meevo booking
  * can later be matched to its campaign. Nothing is added to Meevo links.
  */
-export const CampaignTagsDec9: Story = { name: 'Campaign tags on book and phone clicks (Dec 9)', tags: ['in-review'], render: () => <CampaignDemo /> };
+export const CampaignTagsDec9: Story = { name: 'Campaign tags on book and phone clicks (Dec 9)', tags: ['completed'], render: () => <CampaignDemo /> };

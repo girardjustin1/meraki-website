@@ -44,16 +44,16 @@ export const LynnfieldReviewsNoStaffNov30: Story = { name: 'Lynnfield · Reviews
 export const NewburyportReviewsNoStaffNov30: Story = { name: 'Newburyport · Reviews that name no staff (Nov 30)', render: () => <LocationPageV2 location={newburyport} /> };
 /** Dec 8: Newburyport lists only what it offers. No Brows card (both brow services are Lynnfield only for now), Brows under "Not at this salon", and the Lashes card counts 4 services from $85, without lash tinting. */
 /** The salon's own photos, supplied Dec 8, 2026, in place of the single older photo. The lobby photo, with its holiday tree, shows on the About page only. */
-export const NewburyportPhotosDec8: Story = { tags: ['in-review'], name: 'Newburyport · The salon’s own photos (Dec 8)', render: () => <LocationPageV2 location={newburyport} /> };
-export const NewburyportPhotosMobileDec8: Story = { tags: ['in-review'], name: 'Newburyport · The salon’s own photos (Dec 8, mobile)', globals: mobile, render: () => <LocationPageV2 location={newburyport} /> };
-export const IndexNewburyportPhotoDec8: Story = { tags: ['in-review'], name: 'Index · Newburyport card, new photo (Dec 8)', render: () => <LocationsIndexV2 /> };
+export const NewburyportPhotosDec8: Story = { tags: ['completed'], name: 'Newburyport · The salon’s own photos (Dec 8)', render: () => <LocationPageV2 location={newburyport} /> };
+export const NewburyportPhotosMobileDec8: Story = { tags: ['completed'], name: 'Newburyport · The salon’s own photos (Dec 8, mobile)', globals: mobile, render: () => <LocationPageV2 location={newburyport} /> };
+export const IndexNewburyportPhotoDec8: Story = { tags: ['completed'], name: 'Index · Newburyport card, new photo (Dec 8)', render: () => <LocationsIndexV2 /> };
 export const NewburyportOffersDec8: Story = { tags: ['completed'], name: 'Newburyport · Lists only what it offers (Dec 8)', render: () => <LocationPageV2 location={newburyport} /> };
 /** Dec 8: the postcard’s small line is now only the “Find the salon” link. The pages no longer explain how the pictures were made (Justin, Dec 8). */
 export const LynnfieldPostcardCaptionDec8: Story = { tags: ['completed'], name: 'Lynnfield · Postcard caption, link only (Dec 8)', render: () => <LocationPageV2 location={lynnfield} /> };
 
 /** The owner's answers, Dec 9, 2026: holiday hours under the hours table (in the hours pill and the Visit section) and in the hours FAQ. Sunday no longer says "& holidays". */
-export const LynnfieldHolidayHoursDec9: Story = { tags: ['in-review'], name: 'Lynnfield · Holiday hours (Dec 9)', render: () => <LocationPageV2 location={lynnfield} /> };
-export const NewburyportHolidayHoursMobileDec9: Story = { tags: ['in-review'], name: 'Newburyport · Holiday hours (Dec 9, mobile)', globals: mobile, render: () => <LocationPageV2 location={newburyport} /> };
+export const LynnfieldHolidayHoursDec9: Story = { tags: ['completed'], name: 'Lynnfield · Holiday hours (Dec 9)', render: () => <LocationPageV2 location={lynnfield} /> };
+export const NewburyportHolidayHoursMobileDec9: Story = { tags: ['completed'], name: 'Newburyport · Holiday hours (Dec 9, mobile)', globals: mobile, render: () => <LocationPageV2 location={newburyport} /> };
 /** The plaza doors show no suite numbers, so the directions say to look for Meraki on the door. The address block keeps Ste 5. */
-export const NewburyportDoorDec9: Story = { tags: ['in-review'], name: 'Newburyport · Look for Meraki on the door (Dec 9)', render: () => <LocationPageV2 location={newburyport} /> };
-export const IndexHoursFaqDec9: Story = { tags: ['in-review'], name: 'Index · Hours answer with holidays (Dec 9)', render: () => <LocationsIndexV2 /> };
+export const NewburyportDoorDec9: Story = { tags: ['completed'], name: 'Newburyport · Look for Meraki on the door (Dec 9)', render: () => <LocationPageV2 location={newburyport} /> };
+export const IndexHoursFaqDec9: Story = { tags: ['completed'], name: 'Index · Hours answer with holidays (Dec 9)', render: () => <LocationsIndexV2 /> };

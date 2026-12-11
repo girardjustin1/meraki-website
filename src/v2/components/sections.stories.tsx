@@ -134,8 +134,8 @@ const photoHero = (
     actions={<BookButton />}
   />
 );
-export const HeroRealPhotosAltDec10: Story = { tags: ['in-review'], name: 'HeroV2 · real photos keep their alt text (Dec 10)', render: () => photoHero };
-export const HeroRealPhotosAltMobileDec10: Story = { tags: ['in-review'], name: 'HeroV2 · real photos keep their alt text (Dec 10, mobile)', globals: mobile, render: () => photoHero };
+export const HeroRealPhotosAltDec10: Story = { tags: ['completed'], name: 'HeroV2 · real photos keep their alt text (Dec 10)', render: () => photoHero };
+export const HeroRealPhotosAltMobileDec10: Story = { tags: ['completed'], name: 'HeroV2 · real photos keep their alt text (Dec 10, mobile)', globals: mobile, render: () => photoHero };
 
 /** Text-only quick links to each family page, straight under the hero. */
 export const Tiles: Story = { name: 'FamilyTiles', render: () => <FamilyTiles families={mainFamilies} heading="A full menu of services, *head to toe*" /> };

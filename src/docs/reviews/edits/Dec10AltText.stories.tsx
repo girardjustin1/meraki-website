@@ -12,11 +12,11 @@ export default {
   title: 'Project record/Dec 10 · Photo descriptions/Edits',
   // Pinned to the folder's first sidebar path ("Reviews/…"), so links to these stories still work.
   id: 'reviews-dec-10-·-photo-descriptions-edits',
-  tags: ['in-review'],
+  tags: ['completed'],
 } satisfies Meta;
 
 export const ServiceHubNails = { ...reshow(ServicesStories, 'ServiceHubNails'), name: 'Service hub · Nails' };
 export const ServiceHubNailsMobile = { ...reshow(ServicesStories, 'ServiceHubNailsMobile'), name: 'Service hub · Nails · Mobile' };
-export const HeroRealPhotosAltDec10 = { ...reshow(SectionsStories, 'HeroRealPhotosAltDec10'), name: 'HeroV2 · real photos keep their alt text (Dec 10)', tags: ['in-review'] };
-export const HeroRealPhotosAltMobileDec10 = { ...reshow(SectionsStories, 'HeroRealPhotosAltMobileDec10'), name: 'HeroV2 · real photos keep their alt text (Dec 10, mobile)', tags: ['in-review'] };
+export const HeroRealPhotosAltDec10 = { ...reshow(SectionsStories, 'HeroRealPhotosAltDec10'), name: 'HeroV2 · real photos keep their alt text (Dec 10)', tags: ['completed'] };
+export const HeroRealPhotosAltMobileDec10 = { ...reshow(SectionsStories, 'HeroRealPhotosAltMobileDec10'), name: 'HeroV2 · real photos keep their alt text (Dec 10, mobile)', tags: ['completed'] };
 export const HeroMobile = { ...reshow(SectionsStories, 'HeroMobile'), name: 'Sections · HeroV2 (mobile)' };

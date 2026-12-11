@@ -24,13 +24,13 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
-  { file: 'Dec9Careers.mdx', title: 'Project record/Dec 9 · Careers page', status: 'in-review' },
-  { file: 'Dec10AltText.mdx', title: 'Project record/Dec 10 · Photo descriptions', status: 'in-review' },
-  { file: 'Dec9Attribution.mdx', title: 'Project record/Dec 9 · Campaign tracking', status: 'in-review' },
-  { file: 'Dec9Answers.mdx', title: 'Project record/Dec 9 · Answers from the owner', status: 'in-review' },
-  { file: 'Dec8Claims.mdx', title: 'Project record/Dec 8 · Answers without claims', status: 'in-review' },
-  { file: 'Dec8Photos.mdx', title: 'Project record/Dec 8 · Newburyport photos', status: 'in-review' },
-  { file: 'Dec8Owner.mdx', title: 'Project record/Dec 8 · Owner quote', status: 'in-review' },
+  { file: 'Dec9Careers.mdx', title: 'Project record/Dec 9 · Careers page', status: 'waiting-on-client' },
+  { file: 'Dec10AltText.mdx', title: 'Project record/Dec 10 · Photo descriptions', status: 'completed' },
+  { file: 'Dec9Attribution.mdx', title: 'Project record/Dec 9 · Campaign tracking', status: 'completed' },
+  { file: 'Dec9Answers.mdx', title: 'Project record/Dec 9 · Answers from the owner', status: 'completed' },
+  { file: 'Dec8Claims.mdx', title: 'Project record/Dec 8 · Answers without claims', status: 'completed' },
+  { file: 'Dec8Photos.mdx', title: 'Project record/Dec 8 · Newburyport photos', status: 'completed' },
+  { file: 'Dec8Owner.mdx', title: 'Project record/Dec 8 · Owner quote', status: 'completed' },
   { file: 'Dec8Speed.mdx', title: 'Project record/Dec 8 · Page speed', status: 'completed' },
   { file: 'Dec8.mdx', title: 'Project record/Dec 8 · Copy fact fixes', status: 'completed' },
   {

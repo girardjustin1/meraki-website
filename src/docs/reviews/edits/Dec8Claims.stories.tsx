@@ -12,13 +12,13 @@ export default {
   title: 'Project record/Dec 8 · Answers without claims/Edits',
   // Pinned to the folder's first sidebar path ("Reviews/…"), so links to these stories still work.
   id: 'reviews-dec-8-·-answers-without-claims-edits',
-  tags: ['in-review'],
+  tags: ['completed'],
 } satisfies Meta;
 
-export const FamilyHubFacialsClaimsDec8 = { ...reshow(ServicesStories, 'FamilyHubFacialsClaimsDec8'), name: 'Family hub · Facials, answers without unsupported claims (Dec 8)', tags: ['in-review'] };
-export const FamilyHubHydraFacialsClaimsDec8 = { ...reshow(ServicesStories, 'FamilyHubHydraFacialsClaimsDec8'), name: 'Family hub · HydraFacials, answers without unsupported claims (Dec 8)', tags: ['in-review'] };
-export const FamilyHubWaxingClaimsDec8 = { ...reshow(ServicesStories, 'FamilyHubWaxingClaimsDec8'), name: 'Family hub · Waxing, answers without unsupported claims (Dec 8)', tags: ['in-review'] };
-export const FaqsAutoclaveDec8 = { ...reshow(CompanyStories, 'FaqsAutoclaveDec8'), name: 'FAQs · Tools answer, medical-grade autoclave (Dec 8)', tags: ['in-review'] };
-export const PoliciesSanitationDec8 = { ...reshow(CompanyStories, 'PoliciesSanitationDec8'), name: 'Spa policies · Four sanitation points (Dec 8)', tags: ['in-review'] };
-export const ServiceHubNailsThreePointsDec8 = { ...reshow(ServicesStories, 'ServiceHubNailsThreePointsDec8'), name: 'Service hub · Nails, three points we hold ourselves to (Dec 8)', tags: ['in-review'] };
-export const AboutFiveAmenitiesDec8 = { ...reshow(CompanyStories, 'AboutFiveAmenitiesDec8'), name: 'About · Step inside, five amenities (Dec 8)', tags: ['in-review'] };
+export const FamilyHubFacialsClaimsDec8 = { ...reshow(ServicesStories, 'FamilyHubFacialsClaimsDec8'), name: 'Family hub · Facials, answers without unsupported claims (Dec 8)', tags: ['completed'] };
+export const FamilyHubHydraFacialsClaimsDec8 = { ...reshow(ServicesStories, 'FamilyHubHydraFacialsClaimsDec8'), name: 'Family hub · HydraFacials, answers without unsupported claims (Dec 8)', tags: ['completed'] };
+export const FamilyHubWaxingClaimsDec8 = { ...reshow(ServicesStories, 'FamilyHubWaxingClaimsDec8'), name: 'Family hub · Waxing, answers without unsupported claims (Dec 8)', tags: ['completed'] };
+export const FaqsAutoclaveDec8 = { ...reshow(CompanyStories, 'FaqsAutoclaveDec8'), name: 'FAQs · Tools answer, medical-grade autoclave (Dec 8)', tags: ['completed'] };
+export const PoliciesSanitationDec8 = { ...reshow(CompanyStories, 'PoliciesSanitationDec8'), name: 'Spa policies · Four sanitation points (Dec 8)', tags: ['completed'] };
+export const ServiceHubNailsThreePointsDec8 = { ...reshow(ServicesStories, 'ServiceHubNailsThreePointsDec8'), name: 'Service hub · Nails, three points we hold ourselves to (Dec 8)', tags: ['completed'] };
+export const AboutFiveAmenitiesDec8 = { ...reshow(CompanyStories, 'AboutFiveAmenitiesDec8'), name: 'About · Step inside, five amenities (Dec 8)', tags: ['completed'] };

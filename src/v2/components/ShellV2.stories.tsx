@@ -125,7 +125,7 @@ export const UtilityBarMobileNov24: Story = {
  */
 export const MobileBarOwnActionDec9: Story = {
   name: 'Phone bar · A page’s own action (Dec 9)',
-  tags: ['in-review'],
+  tags: ['completed'],
   globals: mobile,
   render: () => (
     <ShellV2 currentPath="/careers/front-desk-receptionist/" mobileAction={{ href: 'mailto:dixi@merakispainc.com?cc=justin@merakispainc.com&subject=Front%20Desk%20Receptionist', label: 'Email your application' }}>

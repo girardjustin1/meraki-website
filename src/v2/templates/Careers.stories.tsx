@@ -13,7 +13,7 @@ import { CareerRoleV2, CareersV2 } from './CareerRoleV2';
 const meta = {
   title: 'Site pages/States & options/Careers',
   parameters: { layout: 'fullscreen' },
-  tags: ['in-review'],
+  tags: ['waiting-on-client'],
 } satisfies Meta;
 
 export default meta;
