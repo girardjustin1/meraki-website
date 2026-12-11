@@ -43,9 +43,9 @@ const services = `${NOV15}/Services`;
 export const statusItems: StatusItem[] = [
   {
     title: 'Dec 11 hero pictures load first',
-    status: 'in-review',
+    status: 'completed',
     detail: 'On pages that open with two portraits, the largest picture on the first screen is now the one the page asks for first, on a phone and on a wide screen, with nothing extra fetched.',
-    where: 'Branch speed-lcp, local until approved.',
+    where: 'Merged Dec 11, 2026.',
     links: [['What changed', docs('Project record/Dec 11 · Hero pictures load first')]],
   },
   {

@@ -184,8 +184,7 @@ export const Rounds = () => (
       {
         date: 'Dec 11, 2026',
         title: 'Round 18 · Hero pictures load first',
-        status: 'now',
-        statusLabel: 'In review',
+        status: 'done',
         body: 'The largest picture on the first screen loads first, on a phone and on a wide screen, with nothing extra fetched.',
         links: [['Review page', docs('Project record/Dec 11 · Hero pictures load first')]],
       },
