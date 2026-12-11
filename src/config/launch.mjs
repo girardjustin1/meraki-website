@@ -31,8 +31,10 @@ export const PRODUCTION_ORIGIN = 'https://www.merakispainc.com';
 export const GA4_ID = 'G-DZWX8424F7';
 
 /**
- * Microsoft Clarity project ID. PLACEHOLDER: empty until Meraki creates a
- * Clarity project. Once set, Clarity loads on production builds only.
+ * Microsoft Clarity project ID. Paused Dec 11, 2026 (legal risk of session
+ * replay); keep it empty. Do not add Clarity, another session-replay tool or an
+ * ad pixel without a consent setup, an updated Privacy Policy and approval.
+ * If set, Clarity loads on production builds only.
  */
 export const CLARITY_ID = '';
 

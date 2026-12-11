@@ -108,7 +108,7 @@ export function LaunchSettings() {
     ['SITE_ENV', 'staging (unset)', 'The launch switch. Set SITE_ENV=production in the Vercel project’s Production environment variables only, on launch day. Turns on indexing, GA4 and the real-domain canonicals.'],
     ['PRODUCTION_ORIGIN', PRODUCTION_ORIGIN, 'Canonical, sitemap and share URLs in the production build.'],
     ['GA4_ID', GA4_ID, 'The Wix site’s property, so history continues. Loads on production only.'],
-    ['CLARITY_ID', CLARITY_ID || 'empty (placeholder)', 'Microsoft Clarity. Loads on production once set.'],
+    ['CLARITY_ID', CLARITY_ID || 'empty (placeholder)', 'Microsoft Clarity. Paused Dec 11 (legal risk), revisit later.'],
     ['AI_CRAWLER_POLICY', AI_CRAWLER_POLICY, 'robots.txt rule for AI crawlers. Decided Dec 11, 2026: allow.'],
     [
       'JOURNAL_LAUNCH',
