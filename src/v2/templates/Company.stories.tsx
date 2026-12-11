@@ -114,6 +114,7 @@ export const PrivacyDec11: Story = { tags: ['in-review'], name: 'Privacy Policy 
 export const PrivacyMobileDec11: Story = { tags: ['in-review'], name: 'Privacy Policy (Dec 11, mobile)', globals: mobile, render: () => <PrivacyV2 /> };
 export const TermsDec11: Story = { tags: ['in-review'], name: 'Terms of Use (Dec 11)', render: () => <TermsV2 /> };
 export const TermsMobileDec11: Story = { tags: ['in-review'], name: 'Terms of Use (Dec 11, mobile)', globals: mobile, render: () => <TermsV2 /> };
+export const SitemapLegalDec11: Story = { tags: ['in-review'], name: 'Sitemap · Legal group, Privacy Policy and Terms of Use (Dec 11)', render: () => <SitemapV2 articles={sampleArticles} /> };
 /** How both pages read once the effective date is set, with a sample date. The real one is set on the go-live day. */
 export const PrivacyDateSetDec11: Story = { tags: ['in-review'], name: 'Privacy Policy, effective date set (sample date, Dec 11)', render: () => <PrivacyV2 effectiveDate="2026-12-31" /> };
 export const NotFound: Story = { name: '404', render: () => <NotFoundV2 /> };

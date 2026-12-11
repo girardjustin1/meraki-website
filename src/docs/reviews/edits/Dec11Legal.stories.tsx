@@ -24,4 +24,5 @@ export const AboutAndVisitTermsStoriesDesktop = { ...reshow(AboutAndVisitTermsSt
 export const AboutAndVisitTermsStoriesMobile = { ...reshow(AboutAndVisitTermsStories, 'Mobile'), name: 'Terms · Mobile 390' };
 export const TermsDec11 = { ...reshow(CompanyStories, 'TermsDec11'), name: 'About & visit · Terms of Use (Dec 11)', tags: ['in-review'] };
 export const FooterLegalRowDec11 = { ...reshow(ShellV2Stories, 'FooterLegalRowDec11'), name: 'Footer · Privacy, Terms and Spa policies (Dec 11)', tags: ['in-review'] };
+export const SitemapLegalDec11 = { ...reshow(CompanyStories, 'SitemapLegalDec11'), name: 'Sitemap · Legal group, Privacy Policy and Terms of Use (Dec 11)', tags: ['in-review'] };
 export const PrivacyDateSetDec11 = { ...reshow(CompanyStories, 'PrivacyDateSetDec11'), name: 'About & visit · Privacy Policy, effective date set (sample date, Dec 11)', tags: ['in-review'] };
