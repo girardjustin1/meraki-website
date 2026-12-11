@@ -142,8 +142,8 @@ export const SHARED_INTRO = 'These sections appear word for word on several page
 /** The label above shared section n, and the line that stands in for it on each page that has it. */
 export const sharedLabel = (/** @type {number} */ n) => `**Shared section ${n}**`;
 export const sharedRef = (/** @type {number} */ n, /** @type {string} */ heading) =>
-  `(Shared section ${n}, “${heading}”, appears here on this page. Its text is under “Shared across pages” at the top of this file.)`;
-export const SHARED_REF = /^\(Shared section (\d+), “.*”, appears here on this page\. Its text is under “Shared across pages” at the top of this file\.\)$/;
+  `(Shared section ${n}, “${heading}”, goes here. Its text is under “Shared across pages” at the top of this file.)`;
+export const SHARED_REF = /^\(Shared section (\d+), “.*”, goes here\. Its text is under “Shared across pages” at the top of this file\.\)$/;
 
 /**
  * Sections of a Markdown body: each heading with everything under it, up to the next heading of the same or a

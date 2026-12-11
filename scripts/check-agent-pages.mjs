@@ -210,7 +210,7 @@ const checkFull = (dir, copies) => {
     const pieces = intro.slice(sharedStart).split(/^\*\*Shared section (\d+)\*\*$/m);
     for (let i = 1; i < pieces.length; i += 2) shared.set(Number(pieces[i]), pieces[i + 1].replace(/\n\n---\n*$/, '').trim());
   }
-  const REF = /^\(Shared section (\d+), “(.*)”, appears here on this page\. Its text is under “Shared across pages” at the top of this file\.\)$/;
+  const REF = /^\(Shared section (\d+), “(.*)”, goes here\. Its text is under “Shared across pages” at the top of this file\.\)$/;
   const used = new Set();
   /** @type {Map<string, string>} */
   const sections = new Map();
