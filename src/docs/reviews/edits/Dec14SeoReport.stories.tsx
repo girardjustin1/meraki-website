@@ -1,5 +1,6 @@
 // Written by scripts/review-edits.mjs from the story links in src/docs/reviews/Dec14SeoReport.mdx. Do not edit by hand.
 import type { Meta } from '@storybook/react-vite';
+import * as SeoChannelsStories from '../../seo-report/SeoChannels.stories';
 import * as SeoReportStories from '../../seo-report/SeoReport.stories';
 import { reshow } from '../../components/reshow';
 
@@ -21,4 +22,14 @@ export const WeeklyVisitsAndBooking = { ...reshow(SeoReportStories, 'WeeklyVisit
 export const MonthByMonth = { ...reshow(SeoReportStories, 'MonthByMonth'), name: 'Blocks · Month by month (Dec 14)', tags: ['in-review'] };
 export const Searches = { ...reshow(SeoReportStories, 'Searches'), name: 'Blocks · Where the site shows on Google, search by search (Dec 14)', tags: ['in-review'] };
 export const Maps = { ...reshow(SeoReportStories, 'Maps'), name: 'Blocks · On Google Maps, near each salon (Dec 14)', tags: ['in-review'] };
+export const ScorecardStory = { ...reshow(SeoChannelsStories, 'ScorecardStory'), name: 'Channel blocks · Scorecard (Dec 14)', tags: ['in-review'] };
+export const ChannelTemplate = { ...reshow(SeoChannelsStories, 'ChannelTemplate'), name: 'Channel blocks · Channel template: Google Maps (Dec 14)', tags: ['in-review'] };
+export const MapGridLynnfield = { ...reshow(SeoReportStories, 'MapGridLynnfield'), name: 'Blocks · Map grid, Lynnfield (Dec 14)', tags: ['in-review'] };
+export const MapGridNewburyport = { ...reshow(SeoReportStories, 'MapGridNewburyport'), name: 'Blocks · Map grid, Newburyport (Dec 14)', tags: ['in-review'] };
+export const MapGridLocalFalcon = { ...reshow(SeoReportStories, 'MapGridLocalFalcon'), name: 'Blocks · Map grid, Local Falcon baseline (Dec 14)', tags: ['in-review'] };
+export const WhereWeShowUp = { ...reshow(SeoChannelsStories, 'WhereWeShowUp'), name: 'Channel blocks · Where we show up: Lynnfield (Dec 14)', tags: ['in-review'] };
+export const SearchByTownStory = { ...reshow(SeoChannelsStories, 'SearchByTownStory'), name: 'Channel blocks · Search by town (Dec 14)', tags: ['in-review'] };
+export const CompetitorsNewburyport = { ...reshow(SeoChannelsStories, 'CompetitorsNewburyport'), name: 'Channel blocks · Competitors: Newburyport (Dec 14)', tags: ['in-review'] };
+export const BookAndCall = { ...reshow(SeoReportStories, 'BookAndCall'), name: 'Blocks · Book and call clicks (Dec 14)', tags: ['in-review'] };
+export const BookButtonsMap = { ...reshow(SeoReportStories, 'BookButtonsMap'), name: 'Blocks · Every Book and Call button (Dec 14)', tags: ['in-review'] };
 export const WithoutData = { ...reshow(SeoReportStories, 'WithoutData'), name: 'Blocks · Without the data: the published library (Dec 14)', tags: ['in-review'] };

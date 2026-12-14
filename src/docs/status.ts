@@ -44,7 +44,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 14 SEO progress report',
     status: 'in-review',
-    detail: 'A weekly report on how people find the salons on Google and Google Maps, in plain words, with before and after cards and week-by-week and month-by-month charts. The numbers stay out of the public library until it is decided they can be shown.',
+    detail: 'A weekly report on how people find the salons online, in plain words: a scorecard of ten channels, one page per channel, map grids, where we show up by town, competitors, book and call clicks, and where each number comes from. The numbers stay out of the public library until it is decided they can be shown.',
     where: 'Local branch storybook-catchup, Dec 14, 2026. Not merged.',
     links: [
       ['The report', docs('SEO progress/Overview')],
