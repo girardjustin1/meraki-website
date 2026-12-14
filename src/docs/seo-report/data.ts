@@ -332,6 +332,78 @@ export interface Conversions {
   caveats: string[];
 }
 
+/** One tagged (UTM) link we expect to bring visitors, and when Google Analytics first showed it. */
+export interface CampaignLink {
+  id: string;
+  label: string;
+  utm: { source: string; medium: string; campaign: string; content?: string[] };
+  linksTo: string;
+  owner: string;
+  /** A task-board reference: never shown. */
+  card?: string;
+  status: 'seen' | 'not seen yet' | 'planned' | string;
+  firstSeen: string | null;
+  lastSeen: string | null;
+  daysSeen: number;
+  contentSeen: string[];
+  setUp?: string;
+  expectedFrom?: string;
+  note?: string;
+}
+
+export interface CampaignWatch {
+  what: string;
+  source: string;
+  window: string;
+  dataThrough: string;
+  retrieved?: string;
+  checkCadence: string;
+  expected: CampaignLink[];
+  otherCampaignsSeen?: { campaign: string; firstSeen: string; note?: string }[];
+  summary?: { seen: number; notSeenYet: number; planned: number; total: number };
+}
+
+/** The /services/ A/B test: the plan now, a weekly readout once it is live. */
+export interface AbTest {
+  id: string;
+  title: string;
+  owner: string;
+  status: 'planned' | 'live' | 'done' | string;
+  question: string;
+  variants: Record<string, string>;
+  assignment: string;
+  baseline?: Record<string, { window: string; rate: number; unit: string; source?: string; note?: string }>;
+  metrics: {
+    primary: { name: string; definition: string; why: string };
+    secondary: { name: string; why: string }[];
+    guardrails: { name: string; rule: string; threshold?: number }[];
+  };
+  sample?: {
+    method: string;
+    primary?: { from: number; to: number; perVersion: number; note?: string };
+    landingOnly?: { from: number; to: number; perVersion: number; note?: string };
+    traffic?: string;
+    duration?: string;
+  };
+  stoppingRule: string[];
+  decisionRule: string[];
+  tracking?: {
+    parameter: string;
+    customDimension?: { required: boolean; why: string; settings?: Record<string, string>; whoDoesIt?: string; registered?: boolean };
+    consentNote?: string;
+    seoNote?: string;
+  };
+  cadence?: string;
+  readout?: {
+    verdict?: string;
+    mixedSessionsPct?: number;
+    mixedThresholdPct?: number;
+    mixedTripped?: boolean;
+    mixedAction?: string;
+    [key: string]: unknown;
+  };
+}
+
 export interface SeoReport {
   asOf: string;
   /** A list of tools since Dec 14 (a sentence before). */
@@ -354,6 +426,8 @@ export interface SeoReport {
   bookAndCall?: BookAndCall;
   conversions?: Conversions;
   mapRescan?: MapRescan;
+  campaignWatch?: CampaignWatch;
+  abTest?: AbTest;
 }
 
 /** The local file, if this copy of the library has one, then the public copy. Vite's glob returns nothing for a missing file. */

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BeforeAfterCards, KeywordPositions, MapRanks, MonthTiles, WeeklyBars, WeeklyVisits } from './charts';
 import { MapGrids } from './mapgrid';
 import { MapRescanTable } from './rescan';
+import { AbTestPlan, CampaignWatchTable } from './campaigns';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 
 /**
@@ -135,6 +136,31 @@ export const MapRescanWithoutData: Story = {
   render: () => (
     <div style={wide}>
       <MapRescanTable data={null} />
+    </div>
+  ),
+};
+export const TaggedLinks: Story = {
+  name: 'Tagged links, first seen (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <CampaignWatchTable />
+    </div>
+  ),
+};
+export const ServicesTestPlan: Story = {
+  name: 'The /services/ A/B test plan (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <AbTestPlan />
+    </div>
+  ),
+};
+export const TaggedLinksAndTestWithoutData: Story = {
+  name: 'Tagged links and the test without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <CampaignWatchTable data={null} />
+      <AbTestPlan data={null} />
     </div>
   ),
 };

@@ -34,4 +34,7 @@ export const BookAndCall = { ...reshow(SeoReportStories, 'BookAndCall'), name: '
 export const BookButtonsMap = { ...reshow(SeoReportStories, 'BookButtonsMap'), name: 'Blocks · Every Book and Call button (Dec 14)', tags: ['in-review'] };
 export const MapRescan = { ...reshow(SeoReportStories, 'MapRescan'), name: 'Blocks · Map re-scan, Nov 23 vs Dec 14 (Dec 14)', tags: ['in-review'] };
 export const MapGridRescanLeader = { ...reshow(SeoReportStories, 'MapGridRescanLeader'), name: 'Blocks · Map grid, re-scan with #1 ringed (Dec 14)', tags: ['in-review'] };
+export const TaggedLinks = { ...reshow(SeoReportStories, 'TaggedLinks'), name: 'Blocks · Tagged links, first seen (Dec 14)', tags: ['in-review'] };
+export const ServicesTestPlan = { ...reshow(SeoReportStories, 'ServicesTestPlan'), name: 'Blocks · The /services/ A/B test plan (Dec 14)', tags: ['in-review'] };
+export const TaggedLinksAndTestWithoutData = { ...reshow(SeoReportStories, 'TaggedLinksAndTestWithoutData'), name: 'Blocks · Tagged links and the test without the data (Dec 14)', tags: ['in-review'] };
 export const WithoutData = { ...reshow(SeoReportStories, 'WithoutData'), name: 'Blocks · Without the data: the published library (Dec 14)', tags: ['in-review'] };
