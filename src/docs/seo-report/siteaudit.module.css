@@ -5,6 +5,8 @@
   --area-seo: #00b894;
   /* Google profile work: checked against content and seo, the only areas it shares a chart with. */
   --area-gbp: #f2a600;
+  /* Google Ads: checked against content, seo and gbp, the areas it shares the overview chart with. */
+  --area-ads: #c2399b;
 }
 
 /* The 2×2 chart */

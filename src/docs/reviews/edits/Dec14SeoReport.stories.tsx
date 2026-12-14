@@ -43,4 +43,7 @@ export const CompetitorWebsitesSideBySide = { ...reshow(SeoReportStories, 'Compe
 export const MapGridServiceAreas = { ...reshow(SeoReportStories, 'MapGridServiceAreas'), name: 'Blocks · Map grid with the proposed service areas, Newburyport (Dec 14)', tags: ['in-review'] };
 export const WhatPeopleAskThemes = { ...reshow(SeoReportStories, 'WhatPeopleAskThemes'), name: 'Blocks · What people ask, topic cards (Dec 14)', tags: ['in-review'] };
 export const WhatPeopleAskImpactAndEffort = { ...reshow(SeoReportStories, 'WhatPeopleAskImpactAndEffort'), name: 'Blocks · What people ask, impact and effort (Dec 14)', tags: ['in-review'] };
+export const PageTemplateAnswer = { ...reshow(SeoReportStories, 'PageTemplateAnswer'), name: 'Blocks · Page template: how are we doing (Dec 14)', tags: ['in-review'] };
+export const PageTemplateFixFirst = { ...reshow(SeoReportStories, 'PageTemplateFixFirst'), name: 'Blocks · Page template: fix first (Dec 14)', tags: ['in-review'] };
+export const PageTemplateSolutions = { ...reshow(SeoReportStories, 'PageTemplateSolutions'), name: 'Blocks · Page template: every proposed change (Dec 14)', tags: ['in-review'] };
 export const WithoutData = { ...reshow(SeoReportStories, 'WithoutData'), name: 'Blocks · Without the data: the published library (Dec 14)', tags: ['in-review'] };

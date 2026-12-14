@@ -405,7 +405,7 @@ export interface AbTest {
 }
 
 /** Competitor websites vs ours (Dec 14, 2026): an 80/20 list of changes to our site. */
-export type AuditArea = 'content' | 'site' | 'seo' | 'gbp';
+export type AuditArea = 'content' | 'site' | 'seo' | 'gbp' | 'ads';
 export type Quadrant = 'quick win' | 'big bet' | 'fill-in' | 'skip';
 type SharesBySearch = { nailSalon: number; pedicure: number; gelNails: number };
 
@@ -432,6 +432,10 @@ export interface AuditOpportunity {
   targetUrl?: string;
   themeIds?: string[];
   needsFacts?: string[];
+  /** Per-page solutions only: the page that owns the item, the full list it also sits in, and (overview top picks) the original id. */
+  homePage?: string;
+  alsoIn?: 'competitor-websites' | 'what-people-ask' | null;
+  refId?: string;
 }
 
 /** The chart, list and counts both 80/20 pages share. */
@@ -441,6 +445,40 @@ export interface OpportunitySet {
   chart: CompetitorSiteAudit['chart'];
   counts?: { total?: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
 }
+
+/** One headline number on a page. Private counts have no value, only their change. */
+export interface PageStat {
+  label: string;
+  value: string | number | null;
+  change: string;
+  changePct: number | null;
+  good: boolean | null;
+  source: string;
+  period: string;
+  privateValueHidden?: boolean;
+}
+
+/** One page's plain-English answer and its proposed solutions, ranked by impact and effort. */
+export interface PageSolution extends OpportunitySet {
+  headline: string;
+  whatChanged?: string;
+  whyItMatters?: string;
+  next?: string;
+  stats: PageStat[];
+}
+
+export type PageId =
+  | 'overview'
+  | 'google-search'
+  | 'google-maps'
+  | 'ai-search'
+  | 'reviews'
+  | 'listings'
+  | 'google-ads'
+  | 'website-health'
+  | 'bookings-and-calls'
+  | 'where-we-show-up'
+  | 'competitors';
 
 export type AnswerStatus = 'none' | 'partial' | 'good';
 
@@ -565,6 +603,7 @@ export interface SeoReport {
   abTest?: AbTest;
   competitorSiteAudit?: CompetitorSiteAudit;
   questionThemes?: QuestionThemes;
+  pageSolutions?: Partial<Record<PageId, PageSolution>> & { _meta?: unknown };
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
     what: string;

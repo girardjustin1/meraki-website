@@ -39,6 +39,7 @@ const AREA: Record<AuditArea, { name: string; color: string }> = {
   site: { name: 'Site and booking', color: 'var(--area-site)' },
   seo: { name: 'SEO', color: 'var(--area-seo)' },
   gbp: { name: 'Google profile', color: 'var(--area-gbp)' },
+  ads: { name: 'Google Ads', color: 'var(--area-ads)' },
 };
 
 const QUADRANTS: { key: Quadrant; plural: string; hint: string }[] = [
@@ -83,6 +84,9 @@ function audit(data: SeoReport | null | undefined): CompetitorSiteAudit | null {
 export function showInList(prefix: string, id: string) {
   const el = document.getElementById(`${prefix}-item-${id}`);
   if (!el) return;
+  // The full list can sit in a closed “See the full list” box: open it first.
+  const box = el.closest('details');
+  if (box && !box.open) box.open = true;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.classList.add(a.highlight);
   window.setTimeout(() => el.classList.remove(a.highlight), 2000);

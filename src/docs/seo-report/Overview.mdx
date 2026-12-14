@@ -4,6 +4,7 @@ import { AsOf, BeforeAfterCards, Caveats, Milestones } from './charts';
 import { DecisionsWaiting, Scorecard, channelHref } from './channel';
 import { report } from './data';
 import { MapGrids } from './mapgrid';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 
 <Meta title="SEO progress/Overview" />
 
@@ -35,6 +36,20 @@ import { MapGrids } from './mapgrid';
     This report reads its numbers from a data file kept on the project computer. Until it is agreed that the figures can be public, the published library shows where each number goes, but not the numbers.
   </Callout>
 )}
+
+## How are we doing?
+
+<PageAnswer page="overview" />
+
+## Fix first
+
+<FixFirst page="overview" />
+
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="overview" />
 
 ## Every channel at a glance
 
@@ -95,5 +110,7 @@ npm run seo:report -- <path to storybook_seo_report.json>
 ```
 
 The full file stays on the project computer. The same command writes a public copy for this online library, in which site visits, clicks to book and phone calls are an index rather than counts; everywhere, they are shown only as a change (“up 32%”) until it is agreed the counts can be public.
+
+<PageFooter page="overview" />
 
 </Page>

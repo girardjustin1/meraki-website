@@ -5,6 +5,7 @@ import { MapRescanTable } from './rescan';
 import { AbTestPlan, CampaignWatchTable } from './campaigns';
 import { AuditPriorityList, ImpactEffortChart, RivalCards, SiteAuditSummary, SpeedTable, WebsiteComparison } from './siteaudit';
 import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSummary, QuestionThemeCards } from './questions';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 
 /**
@@ -250,6 +251,41 @@ export const WhatPeopleAskWithoutData: Story = {
       <QuestionSummary data={null} />
       <QuestionThemeCards data={null} />
       <QuestionImpactEffort data={null} />
+    </div>
+  ),
+};
+export const PageTemplateAnswer: Story = {
+  name: 'Page template: how are we doing (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageAnswer page="overview" />
+    </div>
+  ),
+};
+export const PageTemplateFixFirst: Story = {
+  name: 'Page template: fix first (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <FixFirst page="overview" />
+    </div>
+  ),
+};
+export const PageTemplateSolutions: Story = {
+  name: 'Page template: every proposed change (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageSolutions page="overview" />
+      <PageFooter page="overview" />
+    </div>
+  ),
+};
+export const PageTemplateWithoutData: Story = {
+  name: 'Page template without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageAnswer data={null} page="overview" />
+      <FixFirst data={null} page="overview" />
+      <PageSolutions data={null} page="overview" />
     </div>
   ),
 };

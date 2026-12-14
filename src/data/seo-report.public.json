@@ -26003,7 +26003,7 @@
       "source": "Google Search Console, sc-domain:merakispainc.com, web search",
       "dateRange": "2026-11-13 to 2026-12-13",
       "retrieved": "2026-12-14",
-      "rerun": "Every weekly report: rerun build_questions.py after a fresh query pull; flag new questions."
+      "rerun": "Every weekly report: re-run the report build after a fresh query pull; flag new questions."
     },
     "counts": {
       "distinctQueries": 517,
@@ -27412,7 +27412,7 @@
       "Google Analytics",
       "Search Console sc-domain:merakispainc.com",
       "Live sitemap (sitemap-0.xml, 50 URLs under /services/)",
-      "meraki-website src/data/services.generated.ts (categories)"
+      "the website’s service list (categories)"
     ],
     "privacyNote": "GA4 users, sessions and 'sent to /book/' counts are private (🔒). Search Console impressions, clicks and positions are not.",
     "statusRules": {
@@ -28974,7 +28974,7 @@
     },
     "measure": {
       "recheck": "2027-01-04",
-      "how": "Rerun compute_page_data.py with fresh pulls; compare the status counts and the top-3 metrics."
+      "how": "Re-run the report build with fresh pulls; compare the status counts and the top-3 metrics."
     }
   },
   "clickSources": {
@@ -30647,7 +30647,7 @@
     },
     "technical": {
       "coreWebVitals": {
-        "source": "PageSpeed Insights API, mobile, pulled Dec 14 (raw/psi/)",
+        "source": "PageSpeed Insights API, mobile, pulled Dec 14",
         "field": {
           "home": {
             "LCP_p75_ms": 1216,
@@ -31016,7 +31016,6 @@
     },
     "readoutQueries": [
       {
-        "file": "raw/ab/denominators.json",
         "dimensions": [
           "customEvent:services_variant",
           "date"
@@ -31027,7 +31026,6 @@
         "filter": "eventName = page_view AND pagePath = /services/"
       },
       {
-        "file": "raw/ab/numerators.json",
         "dimensions": [
           "customEvent:services_variant",
           "date"
@@ -31038,7 +31036,6 @@
         "filter": "eventName in (book_click, phone_click) OR (eventName = page_view AND pagePath = /book/)"
       },
       {
-        "file": "raw/ab/total.json",
         "dimensions": [
           "date"
         ],
@@ -31048,7 +31045,6 @@
         "filter": "eventName = page_view AND pagePath = /services/ (no variant dimension: every /services/ session once, for the mixed-sessions guardrail)"
       },
       {
-        "file": "raw/ab/landing.json",
         "dimensions": [
           "customEvent:services_variant",
           "landingPage"

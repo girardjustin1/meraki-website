@@ -44,6 +44,10 @@ export function cleanText(text) {
     // Internal working-session names: the team, the SEO check.
     .replace(/\b(the )?meraki-ce( session)?(['’]s)?/g, (_m, _the, _s, poss) => `the team${poss ?? ''}`)
     .replace(/\bSEO Connectors session\b/g, 'SEO check')
+    // File paths and script names from the SEO check's own folders (mirrors its sanitize_public.py).
+    .replace(/\s*\((?:raw|research)\/[^)]*\)/g, '')
+    .replace(/\bre-?run \w+\.py\b/gi, 're-run the report build')
+    .replace(/\b(?:meraki-website )?src\/data\/services\.generated\.ts\b/g, 'the website’s service list')
     .replace(/\bthis session\b/g, 'the SEO check')
     // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
     .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '')
@@ -183,6 +187,7 @@ export function leaks(pub, local) {
       if (n >= 30 && n !== 100 && priv.has(n)) warnings.push(`${p}: ${m[0]} (a private count) in “${s.slice(0, 100)}”`);
     }
     if (/Krysteen|Trello|Granola|card\s*\d|meraki-ce|Connectors session|this session/i.test(s)) found.push(`${p}: internal name in “${s.slice(0, 80)}”`);
+    if (/\/Users\/|\b\w+\.py\b|services\.generated\.ts|\b(?:research|raw|reference)\/[\w-]/.test(s)) found.push(`${p}: a file path in “${s.slice(0, 80)}”`);
     if (/\(\s*[0-9a-f]{10,}\s*[,)]/.test(s)) found.push(`${p}: map-scan report key in “${s.slice(0, 80)}”`);
   }
   const text = JSON.stringify(pub);
