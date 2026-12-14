@@ -626,6 +626,8 @@ export interface AuditSpeedScores {
 }
 
 export interface CompetitorSiteAudit {
+  /** Set in the public copy: no comparison with named competitors, only what their sites offer and our own facts. */
+  publicView?: boolean;
   title: string;
   what: string;
   checkedOn: string;
@@ -640,13 +642,15 @@ export interface CompetitorSiteAudit {
     platform: string;
     bookingTool: string;
     mapShareLynnfield?: { nov23: SharesBySearch; dec14: SharesBySearch };
-    whyTheyRank: string;
+    /** Absent in the public copy (no map ranking against named competitors). */
+    whyTheyRank?: string;
     doesWell: string[];
     doesBadly: string[];
   }[];
   merakiStrengths: string[];
   lessonsFromTheirMistakes: string[];
-  comparison: { area: AuditArea; check: string; meraki: string; elysian: string; miniluxe: string; leader: string }[];
+  /** The public copy keeps our own column only (area, check, meraki). */
+  comparison: { area: AuditArea; check: string; meraki: string; elysian?: string; miniluxe?: string; leader?: string }[];
   speed: { source: string; caveat: string; rows: { site: string; page: string; url: string; mobile: AuditSpeedScores; desktop: AuditSpeedScores }[] };
   opportunities: AuditOpportunity[];
   counts?: { total: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
@@ -717,6 +721,9 @@ const shared = import.meta.glob<SeoReport>('../../data/seo-report.public.json', 
 /** The report's data: the local file when there is one, else the public copy; null if neither exists. */
 export const report: SeoReport | null = Object.values(local)[0] ?? Object.values(shared)[0] ?? null;
 
+/** The public copy alone, as the online library shows it (for the stories that preview it). */
+export const publicReport: SeoReport | null = Object.values(shared)[0] ?? null;
+
 // ——— Formatting, in the site's plain style ———
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -784,22 +791,13 @@ const SALONS: Record<string, string> = { lynnfield: 'Lynnfield', newburyport: 'N
 export const salonName = (slug: string) => SALONS[slug] ?? slug;
 
 /**
- * Text from the data file, made fit for these pages: the owner is “the owner”, never by name;
- * no board card numbers or tool names for internal notes; and no raw counts in brackets (visits, taps), which stay private
- * until PRIVATE_COUNTS_CLEARED. Applied to every sentence the pages print from the file.
+ * Text from the data file, made fit for these pages: no raw counts in brackets (visits, taps), which stay private
+ * until PRIVATE_COUNTS_CLEARED. Names (the owner, task cards, note tools, session names) are scrubbed when the
+ * file is imported (scripts/seo-report-public.mjs, scrubNames), so the pages never carry them.
  */
 export const plain = (text: string | null | undefined) => {
   if (!text) return '';
-  let t = text
-    .replace(/Krysteen/g, 'the owner')
-    .replace(/,?\s*card\s*\d+/gi, '')
-    .replace(/\bTrello cards?\b/g, 'task cards')
-    .replace(/\b(Trello|Granola)\b/g, 'our notes')
-    .replace(/\b(the )?meraki-ce( session)?(['’]s)?/g, (_m, _the, _s, poss) => `the team${poss ?? ''}`)
-    .replace(/\bSEO Connectors session\b/g, 'SEO check')
-    .replace(/\bthis session\b/g, 'the SEO check')
-    // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
-    .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '');
+  let t = text;
   if (!PRIVATE_COUNTS_CLEARED) {
     t = t
       .replace(/\s*\((\d[\d,]*\s*(vs|of|taps?)\b[^)]*)\)/gi, '')
@@ -816,4 +814,4 @@ export const plain = (text: string | null | undefined) => {
 };
 
 /** Owners, as the pages name them. */
-export const ownerName = (owner: string) => (/krysteen|owner/i.test(owner) ? 'The owner' : owner === 'SEO' ? 'SEO check' : owner);
+export const ownerName = (owner: string) => (/owner/i.test(owner) ? 'The owner' : owner === 'SEO' ? 'SEO check' : owner);

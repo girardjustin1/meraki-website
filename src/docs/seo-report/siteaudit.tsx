@@ -561,6 +561,8 @@ export function RivalCards({ data = defaultReport }: Props) {
   const au = audit(data);
   if (!au) return <NoData what="What each site does well and badly" />;
   const ours = au.mapContext?.lynnfieldTop3SharePct?.meraki;
+  // Public copy: what each site offers and our own facts, no ranking against them.
+  const pub = !!au.publicView;
   return (
     <div className={`${s.root} ${a.root}`}>
       <div className={a.cards}>
@@ -571,7 +573,7 @@ export function RivalCards({ data = defaultReport }: Props) {
           </a>
           {ours && <p className={a.meta}>Lynnfield map, top 3: {shareLine(ours)}</p>}
           <Scores au={au} match="meraki" />
-          <h5>Where we’re ahead</h5>
+          <h5>{pub ? 'What our site has' : 'Where we’re ahead'}</h5>
           <ul>
             {au.merakiStrengths.map((t) => (
               <li key={t}>{plain(t)}</li>
@@ -588,28 +590,34 @@ export function RivalCards({ data = defaultReport }: Props) {
               {plain(c.where)}. {plain(c.platform)}. Booking: {plain(c.bookingTool)}.
             </p>
             {c.mapShareLynnfield && <p className={a.meta}>Lynnfield map, top 3: {shareLine(c.mapShareLynnfield)}</p>}
-            <p>
-              <strong>Why they rank:</strong> {plain(c.whyTheyRank)}
-            </p>
+            {c.whyTheyRank && (
+              <p>
+                <strong>Why they rank:</strong> {plain(c.whyTheyRank)}
+              </p>
+            )}
             <Scores au={au} match={c.id} />
-            <h5>Does well</h5>
+            <h5>{pub ? 'What their site offers' : 'Does well'}</h5>
             <ul>
               {c.doesWell.map((t) => (
                 <li key={t}>{plain(t)}</li>
               ))}
             </ul>
-            <h5>Does badly</h5>
-            <ul>
-              {c.doesBadly.map((t) => (
-                <li key={t}>{plain(t)}</li>
-              ))}
-            </ul>
+            {c.doesBadly.length > 0 && (
+              <>
+                <h5>Does badly</h5>
+                <ul>
+                  {c.doesBadly.map((t) => (
+                    <li key={t}>{plain(t)}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </article>
         ))}
       </div>
       {au.lessonsFromTheirMistakes.length > 0 && (
         <div className={a.note}>
-          <strong>What their mistakes teach us</strong>
+          <strong>{pub ? 'Lessons for our site' : 'What their mistakes teach us'}</strong>
           <ul>
             {au.lessonsFromTheirMistakes.map((t) => (
               <li key={t}>{plain(t)}</li>
@@ -642,6 +650,8 @@ export function WebsiteComparison({ data = defaultReport }: Props) {
   const au = audit(data);
   if (!au) return <NoData what="Side by side" />;
   const areas: AuditArea[] = ['content', 'site', 'seo'];
+  // Public copy keeps our own column only: no scoring against named competitors.
+  if (!au.comparison.some((r) => r.leader)) return <OurChecks au={au} areas={areas} />;
   return (
     <div className={`${s.root} ${a.root}`}>
       <figure className={s.figure}>
@@ -649,7 +659,8 @@ export function WebsiteComparison({ data = defaultReport }: Props) {
           <p className={s.title}>Side by side: {au.comparison.length} checks</p>
           <p className={s.takeaway}>
             We’re ahead on {au.comparison.filter((r) => r.leader === 'meraki').length}, even on {au.comparison.filter((r) => r.leader === 'tie').length}, behind on{' '}
-            {au.comparison.filter((r) => !['meraki', 'tie', 'none'].includes(r.leader)).length}, and nobody does {au.comparison.filter((r) => r.leader === 'none').length} yet.
+            {au.comparison.filter((r) => !['meraki', 'tie', 'none'].includes(r.leader ?? 'none')).length}, and nobody does {au.comparison.filter((r) => r.leader === 'none').length}{' '}
+            yet.
           </p>
         </figcaption>
         <div className={a.scroll}>
@@ -673,7 +684,7 @@ export function WebsiteComparison({ data = defaultReport }: Props) {
                 {au.comparison
                   .filter((r) => r.area === area)
                   .map((r) => {
-                    const l = LEADER[r.leader] ?? { words: r.leader, tone: 'same' as const, icon: '●' };
+                    const l = LEADER[r.leader ?? 'none'] ?? { words: r.leader, tone: 'same' as const, icon: '●' };
                     return (
                       <tr key={r.check}>
                         <th scope="row">{r.check}</th>
@@ -694,6 +705,46 @@ export function WebsiteComparison({ data = defaultReport }: Props) {
           </table>
         </div>
         <p className={s.caption}>Checked {day(au.checkedOn)} from the public pages of each site.</p>
+      </figure>
+    </div>
+  );
+}
+
+function OurChecks({ au, areas }: { au: CompetitorSiteAudit; areas: AuditArea[] }) {
+  return (
+    <div className={`${s.root} ${a.root}`}>
+      <figure className={s.figure}>
+        <figcaption>
+          <p className={s.title}>Our site, check by check: {au.comparison.length} checks</p>
+        </figcaption>
+        <div className={a.scroll}>
+          <table className={s.table}>
+            <thead>
+              <tr>
+                <th scope="col">What we checked</th>
+                <th scope="col">Our site</th>
+              </tr>
+            </thead>
+            {areas.map((area) => (
+              <tbody key={area}>
+                <tr>
+                  <th scope="colgroup" colSpan={2} style={{ paddingTop: '0.9rem', color: 'var(--ink)' }}>
+                    <AreaChip area={area} />
+                  </th>
+                </tr>
+                {au.comparison
+                  .filter((r) => r.area === area)
+                  .map((r) => (
+                    <tr key={r.check}>
+                      <th scope="row">{r.check}</th>
+                      <td>{plain(r.meraki)}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+        <p className={s.caption}>Checked {day(au.checkedOn)} from the public pages of our site.</p>
       </figure>
     </div>
   );

@@ -201,7 +201,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'How much is a pedicure?',
-        answer: `Pedicures at Meraki Spa start at ${usd(pedicure.express)} for an Express Pedicure. A Signature Pedicure is ${usd(pedicure.signature)}, a Gel Pedicure is ${usd(pedicure.gel)} and a Seasonal Spa Pedicure is ${usd(pedicure.seasonal)}. See the [pedicure menu](/services/nails-and-pedicures/#pedicures) for times; the Gel Pedicure is listed with [gel manicures and pedicures](/services/nails-and-pedicures/#gel).`,
+        answer: `Pedicures at Meraki Spa start at ${usd(pedicure.express)} for an Express Pedicure. A Signature Pedicure is ${usd(pedicure.signature)}, a Gel Pedicure is ${usd(pedicure.gel)} and a Seasonal Spa Pedicure is ${usd(pedicure.seasonal)}. See the [pedicure menu](/services/nails-and-pedicures/#pedicures) for times; the Gel Pedicure is listed with [gel manicures and pedicures](/services/gel-manicure-pedicure/).`,
       },
       {
         question: 'How much is a gel manicure?',
