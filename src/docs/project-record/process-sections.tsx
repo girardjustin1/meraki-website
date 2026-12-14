@@ -15,7 +15,7 @@ export const ProcessHero = () => (
       </>
     }
     lead="Each round ends with something Meraki can click through and a dated record of what was decided. This page shows the rounds so far, what is being built now, what is left before launch, and what we are waiting on."
-    chips={['Twenty rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
+    chips={['Twenty-one rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
     actions={
       <CtaRow>
         <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>
@@ -201,6 +201,13 @@ export const Rounds = () => (
         status: 'now',
         body: 'A weekly report, in plain words, on how people find the salons on Google and Google Maps: before and after, week by week and month by month, search by search.',
         links: [['Review page', docs('Project record/Dec 14 · SEO progress report')]],
+      },
+      {
+        date: 'Dec 14, 2026',
+        title: 'Round 21 · Book buttons straight to the salon',
+        status: 'now',
+        body: 'Book buttons tied to one salon skip the chooser and open that salon’s booking page, and each booking click says which button it came from.',
+        links: [['Review page', docs('Project record/Dec 14 · Book buttons straight to the salon')]],
       },
       {
         date: 'After that',

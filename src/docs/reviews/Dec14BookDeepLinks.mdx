@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · Book buttons straight to the salon" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14, 2026"
+  title={<>One step fewer <em>to book</em></>}
+  lead="Since launch, every Book button has gone to the booking chooser first, even on a salon’s own page where the salon is already known. Fewer visitors tapped Book after that change, although nearly everyone who reaches the chooser goes on. Book buttons tied to one salon now go straight to that salon’s booking page."
+  chips={['Dec 14, 2026', 'In review', 'Local branch, not live']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 14 · SEO progress report')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why
+
+The SEO check’s look at bookings found the leak before the chooser, not in it. About 9 in 10 visitors who reach the chooser go on to the booking page. But the share of visits that tap Book at all fell from about 52% to 45% after launch, when every Book button started going to the chooser first. Returning visitors who come straight to the site dropped the most. This was the “deep-link after launch” item from Dec 8.
+
+## Before and after
+
+<DocTable>
+
+| Button | Before | Now |
+| --- | --- | --- |
+| A salon page: the top Book now, each service’s Book now, the phone’s Book bar, the closing band and the menu | The chooser, with the salon already picked: one more tap | That salon’s booking page |
+| The salon cards on the home page, Locations and the 404 page (“Book Lynnfield”, “Book Newburyport”) and the map pop-ups | The chooser, salon picked | That salon’s booking page |
+| A service or article offered at one salon only, such as facials in Lynnfield | The chooser, salon picked | That salon’s booking page |
+| The header, the home page’s main Book now, a service offered at both salons | The chooser | The chooser, unchanged |
+| Links in emails, flyers, QR codes and Google profiles | The chooser or a page, with campaign tags | Unchanged |
+
+</DocTable>
+
+The short screen that explains the booking system still shows first, as before. The story lists each button with where it went before and where it goes now, worked out from the site’s own code: [Book buttons straight to the salon](?path=/story/design-system-site-components-·-nov-15-analytics-events--deep-links-dec-14).
+
+## Measuring it
+
+Every click to a salon’s booking page already sends the booking click event with the salon. It now also says which button it came from (`source_button`: the top of a salon page, the phone bar, a salon card, the chooser and so on), so the report can show which buttons are used.
+
+<Callout tone="client" title="How we will know it worked">
+  The share of visits that tap Book should climb back above 50%. The SEO check will compare the weeks after this goes live with the weeks before. Reading `source_button` in the reports needs it registered once in Google Analytics, which the SEO check will do.
+</Callout>
+
+## Checked
+
+- Every salon button on the Lynnfield and Newburyport pages, the home page, Locations and a one-salon service page goes to the right salon’s booking link; none goes to the central office.
+- Clicked in a browser at phone and desktop width: the explaining screen shows, then the booking page, and the booking click carries the salon and the button.
+- The site’s checks pass, and the Storybook build passes.
+- One switch, `BOOK_DEEP_LINKS` in src/v2/data/site.ts, sends every button back to the chooser.
+
+</Page>

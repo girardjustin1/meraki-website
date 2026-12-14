@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { v2Decorator } from '../../docs/components/v2Decorator';
 import { bookStepEvent, eventFor, landingCampaign, rememberCampaign, type BookStep } from '../../lib/analytics';
-import { locationsV2 } from '../data/site';
-import { Pill } from './ui';
+import { bookHref, bookLink, locationsV2, type BookButtonSource, type BookTarget } from '../data/site';
+import { BookButton, Pill } from './ui';
 
 /**
  * The GA4 events the site sends (src/lib/analytics.ts), added Nov 23, 2026.
@@ -207,3 +207,88 @@ function CampaignDemo() {
  * can later be matched to its campaign. Nothing is added to Meevo links.
  */
 export const CampaignTagsDec9: Story = { name: 'Campaign tags on book and phone clicks (Dec 9)', tags: ['completed'], render: () => <CampaignDemo /> };
+
+/** Sample Book buttons from around the site, before and after Dec 14. Worked out with the site's own bookHref and bookLink, so the table stays true. */
+const buttons: { where: string; target: BookTarget; button?: BookButtonSource }[] = [
+  { where: 'Lynnfield page, top “Book now”', target: { location: 'lynnfield' }, button: 'location-hero' },
+  { where: 'Lynnfield page, a service row (Lashes)', target: { location: 'lynnfield', service: 'lashes' }, button: 'location-service' },
+  { where: 'Newburyport page, phone Book bar', target: { location: 'newburyport' }, button: 'mobile-bar' },
+  { where: 'Home and /locations/, “Book Newburyport” card', target: { location: 'newburyport' }, button: 'salon-card' },
+  { where: 'Facials (Lynnfield only), service card', target: { location: 'lynnfield', service: 'facials' }, button: 'family-card' },
+  { where: 'Header, home hero, any page’s generic “Book now”', target: {} },
+  { where: 'Nails (both salons), service card', target: { service: 'nails-and-pedicures' } },
+];
+
+const destination = (href: string) => {
+  const salon = locationsV2.find((l) => l.bookingUrl === href);
+  return salon ? `${salon.name}’s Meevo booking` : href;
+};
+
+function DeepLinksDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [last, setLast] = useState('Click a button to see its event.');
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('a[href]') as HTMLAnchorElement | null;
+      if (!link) return;
+      e.preventDefault();
+      const event = eventFor(link);
+      setLast(event ? gtagLine(event.name, event.params) : `No event: ${link.getAttribute('href')} is the booking chooser, on our own site.`);
+    };
+    el.addEventListener('click', onClick);
+    return () => el.removeEventListener('click', onClick);
+  }, []);
+  return (
+    <div ref={ref} style={{ maxWidth: 860 }}>
+      <h3 style={{ margin: '0 0 0.5rem' }}>Where each button goes</h3>
+      <table style={table}>
+        <thead>
+          <tr>
+            <th style={cell}>Button</th>
+            <th style={cell}>Before Dec 14</th>
+            <th style={cell}>Now</th>
+            <th style={cell}>source_button</th>
+          </tr>
+        </thead>
+        <tbody>
+          {buttons.map(({ where, target, button }) => {
+            const now = bookLink(target, button);
+            return (
+              <tr key={where}>
+                <th scope="row" style={{ ...cell, fontWeight: 400 }}>
+                  {where}
+                </th>
+                <td style={cell}>
+                  <code>{bookHref(target)}</code>
+                </td>
+                <td style={cell}>{now.direct ? <strong>{destination(now.href)}</strong> : <code>{now.href}</code>} {now.direct ? '' : '(unchanged)'}</td>
+                <td style={cell}>{now.direct ? <code>{button}</code> : '–'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <h3 style={{ margin: '1.5rem 0 0.75rem' }}>Try them</h3>
+      <div style={row}>
+        <BookButton location="lynnfield" button="location-hero" />
+        <BookButton location="newburyport" label="Book Newburyport" button="salon-card" />
+        <BookButton />
+      </div>
+      <pre style={log} aria-live="polite">
+        {last}
+      </pre>
+    </div>
+  );
+}
+
+/**
+ * Dec 14, 2026. The share of visits that tap Book fell from about 52% to 45% once every
+ * Book button went to the /book/ chooser first, although about 9 in 10 guests who reach
+ * /book/ go on to Meevo. Book buttons tied to one salon now go straight to that salon's
+ * Meevo booking (still through the hand-off screen); generic ones still go to /book/.
+ * book_click and book_interstitial carry source_button, so the report can tell them apart.
+ * Switch: BOOK_DEEP_LINKS in src/v2/data/site.ts.
+ */
+export const DeepLinksDec14: Story = { name: 'Book buttons straight to the salon (Dec 14)', tags: ['in-review'], render: () => <DeepLinksDemo /> };
