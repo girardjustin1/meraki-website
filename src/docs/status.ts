@@ -42,6 +42,16 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 14 Gel article: structured gel',
+    status: 'in-review',
+    detail: 'The gel, dip or structured gel article answers “what’s the difference between structured gel and a gel manicure?” in its first sentences, and its table says structured gel is “a thicker gel shaped over the nail”, not builder gel, which the owner confirmed is a different product.',
+    where: 'Live on the site since Dec 14, 2026 (/journal/gel-dip-or-structured-gel/).',
+    links: [
+      ['The article', './?path=/story/prototypes-nov-15-2026-·-new-site-journal--gel-article-dec-14'],
+      ['What changed', docs('Project record/Dec 14 · Gel article: structured gel')],
+    ],
+  },
+  {
     title: 'Dec 14 Holiday hours for search engines',
     status: 'in-review',
     detail: 'The holiday hours the owner gave on Dec 9 (short days on Christmas Eve and New Year’s Eve; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving) are now in the data search engines and AI assistants read from the location pages and the home page, and in the summary for AI assistants.',

@@ -3,6 +3,8 @@ import { JournalPlan } from '../components/JournalPlan';
 import { topicForCategory } from '../data/journalPlan';
 import { liveSampleArticles, sampleArticle } from '../data/sampleArticlesV2';
 import { ArticleV2 } from './ArticleV2';
+import { ComparisonTable } from '../../journal/ComparisonTable/ComparisonTable';
+import { planForSlug } from '../data/journalPlan';
 import { JournalIndexV2 } from './JournalIndexV2';
 import { JournalTopicV2 } from './JournalTopicV2';
 
@@ -101,6 +103,48 @@ export const IndexMobile: Story = { name: 'Index (mobile)', globals: mobile, ren
 export const Topic: Story = { render: topic };
 export const Article: Story = { render: article };
 export const ArticleMobile: Story = { name: 'Article (mobile)', globals: mobile, render: article };
+
+/**
+ * Dec 14: the gel, dip or structured gel article answers “structured gel vs gel manicure” in its first sentences, and its table no longer says structured gel is
+ * builder gel: the owner confirmed they are different products. Opening and table as on the live article; the rest of the body is shortened.
+ */
+const gelArticle = () => (
+  <ArticleV2
+    article={sampleArticle('gel-dip-or-structured-gel')}
+    format={planForSlug('gel-dip-or-structured-gel')?.format}
+    book={{ service: 'nails-and-pedicures' }}
+    headings={[
+      { slug: 'how-to-choose', text: 'How to choose' },
+      { slug: 'what-the-price-covers', text: 'What the price covers' },
+    ]}
+  >
+    <p>
+      What’s the difference between structured gel and a gel manicure? A gel manicure is gel color brushed onto your natural nails and cured under a lamp. Structured gel adds a thicker
+      layer of gel shaped over the nail, for extra strength while your nails grow. Dip powder is the third option: layers of colored powder for a sturdy, lamp-free finish. All three give
+      you a glossy, chip-resistant finish.
+    </p>
+    <ComparisonTable
+      caption="At a glance"
+      columns={[
+        { label: 'Gel manicure', href: '/services/gel-manicure-pedicure/' },
+        { label: 'Dip powder', href: '/services/dip-powder/' },
+        { label: 'Structured gel', href: '/services/structured-gel/' },
+      ]}
+      rows={[
+        { label: 'Menu price', values: ['$45', '$55', '$65 (overlay)'] },
+        { label: 'Applied as', values: ['Brushed-on gel, cured under a lamp', 'Layers of colored powder', 'A thicker gel shaped over the nail'] },
+        { label: 'Good for', values: ['Frequent color changes', 'A sturdy, lamp-free finish', 'Extra strength while nails grow'] },
+      ]}
+    />
+    <h2 id="how-to-choose">How to choose</h2>
+    <p>
+      Start with what matters most to you: easy color changes, a sturdy finish, or strength while your natural nails grow out. Bring a photo of the look you want; it is the fastest way to
+      agree on shape, color and any design time.
+    </p>
+  </ArticleV2>
+);
+export const GelArticleDec14: Story = { tags: ['in-review'], name: 'Gel article · Structured gel answered first (Dec 14)', render: gelArticle };
+export const GelArticleMobileDec14: Story = { tags: ['in-review'], name: 'Gel article · Structured gel answered first (Dec 14, mobile)', globals: mobile, render: gelArticle };
 
 /** The content strategy as tables. Another page wraps this component in docs. */
 export const ContentPlan: Story = {

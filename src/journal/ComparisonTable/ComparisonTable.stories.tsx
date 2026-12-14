@@ -15,7 +15,7 @@ const meta = {
     ],
     rows: [
       { label: 'Menu price', values: ['$43', '$55', '$65'] },
-      { label: 'How it’s applied', values: ['Brushed on, cured under a lamp', 'Layers of colored powder', 'Builder gel shaped over the nail'] },
+      { label: 'How it’s applied', values: ['Brushed on, cured under a lamp', 'Layers of colored powder', 'A thicker gel shaped over the nail'] },
       { label: 'Good for', values: ['Natural nails, frequent color changes', 'A sturdy, lamp-free finish', 'Strengthening while nails grow'] },
     ],
   },

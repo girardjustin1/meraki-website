@@ -47,7 +47,7 @@ export const ComparisonGuide: Story = {
         ]}
         rows={[
           { label: 'Menu price', values: ['$43', '$55', '$65'] },
-          { label: 'Applied as', values: ['Brushed-on gel, lamp cured', 'Layers of colored powder', 'Builder gel over the nail'] },
+          { label: 'Applied as', values: ['Brushed-on gel, lamp cured', 'Layers of colored powder', 'A thicker gel shaped over the nail'] },
           { label: 'Good for', values: ['Frequent color changes', 'A sturdy finish', 'Strength while growing'] },
         ]}
       />
