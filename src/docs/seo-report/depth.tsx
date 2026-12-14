@@ -309,7 +309,7 @@ export function VisitFlow({ data }: Props) {
     <div className={`${s.root} ${d.root}`}>
       <Figure
         title={`How visits flow to a booking, ${windowText(chosen.window)}`}
-        takeaway={`Of every 100 visits, about ${Math.round(bookShare)} reach the booking page and about ${Math.round(callShare)} tap to call. The rest leave without a booking step.`}
+        takeaway={`About ${Math.round(bookShare)}% of visits reach the booking page and about ${Math.round(callShare)}% end in a tap to call. The rest leave without a booking step.`}
         caption={
           <>
             Each band’s width is its share of all visits in these days. Blue leads to the booking page, orange to a call, grey to leaving.
