@@ -136,7 +136,7 @@ export const benefitsFor = (location: LocationV2) =>
 /* ── Per-location copy ─────────────────────────────────── */
 
 export interface LocationContent {
-  /** 50 to 80 words: what is offered here. No landmarks until Meraki supplies them. */
+  /** 50 to 80 words: what is offered here. No landmarks until Meraki supplies them. Service names may link as [label](/path/) (Dec 14). */
   intro: string;
   bullets: string[];
   /** "How to find us" note under the address. */
@@ -155,7 +155,7 @@ export interface LocationContent {
 export const locationContent: Record<LocationSlug, LocationContent> = {
   lynnfield: {
     intro:
-      'Meraki Spa Lynnfield is a nail salon at 28 Broadway, right on Route 1. Come in for a manicure or pedicure, gel, dip powder, Gel X or acrylics, or book lashes, brows or waxing. This is also where we offer facials and HydraFacials. The salon is bright and calm, with a manicure bar, pedicure chairs and quiet treatment rooms, and your appointment time is reserved just for you.',
+      'Meraki Spa Lynnfield is a nail salon at 28 Broadway, right on Route 1. Come in for a [manicure or pedicure](/services/nails-and-pedicures/), gel, dip powder, Gel X or acrylics, or book [lashes](/services/lashes/), [brows](/services/brows/) or [waxing](/services/waxing/). This is also where we offer [facials](/services/facials/) and [HydraFacials](/services/hydrafacials/). The salon is bright and calm, with a manicure bar, pedicure chairs and quiet treatment rooms, and your appointment time is reserved just for you.',
     // Copy: reference/copy/LYNNFIELD_COPY.md (Nov 29, 2026). Touch-ups and acrylics confirmed by Justin, Nov 29.
     bullets: ['Free touch-ups if a nail chips or lifts', 'Facials and HydraFacials, Lynnfield only', 'Open seven days, weekdays until 7 PM', 'Tools sterilized in a medical-grade autoclave'],
     // Lynnfield wayfinding (the owner, Nov 30, 2026): on Route 1 South, next to Starbucks. Never mention
@@ -169,7 +169,7 @@ export const locationContent: Record<LocationSlug, LocationContent> = {
   },
   newburyport: {
     intro:
-      `Our Newburyport salon at ${newburyportStreet} is the place for nails and pedicures, lash extensions and lash lifts, brow and lash tinting, and waxing, from brow waxing to a Brazilian. Settle into a pedicure chair, choose a color for your manicure, or book time for a lash set. Every service lists its base price and time before you book, and your appointment is reserved just for you. For facials, HydraFacials and brow lamination, visit our Lynnfield salon.`,
+      `Our Newburyport salon at ${newburyportStreet} is the place for [nails and pedicures](/services/nails-and-pedicures/), [lash extensions and lash lifts](/services/lashes/), [brow](/services/brow-tinting/) and [lash tinting](/services/lash-tinting/), and [waxing](/services/waxing/), from brow waxing to a Brazilian. Settle into a pedicure chair, choose a color for your manicure, or book time for a lash set. Every service lists its base price and time before you book, and your appointment is reserved just for you. For facials, HydraFacials and brow lamination, visit our Lynnfield salon.`,
     bullets: ['Nails and pedicures, lashes, brows and waxing', 'Open seven days, weekdays until 7 PM', 'Prices and times listed before you book', 'Tools sterilized in a medical-grade autoclave'],
     // Newburyport wayfinding (the owner, Dec 9, 2026): the plaza doors show no suite numbers, so guests look
     // for the Meraki name on the door. The postal address stays Ste 5 (address block, schema, Google).

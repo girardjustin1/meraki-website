@@ -146,6 +146,24 @@ const gelArticle = () => (
 export const GelArticleDec14: Story = { tags: ['in-review'], name: 'Gel article · Structured gel answered first (Dec 14)', render: gelArticle };
 export const GelArticleMobileDec14: Story = { tags: ['in-review'], name: 'Gel article · Structured gel answered first (Dec 14, mobile)', globals: mobile, render: gelArticle };
 
+/** Dec 14: the waxing article’s weeks section gains a first-wax line, from questions people search. A shortened body; the full text lives in src/content/journal. */
+const waxArticle = () => (
+  <ArticleV2
+    article={sampleArticle('how-long-should-hair-be-before-waxing')}
+    format={planForSlug('how-long-should-hair-be-before-waxing')?.format}
+    book={{ service: 'waxing' }}
+    headings={[{ slug: 'how-long-is-that-in-weeks', text: 'How long is that in weeks?' }]}
+  >
+    <h2 id="how-long-is-that-in-weeks">How long is that in weeks?</h2>
+    <p>
+      If you shave, it usually takes <strong>two to three weeks</strong> to get there. Hair grows faster on some people than others, and faster on some parts of the body, so look at the
+      length rather than counting days. First wax? If you’ve never waxed or shaved there, your hair may already be long enough. If it’s well past half an inch, a light trim makes the wax
+      more comfortable. Already waxing regularly? You’re usually ready again once you can feel short, even regrowth across the whole area.
+    </p>
+  </ArticleV2>
+);
+export const WaxArticleFirstWaxDec14: Story = { tags: ['in-review'], name: 'Waxing article · First-wax line (Dec 14)', render: waxArticle };
+
 /** The content strategy as tables. Another page wraps this component in docs. */
 export const ContentPlan: Story = {
   name: 'Content plan',

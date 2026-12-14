@@ -76,3 +76,12 @@ export const HomeReviewsNoStaffNov30: Story = { name: 'Home · Reviews that name
 // it in the higher of the two pictures a phone sees first (it was a lazy-loaded extra picture before).
 export const HeroPictureDec11: Story = { tags: ['completed'], name: 'Home · Hero picture loads first (Dec 11)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
 export const HeroPictureMobileDec11: Story = { tags: ['completed'], name: 'Home · Hero picture loads first (Dec 11, mobile)', globals: mobile, render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+
+/** Dec 14: under the hero buttons, “Book online any time.” and the Sunday hours (open seven days, Sundays 10 AM to 5 PM), from questions people search. */
+export const HeroBookAnyTimeDec14: Story = { tags: ['in-review'], name: 'Home · Book any time, Sunday hours (Dec 14)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+export const HeroBookAnyTimeMobileDec14: Story = {
+  tags: ['in-review'],
+  name: 'Home · Book any time, Sunday hours (Dec 14, mobile)',
+  globals: mobile,
+  render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} />,
+};

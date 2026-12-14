@@ -100,7 +100,13 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
           </>
         }
         // Lynnfield's Google rating, named as such: Newburyport's profile has its own (see the Split below for both).
-        below={<HeroRating location={lynnfield} />}
+        // Dec 14 (SEO questions §7 and §3): booking any time and Sunday hours, right under the buttons.
+        below={
+          <div className={t.heroBelow}>
+            <p className={t.heroNote}>Book online any time. Open seven days in Lynnfield and Newburyport, including Sundays from 10 AM to 5 PM.</p>
+            <HeroRating location={lynnfield} />
+          </div>
+        }
       />
       <FamilyTiles families={tiles} heading="A full menu of services, *head to toe*" withPrices fromService={tileFrom} />
       {!tileFrom['nails-and-pedicures'] && (

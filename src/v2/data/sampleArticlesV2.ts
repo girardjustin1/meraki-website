@@ -75,7 +75,7 @@ export const sampleArticlesV2: ArticleSummary[] = [
   {
     slug: 'gel-dip-or-structured-gel',
     title: 'Gel, dip or structured gel: *which is right for you?*',
-    description: 'How the three most-asked-about nail services differ in price, application and what they are best for, and how to choose.',
+    description: 'Structured gel vs a gel manicure vs dip powder: how they differ in price, how they go on and what each is best for.',
     category: 'Nails',
     published: '2026-11-03',
     readingMinutes: 5,
