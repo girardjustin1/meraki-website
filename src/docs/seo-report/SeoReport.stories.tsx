@@ -8,6 +8,7 @@ import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSum
 import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 import { FocusOnThese, SearchPriorityTable } from './searchpriority';
+import { ClickSourcesBlock, PageHealthBlock, RealQuestionsBlock, ServicePagesBlock, VisitFlow } from './depth';
 import { MapDemand, MapPriority } from './mapdemand';
 import { publicReport } from './data';
 
@@ -427,6 +428,59 @@ export const MapDemandWithoutData: Story = {
     <div style={wide}>
       <MapPriority data={null} />
       <MapDemand data={null} />
+    </div>
+  ),
+};
+
+export const ServicePages: Story = {
+  name: 'Google Search: service pages (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <ServicePagesBlock />
+    </div>
+  ),
+};
+export const VisitFlowChart: Story = {
+  name: 'Bookings: how visits flow to a booking (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <VisitFlow />
+    </div>
+  ),
+};
+export const ClickSources: Story = {
+  name: 'Bookings: where Book and Call taps come from (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <ClickSourcesBlock />
+    </div>
+  ),
+};
+export const PageHealth: Story = {
+  name: 'Website health: page by page (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <PageHealthBlock />
+    </div>
+  ),
+};
+export const RealQuestions: Story = {
+  name: 'What people ask: the long questions (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <RealQuestionsBlock />
+    </div>
+  ),
+};
+export const DepthWithoutData: Story = {
+  name: 'Service pages, visit flow, page health and questions without the data (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <ServicePagesBlock data={null} />
+      <VisitFlow data={null} />
+      <ClickSourcesBlock data={null} />
+      <PageHealthBlock data={null} />
+      <RealQuestionsBlock data={null} />
     </div>
   ),
 };

@@ -40,6 +40,19 @@ const WORDS: { word: string; match: RegExp; means: string }[] = [
   { word: 'A/B test', match: /\bA\/B\b/, means: 'Showing two versions of a page to different visitors, to see which one leads to more bookings.' },
   { word: 'Top 3 share', match: /\btop[- ]3\b/i, means: 'Out of all the points checked on the map, the share where a salon shows in Google’s top 3, the ones people see first.' },
   { word: 'Google profile', match: /\bGoogle profiles?\b/, means: 'The salon’s listing on Google Search and Maps: hours, photos, reviews and the Book and Call buttons.' },
+  {
+    word: 'Left quickly (bounce rate)',
+    match: /\bleft quickly\b|\bbounce rates?\b/i,
+    means: 'The share of visits that ended without engaging: under 10 seconds, one page and no Book or Call tap.',
+  },
+  { word: 'Engaged visit', match: /\bengage(?:d|s)?\b/i, means: 'A visit that lasted 10 seconds or more, saw a second page, or tapped Book or Call.' },
+  {
+    word: 'First page (landing page)',
+    match: /\bfirst page\b|\blanding pages?\b/i,
+    means: 'The page a visit starts on, whether it came from Google, the Google profile, a link or a bookmark.',
+  },
+  { word: 'Sitelink', match: /\bsitelinks?\b/i, means: 'The smaller links Google shows under the main result when someone searches the salon’s name.' },
+  { word: 'Average position', match: /\b(?:average|search) position\b/i, means: 'Where the page sits in Google’s results on average. 1 is the top; 1 to 10 is the first page.' },
 ];
 
 export function WordsOnThisPage() {
