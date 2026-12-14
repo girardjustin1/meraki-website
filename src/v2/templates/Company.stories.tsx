@@ -116,6 +116,12 @@ export const TermsMobileDec11: Story = { tags: ['completed'], name: 'Terms of Us
 export const SitemapLegalDec11: Story = { tags: ['completed'], name: 'Sitemap · Legal group, Privacy Policy and Terms of Use (Dec 11)', render: () => <SitemapV2 articles={sampleArticles} /> };
 /** Dec 11: both answers about which services are at each salon add brow and lash tinting to the both-salons list. */
 export const FaqsTintingDec11: Story = { tags: ['completed'], name: 'FAQs · Brow and lash tinting at both salons (Dec 11)', render: () => <FaqsV2 /> };
+/**
+ * Dec 14: three price answers under Pricing & payment, right after “Where can I see your prices?”: a pedicure, a gel manicure and a
+ * lash set. Every price is read from the service data the menu pages use, so the answers can’t drift from the menu.
+ */
+export const FaqsPricesDec14: Story = { tags: ['in-review'], name: 'FAQs · How much is a pedicure, a gel manicure, a lash set (Dec 14)', render: () => <FaqsV2 /> };
+export const FaqsPricesMobileDec14: Story = { tags: ['in-review'], name: 'FAQs · Price answers (Dec 14, mobile)', globals: mobile, render: () => <FaqsV2 /> };
 /** Dec 11: the two-salons line says Newburyport offers brow and lash tinting. */
 export const AboutTintingDec11: Story = { tags: ['completed'], name: 'About · Newburyport offers brow and lash tinting (Dec 11)', render: () => <AboutV2 /> };
 export const NotFound: Story = { name: '404', render: () => <NotFoundV2 /> };

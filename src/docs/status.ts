@@ -42,6 +42,16 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 14 Price answers on the FAQs',
+    status: 'in-review',
+    detail: 'Three questions people search, answered in plain words under Pricing & payment: how much a pedicure, a gel manicure and a lash set cost. Every price comes from the same service data as the menu pages.',
+    where: 'Local branch faq-prices, Dec 14, 2026. Not merged.',
+    links: [
+      ['The FAQs', './?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-prices-dec-14'],
+      ['What changed', docs('Project record/Dec 14 · Price answers on the FAQs')],
+    ],
+  },
+  {
     title: 'Dec 14 Book buttons straight to the salon',
     status: 'completed',
     detail: 'Book buttons tied to one salon (its own page, salon cards, map pop-ups, one-salon services) go straight to that salon’s booking page instead of the chooser. Each booking click now says which button it came from.',
