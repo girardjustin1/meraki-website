@@ -446,12 +446,23 @@ export const plain = (text: string | null | undefined) => {
     .replace(/Krysteen/g, 'the owner')
     .replace(/,?\s*card\s*\d+/gi, '')
     .replace(/\bTrello cards?\b/g, 'task cards')
-    .replace(/\b(Trello|Granola)\b/g, 'our notes');
+    .replace(/\b(Trello|Granola)\b/g, 'our notes')
+    .replace(/\b(the )?meraki-ce( session)?(['’]s)?/g, (_m, _the, _s, poss) => `the team${poss ?? ''}`)
+    .replace(/\bSEO Connectors session\b/g, 'SEO check')
+    .replace(/\bthis session\b/g, 'the SEO check')
+    // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
+    .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '');
   if (!PRIVATE_COUNTS_CLEARED) {
     t = t
       .replace(/\s*\((\d[\d,]*\s*(vs|of|taps?)\b[^)]*)\)/gi, '')
       .replace(/\s*\(\d[\d,]*\s+taps?[^)]*\)/gi, '')
       .replace(/\b\d[\d,]* of its \d[\d,]*\b/gi, 'most');
+    // Traffic per day is a visit count too: drop the sentence that states it.
+    t = t
+      .split(/(?<=[.!?])\s+(?=[A-Z“"])/)
+      .filter((sentence) => !/\b\d[\d,.]*\s+(sessions? (a|per) (day|week)|users)\b/i.test(sentence))
+      .join(' ')
+      .trim();
   }
   return t.replace(/^the owner/, 'The owner');
 };

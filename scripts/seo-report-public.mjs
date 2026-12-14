@@ -28,7 +28,8 @@ export const localPath = path.join(root, 'src/data/seo-report.local.json');
 export const publicPath = path.join(root, 'src/data/seo-report.public.json');
 
 /** A count of something private, as the pages' scrub() reads it (Search Console clicks are public, so not “clicks”). */
-const PRIVATE_COUNT = /(?<!per\s|in\s|of\s)\b\d[\d,.]*(\s*[–-]\s*\d[\d,.]*)?\s+(calls|phone taps|book taps|taps|visits|visitors|bookings)\b/i;
+const PRIVATE_COUNT =
+  /(?<!per\s|in\s|of\s)\b\d[\d,.]*(\s*[–-]\s*\d[\d,.]*)?\s+(calls|phone taps|book taps|taps|visits|visitors|users|bookings|sessions? (a|per) (day|week))\b/i;
 
 const round = (n) => Math.round(n * 10) / 10;
 
@@ -40,6 +41,12 @@ export function cleanText(text) {
     .replace(/,?\s*card\s*\d+/gi, '')
     .replace(/\bTrello cards?\b/g, 'task cards')
     .replace(/\b(Trello|Granola)\b/g, 'our notes')
+    // Internal working-session names: the team, the SEO check.
+    .replace(/\b(the )?meraki-ce( session)?(['’]s)?/g, (_m, _the, _s, poss) => `the team${poss ?? ''}`)
+    .replace(/\bSEO Connectors session\b/g, 'SEO check')
+    .replace(/\bthis session\b/g, 'the SEO check')
+    // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
+    .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '')
     // Counts in brackets: “(93 vs 31)”, “(Newburyport 193 vs 172, …)”, “(16 taps Dec 10–14)”. Not ratings like 4.8 vs 4.7.
     .replace(/\s*\([^)]*\b\d{2,}[\d,]*\s*vs\.?\s*\d{2,}[^)]*\)/g, '')
     .replace(/\s*\(\d[\d,]*\s+(taps?|calls?|visits?)\b[^)]*\)/gi, '')
@@ -173,7 +180,8 @@ export function leaks(pub, local) {
       const n = Number(m[0].replace(/,/g, ''));
       if (n >= 30 && n !== 100 && priv.has(n)) warnings.push(`${p}: ${m[0]} (a private count) in “${s.slice(0, 100)}”`);
     }
-    if (/Krysteen|Trello|Granola|card\s*\d/i.test(s)) found.push(`${p}: internal name in “${s.slice(0, 80)}”`);
+    if (/Krysteen|Trello|Granola|card\s*\d|meraki-ce|Connectors session|this session/i.test(s)) found.push(`${p}: internal name in “${s.slice(0, 80)}”`);
+    if (/\(\s*[0-9a-f]{10,}\s*[,)]/.test(s)) found.push(`${p}: map-scan report key in “${s.slice(0, 80)}”`);
   }
   const text = JSON.stringify(pub);
   if (/\b781[-. )]*502[-. ]*6250\b/.test(text)) found.push('private phone number');

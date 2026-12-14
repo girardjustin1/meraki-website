@@ -2263,7 +2263,7 @@
   },
   "competitors": {
     "title": "Who we're up against",
-    "source": "Local Falcon map grids, Nov 23 (existing scans; 7x7, Lynnfield 2 mi, Newburyport 3 mi). top3SharePct = % of the map where the business is in Google's top 3. Ratings and review counts are public Google figures (Nov 23, with Localo updates to Dec 14). Dec 14 re-scan: same settings (meraki-ce, Justin's yes); see top3SharePctDec14 and rescanDec14.",
+    "source": "Local Falcon map grids, Nov 23 (existing scans; 7x7, Lynnfield 2 mi, Newburyport 3 mi). top3SharePct = % of the map where the business is in Google's top 3. Ratings and review counts are public Google figures (Nov 23, with Localo updates to Dec 14). Dec 14 re-scan: same settings (the team, Justin's yes); see top3SharePctDec14 and rescanDec14.",
     "salons": [
       {
         "salon": "lynnfield",
@@ -2526,7 +2526,7 @@
               "googleMaps": "https://www.google.com/maps/place/?q=place_id:ChIJ22B9IXUL44kRnf85Rxz6x2Y"
             },
             "infoFrom": "Local Falcon Dec 14 report data (Google listing fields), read free. Rating and reviews as of Dec 14.",
-            "flagRule": "Flag meraki-ce if, on the Dec 18 Localo check, it is in the top 3 ahead of Meraki at more than 3 points on either Lynnfield near-me map (baseline: 3 of 39 on both, Nov 29 and Dec 11), or shows up in the top 3 on a Lynnfield town-name map.",
+            "flagRule": "Flag the team if, on the Dec 18 Localo check, it is in the top 3 ahead of Meraki at more than 3 points on either Lynnfield near-me map (baseline: 3 of 39 on both, Nov 29 and Dec 11), or shows up in the top 3 on a Lynnfield town-name map.",
             "nextCheck": "2026-12-18 (Localo, free)",
             "milesFromSalon": 1.4,
             "localFalcon": {
@@ -25706,7 +25706,7 @@
     "note": "Local Falcon grids (7×7, 2 mi at Lynnfield, 3 mi at Newburyport) are the like-for-like Nov 23 baseline. Localo grids track different, town-named keywords on wider rings (up to about 14 mi); compare Localo with Localo only. The Nov 30 Local Falcon scans (5-mile radius) are left out.",
     "ourRank": "null means Meraki isn't in the top 20 at that point.",
     "summaryFields": "avgRankWhenFound averages only the points where we show up; avgRankAll counts a miss as 21; top3SharePct is the share of all points where we're 1–3; top1Leader is the business that's #1 on the most points.",
-    "freshScanCost": "Done Dec 14: 10 like-for-like grids, 490 credits (meraki-ce, Justin's yes). The next one, about Jan 8, needs Justin's yes again.",
+    "freshScanCost": "Done Dec 14: 10 like-for-like grids, 490 credits (the team, Justin's yes). The next one, about Jan 8, needs Justin's yes again.",
     "headline": [
       "Local Falcon re-scan (Dec 14 vs Nov 23, same settings): Lynnfield — On the nail searches: fewer top-3 spots for nail salon, pedicure; top-3 spots about the same but shown at fewer points for gel nails. The drops are in the same direction as Localo's town-name maps (Nov 29 → Dec 11), so this looks like a real dip, not just noise, but it's three days after the Google profile changes went live; recheck before acting. Newburyport — On the nail searches: more top-3 spots for nail salon; top-3 spots about the same but shown at fewer points for gel nails; about the same for pedicure.",
       "Lynnfield's town-name map positions dropped between Nov 29 and Dec 11: top-3 share fell from 85% to 51% on “nail salon lynnfield” and from 87% to 36% on “lynnfield nail salon”. MiniLuxe Lynnfield and Faith Nails Lynnfield took the #1 spots. Recheck on the next free scan (about Dec 18) before acting.",
@@ -28964,7 +28964,7 @@
     ],
     "noSlashCheck": {
       "checked": "2026-12-14",
-      "finding": "No problem to fix. Every internal link on the live site and in the meraki-website source ends in a slash. The slashless URLs (/services/massage, /services/brows, /services/facials, /services/waxing) answer 308 to the slashed URL in one hop. GA4 logged 2 users on each, all four in the same pattern, so it was most likely one visitor or a crawler typing them.",
+      "finding": "No problem to fix. Every internal link on the live site and in the meraki-website source ends in a slash. The slashless URLs (/services/massage, /services/brows, /services/facials, /services/waxing) answer 308 to the slashed URL in one hop.",
       "related": "Old Wix URLs take two hops: a 308 that adds the slash (/nails → /nails/), then a 301 to the new page (/services/nails-and-pedicures/). Collapsing that to one hop would help Google swap the old URLs out faster. Owner: Design."
     },
     "measure": {
@@ -30719,7 +30719,7 @@
           {
             "url": "/gel-manicure-aftercare",
             "state": "404, unknown to Google",
-            "action": "Design is adding a redirect to /journal/gel-manicure-aftercare/ (meraki-ce asked)."
+            "action": "Design is adding a redirect to /journal/gel-manicure-aftercare/ (the team asked)."
           }
         ],
         "softFourOhFours": "The Search Console API has no coverage report. None of the 30 inspected URLs is a soft 404. Justin can check Indexing → Pages in the Search Console UI for the full list.",
@@ -30888,7 +30888,7 @@
   "abTest": {
     "id": "services-hub-ab-2026-12",
     "title": "A/B test: the services page (/services/)",
-    "owner": "SEO Connectors session (plan and readout); Design (build); Justin (decisions)",
+    "owner": "SEO check (plan and readout); Design (build); Justin (decisions)",
     "status": "planned",
     "question": "Do 'from $X' prices and a Book button near the top of /services/ get more visitors to take a next step than the current page?",
     "variants": {
@@ -30920,7 +30920,7 @@
       "secondary": [
         {
           "name": "Next-step rate for sessions that start on /services/",
-          "why": "Answers the Google profile Menu question directly, but has about 3 sessions a day, so it needs about 6 weeks (see sample)."
+          "why": ""
         },
         {
           "name": "Bounce rate on /services/ (landing sessions)",
@@ -30943,7 +30943,7 @@
         {
           "name": "Mixed sessions",
           "threshold": 10,
-          "rule": "Sessions that saw both versions = (A sessions + B sessions) − all /services/ sessions, as a % of all /services/ sessions. Checked every weekly readout. Above 10%: SEO flags meraki-ce that week and Design switches from cookie-free to sessionStorage-sticky assignment (Justin, Dec 14). Mixed sessions stay in both arms but weaken the test."
+          "rule": "Sessions that saw both versions = (A sessions + B sessions) − all /services/ sessions, as a % of all /services/ sessions. Checked every weekly readout. Above 10%: SEO flags the team that week and Design switches from cookie-free to sessionStorage-sticky assignment (Justin, Dec 14). Mixed sessions stay in both arms but weaken the test."
         },
         {
           "name": "Harm",
@@ -30963,9 +30963,9 @@
         "from": 5,
         "to": 25,
         "perVersion": 55,
-        "note": "meraki-ce's ~45 is close: the normal approximation gives 49, but with these small rates Fisher needs about 55 per version for 80% power (45 per version gives about 71%)."
+        "note": "the team's ~45 is close: the normal approximation gives 49, but with these small rates Fisher needs about 55 per version for 80% power (45 per version gives about 71%)."
       },
-      "traffic": "About 10 sessions a day view /services/ (5 per version), and start on it (1.5 per version).",
+      "traffic": "",
       "duration": "Primary: about 21 days. Landing-only secondary: about 5–6 weeks."
     },
     "stoppingRule": [
@@ -30990,7 +30990,7 @@
       ],
       "customDimension": {
         "required": true,
-        "why": "GA4 only reports an event parameter (in standard reports, explorations and the Data API this session reads) after it is registered as a custom dimension, and only from that moment on. It is not retroactive, so it must be registered BEFORE the test goes live.",
+        "why": "GA4 only reports an event parameter (in standard reports, explorations and the Data API the SEO check reads) after it is registered as a custom dimension, and only from that moment on. It is not retroactive, so it must be registered BEFORE the test goes live.",
         "settings": {
           "where": "GA4 Admin → Data display → Custom definitions → Create custom dimension",
           "Dimension name": "services_variant",
@@ -31000,7 +31000,7 @@
           "Data API name after creation": "customEvent:services_variant"
         },
         "capacity": "7 of 50 event-scoped custom dimensions are in use today; this makes 8.",
-        "whoDoesIt": "Justin (a GA4 admin write). Not done by this session."
+        "whoDoesIt": "Justin (a GA4 admin write). Not done by the SEO check."
       },
       "consentNote": "No cookie and no personal data. Visitors who opted out via the privacy pill send no GA4 events, which affects both versions equally.",
       "seoNote": "Same-URL testing is fine with Google if Googlebot isn't singled out, the canonical stays /services/, and the test is temporary. Remove the losing version when done."
@@ -31285,7 +31285,7 @@
   "mapRescan": {
     "title": "Map re-scan: Nov 23 vs Dec 14 (Local Falcon, like for like)",
     "what": "Same settings as the Nov 23 baseline: Google Maps, 7×7 grid (49 points), same center on each salon, Lynnfield 2 mi, Newburyport 3 mi, same five keywords. Top 3 = the map pack people see first. Local Falcon's SoLV is the same thing as top-3 share; ARP is its average rank at the points where Meraki shows up (lower is better; blank when Meraki isn't on the map).",
-    "settings": "Run by the meraki-ce session on Justin's direct yes, Dec 14 about 10:27 am ET: 10 scans, 490 credits. Reading the reports is free; no further scans were run here. The Nov 30 5-mile scans (594e0760d38c240, 0d85b2a6a764ab7, a8e77c2e8af3849, a0196dd3b18dfe5) use a different radius and stay out of this comparison.",
+    "settings": "Run by the team on Justin's direct yes, Dec 14 about 10:27 am ET: 10 scans, 490 credits. Reading the reports is free; no further scans were run here. The Nov 30 5-mile scans use a different radius and stay out of this comparison.",
     "scanDate": "2026-12-14",
     "baselineDate": "2026-11-23",
     "source": "Local Falcon",
