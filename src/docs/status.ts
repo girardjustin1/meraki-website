@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 14 Answers to questions people search',
+    status: 'in-review',
+    detail: 'Five small changes, from questions people search: “Book online any time” under the Book buttons, the Sunday hours under the home page buttons, links on the service names in both salon intros, a first-wax line in the waxing article, and a clearer search description for the gel article.',
+    where: 'Live on the site since Dec 14, 2026 (home page, both salon pages, the waxing and gel articles).',
+    links: [
+      ['Home', './?path=/story/prototypes-nov-15-2026-·-new-site-home--hero-book-any-time-dec-14'],
+      ['Lynnfield', './?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-intro-links-dec-14'],
+      ['What changed', docs('Project record/Dec 14 · Answers to questions people search')],
+    ],
+  },
+  {
     title: 'Dec 14 Gel article: structured gel',
     status: 'in-review',
     detail: 'The gel, dip or structured gel article answers “what’s the difference between structured gel and a gel manicure?” in its first sentences, and its table says structured gel is “a thicker gel shaped over the nail”, not builder gel, which the owner confirmed is a different product.',

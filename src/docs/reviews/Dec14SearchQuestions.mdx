@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · Answers to questions people search" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14, 2026"
+  title={
+    <>
+      Small answers, <em>where people look for them</em>
+    </>
+  }
+  lead="People reach the site with questions like “are you open Sundays?”, “can I book online?” and “how long should hair be for a first wax?”. Five small changes answer them where they land, using facts the site already states."
+  chips={['Dec 14, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+      <Cta href={docs('Project record/Dec 14 · Gel article: structured gel')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where                                            | Change                                                                                                                                                                                                                | See it                                                                                                                                                                                                                          |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home page, under the hero buttons                | “Book online any time. Open seven days in Lynnfield and Newburyport, including Sundays from 10 AM to 5 PM.”                                                                                                           | [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--hero-book-any-time-dec-14) · [on a phone](?path=/story/prototypes-nov-15-2026-·-new-site-home--hero-book-any-time-mobile-dec-14)                                    |
+| Both salon pages, under the Book button          | “Book online any time.”                                                                                                                                                                                               | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-intro-links-dec-14) · [Newburyport on a phone](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-intro-links-mobile-dec-14) |
+| Both salon pages, the opening paragraph          | The service names already in it now link to their pages: nails, lashes, brows, waxing, facials and HydraFacials in Lynnfield; nails, lashes, brow and lash tinting and waxing in Newburyport. The words don’t change. | As above                                                                                                                                                                                                                        |
+| Waxing article, “How long is that in weeks?”     | “First wax? If you’ve never waxed or shaved there, your hair may already be long enough. If it’s well past half an inch, a light trim makes the wax more comfortable.”                                                | [Waxing article](?path=/story/prototypes-nov-15-2026-·-new-site-journal--wax-article-first-wax-dec-14)                                                                                                                          |
+| Gel article, the description search engines show | “Structured gel vs a gel manicure vs dip powder: how they differ in price, how they go on and what each is best for.” It names the comparison people search.                                                          | Not visible on the page                                                                                                                                                                                                         |
+
+</DocTable>
+
+## Where the facts come from
+
+- Sunday hours: both salons’ hours, Sunday 10 AM to 5 PM. It says “Sundays”, not “every Sunday”, because both salons close on Easter Sunday.
+- Booking online any time: already on the FAQs page.
+- The first-wax line repeats the article’s own table (“longer than half an inch: a light trim makes it more comfortable”).
+
+The wording was checked for search before it was built. The waxing section that answers by body area waits for the owner’s answer.
+
+## Checked
+
+- The site’s checks pass, and the Storybook build passes.
+- Home and salon pages at phone width: nothing runs off the screen.
+
+</Page>

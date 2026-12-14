@@ -9,7 +9,7 @@ import { photoSlots } from '../../data/realPhotos';
 import { ChipGrid, DarkBand, FaqSection, LocationMap, RatingLine, RealPhotoBand, ReviewCarousel, familyFromPrice } from '../components/sections';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { ShellV2 } from '../components/ShellV2';
-import { BookButton, CheckList, Chevron, ClientTodo, Crumbs, MaskedImage, PhoneIcon, Pill, PinIcon, SectionIntro, Stars, TextLink, responsive } from '../components/ui';
+import { BookButton, CheckList, Chevron, ClientTodo, Crumbs, MaskedImage, PhoneIcon, Pill, PinIcon, Rich, SectionIntro, Stars, TextLink, responsive } from '../components/ui';
 import { serviceTitle } from '../data/familyContent';
 import { benefitsFor, familiesAt, featuredServices, hoursLine, hoursRows, locationContent, locationFaqs, nearbyCopy, notOfferedAt, offerLine } from '../data/locationContent';
 import { reviewsFor } from '../data/reviews';
@@ -134,7 +134,9 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
           <h1 className={t.title}>
             <span>Nail Salon</span> <em>in {location.city}, {location.region}</em>
           </h1>
-          <p className={t.intro}>{content.intro}</p>
+          <p className={t.intro}>
+            <Rich text={content.intro} />
+          </p>
           <CheckList items={content.bullets} />
           <RatingLine location={location} />
           <div className={t.actions}>
@@ -144,6 +146,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
               {location.phone}
             </Pill>
           </div>
+          <p className={t.bookNote}>Book online any time.</p>
         </div>
         <div className={t.gallery} data-count={photos.length}>
           {photos.map((photo, i) =>

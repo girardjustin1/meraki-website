@@ -124,6 +124,21 @@
   margin-top: 0.25rem;
 }
 
+/* Under the Book button (Dec 14); pulled up into the hero's 1.25rem gap so it reads with the buttons. */
+.bookNote {
+  margin: -0.6rem 0 0;
+  color: var(--color-slate-600);
+  font-size: 0.9375rem;
+}
+
+/* Service names in the intro link to their pages (Dec 14). */
+.intro a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
 /* Plain links that still meet the 44px target. */
 .textLinks {
   display: flex;

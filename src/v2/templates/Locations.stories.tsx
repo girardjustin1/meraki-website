@@ -126,6 +126,15 @@ export const PriceBandSchemaDec14: Story = {
   ),
 };
 
+/** Dec 14: the service names already in each intro link to their pages (no new words), and “Book online any time.” sits under the Book button. */
+export const LynnfieldIntroLinksDec14: Story = { tags: ['in-review'], name: 'Lynnfield · Intro links, book any time (Dec 14)', render: () => <LocationPageV2 location={lynnfield} /> };
+export const NewburyportIntroLinksMobileDec14: Story = {
+  tags: ['in-review'],
+  name: 'Newburyport · Intro links, book any time (Dec 14, mobile)',
+  globals: mobile,
+  render: () => <LocationPageV2 location={newburyport} />,
+};
+
 /** The plaza doors show no suite numbers, so the directions say to look for Meraki on the door. The address block keeps Ste 5. */
 export const NewburyportDoorDec9: Story = { tags: ['completed'], name: 'Newburyport · Look for Meraki on the door (Dec 9)', render: () => <LocationPageV2 location={newburyport} /> };
 /** Dec 11: brow and lash tinting are offered at Newburyport too (the owner, Dec 10). The page lists the Brows family, links both tint pages, and its intro, nearby-towns line, bullet and FAQ say so. Brow lamination stays in Lynnfield. */
