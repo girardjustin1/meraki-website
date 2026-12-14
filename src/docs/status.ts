@@ -42,6 +42,23 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 14 SEO progress report',
+    status: 'in-review',
+    detail: 'A weekly report on how people find the salons online, in plain words: a scorecard of ten channels, one page per channel, map grids, where we show up by town, competitors, book and call clicks, and where each number comes from. In the public library too (Justin, Dec 14), with visits, book clicks and calls shown only as a change.',
+    where: 'Local branch storybook-catchup, Dec 14, 2026. Not merged.',
+    links: [
+      ['The report', docs('SEO progress/Overview')],
+      ['What changed', docs('Project record/Dec 14 · SEO progress report')],
+    ],
+  },
+  {
+    title: 'Dec 11 search, AI and tracking settings',
+    status: 'completed',
+    detail: 'AI crawlers allowed in robots.txt (the owner’s final decision), Microsoft Clarity paused so the site measures visits with Google Analytics only, and the GitHub Pages copy of the site updating again. Nothing changes for visitors.',
+    where: 'Merged Dec 11, 2026. Written up Dec 14.',
+    links: [['What changed', docs('Project record/Dec 11 · Search, AI and tracking settings')]],
+  },
+  {
     title: 'Dec 11 hero pictures load first',
     status: 'completed',
     detail: 'On pages that open with two portraits, the largest picture on the first screen is now the one the page asks for first, on a phone and on a wide screen, with nothing extra fetched.',

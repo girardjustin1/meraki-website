@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · SEO progress report" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14, 2026"
+  title={<>How people find the salons, <em>week by week</em></>}
+  lead="A report in this library on how people find Meraki Spa online, written for the owner rather than for a marketer. It opens on a scorecard of ten channels, each with its own page: what it is, whether it’s on track, before and now, charts that each say in one sentence what they mean, what’s done and what’s next. It updates from one data file each week."
+  chips={['Dec 14, 2026', 'In review', '10 channels', 'Public, private counts as a change']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>Open the report</Cta>
+      <Cta href={docs('Project record/Dec 11 · Search, AI and tracking settings')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was asked | Done | Where |
+| --- | --- | --- |
+| A report anyone can read, not only someone who knows SEO. | A new SEO progress folder. Plain words throughout, a one-sentence summary on every chart, and a short list of the terms that can’t be avoided. | [Overview](?path=/docs/seo-progress-overview--docs) |
+| Before and after. | One card per measure: before, now, and a plain “Better”, “Worse” or “About the same” with an arrow, so color is never the only signal. | [Before and after](?path=/story/seo-progress-blocks--before-and-after) |
+| How we’re doing over the weeks. | Clicks from Google and times shown on Google, by full week, with the weeks that had a change to the site or the Google profiles marked. Visits and clicks to book on one chart, as a change from the first full week. | [Clicks by week](?path=/story/seo-progress-blocks--weekly-clicks), [Times shown by week](?path=/story/seo-progress-blocks--weekly-shown), [Visits and clicks to book](?path=/story/seo-progress-blocks--weekly-visits-and-booking) |
+| Month over month. | Per day, because both months so far are partial. | [Month by month](?path=/story/seo-progress-blocks--month-by-month) |
+| Where we are with keywords. | Every tracked search, before and now, grouped by salon, with the first page of Google shaded, now on the Google Search page. The Google Maps rank for each salon’s searches, first reading to latest, on the Google Maps page. | [Searches](?path=/story/seo-progress-blocks--searches), [Maps](?path=/story/seo-progress-blocks--maps) |
+| One page per channel, with a scorecard on top. | The overview is now a scorecard: one tile per channel (Google Search, Google Maps and profiles, Reviews, Where we show up, Competitors, Website health, Bookings and calls, Listings, AI search, Google Ads) with what it is, its status in words and an icon, the biggest change and a link. One “Decisions waiting” list gathers every open yes-or-no. Each channel page uses one template: what it is, before and now cards with a “Data from” chip, its charts, what’s done (dated), what’s next with who owns it, and the next check. | [Overview](?path=/docs/seo-progress-overview--docs), [Scorecard](?path=/story/seo-progress-channel-blocks--scorecard-story), [Channel template](?path=/story/seo-progress-channel-blocks--channel-template) |
+| Where each number comes from. | A “By tool” page: one card per tool with what it measures, when it was last read, free or paid, and the channels it feeds. Every chart and card names its tool. | [By tool](?path=/docs/seo-progress-by-tool--docs) |
+| Map grids. | Numbered circles on a map around each salon: green for top 3, amber for 4 to 10, red for 11 to 20 or not found, with the number always shown. Pick a salon, a tool and a search; before and now side by side; one sentence on where we’re strong and weak. Local Falcon and Localo are never mixed. | [Lynnfield](?path=/story/seo-progress-blocks--map-grid-lynnfield), [Newburyport](?path=/story/seo-progress-blocks--map-grid-newburyport), [Local Falcon](?path=/story/seo-progress-blocks--map-grid-local-falcon) |
+| Where we show up, town by town. | Positions for searches that name each town, then and now; the map read for each search; searches by town as sorted bars; and every gap with what we see and the next step. | [Where we show up](?path=/docs/seo-progress-channels-where-we-show-up--docs), [Lynnfield](?path=/story/seo-progress-channel-blocks--where-we-show-up), [Search by town](?path=/story/seo-progress-channel-blocks--search-by-town-story) |
+| Who we’re up against. | For each salon, a verdict and one sentence, then how often we and the named rivals are in the map’s top 3 on three searches, the full table, what they do that we don’t and how we catch up. The grid data is from Nov 23, before the Dec 11 profile fixes, and the page says so. | [Competitors](?path=/docs/seo-progress-channels-competitors--docs), [Newburyport](?path=/story/seo-progress-channel-blocks--competitors-newburyport) |
+| Book and call clicks. | Rates and shares only: the path from a visit to a booking link, phones vs computers, the 7-in-10 Newburyport share with the reasons, and screenshots of every Book and Call button, numbered, on phone and computer. | [Bookings and calls](?path=/docs/seo-progress-channels-bookings-and-calls--docs), [Book and call](?path=/story/seo-progress-blocks--book-and-call), [The buttons](?path=/story/seo-progress-blocks--book-buttons-map) |
+| Going forward, without editing pages by hand. | The SEO check writes one data file each week; `npm run seo:report` checks its shape and copies it in. Every number, chart and summary sentence comes from it. | [How this page is updated](?path=/docs/seo-progress-overview--docs) |
+| Keep the numbers out of public view until that is decided. | The full data file stays on the project computer and is never committed. Site visits, clicks to book and phone calls are shown only as a change (“up 32%”) even locally, until it is agreed the counts can be public. | [Without the data](?path=/story/seo-progress-blocks--without-data) |
+| Dec 14, Justin: put the report in the online library, so he can see it there. | A public copy of the data is committed beside the local one, and `npm run seo:report` writes both each week. In the public copy, visits, clicks to book, taps and profile calls are an index (the first value is 100), so changes and shares read the same but the counts are gone; sentences that state one are left out; share links and IDs for the map tools are dropped. The script stops if a private count would still be in it. | [Overview](?path=/docs/seo-progress-overview--docs) |
+
+</DocTable>
+
+<Callout tone="note" title="Decided Dec 14">
+  Justin asked for the report in the online library. It shows there with the real data; the counts of visits, clicks to book and calls stay a change (“up 32%”) everywhere until he says the counts themselves can be public.
+</Callout>
+
+## Checked
+
+- Built with the Dec 14 data, with only the public copy (as GitHub Pages builds it) and with neither: with data, every block fills in; with none, each shows its placeholder and nothing breaks.
+- The public copy holds no raw private count, no owner name, no phone number, no analytics ID and no share-link token; the script checks that before writing it.
+- The script refuses a data file with the wrong shape, an analytics property ID or a private phone number in it.
+- Every sentence printed from the data file goes through one filter: the owner is never named, board card numbers and internal tool names are dropped, and bracketed counts are removed while the counts are private.
+- The charts follow the library’s chart rules: one scale per chart, a legend and labels at the line ends where there are two series, a table of the numbers under each chart, and text that never relies on color alone.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

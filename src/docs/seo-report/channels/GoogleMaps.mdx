@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf, MapRanks } from '../charts';
+import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { MapGrids } from '../mapgrid';
+
+<Meta title="SEO progress/Channels/Google Maps and profiles" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      <em>Google Maps</em> and profiles
+    </>
+  }
+  lead="Where each salon ranks on Google Maps from the streets around it, and how complete each Google profile is."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ChannelIntro id="google-maps" />
+
+## Before and now
+
+<ChannelMetrics id="google-maps" />
+
+## Map grids
+
+Each circle is a spot on the map where someone searched. The number is where the salon showed in Google’s list from that spot: green is top 3, amber is 4 to 10, red is 11 to 20 or not found. Pick a salon, a tool and a search.
+
+<MapGrids />
+
+## Map rank by search
+
+<MapRanks />
+
+## Done and next
+
+<ChannelProgress id="google-maps" />
+
+</Page>

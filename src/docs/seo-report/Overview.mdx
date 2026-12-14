@@ -1,0 +1,92 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+import { AsOf, BeforeAfterCards, Caveats, Milestones } from './charts';
+import { DecisionsWaiting, Scorecard, channelHref } from './channel';
+import { report } from './data';
+
+<Meta title="SEO progress/Overview" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · updated weekly"
+  title={
+    <>
+      How people are <em>finding the salons</em>
+    </>
+  }
+  lead="Every way people find Meraki Spa online, one channel at a time: what each one is, whether it’s on track, and what happens next. Written for the owner, not for a marketer. Every chart says in one sentence what it means, and the few terms that can’t be avoided are explained at the bottom."
+  chips={['Weekly', '10 channels', 'Plain words']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={channelHref('google-search')}>
+        Start with Google Search
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+{!report && (
+  <Callout tone="client" title="The numbers are not in this copy">
+    This report reads its numbers from a data file kept on the project computer. Until it is agreed that the figures can be public, the published library shows where each number goes, but not the numbers.
+  </Callout>
+)}
+
+## Every channel at a glance
+
+Each tile is one way people find the salons. The badge says whether it’s on track; the line under it is the biggest change since the new site. Open a tile for its full page.
+
+<Scorecard />
+
+## Decisions waiting
+
+These need a yes or no before the work can go on. Each one links to the channel it holds up.
+
+<DecisionsWaiting />
+
+## The short version
+
+<BeforeAfterCards />
+
+## What the numbers can’t show yet
+
+<Caveats />
+
+## What changed, and when
+
+<Milestones />
+
+## Words used on these pages
+
+<DocTable>
+
+| Word                                | What it means here                                                                                                                                 |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Channel                             | One way people find the salons, such as Google Search, Google Maps or reviews. Each has its own page.                                              |
+| On track / Needs work / Not started | Where a channel stands this week. ✓ On track: moving the right way. ! Needs work: something is holding it back. ○ Not started: planned, not begun. |
+| Times shown                         | How many times the site appeared in someone’s Google results, whether or not they clicked. Google calls these impressions.                         |
+| Clicks from Google                  | How many of those people clicked through to the site.                                                                                              |
+| Position                            | Where the site appeared in the results, on average. 1 is the top; 1 to 10 is the first page. A lower number is better.                             |
+| Searches without “Meraki”           | People who searched for a service or a town (“nail salon newburyport”) rather than the salon’s name. These are new guests finding the salon.       |
+| Google profile                      | The salon’s listing on Google Search and Maps: hours, photos, reviews and the Book and Call buttons.                                               |
+| Map grid                            | A check of where the salon ranks on Google Maps from many points around it, drawn as numbered circles on a map.                                    |
+| Top 3 share                         | Out of all the points on a map grid, the share where a salon shows in Google’s top 3. Higher is better.                                            |
+| Clicks to book                      | Clicks on a Book button that take a guest to the booking system.                                                                                   |
+| 🔒                                  | A count kept private for now. The page shows only how much it changed (“up 32%”).                                                                  |
+
+</DocTable>
+
+## How these pages are updated
+
+Every week the SEO check writes a new data file. Running one command copies it in, and every number, chart and sentence on these pages updates from it; nothing here is typed by hand:
+
+```
+npm run seo:report -- <path to storybook_seo_report.json>
+```
+
+The full file stays on the project computer. The same command writes a public copy for this online library, in which site visits, clicks to book and phone calls are an index rather than counts; everywhere, they are shown only as a change (“up 32%”) until it is agreed the counts can be public.
+
+</Page>

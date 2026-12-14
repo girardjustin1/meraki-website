@@ -1,0 +1,82 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf } from '../charts';
+import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { TownPositions, MapGridSummary, SearchByTown, DemandByTown, NearMe, TownGaps, StepsForEveryGap, WhereCaveats } from '../geo';
+import { MapGrids } from '../mapgrid';
+
+<Meta title="SEO progress/Channels/Where we show up" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      <em>Where we show up</em>
+    </>
+  }
+  lead="Which nearby towns see each salon on Google, where the gaps are, and the next step for each gap."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ChannelIntro id="where-we-show-up" />
+
+## Before and now
+
+<ChannelMetrics id="where-we-show-up" />
+
+## Lynnfield
+
+<TownPositions salon="lynnfield" />
+
+<MapGridSummary salon="lynnfield" />
+
+### Gaps near Lynnfield
+
+<TownGaps salon="lynnfield" />
+
+## Newburyport
+
+<TownPositions salon="newburyport" />
+
+<MapGridSummary salon="newburyport" />
+
+### Gaps near Newburyport
+
+<TownGaps salon="newburyport" />
+
+## What we do for every gap
+
+<StepsForEveryGap />
+
+## On the map
+
+<MapGrids />
+
+## Search by town
+
+<SearchByTown />
+
+<DemandByTown />
+
+<NearMe />
+
+## Keep in mind
+
+<WhereCaveats />
+
+## Done and next
+
+<ChannelProgress id="where-we-show-up" />
+
+</Page>

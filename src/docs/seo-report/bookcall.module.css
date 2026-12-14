@@ -1,0 +1,233 @@
+/* Book and call clicks. Uses the series colors and ink from report.module.css (.root). */
+
+.group {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* Screenshots with numbered buttons */
+.phones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.computers {
+  display: grid;
+  gap: 1.5rem;
+}
+.shot {
+  margin: 0;
+  width: 100%;
+}
+.shotTitle {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.shotFrame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(11, 11, 11, 0.14);
+  border-radius: 10px;
+  background: #fff;
+}
+.shotFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed var(--series-1);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+.boxCall {
+  border-color: var(--series-2);
+}
+.pin,
+.keyPin {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--series-1);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px #fff;
+}
+.pin {
+  position: absolute;
+  top: -0.75rem;
+  left: -0.75rem;
+}
+.pinCall {
+  background: #b5501d;
+}
+.key {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.key li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.keyPin {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0.7rem;
+  box-shadow: none;
+}
+
+/* Bars */
+.bars {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+.barRow,
+.stackRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr) 3.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  outline-offset: 2px;
+}
+.stackRow {
+  grid-template-columns: minmax(5rem, 9rem) minmax(0, 1fr);
+}
+.barLabel {
+  color: var(--ink);
+}
+.barTrack {
+  display: block;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--grid);
+  overflow: hidden;
+}
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+.barValue {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.tip {
+  left: 60%;
+  top: 0;
+}
+
+/* 100% stacked bars */
+.stacks {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.stack {
+  display: flex;
+  min-width: 0;
+  gap: 2px;
+  height: 30px;
+}
+.segment {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding: 0 0.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.segment:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.segment:last-child {
+  border-radius: 0 4px 4px 0;
+  justify-content: flex-end;
+  color: #191919;
+}
+
+.rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+.rate {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.rate p {
+  margin: 0;
+}
+.rateName {
+  margin-bottom: 0.2rem !important;
+  color: var(--ink-2);
+}
+
+.explain {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.explain p {
+  margin: 0;
+}
+
+.twoLists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.caveats {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+@media (max-width: 520px) {
+  .computers .pin {
+    top: -0.55rem;
+    left: -0.55rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    font-size: 0.62rem;
+  }
+  .barRow {
+    grid-template-columns: minmax(0, 1fr) 3rem;
+  }
+  .barRow .barLabel {
+    grid-column: 1 / -1;
+  }
+}

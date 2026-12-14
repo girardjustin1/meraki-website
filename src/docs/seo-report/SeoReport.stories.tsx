@@ -1,0 +1,149 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { BeforeAfterCards, KeywordPositions, MapRanks, MonthTiles, WeeklyBars, WeeklyVisits } from './charts';
+import { MapGrids } from './mapgrid';
+import { BookAndCallSection, ButtonMap } from './bookcall';
+
+/**
+ * The blocks of the SEO progress report, one per story, so each can be
+ * reviewed on its own. They read the report data (the local file, else the
+ * public copy; see ./data.ts), and with neither each shows its placeholder.
+ * “Without the data” shows that state on purpose.
+ */
+const meta = {
+  title: 'SEO progress/Blocks',
+  parameters: { layout: 'padded' },
+  tags: ['in-review'],
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const wide = { maxWidth: 900 };
+
+export const BeforeAndAfter: Story = {
+  name: 'Before and after (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <BeforeAfterCards />
+    </div>
+  ),
+};
+export const WeeklyClicks: Story = {
+  name: 'Clicks from Google, week by week (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <WeeklyBars field="clicks" title="Clicks from Google, week by week" unit="clicks" />
+    </div>
+  ),
+};
+export const WeeklyShown: Story = {
+  name: 'Times shown on Google, week by week (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <WeeklyBars field="impressions" title="Times the site was shown on Google, week by week" unit="times shown" />
+    </div>
+  ),
+};
+export const WeeklyVisitsAndBooking: Story = {
+  name: 'Visits and clicks to book, week by week (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <WeeklyVisits />
+    </div>
+  ),
+};
+export const MonthByMonth: Story = {
+  name: 'Month by month (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MonthTiles />
+    </div>
+  ),
+};
+export const Searches: Story = {
+  name: 'Where the site shows on Google, search by search (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <KeywordPositions />
+    </div>
+  ),
+};
+export const Maps: Story = {
+  name: 'On Google Maps, near each salon (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapRanks />
+    </div>
+  ),
+};
+export const WithoutData: Story = {
+  name: 'Without the data: the published library (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <BeforeAfterCards data={null} />
+      <WeeklyBars data={null} field="clicks" title="Clicks from Google, week by week" unit="clicks" />
+    </div>
+  ),
+};
+
+const mapWide = { maxWidth: 1040 };
+
+export const MapGridLynnfield: Story = {
+  name: 'Map grid, Lynnfield (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="lynnfield" source="Localo" />
+    </div>
+  ),
+};
+export const MapGridNewburyport: Story = {
+  name: 'Map grid, Newburyport (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="newburyport" source="Localo" />
+    </div>
+  ),
+};
+export const MapGridLocalFalcon: Story = {
+  name: 'Map grid, Local Falcon baseline (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="lynnfield" source="Local Falcon" keyword="nail salon" />
+    </div>
+  ),
+};
+export const MapGridWithoutData: Story = {
+  name: 'Map grid without the data (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids data={null} />
+    </div>
+  ),
+};
+
+const bookWide = { maxWidth: 1040 };
+
+export const BookAndCall: Story = {
+  name: 'Book and call clicks (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <BookAndCallSection />
+    </div>
+  ),
+};
+export const BookButtonsMap: Story = {
+  name: 'Every Book and Call button (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <ButtonMap />
+    </div>
+  ),
+};
+export const BookAndCallWithoutData: Story = {
+  name: 'Book and call clicks without the data (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <BookAndCallSection data={null} />
+    </div>
+  ),
+};

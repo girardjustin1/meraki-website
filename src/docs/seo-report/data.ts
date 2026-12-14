@@ -1,0 +1,350 @@
+/**
+ * The SEO progress report's data.
+ *
+ * Two copies of the numbers. The full one, src/data/seo-report.local.json, is
+ * git-ignored and stays on this computer. The public one,
+ * src/data/seo-report.public.json, is committed: the same report with private
+ * counts turned into an index and private sentences left out
+ * (scripts/seo-report-public.mjs), so the library on GitHub Pages shows the
+ * real report (Justin, Dec 14, 2026). A copy with the local file reads that;
+ * any other copy reads the public one. To refresh both:
+ *
+ *   npm run seo:report -- <path to storybook_seo_report.json>
+ *
+ * The SEO check writes that file each week; the script checks its shape and
+ * copies it in. Nothing on the report pages is typed by hand.
+ *
+ * Figures marked private (site visits, clicks to book, phone taps) are shown
+ * only as a change (“up 32%”) until it is agreed they can be
+ * public. Flip PRIVATE_COUNTS_CLEARED to show the counts themselves.
+ */
+
+export const PRIVATE_COUNTS_CLEARED = false;
+
+export interface BeforeAfter {
+  metric: string;
+  before: number | null;
+  after: number | null;
+  unit: string;
+  betterWhen: 'higher' | 'lower';
+  /** "YYYY-MM-DD" or "YYYY-MM-DD/YYYY-MM-DD". */
+  beforeDate: string;
+  afterDate: string;
+  note: string | null;
+  private: boolean;
+}
+
+export interface Week {
+  weekStart: string;
+  weekEnd: string;
+  clicks: number | null;
+  impressions: number | null;
+  avgPosition: number | null;
+  bookClicks: number | null;
+  phoneClicks: number | null;
+  sessions: number | null;
+  note: string | null;
+  private_fields: string[];
+}
+
+export interface Month {
+  month: string;
+  start: string;
+  end: string;
+  days: number;
+  clicks: number | null;
+  impressions: number | null;
+  clicksPerDay: number | null;
+  bookClicksPerDay: number | null;
+  sessionsPerDay: number | null;
+  note: string | null;
+  private_fields: string[];
+}
+
+export interface Keyword {
+  keyword: string;
+  salon: string;
+  service: string;
+  positionBefore: number | null;
+  positionNow: number | null;
+  impressionsBefore: number | null;
+  impressionsNow: number | null;
+  beforeDates: string;
+  nowDates: string;
+}
+
+export interface MapRank {
+  salon: string;
+  keyword: string;
+  points: {
+    date: string;
+    rank_among_competitors: number | null;
+    visibility_0_100: number | null;
+  }[];
+}
+
+/* ——— Dec 14 layout: channels, tools and map grids ——— */
+
+export type ChannelStatus = 'on track' | 'needs work' | 'not started';
+
+export interface ChannelMetric {
+  name: string;
+  /** Numbers or words ("85% (33/39)", "live"); null when there is no before. Private ones are null with rawCountsHidden. */
+  before: number | string | null;
+  now: number | string | null;
+  change: string;
+  source: string;
+  private: boolean;
+  rawCountsHidden?: boolean;
+  beforeDate?: string;
+  nowDate?: string;
+  note?: string | null;
+}
+
+export interface Channel {
+  id: string;
+  name: string;
+  what: string;
+  status: ChannelStatus;
+  dataFrom: string[];
+  reuses: string[] | null;
+  metrics: ChannelMetric[];
+  perSalon?: { salon: string; metrics: ChannelMetric[] }[];
+  doneSoFar: { date: string; done: string }[];
+  next: { action: string; owner: string }[];
+  nextCheck: string | null;
+  needsDecision: string | null;
+}
+
+export interface Tool {
+  tool: string;
+  measures: string;
+  lastPull: string | null;
+  cost: string;
+  feeds: string[];
+  metrics: { channel: string; metric: string }[];
+}
+
+export interface GridPoint {
+  lat: number;
+  lng: number;
+  /** null: not in the top 20 at this point. */
+  ourRank: number | null;
+  top1: string | null;
+}
+
+export interface GridScan {
+  scanDate: string;
+  summary: { points: number; foundIn: number; avgRankWhenFound: number | null; avgRankAll: number | null; top3SharePct: number; top1Leader: string | null };
+  points: GridPoint[];
+}
+
+export interface MapGrid {
+  keyword: string;
+  salon: string;
+  source: 'Local Falcon' | 'Localo' | string;
+  center: { lat: number; lng: number };
+  gridSize: string;
+  radiusMi: number;
+  before: GridScan;
+  /** A scan, or { status: 'pending', note } when no like-for-like re-scan exists yet. */
+  now: GridScan | { status: string; note: string };
+}
+
+export const isScan = (s: MapGrid['now']): s is GridScan => 'points' in s;
+
+export interface CompetitorRow {
+  name: string;
+  town: string;
+  distanceFromUs: string;
+  googleRating: number | null;
+  googleReviews: number | null;
+  top3SharePct: { nailSalon: number | null; pedicure: number | null; gelNails: number | null };
+  beatsUs: string | null;
+  note: string | null;
+}
+
+export interface Competitors {
+  title: string;
+  source: string;
+  salons: {
+    salon: string;
+    verdict: string;
+    directCompetitors: string[];
+    sentence: string;
+    us: { name: string; googleRating: number | null; googleReviews: number | null; top3SharePct: CompetitorRow['top3SharePct'] };
+    table: CompetitorRow[];
+    whatTheyDoThatWeDont: string[];
+    catchUp: string[];
+  }[];
+  recentPositionsNote: string | null;
+  needsPaidPull: string | null;
+  caveats: string[];
+}
+
+export interface WhereWeShowUp {
+  title: string;
+  windows: { then: string; now: string; townTotals: string };
+  salons: {
+    salon: string;
+    townKeywords: { query: string; positionThen: number | null; positionNow: number | null; change: number | null; impressionsThen: number | null; impressionsNow: number | null }[];
+    townKeywordsMissing: string[];
+    mapGrid: { keyword: string; source: string; rank: number | null; visibility: number | null; strong: string; weak: string; sentence: string }[];
+    localFalconBaselineNov23: { keyword: string; avgRankWhereFound: number | null; top3SharePct: number | null; foundPointsOf49: number | null }[];
+    gaps: { town: string; evidence: string; nextStep: string }[];
+  }[];
+  stepsForEveryGap: string[];
+  searchByTown: { town: string; clicks: number; impressions: number; note?: string | null }[];
+  nearMe: { window: string; clicks: number; impressions: number; top: { query: string; clicks: number; impressions: number; position: number }[]; note: string };
+  demandByTown: { source: string; rows: { town: string; searchesPerMonth: number }[] };
+  caveats: string[];
+}
+
+export interface BookAndCall {
+  window: string;
+  privacyNote: string;
+  ratesPer100Sessions: { mobile: { book: number; call: number }; desktop: { book: number; call: number }; note: string };
+  deviceShare: { bookTapsMobilePct: number; callTapsMobilePct: number; sessionsMobilePct: number };
+  salonShare: { newburyportPct: number; lynnfieldPct: number };
+  funnel: { window: string; steps: { step: string; pctOfVisits: number }[]; note: string };
+  entryPagesToBook: { source: string; rows: { page: string; sharePct: number; note?: string }[] };
+  callStartPages: { source: string; rows: { page: string; sharePct: number; note?: string }[] };
+  explain: { newburyportVsLynnfield: string; phoneTapsLow: string };
+  nextStep: string;
+}
+
+export interface Conversions {
+  pctChange: { metric: string; change: string; compare: string }[];
+  bySalon: { newburyportShareOfBookTaps: string; lynnfieldShareOfBookTaps: string; note: string };
+  byChannel: Record<string, string>;
+  reconciliation: { verdict: string };
+  likelyCause: string;
+  nextStep: string;
+  caveats: string[];
+}
+
+export interface SeoReport {
+  asOf: string;
+  /** A list of tools since Dec 14 (a sentence before). */
+  sources: Tool[] | string;
+  baseline: { label: string; date: string };
+  beforeAfter: BeforeAfter[];
+  weekly: Week[];
+  monthly: Month[];
+  keywords: Keyword[];
+  mapRanks: MapRank[];
+  closeToPage1: string[];
+  milestones: { date: string; label: string }[];
+  next: string[];
+  caveats: string[];
+  channels?: Channel[];
+  mapGrids?: MapGrid[];
+  mapGridsMeta?: { note: string; ourRank: string; summaryFields: string; freshScanCost: string; headline: string[] };
+  competitors?: Competitors;
+  whereWeShowUp?: WhereWeShowUp;
+  bookAndCall?: BookAndCall;
+  conversions?: Conversions;
+}
+
+/** The local file, if this copy of the library has one, then the public copy. Vite's glob returns nothing for a missing file. */
+const local = import.meta.glob<SeoReport>('../../data/seo-report.local.json', {
+  eager: true,
+  import: 'default',
+});
+const shared = import.meta.glob<SeoReport>('../../data/seo-report.public.json', {
+  eager: true,
+  import: 'default',
+});
+
+/** The report's data: the local file when there is one, else the public copy; null if neither exists. */
+export const report: SeoReport | null = Object.values(local)[0] ?? Object.values(shared)[0] ?? null;
+
+// ——— Formatting, in the site's plain style ———
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+const parts = (iso: string) => iso.split('-').map(Number) as [number, number, number];
+
+/** "2026-12-07" → "Dec 7". */
+export const day = (iso: string) => {
+  const [, m, d] = parts(iso);
+  return `${MONTHS[m - 1]} ${d}`;
+};
+
+/** "2026-12-07" + "2026-12-13" → "Dec 7–13"; across months → "Nov 30–Dec 6". */
+export const span = (start: string, end: string) => {
+  const [, m1] = parts(start);
+  const [, m2, d2] = parts(end);
+  return m1 === m2 ? `${day(start)}–${d2}` : `${day(start)}–${day(end)}`;
+};
+
+/** A "start/end" or single date as words. */
+export const dates = (value: string) => {
+  const [a, b] = value.split('/');
+  return b ? span(a, b) : day(a);
+};
+
+/** "2026-11" → "November". */
+export const monthName = (ym: string) => FULL_MONTHS[Number(ym.split('-')[1]) - 1];
+
+/** Thousands with commas; up to one decimal when the value has one. */
+export const num = (n: number) =>
+  n.toLocaleString('en-US', {
+    maximumFractionDigits: Number.isInteger(n) ? 0 : 1,
+  });
+
+/** Percent change from a to b, rounded. */
+export const pct = (a: number, b: number) => Math.round(((b - a) / a) * 100);
+
+export type Direction = 'better' | 'worse' | 'same';
+
+/** Better, worse or the same, for a metric where higher (or lower) is better. Within 1% is the same. */
+export function direction(before: number, after: number, betterWhen: 'higher' | 'lower'): Direction {
+  const change = before === 0 ? after - before : (after - before) / Math.abs(before);
+  if (Math.abs(change) < 0.01) return 'same';
+  const up = after > before;
+  return up === (betterWhen === 'higher') ? 'better' : 'worse';
+}
+
+/** "up 32%", "down 11%", "no change". */
+export const changeWords = (before: number, after: number) => {
+  const p = pct(before, after);
+  return p === 0 ? 'no change' : `${p > 0 ? 'up' : 'down'} ${Math.abs(p)}%`;
+};
+
+/** Full weeks only: a week the source marks as partial is left out of week-by-week charts. */
+export const fullWeeks = (weeks: Week[]) => weeks.filter((w) => !/^partial/i.test(w.note ?? ''));
+
+/** The tools, whatever shape the file uses. */
+export const tools = (r: SeoReport): Tool[] => (Array.isArray(r.sources) ? r.sources : []);
+
+/** "Search Console, GA4 and Localo". */
+export const and = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
+const SALONS: Record<string, string> = { lynnfield: 'Lynnfield', newburyport: 'Newburyport' };
+export const salonName = (slug: string) => SALONS[slug] ?? slug;
+
+/**
+ * Text from the data file, made fit for these pages: the owner is “the owner”, never by name;
+ * no board card numbers or tool names for internal notes; and no raw counts in brackets (visits, taps), which stay private
+ * until PRIVATE_COUNTS_CLEARED. Applied to every sentence the pages print from the file.
+ */
+export const plain = (text: string | null | undefined) => {
+  if (!text) return '';
+  let t = text
+    .replace(/Krysteen/g, 'the owner')
+    .replace(/,?\s*card\s*\d+/gi, '')
+    .replace(/\bTrello cards?\b/g, 'task cards')
+    .replace(/\b(Trello|Granola)\b/g, 'our notes');
+  if (!PRIVATE_COUNTS_CLEARED) {
+    t = t
+      .replace(/\s*\((\d[\d,]*\s*(vs|of|taps?)\b[^)]*)\)/gi, '')
+      .replace(/\s*\(\d[\d,]*\s+taps?[^)]*\)/gi, '')
+      .replace(/\b\d[\d,]* of its \d[\d,]*\b/gi, 'most');
+  }
+  return t.replace(/^the owner/, 'The owner');
+};
+
+/** Owners, as the pages name them. */
+export const ownerName = (owner: string) => (/krysteen|owner/i.test(owner) ? 'The owner' : owner === 'SEO' ? 'SEO check' : owner);

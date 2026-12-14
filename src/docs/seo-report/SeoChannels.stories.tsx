@@ -1,0 +1,103 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { ByTool, ChannelIntro, ChannelMetrics, ChannelProgress, DecisionsWaiting, Scorecard } from './channel';
+import { CompetitorNotes, SalonCompetitors } from './competitors';
+import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } from './geo';
+
+/**
+ * The by-channel blocks of the SEO progress report (Dec 14): the scorecard, the
+ * shared channel template, the "By tool" cards, and the Where we show up and
+ * Competitors views. Like the other blocks, they read the report data (the local
+ * file, else the public copy; see ./data.ts) and show a placeholder without it.
+ */
+const meta = {
+  title: 'SEO progress/Channel blocks',
+  parameters: { layout: 'padded' },
+  tags: ['in-review'],
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const wide = { maxWidth: 1000 };
+
+export const ScorecardStory: Story = {
+  name: 'Scorecard (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <Scorecard />
+    </div>
+  ),
+};
+
+export const Decisions: Story = {
+  name: 'Decisions waiting (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <DecisionsWaiting />
+    </div>
+  ),
+};
+
+export const ChannelTemplate: Story = {
+  name: 'Channel template: Google Maps (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <ChannelIntro id="google-maps" />
+      <ChannelMetrics id="google-maps" />
+      <ChannelProgress id="google-maps" />
+    </div>
+  ),
+};
+
+export const Tools: Story = {
+  name: 'By tool (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <ByTool />
+    </div>
+  ),
+};
+
+export const WhereWeShowUp: Story = {
+  name: 'Where we show up: Lynnfield (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <TownPositions salon="lynnfield" />
+      <MapGridSummary salon="lynnfield" />
+      <TownGaps salon="lynnfield" />
+    </div>
+  ),
+};
+
+export const SearchByTownStory: Story = {
+  name: 'Search by town (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <SearchByTown />
+      <DemandByTown />
+    </div>
+  ),
+};
+
+export const CompetitorsNewburyport: Story = {
+  name: 'Competitors: Newburyport (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <SalonCompetitors salon="newburyport" />
+      <CompetitorNotes />
+    </div>
+  ),
+};
+
+export const ChannelsWithoutData: Story = {
+  name: 'Without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <Scorecard data={null} />
+      <ChannelIntro id="google-search" data={null} />
+      <ByTool data={null} />
+      <TownPositions salon="lynnfield" data={null} />
+      <SalonCompetitors salon="lynnfield" data={null} />
+    </div>
+  ),
+};

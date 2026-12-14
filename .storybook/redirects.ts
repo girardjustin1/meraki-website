@@ -7,6 +7,8 @@
  * `--docs` ending). manager.ts rewrites the URL before Storybook reads it.
  */
 export const movedDocs: Record<string, string> = {
+  'seo-progress-keywords-and-maps': 'seo-progress-channels-google-search',
+  'seo-progress-where-we-show-up': 'seo-progress-channels-where-we-show-up',
   'design-system-foundations-accessibility': 'foundations-accessibility',
   'design-system-foundations-brand-assets': 'brand-brand-assets',
   'design-system-foundations-colors': 'foundations-colors',

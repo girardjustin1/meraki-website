@@ -17,6 +17,7 @@ const preview: Preview = {
         // Ten folders, top to bottom. The finished work comes first, then how it
         // is built, then the record of how the project was run:
         //   Start Here      what this is and what is inside, for someone new to it
+        //   SEO progress    how people find the salons on Google, week by week, in plain words
         //   Site pages      every page at desktop, tablet and mobile, then its states and options
         //   Components      the building blocks of the live site
         //   Brand           style guide, logo, swan, brand assets, illustration and imagery
@@ -29,6 +30,8 @@ const preview: Preview = {
         order: [
           'Start Here',
           ['Overview', 'What’s inside'],
+          'SEO progress',
+          ['Overview', 'Channels', ['Google Search', 'Google Maps and profiles', 'Reviews', 'Where we show up', 'Competitors', 'Website health', 'Bookings and calls', 'Listings', 'AI search', 'Google Ads'], 'By tool', 'Blocks', 'Channel blocks'],
           'Site pages',
           [
             'About this site',
@@ -47,7 +50,7 @@ const preview: Preview = {
             ['Home', 'Services', 'Locations', 'About & visit', 'Journal', 'Booking'],
           ],
           'Components',
-          ['Site components', ['Overview', 'UI primitives', 'Sections', 'Page shell', 'Booking hand-off screen', 'Analytics events']],
+          ['Site components', ['Overview', 'UI primitives', 'Sections', 'Page shell', 'Booking hand-off screen', 'Analytics events', 'Files for search and AI']],
           'Brand',
           ['Style guide', 'Logo', 'Swan', 'Brand assets', 'Illustration system', 'Imagery rules', 'Image inventory', 'Imagery · Current vs combined'],
           'Foundations',
@@ -64,6 +67,10 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 14 · SEO progress report',
+            ['Docs', 'Edits'],
+            'Dec 11 · Search, AI and tracking settings',
+            ['Docs', 'Edits'],
             'Dec 11 · Hero pictures load first',
             ['Docs', 'Edits'],
             'Dec 11 · Agent-readable pages',

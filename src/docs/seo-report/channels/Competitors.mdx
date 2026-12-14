@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf } from '../charts';
+import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { SalonCompetitors, CompetitorNotes } from '../competitors';
+
+<Meta title="SEO progress/Channels/Competitors" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      Competitors: <em>who we’re up against</em>
+    </>
+  }
+  lead="The salons that beat Meraki on Google Maps near each location, what they do that we don’t, and how to catch up."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ChannelIntro id="competitors" />
+
+## Before and now
+
+<ChannelMetrics id="competitors" />
+
+## Near each salon
+
+<SalonCompetitors salon="lynnfield" />
+
+<SalonCompetitors salon="newburyport" />
+
+## Since then, and what to keep in mind
+
+<CompetitorNotes />
+
+## Done and next
+
+<ChannelProgress id="competitors" />
+
+</Page>

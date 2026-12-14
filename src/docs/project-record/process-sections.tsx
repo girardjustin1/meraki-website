@@ -15,7 +15,7 @@ export const ProcessHero = () => (
       </>
     }
     lead="Each round ends with something Meraki can click through and a dated record of what was decided. This page shows the rounds so far, what is being built now, what is left before launch, and what we are waiting on."
-    chips={['Eighteen rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
+    chips={['Twenty rounds so far', 'Launch candidate', `${clientTodos.length} items waiting on Meraki`]}
     actions={
       <CtaRow>
         <Cta kind="primary" href={docs('Project record/Nov 23 · Launch readiness')}>
@@ -187,6 +187,20 @@ export const Rounds = () => (
         status: 'done',
         body: 'The largest picture on the first screen loads first, on a phone and on a wide screen, with nothing extra fetched.',
         links: [['Review page', docs('Project record/Dec 11 · Hero pictures load first')]],
+      },
+      {
+        date: 'Dec 11, 2026',
+        title: 'Round 19 · Search, AI and tracking settings',
+        status: 'done',
+        body: 'AI crawlers allowed, Microsoft Clarity paused so visits are measured with Google Analytics only, and the GitHub Pages copy updating again. Nothing changes for visitors.',
+        links: [['Review page', docs('Project record/Dec 11 · Search, AI and tracking settings')]],
+      },
+      {
+        date: 'Dec 14, 2026',
+        title: 'Round 20 · SEO progress report',
+        status: 'now',
+        body: 'A weekly report, in plain words, on how people find the salons on Google and Google Maps: before and after, week by week and month by month, search by search.',
+        links: [['Review page', docs('Project record/Dec 14 · SEO progress report')]],
       },
       {
         date: 'After that',

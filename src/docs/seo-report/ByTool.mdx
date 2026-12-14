@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../components';
+import { AsOf } from './charts';
+import { ByTool } from './channel';
+
+<Meta title="SEO progress/By tool" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · where the numbers come from"
+  title={
+    <>
+      Every number, <em>by the tool that measures it</em>
+    </>
+  }
+  lead="The same report turned around: one card per tool, what it tells us, when it was last read, whether it costs anything, and which channels it feeds. Every chart and card on the channel pages names its tool in a “Data from” chip."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ByTool />
+
+</Page>
