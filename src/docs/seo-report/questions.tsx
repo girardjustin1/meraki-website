@@ -66,9 +66,12 @@ export function QuestionSummary({ data = defaultReport }: Props) {
   if (!qt) return <NoData what="What people ask" />;
   const by = qt.counts?.byAnswerStatus ?? ORDER.reduce((acc, k) => ({ ...acc, [k]: qt.themes.filter((t) => t.answerStatus === k).length }), {} as Record<AnswerStatus, number>);
   const total = qt.themes.length;
-  const quick = qt.opportunities.filter((o) => o.quadrant === 'quick win').length;
-  const flying = qt.opportunities.filter((o) => moving(o.inFlight)).length;
-  const waiting = qt.counts?.needsYourAnswer ?? qt.opportunities.filter((o) => waitsOnOwner(o.inFlight)).length;
+  // The card counts quick wins only, so it matches “Quick wins (11)” in the list.
+  const quickList = qt.opportunities.filter((o) => o.quadrant === 'quick win');
+  const qw = qt.counts?.quickWins;
+  const quick = qw?.total ?? quickList.length;
+  const flying = qw?.inFlight ?? quickList.filter((o) => moving(o.inFlight)).length;
+  const waiting = qw?.needsYourAnswer ?? quickList.filter((o) => waitsOnOwner(o.inFlight)).length;
   const rising = qt.themes.filter((t) => t.demand.trend?.direction === 'up').length;
   return (
     <div className={`${s.root} ${q.root}`}>
