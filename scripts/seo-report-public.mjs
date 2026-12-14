@@ -70,6 +70,7 @@ export function scrubNames(text) {
       .replace(/\bspecialOpeningHoursSpecification\b/g, 'the holiday-hours field')
       .replace(/\bGBP\b/g, 'Google profile')
       .replace(/\bGA4\b/g, 'Google Analytics')
+      .replace(/\ball in Justin todo\b/g, 'all on Justin’s list')
   );
 }
 

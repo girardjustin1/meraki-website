@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NoData } from './charts';
-import { NEEDS_ANSWER, day, num, ownerName, plain, report as defaultReport, type FocusGroup, type Keyword, type SeoReport } from './data';
+import { NEEDS_ANSWER, day, moving, num, ownerName, waitsOnOwner, plain, report as defaultReport, type FocusGroup, type Keyword, type SeoReport } from './data';
 import { periodWords } from './template';
 import p from './searchpriority.module.css';
 import t from './template.module.css';
@@ -74,7 +74,12 @@ function GroupTags({ f }: { f: FocusGroup }) {
   if (!f.inFlight && !f.waitingOn) return null;
   return (
     <>
-      {f.inFlight && <span className={`${t.tag} ${t.tagFlight}`}>↻ Already in flight</span>}
+      {moving(f.inFlight) && <span className={`${t.tag} ${t.tagFlight}`}>↻ Already in flight</span>}
+      {!f.waitingOn && waitsOnOwner(f.inFlight) && (
+        <span className={`${t.tag} ${t.tagWait}`} title={plain(f.inFlight!.what)}>
+          {NEEDS_ANSWER}
+        </span>
+      )}
       {f.waitingOn && (
         <span className={`${t.tag} ${t.tagWait}`} title={`${plain(f.waitingOn.what)}${f.waitingOn.askedOn ? ` (asked ${day(f.waitingOn.askedOn)})` : ''}`}>
           {NEEDS_ANSWER}
@@ -135,8 +140,9 @@ export function FocusOnThese({ data = defaultReport }: Props) {
               {UPPER_BOUND.has(f.id) && f.missedClicks != null && <p className={p.cardNote}>An upper bound: many other businesses are called Meraki.</p>}
               {f.inFlight && (
                 <p className={p.cardNote}>
-                  In flight: {plain(f.inFlight.what)}
-                  {f.inFlight.where ? ` (${plain(f.inFlight.where).toLowerCase()})` : ''}.
+                  {waitsOnOwner(f.inFlight) ? `${NEEDS_ANSWER}: ` : 'In flight: '}
+                  {plain(f.inFlight.what)}
+                  {f.inFlight.where && !waitsOnOwner(f.inFlight) ? ` (${plain(f.inFlight.where).toLowerCase()})` : ''}.
                 </p>
               )}
               {f.owner?.length ? <p className={p.cardWho}>Who: {who(f.owner)}</p> : null}

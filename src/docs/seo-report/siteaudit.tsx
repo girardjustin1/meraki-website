@@ -1,8 +1,11 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { NoData } from './charts';
 import {
+  NEEDS_ANSWER,
   day,
+  moving,
   ownerName,
+  waitsOnOwner,
   plain,
   report as defaultReport,
   type AuditArea,
@@ -67,8 +70,22 @@ function AreaChip({ area }: { area: AuditArea }) {
   );
 }
 
+/** One line on in-flight work; work parked on the owner's answer says so instead. */
+function InFlightLine({ f }: { f: NonNullable<AuditOpportunity['inFlight']> }) {
+  return waitsOnOwner(f) ? (
+    <p>
+      <strong>{NEEDS_ANSWER}:</strong> {plain(f.what)}
+    </p>
+  ) : (
+    <p>
+      <strong>Already in flight:</strong> {plain(f.what)} ({plain(f.where)})
+    </p>
+  );
+}
+
 function InFlightChip({ item }: { item: AuditOpportunity }) {
   if (!item.inFlight) return null;
+  if (waitsOnOwner(item.inFlight)) return <span className={`${a.chip} ${a.waitChip}`}>{NEEDS_ANSWER}</span>;
   return (
     <span className={`${a.chip} ${a.inFlight}`}>
       <span aria-hidden="true">↻</span>
@@ -193,7 +210,7 @@ export function ImpactEffortChart({ data = defaultReport, set, prefix = 'audit',
       const i = g.indexOf(p);
       const r = n === 1 ? 0 : n === 2 ? 14 : n <= 4 ? 19 : 23;
       const angle = -Math.PI / 2 + (2 * Math.PI * i) / n;
-      return { ...p, item: p.item!, px: sx(p.x) + r * Math.cos(angle), py: sy(p.y) + r * Math.sin(angle) };
+      return { ...p, inFlight: !!p.inFlight && !waitsOnOwner(p.item!.inFlight), item: p.item!, px: sx(p.x) + r * Math.cos(angle), py: sy(p.y) + r * Math.sin(angle) };
     });
   }, [au]);
 
@@ -338,11 +355,7 @@ export function ImpactEffortChart({ data = defaultReport, set, prefix = 'audit',
               </span>
             </span>
             <p>{plain(chosen.whatToChange)}</p>
-            {chosen.inFlight && (
-              <p>
-                <strong>Already in flight:</strong> {plain(chosen.inFlight.what)} ({plain(chosen.inFlight.where)})
-              </p>
-            )}
+            {chosen.inFlight && <InFlightLine f={chosen.inFlight} />}
             <p>
               <strong>Who:</strong> {owners(chosen.owner)}
             </p>
@@ -431,7 +444,7 @@ export function AuditPriorityList({ data = defaultReport, set, prefix = 'audit' 
       {QUADRANTS.map((q) => {
         const items = au.opportunities.filter((o) => o.quadrant === q.key).sort((x, y) => x.rank - y.rank);
         if (!items.length) return null;
-        const flying = items.filter((o) => o.inFlight).length;
+        const flying = items.filter((o) => moving(o.inFlight)).length;
         return (
           <section key={q.key} className={a.group}>
             <h4>
@@ -479,11 +492,7 @@ export function AuditPriorityList({ data = defaultReport, set, prefix = 'audit' 
                         <strong>Why skip, whatever the scores:</strong> {plain(o.skipReason)}
                       </p>
                     )}
-                    {o.inFlight && (
-                      <p>
-                        <strong>Already in flight:</strong> {plain(o.inFlight.what)} ({plain(o.inFlight.where)})
-                      </p>
-                    )}
+                    {o.inFlight && <InFlightLine f={o.inFlight} />}
                     <p className={a.meta}>
                       Who: {owners(o.owner)} · Impact {o.impact} of 5 · Effort {o.effort} of 5
                       {o.beatsOrMatches?.beats.length ? ` · Puts us ahead of ${o.beatsOrMatches.beats.join(' and ')}` : ''}
