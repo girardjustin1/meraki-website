@@ -3,6 +3,8 @@
   --area-content: #257de0;
   --area-site: #f47230;
   --area-seo: #00b894;
+  /* Google profile work: checked against content and seo, the only areas it shares a chart with. */
+  --area-gbp: #f2a600;
 }
 
 /* The 2×2 chart */
@@ -371,4 +373,19 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Facts a change waits on (question themes) */
+.needs {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #b9770e;
+  border-radius: 0 8px 8px 0;
+  background: #fdf6e8;
+  font-size: 0.88rem;
+}
+
+.needs ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
 }

@@ -1,0 +1,294 @@
+/* What people ask (Dec 14, 2026). Shares report.module.css's variables through .root. */
+.root {
+  --answer-good: #006c10;
+  --answer-partial: #8a5a00;
+  --answer-none: #a3262a;
+}
+
+.h4 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+/* Where we answer each topic: one segmented bar, labelled in place */
+.stack {
+  display: flex;
+  gap: 2px;
+  max-width: 720px;
+  min-height: 2.25rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.segment {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 4.5rem;
+  padding: 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.segment.good {
+  background: #e3f1e4;
+}
+
+.segment.partial {
+  background: #fbeccc;
+}
+
+.segment.none {
+  background: #f8dcdc;
+}
+
+/* Answer status badges: icon + words, never colour alone */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.good {
+  color: var(--answer-good);
+}
+
+.partial {
+  color: var(--answer-partial);
+}
+
+.none {
+  color: var(--answer-none);
+}
+
+.badge.good {
+  background: #e9f5ea;
+}
+
+.badge.partial {
+  background: #fdf3df;
+}
+
+.badge.none {
+  background: #fbecec;
+}
+
+/* Start with these */
+.wins {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.3rem;
+  line-height: 1.7;
+}
+
+.winLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #f0f0f0;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.pillGo {
+  background: #e9f5ea;
+  color: var(--good);
+}
+
+.pillWait {
+  background: #fdf3df;
+  color: var(--answer-partial);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+
+.filters button {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(11, 11, 11, 0.18);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.filters button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Theme cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 0.9rem;
+  margin: 0.75rem 0 2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.cardHead {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: #f0f0f0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.question {
+  margin: 0.2rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.demand,
+.trend {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.dots {
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.root .dl dt {
+  margin: 0.45rem 0 0.05rem;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.root .dl dt:first-child {
+  margin-top: 0;
+}
+
+.root .dl dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.link {
+  overflow-wrap: anywhere;
+}
+
+.gap {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.opps {
+  font-size: 0.88rem;
+}
+
+.opps ul {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opps li {
+  margin: 0.15rem 0;
+}
+
+.examples {
+  margin: 0.4rem 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.proposal {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

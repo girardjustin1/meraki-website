@@ -4,6 +4,7 @@ import { MapGrids } from './mapgrid';
 import { MapRescanTable } from './rescan';
 import { AbTestPlan, CampaignWatchTable } from './campaigns';
 import { AuditPriorityList, ImpactEffortChart, RivalCards, SiteAuditSummary, SpeedTable, WebsiteComparison } from './siteaudit';
+import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSummary, QuestionThemeCards } from './questions';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 
 /**
@@ -213,6 +214,42 @@ export const CompetitorWebsitesWithoutData: Story = {
     <div style={wide}>
       <SiteAuditSummary data={null} />
       <ImpactEffortChart data={null} />
+    </div>
+  ),
+};
+export const WhatPeopleAskSummary: Story = {
+  name: 'What people ask, summary (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionSummary />
+      <QuestionMethod />
+    </div>
+  ),
+};
+export const WhatPeopleAskThemes: Story = {
+  name: 'What people ask, topic cards (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionThemeCards />
+    </div>
+  ),
+};
+export const WhatPeopleAskImpactAndEffort: Story = {
+  name: 'What people ask, impact and effort (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionImpactEffort />
+      <QuestionPriorityList />
+    </div>
+  ),
+};
+export const WhatPeopleAskWithoutData: Story = {
+  name: 'What people ask without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionSummary data={null} />
+      <QuestionThemeCards data={null} />
+      <QuestionImpactEffort data={null} />
     </div>
   ),
 };

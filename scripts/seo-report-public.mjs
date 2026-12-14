@@ -125,12 +125,14 @@ export function toPublic(data) {
 const ID_KEY = /token|secret|password|permalink|apikey|api_key|reportKey|gridId/i;
 /** Links into the team's own task boards and notes. */
 const INTERNAL_LINK = /trello\.com|granola\.(ai|so)/i;
+/** Paths into the SEO team's own research folder (not public, and the pages don't use them). */
+const RESEARCH_PATH = /^research\/\d{4}-/;
 const stripIds = (x) => {
   if (Array.isArray(x)) return x.map(stripIds);
   if (x && typeof x === 'object')
     return Object.fromEntries(
       Object.entries(x)
-        .filter(([k, v]) => !ID_KEY.test(k) && !(typeof v === 'string' && INTERNAL_LINK.test(v)))
+        .filter(([k, v]) => !ID_KEY.test(k) && !(typeof v === 'string' && (INTERNAL_LINK.test(v) || RESEARCH_PATH.test(v))))
         .map(([k, v]) => [k, stripIds(v)]),
     );
   return x;
@@ -185,6 +187,7 @@ export function leaks(pub, local) {
   }
   const text = JSON.stringify(pub);
   if (/\b781[-. )]*502[-. ]*6250\b/.test(text)) found.push('private phone number');
+  if (/"research\/\d{4}-/.test(text)) found.push('a research-folder path');
   if (/\bG-[A-Z0-9]{8,}\b|property\s*\d{6,}/i.test(text)) found.push('analytics property ID');
   if (/(api[_-]?key|token|secret|password|permalink)["']?\s*[:=]/i.test(text)) found.push('a secret-looking field');
   return { found, warnings };

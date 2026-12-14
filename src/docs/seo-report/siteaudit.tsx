@@ -1,6 +1,17 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { NoData } from './charts';
-import { day, ownerName, plain, report as defaultReport, type AuditArea, type AuditOpportunity, type CompetitorSiteAudit, type Quadrant, type SeoReport } from './data';
+import {
+  day,
+  ownerName,
+  plain,
+  report as defaultReport,
+  type AuditArea,
+  type AuditOpportunity,
+  type CompetitorSiteAudit,
+  type OpportunitySet,
+  type Quadrant,
+  type SeoReport,
+} from './data';
 import a from './siteaudit.module.css';
 import s from './report.module.css';
 
@@ -13,10 +24,21 @@ import s from './report.module.css';
 
 type Props = { data?: SeoReport | null };
 
+/**
+ * The 80/20 chart and list take any set of opportunities: competitor websites
+ * (the default), the question themes, or one page's proposed solutions.
+ * `prefix` keeps list item ids apart when two sets share a page.
+ */
+type SetProps = Props & { set?: OpportunitySet | null; prefix?: string; title?: string; caption?: string };
+const pickSet = (data: SeoReport | null | undefined, set: OpportunitySet | null | undefined): OpportunitySet | null =>
+  set !== undefined ? set : (data?.competitorSiteAudit ?? null);
+const SITE = 'https://www.merakispainc.com';
+
 const AREA: Record<AuditArea, { name: string; color: string }> = {
   content: { name: 'Content', color: 'var(--area-content)' },
   site: { name: 'Site and booking', color: 'var(--area-site)' },
   seo: { name: 'SEO', color: 'var(--area-seo)' },
+  gbp: { name: 'Google profile', color: 'var(--area-gbp)' },
 };
 
 const QUADRANTS: { key: Quadrant; plural: string; hint: string }[] = [
@@ -58,8 +80,8 @@ function audit(data: SeoReport | null | undefined): CompetitorSiteAudit | null {
 }
 
 /** Scroll the priority list to an item and mark it for a moment. */
-function showInList(id: string) {
-  const el = document.getElementById(`audit-item-${id}`);
+export function showInList(prefix: string, id: string) {
+  const el = document.getElementById(`${prefix}-item-${id}`);
   if (!el) return;
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   el.classList.add(a.highlight);
@@ -142,8 +164,8 @@ const PW = W - M.left - M.right;
 const PH = H - M.top - M.bottom;
 const DOT = 12;
 
-export function ImpactEffortChart({ data = defaultReport }: Props) {
-  const au = audit(data);
+export function ImpactEffortChart({ data = defaultReport, set, prefix = 'audit', title, caption }: SetProps) {
+  const au = pickSet(data, set);
   const [hover, setHover] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -193,19 +215,21 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
     <div className={`${s.root} ${a.root}`}>
       <figure className={s.figure}>
         <figcaption>
-          <p className={s.title}>Each change to our site, by impact and effort</p>
+          <p className={s.title}>{title ?? 'Each change to our site, by impact and effort'}</p>
           <p className={s.takeaway}>
-            {au.counts ? `${au.counts.byQuadrant['quick win']} of the ${au.counts.total} are quick wins: more impact for little effort. ` : ''}
+            {`${au.opportunities.filter((o) => o.quadrant === 'quick win').length} of the ${au.opportunities.length} are quick wins: more impact for little effort. `}
             Point at a circle for the change, or click it (or tab to it and press Enter) for the detail.
           </p>
         </figcaption>
         <div className={a.legend}>
-          {(Object.keys(AREA) as AuditArea[]).map((k) => (
-            <span key={k}>
-              <span className={a.swatch} style={{ background: AREA[k].color }} aria-hidden="true" />
-              {AREA[k].name}
-            </span>
-          ))}
+          {(Object.keys(AREA) as AuditArea[])
+            .filter((k) => points.some((p) => p.area === k))
+            .map((k) => (
+              <span key={k}>
+                <span className={a.swatch} style={{ background: AREA[k].color }} aria-hidden="true" />
+                {AREA[k].name}
+              </span>
+            ))}
           <span>
             <span className={a.swatchHollow} aria-hidden="true" />
             Hollow: already in flight
@@ -327,7 +351,7 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
                 <strong>Why:</strong> {plain(chosen.why)}
               </p>
             )}
-            <button type="button" className={a.closeBtn} style={{ float: 'none', padding: 0, textDecoration: 'underline' }} onClick={() => showInList(chosen.id)}>
+            <button type="button" className={a.closeBtn} style={{ float: 'none', padding: 0, textDecoration: 'underline' }} onClick={() => showInList(prefix, chosen.id)}>
               See it in the list, with how we’ll measure it and what we saw →
             </button>
           </div>
@@ -364,8 +388,8 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
           </div>
         </details>
         <p className={s.caption}>
-          Scores 1 to 5 from the SEO check’s review of both rivals’ sites and ours, {day(au.checkedOn)}. Circles with the same scores are spread slightly so each can be seen; the
-          dashed lines sit at 2.5.
+          {caption ?? 'Scores 1 to 5 from the SEO check’s review of both rivals’ sites and ours'}, {day(au.checkedOn)}. Circles with the same scores are spread slightly so each can
+          be seen; the dashed lines sit at 2.5.
         </p>
       </figure>
     </div>
@@ -376,8 +400,26 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
 /* Priority list                                                       */
 /* ------------------------------------------------------------------ */
 
-export function AuditPriorityList({ data = defaultReport }: Props) {
-  const au = audit(data);
+/** An evidence source: a page of ours, a rival's page (nofollow), or a plain source label. */
+function Source({ url }: { url: string }) {
+  if (url.startsWith('/'))
+    return (
+      <a className={a.link} href={SITE + url} target="_blank" rel="noopener noreferrer">
+        {url}
+      </a>
+    );
+  if (/^https?:\/\//.test(url))
+    return (
+      <a className={a.link} href={url} {...RIVAL_LINK}>
+        {url.replace(/^https?:\/\/(www\.)?/, '')}
+      </a>
+    );
+  return <span>{plain(url)}</span>;
+}
+
+export function AuditPriorityList({ data = defaultReport, set, prefix = 'audit' }: SetProps) {
+  const au = pickSet(data, set);
+  const themeName = (id: string) => data?.questionThemes?.themes.find((t) => t.id === id)?.title ?? id;
   if (!au) return <NoData what="The priority list" />;
   return (
     <div className={`${s.root} ${a.root}`}>
@@ -396,7 +438,7 @@ export function AuditPriorityList({ data = defaultReport }: Props) {
             </p>
             <ol className={a.items}>
               {items.map((o) => (
-                <li key={o.id} id={`audit-item-${o.id}`} className={a.item}>
+                <li key={o.id} id={`${prefix}-item-${o.id}`} className={a.item}>
                   <span className={a.rank} aria-hidden="true">
                     {o.rank}
                   </span>
@@ -406,10 +448,27 @@ export function AuditPriorityList({ data = defaultReport }: Props) {
                       {o.title}{' '}
                       <span className={a.chips}>
                         <AreaChip area={o.area} />
+                        {o.action && <span className={a.chip}>{o.action.charAt(0).toUpperCase() + o.action.slice(1)}</span>}
                         <InFlightChip item={o} />
                       </span>
                     </p>
                     <p>{plain(o.whatToChange)}</p>
+                    {o.targetUrl && (
+                      <p className={a.meta}>
+                        Goes on: <Source url={o.targetUrl} />
+                        {o.themeIds?.length ? ` · Answers: ${o.themeIds.map(themeName).join(', ')}` : ''}
+                      </p>
+                    )}
+                    {o.needsFacts?.length ? (
+                      <div className={a.needs}>
+                        <strong>Needs from the owner first:</strong>
+                        <ul>
+                          {o.needsFacts.map((f) => (
+                            <li key={f}>{plain(f)}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
                     {o.skipReason && (
                       <p>
                         <strong>Why skip, whatever the scores:</strong> {plain(o.skipReason)}
@@ -442,10 +501,7 @@ export function AuditPriorityList({ data = defaultReport }: Props) {
                           <ul>
                             {o.evidence.map((e) => (
                               <li key={e.url + e.saw}>
-                                <a className={a.link} href={e.url} {...RIVAL_LINK}>
-                                  {e.url.replace(/^https?:\/\/(www\.)?/, '')}
-                                </a>
-                                : {plain(e.saw)}
+                                <Source url={e.url} />: {plain(e.saw)}
                               </li>
                             ))}
                           </ul>

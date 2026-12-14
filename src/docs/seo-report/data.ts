@@ -405,7 +405,7 @@ export interface AbTest {
 }
 
 /** Competitor websites vs ours (Dec 14, 2026): an 80/20 list of changes to our site. */
-export type AuditArea = 'content' | 'site' | 'seo';
+export type AuditArea = 'content' | 'site' | 'seo' | 'gbp';
 export type Quadrant = 'quick win' | 'big bet' | 'fill-in' | 'skip';
 type SharesBySearch = { nailSalon: number; pedicure: number; gelNails: number };
 
@@ -427,6 +427,67 @@ export interface AuditOpportunity {
   copyRoute?: string;
   /** Why it is skipped whatever its scores (a judgment call). */
   skipReason?: string;
+  /** Question themes only: the kind of answer, where it goes, its themes and the facts it waits on. */
+  action?: string;
+  targetUrl?: string;
+  themeIds?: string[];
+  needsFacts?: string[];
+}
+
+/** The chart, list and counts both 80/20 pages share. */
+export interface OpportunitySet {
+  checkedOn: string;
+  opportunities: AuditOpportunity[];
+  chart: CompetitorSiteAudit['chart'];
+  counts?: { total?: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
+}
+
+export type AnswerStatus = 'none' | 'partial' | 'good';
+
+export interface QuestionTheme {
+  id: string;
+  rank: number;
+  title: string;
+  question: string;
+  salons: string[];
+  demand: {
+    level: 'high' | 'medium' | 'low';
+    searchVolumeMonthly: number | null;
+    /** The same wordings across the US (0 or null when there is no figure). */
+    searchVolumeMonthlyUS?: number | null;
+    searchVolumeNote?: string;
+    volumeKeywordCount?: number;
+    topKeywords?: { keyword: string; volume: number }[];
+    searchConsole?: { queries: number; impressions: number; clicks: number; range: string };
+    trend?: { direction: 'up' | 'flat' | 'down' | 'new' | 'none'; impressionsNov13to27?: number; impressionsNov28toDec12?: number };
+    guestReviewMentions?: number | null;
+  };
+  examples: string[];
+  gscPosition?: number | null;
+  landingPages?: string[];
+  answerStatus: AnswerStatus;
+  answerUrl: string | null;
+  alsoAnsweredOn?: string[];
+  inLlmsTxt?: boolean;
+  gap?: string;
+  helpsAI?: boolean;
+  aiWhy?: string;
+  opportunityIds?: string[];
+}
+
+export interface QuestionThemes extends OpportunitySet {
+  title: string;
+  what: string;
+  method: string[];
+  headline: string;
+  themes: QuestionTheme[];
+  counts?: OpportunitySet['counts'] & { themes?: number; opportunities?: number; byAnswerStatus?: Record<AnswerStatus, number> };
+  topQuickWins?: { rank: number; id: string; title: string; quadrant: Quadrant; impact: number; effort: number; note?: string }[];
+  topQuickWinsNote?: string;
+  dataForSeoProposal?: { status: string; wouldChangeRanking?: boolean; why?: string; estTotalUsd?: number };
+  rules: string[];
+  notForUs?: string[];
+  nextCheck: string;
 }
 
 export interface AuditSpeedScores {
@@ -503,6 +564,7 @@ export interface SeoReport {
   campaignWatch?: CampaignWatch;
   abTest?: AbTest;
   competitorSiteAudit?: CompetitorSiteAudit;
+  questionThemes?: QuestionThemes;
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
     what: string;

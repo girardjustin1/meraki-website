@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf } from '../charts';
+import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSummary, QuestionThemeCards } from '../questions';
+
+<Meta title="SEO progress/Channels/What people ask" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      What people ask, <em>and where we answer it</em>
+    </>
+  }
+  lead="The questions people search and raise in reviews, grouped into topics, each checked against what our site already says. Then one list of answers to add, most impact for the least effort first."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/Channels/Competitor websites')}>Competitor websites</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+## How are we doing?
+
+<QuestionSummary />
+
+## Every topic, and where we answer it today
+
+Each card shows how much people search for the topic, whether that interest is rising, and the page that answers it best today. Use the buttons to see only the topics we don’t answer yet.
+
+<QuestionThemeCards />
+
+## What to add, by impact and effort
+
+<QuestionImpactEffort />
+
+## The list, in order
+
+Quick wins first. Items already started elsewhere are tagged “Already in flight” so they aren’t counted twice, and items that wait on a fact from the owner say so. Nothing here is finished site copy: copy goes from the copywriter to the SEO check to Design, and the owner confirms facts first.
+
+<QuestionPriorityList />
+
+## How this was checked
+
+<QuestionMethod />
+
+</Page>
