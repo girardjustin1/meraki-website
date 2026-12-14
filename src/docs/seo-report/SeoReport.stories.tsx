@@ -7,6 +7,7 @@ import { AuditPriorityList, ImpactEffortChart, RivalCards, SiteAuditSummary, Spe
 import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSummary, QuestionThemeCards } from './questions';
 import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 import { BookAndCallSection, ButtonMap } from './bookcall';
+import { FocusOnThese, SearchPriorityTable } from './searchpriority';
 
 /**
  * The blocks of the SEO progress report, one per story, so each can be
@@ -321,6 +322,32 @@ export const BookAndCallWithoutData: Story = {
   render: () => (
     <div style={bookWide}>
       <BookAndCallSection data={null} />
+    </div>
+  ),
+};
+
+export const SearchFocus: Story = {
+  name: 'Google Search: focus on these (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <FocusOnThese />
+    </div>
+  ),
+};
+export const SearchPriorityOrder: Story = {
+  name: 'Google Search: every search, in priority order (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <SearchPriorityTable />
+    </div>
+  ),
+};
+export const SearchPriorityWithoutData: Story = {
+  name: 'Google Search priority without the data (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <FocusOnThese data={null} />
+      <SearchPriorityTable data={null} />
     </div>
   ),
 };

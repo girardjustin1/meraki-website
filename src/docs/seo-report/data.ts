@@ -71,6 +71,79 @@ export interface Keyword {
   impressionsNow: number | null;
   beforeDates: string;
   nowDates: string;
+  /** Google Search priority (Dec 14): clicks per search and where it sits in the focus list. */
+  clicksBefore?: number | null;
+  clicksNow?: number | null;
+  ctrNow?: number | null;
+  /** The same search over a month (Nov 16–Dec 14 scaled to 30 days); missed clicks are worked out from these. */
+  impressionsMonth?: number | null;
+  clicksMonth?: number | null;
+  ctrMonth?: number | null;
+  positionMonth?: number | null;
+  monthDates?: string;
+  priority?: QueryPriority;
+}
+
+/** A change that can’t go ahead until the owner answers. Never shown as approved or done. */
+export interface WaitingOn {
+  status: string;
+  what: string;
+  who?: string;
+  askedOn?: string;
+}
+
+/** Where a search sits in the focus list: rank 1 is first; group is a focus-list id, or "ignore". */
+export interface QueryPriority {
+  rank: number;
+  group: string;
+  /** Clicks a month we miss against a good click rate for that position. */
+  missedClicks: number | null;
+  action?: string;
+  why?: string;
+}
+
+/** One group of searches to focus on, ranked like the 80/20 lists. */
+export interface FocusGroup {
+  id: string;
+  rank: number;
+  title: string;
+  action: string;
+  totalImpressions?: number | null;
+  missedClicks?: number | null;
+  avgPosition?: number | null;
+  owner?: string[];
+  evidenceQueries?: string[];
+  impact?: number;
+  effort?: number;
+  quadrant?: string;
+  area?: string;
+  queryCount?: number;
+  inFlight?: { what: string; where: string } | null;
+  waitingOn?: WaitingOn | null;
+  why?: string;
+}
+
+export interface GoogleSearchPriority {
+  checkedOn?: string;
+  queries?: Keyword[];
+  focusList?: FocusGroup[];
+  /** Groups we keep an eye on but don’t work on yet; same shape as the focus list. */
+  watchList?: FocusGroup[];
+  priorityMethod?: string;
+  /** Null when the SEO check uses flat targets (targetCtr) instead of a curve: then no curve is shown. */
+  goodCtrByPosition?: Record<string, number> | null;
+  targetCtr?: { brand: number; nonBrand: number };
+  missedClicksPeriod?: string;
+  monthDates?: string;
+  beforeDates?: string;
+  nowDates?: string;
+  rowRule?: string;
+  periodNote?: string;
+  corrections?: string[];
+  counts?: { rows?: number; ignored?: number; missedClicksFocus?: number };
+  brandChecks?: { note?: string } & Record<string, string | undefined>;
+  source?: string;
+  chart?: unknown;
 }
 
 export interface MapRank {
@@ -603,6 +676,7 @@ export interface SeoReport {
   abTest?: AbTest;
   competitorSiteAudit?: CompetitorSiteAudit;
   questionThemes?: QuestionThemes;
+  googleSearch?: GoogleSearchPriority;
   pageSolutions?: Partial<Record<PageId, PageSolution>> & { _meta?: unknown };
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
