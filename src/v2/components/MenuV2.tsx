@@ -9,7 +9,7 @@ import type { Service } from '../../data/services';
 import { url } from '../../lib/asset';
 import { formatMinutes, formatMinutesRange, formatPrice } from '../../lib/format';
 import { optionLabel, serviceLocations, serviceTitle } from '../data/familyContent';
-import { bookHref, type BookTarget } from '../data/site';
+import { bookLink, type BookTarget } from '../data/site';
 import { Chevron, MaskedImage, Pill, TextLink } from './ui';
 import m from './menu.module.css';
 
@@ -120,7 +120,7 @@ function MenuRow({ service, heading: H, collapseOver }: { service: Service; head
       </div>
       <div className={m.links}>
         {target && (
-          <Pill href={bookHref(target)} variant="book" size="sm" aria-label={`Book now: ${name}`}>
+          <Pill {...bookLink(target, 'menu-row').attrs} href={bookLink(target).href} variant="book" size="sm" aria-label={`Book now: ${name}`}>
             Book now
           </Pill>
         )}

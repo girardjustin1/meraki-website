@@ -9,7 +9,7 @@ import { Accent } from '../../lib/Accent';
 import { responsive } from '../../lib/responsive';
 import { url } from '../../lib/asset';
 import { useLaunchView } from '../../lib/launchView';
-import { bookHref, type BookTarget } from '../data/site';
+import { bookLink, type BookButtonSource, type BookTarget } from '../data/site';
 import s from './ui.module.css';
 
 const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
@@ -64,14 +64,20 @@ export function Pill({ href, variant = 'solid', size = 'md', chevron, className,
 
 export interface BookButtonProps extends BookTarget {
   label?: string;
+  /** Which button this is, sent with book_click when it goes straight to Meevo (src/v2/data/site.ts, bookLink). */
+  button?: BookButtonSource;
   size?: 'md' | 'sm';
   className?: string;
 }
 
-/** The one booking button. The label never changes, so it is always recognisable. */
-export function BookButton({ label = 'Book now', size, className, ...target }: BookButtonProps) {
+/**
+ * The one booking button. The label never changes, so it is always recognisable.
+ * Tied to one salon (a location), it goes straight to that salon's Meevo booking; otherwise to /book/.
+ */
+export function BookButton({ label = 'Book now', size, className, button, ...target }: BookButtonProps) {
+  const link = bookLink(target, button);
   return (
-    <Pill href={bookHref(target)} variant="book" size={size} className={className}>
+    <Pill href={link.href} variant="book" size={size} className={className} {...link.attrs}>
       {label}
     </Pill>
   );

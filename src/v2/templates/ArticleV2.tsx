@@ -147,7 +147,7 @@ export function ArticleV2({ article, headings = [], takeaways = [], faq = [], re
               <Accent text={cta.title} />
             </h2>
             <p>{cta.body}</p>
-            <BookButton {...target} />
+            <BookButton {...target} button="article" />
           </div>
         </section>
       )}

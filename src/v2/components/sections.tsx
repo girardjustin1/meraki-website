@@ -15,7 +15,7 @@ import type { MapPin } from '../enhance';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { OFFER_ENABLED, firstTimeOffer, type Offer } from '../data/offer';
 import { reviewMonth, reviewsFetched, type Review } from '../data/reviews';
-import { bookHref, locationsV2, offersFamily, serviceAtSalon, totalReviewCount, type LocationV2 } from '../data/site';
+import { bookLink, locationsV2, offersFamily, serviceAtSalon, totalReviewCount, type LocationV2 } from '../data/site';
 import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, Rich, SectionIntro, Stars, TextLink, responsive } from './ui';
 import { useLaunchView } from '../../lib/launchView';
 import s from './sections.module.css';
@@ -384,7 +384,8 @@ export const toPins = (list: LocationV2[]): MapPin[] =>
     reviewCount: l.reviewCount,
     hours: todayHours(l),
     href: url(`/locations/${l.slug}/`),
-    bookHref: url(bookHref({ location: l.slug })),
+    bookHref: url(bookLink({ location: l.slug }).href),
+    bookDirect: bookLink({ location: l.slug }).direct,
     directionsUrl: l.directionsUrl,
   }));
 
@@ -441,7 +442,7 @@ export function LocationRow({ location, headingLevel = 'h3' }: { location: Locat
       )}
       <p className={s.locSummary}>{location.summary}</p>
       <div className={s.locActions}>
-        <BookButton location={location.slug} label={`Book ${location.name}`} size="sm" />
+        <BookButton location={location.slug} label={`Book ${location.name}`} size="sm" button="salon-card" />
         <Pill href={`/locations/${location.slug}/`} variant="outline" size="sm" chevron>
           Salon details
         </Pill>
@@ -536,7 +537,7 @@ export function OfferBand({
           {offer.terms && <p className={s.offerTerms}>{offer.terms}</p>}
         </div>
         <div className={s.offerSide}>
-          <BookButton service={family?.slug} location={salons.length === 1 ? salons[0].slug : undefined} />
+          <BookButton service={family?.slug} location={salons.length === 1 ? salons[0].slug : undefined} button="offer-band" />
           <p className={s.offerReview}>
             After your visit, a Google review that names your service helps the next guest find it.{' '}
             {salons.map((l, i) => (
@@ -774,7 +775,7 @@ export function FamilyCardV2({ family, headingLevel = 'h3' }: { family: ServiceF
       )}
       <div className={s.famActions}>
         <TextLink href={`/services/${family.slug}/`}>{paused ? 'See when it returns' : 'View menu'}</TextLink>
-        {!paused && <BookButton service={family.slug} location={onlyAt} size="sm" />}
+        {!paused && <BookButton service={family.slug} location={onlyAt} size="sm" button="family-card" />}
       </div>
     </article>
   );

@@ -5,7 +5,7 @@
  */
 import { journalVisible } from '../../config/launch.mjs';
 import { locations, type Location } from '../../data/locations';
-import { bookingUrlFor, site } from '../../data/site';
+import { BOOK_FLOW, bookingUrlFor, site } from '../../data/site';
 import { families, isPublishedFamily, isPublishedService, servicesInFamily } from '../../data/services';
 // Named import, so only the ratings reach the browser bundles, not the review text (Nov 30, 2026).
 import { locations as reviewLocations } from './reviews.json';
@@ -42,6 +42,56 @@ export const bookHref = ({ location, service }: BookTarget = {}) => {
   if (service) params.set('service', service);
   const query = params.toString();
   return `/book/${query ? `?${query}` : ''}`;
+};
+
+/**
+ * Book buttons tied to one salon go straight to that salon's Meevo booking (Dec 14, 2026).
+ * The /book/ step cost taps: about 9 in 10 guests who reach /book/ go on to Meevo, but the share
+ * of visits that tap Book fell from about 52% to 45% once every Book button went there first.
+ * Generic buttons (header, home, services at both salons) still go to /book/, and marketing links
+ * (src/marketing/data/utm.ts) keep using bookHref, so campaign tags still land on our own page.
+ * Off, or with the long chooser (BOOK_FLOW), every button goes to /book/ as before.
+ */
+export const BOOK_DEEP_LINKS = true as boolean;
+
+/**
+ * Which button a booking click came from, sent with book_click as source_button
+ * (src/lib/analytics.ts), so the report can tell the deep links apart.
+ */
+export type BookButtonSource =
+  | 'location-hero'
+  | 'location-service'
+  | 'location-book-online'
+  | 'other-salon'
+  | 'salon-card'
+  | 'locations-index'
+  | 'map-popup'
+  | 'menu-drawer'
+  | 'mobile-bar'
+  | 'closing-band'
+  | 'offer-band'
+  | 'family-card'
+  | 'menu-row'
+  | 'service-page'
+  | 'article'
+  | 'not-found'
+  | 'book-chooser'
+  | 'book-chooser-review'
+  | 'book-chooser-mobile-bar';
+
+export interface BookLink {
+  href: string;
+  /** True when the link goes straight to Meevo, not to /book/. */
+  direct: boolean;
+  /** Attributes for the link: book_click reads salon, service and source_button from them. */
+  attrs: Record<string, string | undefined>;
+}
+
+/** Where a Book button goes: the salon's own Meevo link when the button is tied to one salon, otherwise /book/. */
+export const bookLink = ({ location, service }: BookTarget = {}, button?: BookButtonSource): BookLink => {
+  const own = BOOK_DEEP_LINKS && BOOK_FLOW === 'short' && location ? site.salonBookingUrls[location] : null;
+  if (!own) return { href: bookHref({ location, service }), direct: false, attrs: {} };
+  return { href: own, direct: true, attrs: { rel: 'noopener', 'data-salon': location, 'data-service': service, 'data-book-button': button } };
 };
 
 /**

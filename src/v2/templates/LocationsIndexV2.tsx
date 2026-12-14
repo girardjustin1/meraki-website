@@ -36,7 +36,7 @@ function LocationCard({ location, priority }: { location: LocationV2; priority?:
         </address>
         <p>{offerLine(location)}</p>
         <div className={t.actions}>
-          <BookButton location={slug} label={`Book ${name}`} />
+          <BookButton location={slug} label={`Book ${name}`} button="locations-index" />
           <Pill href={`/locations/${slug}/`} variant="outline" chevron>
             Salon details
           </Pill>

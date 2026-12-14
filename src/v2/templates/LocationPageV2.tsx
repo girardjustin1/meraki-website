@@ -138,7 +138,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
           <CheckList items={content.bullets} />
           <RatingLine location={location} />
           <div className={t.actions}>
-            <BookButton location={slug} />
+            <BookButton location={slug} button="location-hero" />
             <Pill href={location.tel} variant="outline" className={t.phone} aria-label={`Call Meraki Spa ${name} on ${location.phone}`}>
               <PhoneIcon />
               {location.phone}
@@ -246,7 +246,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
                     <TextLink href={`/services/${f.slug}/`} aria-label={`View menu: ${f.name}`}>
                       View menu
                     </TextLink>
-                    <BookButton location={slug} service={f.slug} size="sm" />
+                    <BookButton location={slug} service={f.slug} size="sm" button="location-service" />
                   </div>
                 </article>
               </li>
@@ -365,7 +365,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
             <div className={t.visitBlock}>
               <h3>Book online</h3>
               <p>Book straight into the {name} salon’s calendar, any time of day.</p>
-              <Pill href={location.bookingUrl} variant="book" rel="noopener" target="_blank">
+              <Pill href={location.bookingUrl} variant="book" rel="noopener" target="_blank" data-book-button="location-book-online">
                 Book now
               </Pill>
               {location.bookingUrlIsPlaceholder && <ClientTodo>this goes to Meraki’s central Meevo booking until the {name} salon’s own Meevo link arrives (site.salonBookingUrls).</ClientTodo>}
@@ -410,7 +410,7 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
             </address>
             <p>{offerLine(other)}</p>
             <div className={t.actions}>
-              <BookButton location={other.slug} label={`Book ${other.name}`} />
+              <BookButton location={other.slug} label={`Book ${other.name}`} button="other-salon" />
               <Pill href={`/locations/${other.slug}/`} variant="outline" chevron>
                 Salon details
               </Pill>

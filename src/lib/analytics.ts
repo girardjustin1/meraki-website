@@ -4,6 +4,8 @@
  * page, so a new button needs no tracking code of its own.
  *
  *   book_click   any link to Meevo online booking. Params: salon, service, link_url,
+ *                source_button (which button, from data-book-button: e.g. location-hero,
+ *                mobile-bar, book-chooser; "other" when the link has none; Dec 14, 2026),
  *                plus the landing campaign (below).
  *   phone_click  any tel: link. Params: salon, phone, plus the landing campaign.
  *   book_interstitial  the screen between a Book link and Meevo (src/v2/handoff.ts).
@@ -53,8 +55,8 @@ const salonByBookingUrl = new Map(
 /** Meevo online booking, but not the Meevo gift card shop. */
 export const isBookingUrl = (href: string) => /(^|\.)meevo\.com\//i.test(href.replace(/^https?:\/\//, '')) && !/egiftapp/i.test(href);
 
-const fromContext = (el: Element, attr: 'salon' | 'service') =>
-  (el.closest(`[data-${attr}]`) as HTMLElement | null)?.dataset[attr] || undefined;
+const fromContext = (el: Element, attr: 'salon' | 'service' | 'book-button') =>
+  (el.closest(`[data-${attr}]`) as HTMLElement | null)?.dataset[attr.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())] || undefined;
 
 /* ── Campaign the visit landed with ─────────────────────────────────────── */
 
@@ -118,6 +120,7 @@ export function eventFor(link: HTMLAnchorElement): { name: string; params: Param
       params: {
         salon: fromContext(link, 'salon') ?? salonByBookingUrl.get(href) ?? 'any',
         service: fromContext(link, 'service') ?? 'any',
+        source_button: fromContext(link, 'book-button') ?? 'other',
         link_url: href,
       },
     };

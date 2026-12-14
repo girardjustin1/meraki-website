@@ -20,6 +20,8 @@ export interface MapPin {
   hours: string;
   href: string;
   bookHref: string;
+  /** True when bookHref goes straight to the salon's Meevo booking (src/v2/data/site.ts, bookLink). */
+  bookDirect?: boolean;
   directionsUrl: string;
 }
 
@@ -93,7 +95,7 @@ async function mountMap(el: HTMLElement) {
         <a class="v2-popup-name" href="${escape(p.href)}">Meraki Spa ${escape(p.name)}</a>
         <p>${escape(p.address)}</p>
         <p>${escape(p.hours)}</p>
-        <p class="v2-popup-links"><a href="${escape(p.bookHref)}">Book now</a><a href="${escape(p.directionsUrl)}" rel="noopener">Directions</a><a href="tel:${escape(p.phone.replace(/\D/g, ''))}">${escape(p.phone)}</a></p>
+        <p class="v2-popup-links"><a href="${escape(p.bookHref)}"${p.bookDirect ? ' rel="noopener" data-book-button="map-popup"' : ''}>Book now</a><a href="${escape(p.directionsUrl)}" rel="noopener">Directions</a><a href="tel:${escape(p.phone.replace(/\D/g, ''))}">${escape(p.phone)}</a></p>
       </div>`,
     );
     new maplibregl.Marker({ element: pin, anchor: 'bottom' }).setLngLat([p.lng, p.lat]).setPopup(popup).addTo(map);
