@@ -618,7 +618,8 @@ export function RivalCards({ data = defaultReport }: Props) {
         </div>
       )}
       <p className={s.caption}>
-        Links to rivals’ sites are for this library only and are never linked from merakispainc.com. Speed: {plain(au.speed.source)}. {plain(au.speed.caveat)}
+        Links to rivals’ sites are for this library only and are never linked from merakispainc.com.
+        {au.speed.rows.some((r) => !/meraki/i.test(r.site)) ? ` Speed: ${plain(au.speed.source)}. ${plain(au.speed.caveat)}` : ''}
       </p>
     </div>
   );
@@ -705,7 +706,7 @@ export function SpeedTable({ data = defaultReport }: Props) {
     <div className={`${s.root} ${a.root}`}>
       <figure className={s.figure}>
         <figcaption>
-          <p className={s.title}>Speed and basics, by page (out of 100)</p>
+          <p className={s.title}>{au.speed.rows.every((r) => /meraki/i.test(r.site)) ? 'Our site’s speed and basics' : 'Speed and basics'}, by page (out of 100)</p>
         </figcaption>
         <div className={a.scroll}>
           <table className={s.table}>

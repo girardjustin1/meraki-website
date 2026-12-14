@@ -18,6 +18,9 @@
  *     (“93 vs 31”, “16 taps …”) are removed, as the pages already do.
  *   - The owner is “the owner”; no task-card numbers or note-tool names.
  *   - Share links and IDs for the map-scan tools (tokens, report keys, grid IDs) are dropped.
+ *   - No speed comparison with named competitors (Justin, Dec 14): the speed table keeps our own
+ *     pages, rivals’ speed lines and the side-by-side speed row are dropped, and speed is said
+ *     about our site only. The local copy keeps the full comparison.
  * The script stops, writing nothing, if a private count would still be in the output.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -92,6 +95,57 @@ function indexRows(rows, anchorOrder) {
   });
 }
 
+/** Speed words, for the rule below. “load” is left out: “loads a booking widget” isn’t about speed. */
+const SPEED = /\b(slow(er|est)?|fast(er|est)?|speed|Largest Contentful Paint|LCP|Lighthouse|performance \d|PageSpeed)\b/i;
+const OURS = /meraki/i;
+
+/** Public copy: speed is a fact about our own site, never a comparison with a named competitor. */
+function ownSpeedOnly(d) {
+  const au = d.competitorSiteAudit;
+  if (au) {
+    if (au.speed?.rows) au.speed.rows = au.speed.rows.filter((r) => OURS.test(r.site));
+    if (au.comparison) au.comparison = au.comparison.filter((r) => !SPEED.test(r.check));
+    for (const c of au.competitors ?? []) {
+      for (const k of ['doesWell', 'doesBadly']) if (Array.isArray(c[k])) c[k] = c[k].filter((x) => !SPEED.test(x));
+    }
+    if (Array.isArray(au.merakiStrengths))
+      au.merakiStrengths = au.merakiStrengths
+        .map((x) => x.replace(/^Fastest of the three on every page tested/, 'Fast on every page tested'))
+        .filter((x) => !(SPEED.test(x) && /of the three|than (both|either|the rivals|Elysian|MiniLuxe)|Elysian|MiniLuxe/i.test(x)));
+    if (typeof au.headline === 'string') au.headline = au.headline.replace(/\balready ahead on speed,\s*/i, 'already fast, and ahead on ');
+  }
+  // Evidence seen on a rival’s site: keep what it shows, drop how slow the page is.
+  const evidence = (x) => {
+    if (Array.isArray(x)) return x.forEach(evidence);
+    if (!x || typeof x !== 'object') return;
+    if (typeof x.saw === 'string' && typeof x.url === 'string' && /^https?:/.test(x.url) && !OURS.test(x.url) && SPEED.test(x.saw)) {
+      x.saw = x.saw.replace(/\s*on a slow page\s*\([^)]*\)/i, '').replace(/\s*\([^)]*Largest Contentful Paint[^)]*\)/i, '');
+      if (SPEED.test(x.saw)) x.saw = x.saw.split(/(?<=[.!?])\s+/).filter((s) => !SPEED.test(s)).join(' ');
+    }
+    Object.values(x).forEach(evidence);
+  };
+  evidence(d);
+  return d;
+}
+
+/** Where a named competitor’s speed would still show in the public copy. */
+export function rivalSpeed(pub) {
+  const found = [];
+  const au = pub.competitorSiteAudit;
+  if (au) {
+    (au.speed?.rows ?? []).forEach((r) => !OURS.test(r.site) && found.push(`speed row for ${r.site}`));
+    (au.comparison ?? []).forEach((r) => SPEED.test(r.check) && found.push(`side-by-side row “${r.check}”`));
+    (au.competitors ?? []).forEach((c) => [...(c.doesWell ?? []), ...(c.doesBadly ?? [])].forEach((x) => SPEED.test(x) && found.push(`${c.name}: “${x.slice(0, 60)}”`)));
+    (au.merakiStrengths ?? []).forEach((x) => SPEED.test(x) && /of the three|Elysian|MiniLuxe/i.test(x) && found.push(`our strengths: “${x.slice(0, 60)}”`));
+    if (/ahead on speed|faster than/i.test(au.headline ?? '')) found.push('headline compares speed');
+  }
+  const strings = [];
+  const collect = (x) => (typeof x === 'string' ? strings.push(x) : Array.isArray(x) ? x.forEach(collect) : x && typeof x === 'object' ? Object.values(x).forEach(collect) : null);
+  collect(pub);
+  for (const s of strings) for (const sent of s.split(/(?<=[.!?])\s+/)) if (/Elysian|MiniLuxe/i.test(sent) && SPEED.test(sent)) found.push(`“${sent.slice(0, 80)}”`);
+  return found.map((x) => `rival speed: ${x}`);
+}
+
 export function toPublic(data) {
   const d = structuredClone(data);
 
@@ -122,7 +176,7 @@ export function toPublic(data) {
   };
   blank(d.channels);
 
-  return walkText(stripIds(d));
+  return walkText(stripIds(ownSpeedOnly(d)));
 }
 
 /** Share-link tokens, report keys and tool IDs: never public (the pages don't use them). */
@@ -195,6 +249,7 @@ export function leaks(pub, local) {
   if (/"research\/\d{4}-/.test(text)) found.push('a research-folder path');
   if (/\bG-[A-Z0-9]{8,}\b|property\s*\d{6,}/i.test(text)) found.push('analytics property ID');
   if (/(api[_-]?key|token|secret|password|permalink)["']?\s*[:=]/i.test(text)) found.push('a secret-looking field');
+  found.push(...rivalSpeed(pub));
   return { found, warnings };
 }
 

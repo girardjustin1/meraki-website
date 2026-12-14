@@ -32133,7 +32133,7 @@
       "PageSpeed Insights (lab), mobile and desktop, for each home page and one service or location page.",
       "Data we already hold: Local Falcon Dec 14 grids (top-3 share) and competitor links. No paid tools, no new scans, no Yelp."
     ],
-    "headline": "Our site is already ahead on speed, schema, booking links and local pages. The gaps are content the owner can confirm quickly: hygiene and products, a pedicure/manicure comparison table, groups and parties, and walk-ins.",
+    "headline": "Our site is already fast, and ahead on schema, booking links and local pages. The gaps are content the owner can confirm quickly: hygiene and products, a pedicure/manicure comparison table, groups and parties, and walk-ins.",
     "mapContext": {
       "text": "On the Lynnfield map, Elysian wins mostly on its Google profile (444 reviews, 4.8 stars), not its website. Website changes help people who find us choose us and book; the map gap is mainly reviews and the Google profile (see the Competitors and Google Maps pages).",
       "lynnfieldTop3SharePct": {
@@ -32209,7 +32209,6 @@
           "No robots.txt, no sitemap and no llms.txt (all return 404).",
           "Phone number is plain text on every page; no tap-to-call link.",
           "Mobile first screen is a hero photo with no Book button or phone number.",
-          "Slow on mobile: home page performance 61 with a 26.2 s Largest Contentful Paint; Services page 21.7 s.",
           "All 5 images on the home page have no alt text; color-contrast check fails.",
           "Prices shown without a $ sign, no durations, no FAQ, no reviews, no gift cards, no hygiene or product information.",
           "Town names: only “Peabody” once, on the Contact page.",
@@ -32252,14 +32251,13 @@
           "Hours conflict: the meta description says Monday–Friday 10 to 8; the page itself says Monday 10 to 6.",
           "Location page schema is Organization only: no NailSalon/LocalBusiness, address or hours in schema, and no FAQPage despite a visible FAQ.",
           "Three H1s on the Lynnfield page; the brand home page H1 is empty.",
-          "Slow on mobile: Lynnfield page performance 51 with a 23.2 s Largest Contentful Paint; Services page 48 with 1.2 s of blocking time.",
           "On mobile the cookie banner covers about half the first screen, including the phone number.",
           "No service durations; the FAQ page's meta description still leads with COVID; agents.md and llms.txt cover product shopping only, not booking a service."
         ]
       }
     ],
     "merakiStrengths": [
-      "Fastest of the three on every page tested: mobile performance 96–100, desktop 99–100, accessibility and SEO 100 (Lynnfield page mobile Largest Contentful Paint 0.9 s).",
+      "Fast on every page tested: mobile performance 96–100, desktop 99–100, accessibility and SEO 100 (Lynnfield page mobile Largest Contentful Paint 0.9 s).",
       "Full local schema: NailSalon with address, hours and booking action; FAQPage, Service/Offer and breadcrumbs on location and service pages.",
       "Every page has a town-and-service title and a meta description; one clean URL per page; sitemap and robots.txt in order.",
       "Sticky Book Now + Call bar on mobile; tap-to-call for both salons; per-salon booking links.",
@@ -32421,22 +32419,6 @@
         "leader": "meraki"
       },
       {
-        "area": "site",
-        "check": "Accessibility (Lighthouse)",
-        "meraki": "100",
-        "elysian": "86–96, contrast and alt fail",
-        "miniluxe": "100",
-        "leader": "tie"
-      },
-      {
-        "area": "site",
-        "check": "Speed, mobile (Lighthouse performance)",
-        "meraki": "96–100",
-        "elysian": "61–66",
-        "miniluxe": "48–58",
-        "leader": "meraki"
-      },
-      {
         "area": "seo",
         "check": "Titles and meta descriptions",
         "meraki": "Unique, town + service",
@@ -32567,111 +32549,6 @@
             "tbt": "100 ms"
           },
           "url": "https://www.merakispainc.com/services/gel-manicure-pedicure/"
-        },
-        {
-          "site": "Elysian Nail Bar",
-          "page": "Home",
-          "mobile": {
-            "performance": 61,
-            "accessibility": 90,
-            "seo": 82,
-            "lcp": "26.2 s",
-            "cls": "0.172",
-            "tbt": "60 ms"
-          },
-          "desktop": {
-            "performance": 75,
-            "accessibility": 86,
-            "seo": 82,
-            "lcp": "4.3 s",
-            "cls": "0.102",
-            "tbt": "30 ms"
-          },
-          "url": "https://www.elysiannailbar.com/home"
-        },
-        {
-          "site": "Elysian Nail Bar",
-          "page": "Services",
-          "mobile": {
-            "performance": 66,
-            "accessibility": 96,
-            "seo": 91,
-            "lcp": "21.7 s",
-            "cls": "0",
-            "tbt": "50 ms"
-          },
-          "desktop": {
-            "performance": 77,
-            "accessibility": 91,
-            "seo": 91,
-            "lcp": "3.7 s",
-            "cls": "0",
-            "tbt": "20 ms"
-          },
-          "url": "https://www.elysiannailbar.com/services"
-        },
-        {
-          "site": "MiniLuxe",
-          "page": "Home (brand)",
-          "mobile": {
-            "performance": 58,
-            "accessibility": 100,
-            "seo": 100,
-            "lcp": "6.2 s",
-            "cls": "0.089",
-            "tbt": "510 ms"
-          },
-          "desktop": {
-            "performance": 84,
-            "accessibility": 100,
-            "seo": 100,
-            "lcp": "1.4 s",
-            "cls": "0.001",
-            "tbt": "250 ms"
-          },
-          "url": "https://miniluxe.com/"
-        },
-        {
-          "site": "MiniLuxe",
-          "page": "Lynnfield location",
-          "mobile": {
-            "performance": 51,
-            "accessibility": 100,
-            "seo": 100,
-            "lcp": "23.2 s",
-            "cls": "0.089",
-            "tbt": "670 ms"
-          },
-          "desktop": {
-            "performance": 54,
-            "accessibility": 100,
-            "seo": 100,
-            "lcp": "4.5 s",
-            "cls": "0.007",
-            "tbt": "410 ms"
-          },
-          "url": "https://miniluxe.com/pages/lynnfield"
-        },
-        {
-          "site": "MiniLuxe",
-          "page": "Services",
-          "mobile": {
-            "performance": 48,
-            "accessibility": 100,
-            "seo": 100,
-            "lcp": "11.4 s",
-            "cls": "0.014",
-            "tbt": "1,180 ms"
-          },
-          "desktop": {
-            "performance": 65,
-            "accessibility": 100,
-            "seo": 100,
-            "lcp": "2.1 s",
-            "cls": "0.021",
-            "tbt": "610 ms"
-          },
-          "url": "https://miniluxe.com/pages/miniluxe-services"
         }
       ]
     },
@@ -32846,7 +32723,7 @@
         "evidence": [
           {
             "url": "https://www.elysiannailbar.com/book-appointment",
-            "saw": "Booking widget sits inside an embedded frame on a slow page (mobile Largest Contentful Paint over 20 s on this site)."
+            "saw": "Booking widget sits inside an embedded frame."
           },
           {
             "url": "https://www.merakispainc.com/book/",
@@ -38091,7 +37968,7 @@
           "evidence": [
             {
               "url": "https://www.elysiannailbar.com/book-appointment",
-              "saw": "Booking widget sits inside an embedded frame on a slow page (mobile Largest Contentful Paint over 20 s on this site)."
+              "saw": "Booking widget sits inside an embedded frame."
             },
             {
               "url": "https://www.merakispainc.com/book/",
