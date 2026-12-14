@@ -71,6 +71,13 @@ export function scrubNames(text) {
       .replace(/\bGBP\b/g, 'Google profile')
       .replace(/\bGA4\b/g, 'Google Analytics')
       .replace(/\ball in Justin todo\b/g, 'all on Justin’s list')
+      // Field names the D/E sections quote in their measures and checks (Dec 14).
+      .replace(/\bthe page health check[ .]bookPageReachRate\b/g, 'booking-page reach on the Website health page')
+      .replace(/\bbookPageReachRate\b/g, 'booking-page reach')
+      .replace(/\bbookClickRate\b/g, 'salon-choice rate')
+      .replace(/\bclickSources\b/g, 'the Book and Call sources')
+      .replace(/\bservicePages\b/g, 'the service pages list')
+      .replace(/\bsankey\b/g, 'the visit flow')
   );
 }
 

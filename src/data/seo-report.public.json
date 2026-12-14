@@ -2874,7 +2874,7 @@
       "internalOnly": "For the internal Competitors page in Storybook only. Never link to competitors from the public site."
     }
   },
-  "reportStructure": "channels (standard from 2026-12-14): every weekly and monthly report uses channels + sources + mapGrids; plus the real-questions check (Search Console long-search filter) from 2026-12-14 Plus servicePages, clickSources, sankey and the page health check (from Dec 14). Plus the /services/ test (from Dec 14). Plus campaignWatch (from Dec 14). Plus mapRescan (from Dec 14). Plus the service areas check (from Dec 14). Plus the Competitor websites page (from Dec 14). Plus questionThemes (from Dec 14). Plus pageSolutions (from Dec 14). Plus googleSearch (search priority, from Dec 14).",
+  "reportStructure": "channels (standard from 2026-12-14): every weekly and monthly report uses channels + sources + mapGrids; plus the real-questions check (Search Console long-search filter) from 2026-12-14 Plus the service pages list, the Book and Call sources, the visit flow and the page health check (from Dec 14). Plus the /services/ test (from Dec 14). Plus campaignWatch (from Dec 14). Plus mapRescan (from Dec 14). Plus the service areas check (from Dec 14). Plus the Competitor websites page (from Dec 14). Plus questionThemes (from Dec 14). Plus pageSolutions (from Dec 14). Plus googleSearch (search priority, from Dec 14).",
   "channels": [
     {
       "id": "google-search",
@@ -3881,7 +3881,7 @@
           "source": "Manual check",
           "private": false,
           "nowDate": "2026-12-14",
-          "note": "Yelp, Apple Maps, Bing Places, Nextdoor, Foursquare, Facebook: all on Justin’s list, needs your answer: which listings to claim (Big listings)."
+          "note": "Yelp, Apple Maps, Bing Places, Nextdoor, Foursquare, Facebook: all six approved by the owner on Dec 12 (free only); setup is on our list."
         },
         {
           "name": "Directories with the old suite number",
@@ -3929,16 +3929,24 @@
         {
           "date": "2026-12-11",
           "done": "Six step-by-step listings cards ready"
+        },
+        {
+          "date": "2026-12-12",
+          "done": "The owner approved all six listings (free only) and named the account email"
         }
       ],
       "next": [
         {
-          "action": "Tick which listings to claim on Big listings, and name the account email",
-          "owner": "The owner"
-        },
-        {
           "action": "Claim Bing Places first (10 minutes, imports from Google)",
           "owner": "Justin"
+        },
+        {
+          "action": "Fix the wrong Lynnfield address on BestProsInTown",
+          "owner": "Justin"
+        },
+        {
+          "action": "Send the Giftly removal request (draft ready)",
+          "owner": "The owner"
         },
         {
           "action": "Re-check each listing 2 weeks after it's fixed",
@@ -3946,7 +3954,7 @@
         }
       ],
       "nextCheck": "2026-12-28",
-      "needsDecision": "Giftly: remove or keep (the owner)"
+      "needsDecision": "None"
     },
     {
       "id": "ai-search",
@@ -26022,10 +26030,10 @@
         "impressions": 21,
         "clicks": 0,
         "pageToAnswer": "/journal/how-long-should-hair-be-before-waxing/",
-        "action": "Add a short \"By area\" table near the top (face and chin, underarms, bikini and Brazilian, legs) plus a first-wax line. Keep the quarter-inch answer the same for every area unless the waxing team gives different lengths.",
+        "action": "Add a short \"By area\" table near the top (face and chin, underarms, bikini and Brazilian, legs) plus a first-wax line. Use the owner’s quarter-inch guide for each area, but don’t claim it is identical everywhere until she confirms (asked Dec 14).",
         "owner": "copywriter → SEO check → Design",
-        "status": "first-wax line SEO-cleared Dec 14; by-area paragraph on hold until the owner answers",
-        "needsOwner": "Only if the table gives different lengths per area: do Meraki's waxers use a different length for face, underarms, bikini or legs? Asked Dec 14; hold any per-area lengths until answered.",
+        "status": "first-wax line live Dec 14; by-area section drafted and needs the owner’s OK (and her brows answer) before it goes up",
+        "needsOwner": null,
         "note": null,
         "queries": [
           {
@@ -26202,7 +26210,7 @@
         "pageToAnswer": "/locations/newburyport/ and /locations/lynnfield/ (first paragraph), /services/",
         "action": "Open each salon page with one plain sentence listing what that salon offers (nails, lashes, brows, waxing; facials Lynnfield only), each linked to its service page.",
         "owner": "copywriter → SEO check → Design",
-        "status": "already covered on the live site (Dec 14 check); Design may link the service names in the intros",
+        "status": "live Dec 14: the service names in both salon intros now link to their service pages",
         "needsOwner": null,
         "note": "Don't add the other names as aliases. They are just how people guess the name.",
         "queries": [
@@ -26245,7 +26253,7 @@
         "pageToAnswer": "Homepage and both salon pages",
         "action": "Keep \"Open Sundays 10–5\" in view near the top of the homepage and salon pages. On Google, the Lynnfield Monday hours still need fixing (Google profile change list).",
         "owner": "copywriter / Design; Justin for the Google profile hours",
-        "status": "salon pages done; homepage line drafted and SEO-cleared Dec 14",
+        "status": "live Dec 14: homepage line “Open seven days in Lynnfield and Newburyport, including Sundays from 10 AM to 5 PM”; salon pages already had it",
         "needsOwner": null,
         "note": null,
         "queries": [
@@ -26376,10 +26384,10 @@
         "impressions": 4,
         "clicks": 0,
         "pageToAnswer": "/before-you-book/ FAQ and both salon pages",
-        "action": "Once the owner confirms, add one FAQ answer (\"Walk-ins welcome when a technician is free; booking guarantees your time\", or whatever is true).",
+        "action": "Add one FAQ answer: walk-ins are welcome at both salons. Don’t add services or times the owner didn’t give.",
         "owner": "The owner → copywriter → SEO check → Design",
-        "status": "on hold: needs your answer",
-        "needsOwner": "Do both salons take walk-ins, and for which services? Asked Dec 14; hold any walk-in claim until answered.",
+        "status": "owner answered Dec 14: walk-ins welcome (no specific services or times given); FAQ copy next",
+        "needsOwner": null,
         "note": null,
         "queries": [
           {
@@ -26430,7 +26438,7 @@
         "pageToAnswer": "/journal/gel-dip-or-structured-gel/ and /services/structured-gel/",
         "action": "Answer \"structured gel vs gel manicure\" in the first two sentences of the journal article, and make sure the words \"builder gel\" appear on the nails and salon pages.",
         "owner": "copywriter → SEO check → Design",
-        "status": "gel article opening + meta SEO-cleared Dec 14; nails hub already says builder gel; salon pages on hold (which salon offers Builder Gel?)",
+        "status": "live Dec 14: the gel article’s opening, table and meta description now describe structured gel as a thicker layer of gel (the owner says builder gel is a separate product); a nails FAQ on the difference needs the owner’s OK",
         "needsOwner": null,
         "note": null,
         "queries": [
@@ -26534,7 +26542,7 @@
         "pageToAnswer": "Homepage and salon pages",
         "action": "Say \"Book online any time\" near the top, next to the Book button.",
         "owner": "copywriter → Design",
-        "status": "“Book online any time.” SEO-cleared Dec 14",
+        "status": "live Dec 14: “Book online any time.” on the homepage and both salon pages",
         "needsOwner": null,
         "note": null,
         "queries": [
@@ -28944,7 +28952,7 @@
         "why": "The busiest service page and the redirect target for old /nails, the Wix page with the most impressions. 28% of the sessions that start here reach the booking page, against 61–78% on the salon pages.",
         "do": "Put a Book button near the top and one per section; the deep-link fix already queued will do much of this. Copy: answer the price and how-long questions in the first screen.",
         "owner": "Design (deep-link fix), copywriter",
-        "measure": "Share of sessions starting here that reach /book/ (the page health check.bookPageReachRate); Search Console impressions for the page from Dec 18."
+        "measure": "Share of sessions starting here that reach /book/ (booking-page reach on the Website health page); Search Console impressions for the page from Dec 18."
       },
       {
         "path": "/services/russian-volume-lash-extensions/",
@@ -30784,7 +30792,7 @@
         "need": "Meevo 'how did you hear about us' or first-visit date, compared with Google Analytics first-visit cohorts. Low priority."
       },
       {
-        "q": "How many book_clicks become finished Meevo bookings?",
+        "q": "How many Book taps become finished Meevo bookings?",
         "answer": "Unknown. Meevo runs on its own domain, without our Google Analytics.",
         "status": "needs Meevo",
         "need": "A weekly Meevo report of online bookings by location, to compare with Book taps by salon. Later, a Google Ads offline conversion import."
@@ -30838,7 +30846,7 @@
         "do": "Book buttons near the top and per section on the nails and pedicures page (deep-link fix).",
         "owner": "Design (already queued)",
         "effect": "Booking-page reach from this page rises from 28% toward the salon pages' 60%+.",
-        "check": "clickSources service-page share; the page health check bookPageReachRate."
+        "check": "the Book and Call sources service-page share; booking-page reach on the Website health page."
       },
       {
         "rank": 4,
@@ -30887,7 +30895,7 @@
         "do": "Make /book/ work for cold arrivals: people who land there directly (bookmarks, untagged links) and leave in about 8 seconds without choosing. Design checked Dec 14: there is no wait or countdown, but both salon buttons sit below the first screen (phone 390×844: Book Lynnfield at 977 px, Book Newburyport at 1,674 px; desktop 1440×900: both at 1,198 px). Fix proposed: a compact Book Lynnfield / Book Newburyport pair right under the H1, cards with photos below (existing labels, no new copy). Ship it before the /services/ A/B test starts, or note the date, because /book/ reach is the test's next step.",
         "owner": "Design (reviewed before it ships), SEO rechecks",
         "effect": "Fewer of these visitors leave without choosing.",
-        "check": "the page health check /book/ bounce rate and bookClickRate, Dec 21."
+        "check": "the page health check /book/ bounce rate and salon-choice rate, Dec 21."
       }
     ]
   },
@@ -32132,7 +32140,7 @@
       "PageSpeed Insights (lab), mobile and desktop, for each home page and one service or location page.",
       "Data we already hold: Local Falcon Dec 14 grids (top-3 share) and competitor links. No paid tools, no new scans, no Yelp."
     ],
-    "headline": "Our site is already fast, with schema, booking links and local pages in place. The gaps are content the owner can confirm quickly: hygiene and products, a pedicure/manicure comparison table, groups and parties, and walk-ins.",
+    "headline": "Our site is already fast, with schema, booking links and local pages in place. The gaps are content: hygiene and products, a pedicure/manicure comparison table, groups and parties, and walk-ins. The owner answered most of the facts on Dec 14.",
     "competitors": [
       {
         "id": "elysian",
@@ -32249,7 +32257,7 @@
       {
         "area": "content",
         "check": "Walk-ins answered",
-        "meraki": "Not yet (question with the owner)"
+        "meraki": "Not yet (answer confirmed Dec 14, copy next)"
       },
       {
         "area": "content",
@@ -32391,7 +32399,7 @@
         "id": "hygiene-products",
         "title": "Spell out how we clean and what we use",
         "area": "content",
-        "whatToChange": "Add a short “Clean tools, clean products” block to both location pages and to the nails, pedicure and waxing pages, plus 2–3 FAQ questions (FAQPage schema is already in place). Use only facts the owner confirms: autoclave and single-use files and buffers (confirmed), how pedicure tubs are cleaned between guests, waxing with no double-dipping, which gel and polish brands are used, and whether HEMA-free gel is offered.",
+        "whatToChange": "Add a short “Clean tools, clean products” block to both location pages and to the nails, pedicure and waxing pages, plus 2–3 FAQ questions (FAQPage schema is already in place). Use only facts the owner confirms. Confirmed: autoclave and single-use files and buffers; a fresh liner in each pedicure tub and disinfectant spray between guests; no-double-dip waxing; OPI, D&D and Shine Legend for polish and gel; Real Image and Dermalogica for skincare (owner, Dec 14). Not confirmed, so leave out: HEMA-free gel and disinfectant contact time.",
         "impact": 4,
         "effort": 2,
         "evidence": [
@@ -32405,7 +32413,6 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
@@ -32415,6 +32422,34 @@
         "quadrant": "quick win",
         "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
         "rank": 1
+      },
+      {
+        "id": "walk-ins",
+        "title": "Answer “do you take walk-ins?”",
+        "area": "content",
+        "whatToChange": "The owner answered on Dec 14: walk-ins are welcome. Add one line to each location page and one FAQ answer, and add it to llms.txt. No specific services or times were given, so don’t add any.",
+        "impact": 3,
+        "effort": 1,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "FAQ: “We accept walk-ins at all studios, but we recommend booking ahead.”"
+          },
+          {
+            "url": "https://www.merakispainc.com/faqs/",
+            "saw": "Walk-ins appear only in the no-show policy (“guests with three no-shows are taken as walk-ins only”); no answer to whether walk-ins are welcome."
+          }
+        ],
+        "owner": [
+          "copywriter",
+          "Design"
+        ],
+        "why": "A common question before a first visit; unanswered questions push people to call or go elsewhere.",
+        "measure": "Search Console queries containing “walk in” for our pages.",
+        "inFlight": null,
+        "quadrant": "quick win",
+        "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
+        "rank": 2
       },
       {
         "id": "tier-table",
@@ -32443,13 +32478,20 @@
         "inFlight": null,
         "quadrant": "quick win",
         "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
-        "rank": 2
+        "rank": 3
       },
       {
         "id": "groups-parties",
         "title": "A “Groups and parties” section for each salon",
         "area": "content",
-        "whatToChange": "If Meraki takes groups (bridal parties, birthdays, team outings), add a short section or page per salon: group size, how to book (call or a request form), deposit and cancellation terms, and which services work for groups. Link it from Plan your visit and the location pages. Owner decides whether Meraki offers this at all.",
+        "whatToChange": "Meraki takes groups (owner, Dec 14): no deposit, 12 hours’ notice to cancel, otherwise 50% of the cancelled services is charged (the whole party if everyone cancels). Add a short section or page per salon: group size, how to book, those terms, and which services work for groups. Link it from Plan your visit and the location pages. Still needed from the owner: the largest group at each salon and how to book.",
+        "needsFacts": [
+          "The largest group at each salon, and how to book a group (call, text or online)?"
+        ],
+        "inFlight": {
+          "what": "Groups and parties section",
+          "where": "needs your answer: group size and how to book"
+        },
         "impact": 3,
         "effort": 2,
         "evidence": [
@@ -32473,38 +32515,6 @@
         ],
         "why": "Group bookings fill several chairs at once, and both nearby rivals advertise them.",
         "measure": "Calls and form requests tagged as group bookings (front desk count), and Search Console impressions for party/group/bridal queries.",
-        "inFlight": null,
-        "quadrant": "quick win",
-        "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
-        "rank": 3
-      },
-      {
-        "id": "walk-ins",
-        "title": "Answer “do you take walk-ins?”",
-        "area": "content",
-        "whatToChange": "Once the owner answers (already asked), add one line to each location page and one FAQ answer, and add it to llms.txt.",
-        "impact": 3,
-        "effort": 1,
-        "evidence": [
-          {
-            "url": "https://miniluxe.com/pages/lynnfield",
-            "saw": "FAQ: “We accept walk-ins at all studios, but we recommend booking ahead.”"
-          },
-          {
-            "url": "https://www.merakispainc.com/faqs/",
-            "saw": "Walk-ins appear only in the no-show policy (“guests with three no-shows are taken as walk-ins only”); no answer to whether walk-ins are welcome."
-          }
-        ],
-        "owner": [
-          "The owner",
-          "copywriter"
-        ],
-        "inFlight": {
-          "what": "Walk-in question already with the owner",
-          "where": "needs your answer"
-        },
-        "why": "A common question before a first visit; unanswered questions push people to call or go elsewhere.",
-        "measure": "Search Console queries containing “walk in” for our pages.",
         "quadrant": "quick win",
         "rank": 4
       },
@@ -32806,7 +32816,8 @@
     "counts": {
       "total": 16,
       "new": 7,
-      "inFlight": 9,
+      "inFlight": 8,
+      "needsYourAnswer": 1,
       "byQuadrant": {
         "quick win": 7,
         "big bet": 4,
@@ -32826,6 +32837,15 @@
       },
       {
         "rank": 2,
+        "id": "walk-ins",
+        "title": "Answer “do you take walk-ins?”",
+        "quadrant": "quick win",
+        "impact": 3,
+        "effort": 1,
+        "note": "answered Dec 14; the page work is new"
+      },
+      {
+        "rank": 3,
         "id": "tier-table",
         "title": "A side-by-side table of manicure and pedicure options",
         "quadrant": "quick win",
@@ -32834,22 +32854,13 @@
         "note": "new work"
       },
       {
-        "rank": 3,
-        "id": "groups-parties",
-        "title": "A “Groups and parties” section for each salon",
-        "quadrant": "quick win",
-        "impact": 3,
-        "effort": 2,
-        "note": "new work"
-      },
-      {
-        "rank": 4,
+        "rank": 2,
         "id": "walk-ins",
         "title": "Answer “do you take walk-ins?”",
         "quadrant": "quick win",
         "impact": 3,
         "effort": 1,
-        "note": "question already with the owner; the page work is new"
+        "note": "answered Dec 14; the page work is new"
       },
       {
         "rank": 12,
@@ -32898,6 +32909,16 @@
           "judgment": false
         },
         {
+          "id": "walk-ins",
+          "label": "Answer “do you take walk-ins?”",
+          "x": 1,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "content",
+          "inFlight": false,
+          "judgment": false
+        },
+        {
           "id": "tier-table",
           "label": "A side-by-side table of manicure and pedicure options",
           "x": 2,
@@ -32911,16 +32932,6 @@
           "id": "groups-parties",
           "label": "A “Groups and parties” section for each salon",
           "x": 2,
-          "y": 3,
-          "quadrant": "quick win",
-          "area": "content",
-          "inFlight": false,
-          "judgment": false
-        },
-        {
-          "id": "walk-ins",
-          "label": "Answer “do you take walk-ins?”",
-          "x": 1,
           "y": 3,
           "quadrant": "quick win",
           "area": "content",
@@ -33068,7 +33079,7 @@
       "Guest topics: counts of review mentions from the Nov 30 Google reviews export (both salons); no review text used.",
       "Our answers: all 76 sitemap pages read on Dec 14 (about 300 FAQ questions), the journal and the journal plan, and llms.txt."
     ],
-    "headline": "Most questions people ask are already answered somewhere on the site. The gaps that matter: men’s and “medical” pedicure questions (nothing on the site), naming (builder gel, BIAB, hybrid lashes), how long each nail service lasts, and the facts that still need your answer (walk-ins, cleaning, waxing by area). One more big one is a decision, not copy: whether Meraki offers a Russian manicure (about 4,500 searches a month in Massachusetts).",
+    "headline": "Most questions people ask are already answered somewhere on the site. The gaps that matter: men’s and “medical” pedicure questions (nothing on the site), naming (builder gel, hybrid lashes), how long each nail service lasts, walk-ins and cleaning. The owner answered the open questions on Dec 14, so these are now copy work; only group size and how to book a group are still open. Russian manicure (about 4,500 searches a month in Massachusetts) isn’t offered, so it stays off the site.",
     "themes": [
       {
         "id": "mens-specialty",
@@ -33135,7 +33146,7 @@
         "answerUrl": null,
         "alsoAnsweredOn": [],
         "inLlmsTxt": false,
-        "gap": "Nothing on the site says men are welcome (only a guest review quote does). “Men’s pedicure” searches are steady. Waterless, medical and problem-nail pedicures get a few searches; whether Meraki offers anything like them is unknown.",
+        "gap": "Nothing on the site says men are welcome (only a guest review quote does). “Men’s pedicure” searches are steady. Waterless, medical and problem-nail pedicures get a few searches; Meraki doesn’t offer them (owner, Dec 14), so the answer is an honest “no, and here’s who to see”.",
         "helpsAI": true,
         "aiWhy": "“Nail salon for men near me” only returns salons that say so.",
         "opportunityIds": [
@@ -33214,7 +33225,7 @@
           "/services/additional-nail-enhancements/"
         ],
         "inLlmsTxt": true,
-        "gap": "The comparison guide exists and a builder gel page exists, but the structured gel page never says “builder gel” or “BIAB”, the two pages don’t explain how they differ, and which salon offers builder gel is still with the owner. “Russian manicure” gets real searches and lands on our home page, but the site has no page for it (and it may not be offered).",
+        "gap": "The comparison guide exists and a builder gel page exists, but the structured gel page never says “builder gel” or “BIAB”, the two pages don’t explain how they differ, and builder gel is offered at both salons (owner, Dec 14). “Russian manicure” gets real searches and lands on our home page, but it isn’t offered (owner, Dec 14), so it stays off the site.",
         "helpsAI": true,
         "aiWhy": "Assistants match the names people use; if “BIAB” and “builder gel” never appear, we aren’t a candidate answer.",
         "opportunityIds": [
@@ -33437,7 +33448,7 @@
           "/journal/lash-extension-aftercare/"
         ],
         "inLlmsTxt": true,
-        "gap": "Well covered: a classic vs light volume vs Russian volume FAQ, refills priced at two, three and four weeks, and an aftercare guide. Russian volume searches show us around position 6 with no clicks yet (title and description were updated, so watch). “Hybrid” lashes get searched but the word never appears; if light volume is what people call hybrid, say so.",
+        "gap": "Well covered: a classic vs light volume vs Russian volume FAQ, refills priced at two, three and four weeks, and an aftercare guide. Russian volume searches show us around position 6 with no clicks yet (title and description were updated, so watch). “Hybrid” lashes get searched but the word never appears; light volume is what people call hybrid (owner, Dec 14), so say so.",
         "helpsAI": true,
         "aiWhy": "Naming the styles the way people search (hybrid) lets assistants match us.",
         "opportunityIds": [
@@ -33807,8 +33818,8 @@
         "aiWhy": "Low search demand; mainly helps families who already found us.",
         "opportunityIds": [
           "groups-parties",
-          "kids-ages",
-          "llms-common-questions"
+          "llms-common-questions",
+          "kids-ages"
         ],
         "rank": 10
       },
@@ -33878,7 +33889,7 @@
           "/services/waxing/"
         ],
         "inLlmsTxt": true,
-        "gap": "The guide answers the general question and is picking up impressions fast, but it sits around position 26. People ask per body area (face, underarm, bikini); the by-area paragraph needs your answer.",
+        "gap": "The guide answers the general question and is picking up impressions fast, but it sits around position 26. People ask per body area (face, underarm, bikini); the owner gave about a quarter inch on Dec 14 (no exceptions by area named), so a section can name the areas with that guide.",
         "helpsAI": true,
         "aiWhy": "A short by-area table is the kind of answer assistants lift whole.",
         "opportunityIds": [
@@ -34070,7 +34081,7 @@
     "opportunities": [
       {
         "id": "builder-gel-names",
-        "title": "Use the names people search: builder gel and BIAB",
+        "title": "Say how structured gel and builder gel differ",
         "area": "seo",
         "action": "service-page section",
         "targetUrl": "/services/structured-gel/",
@@ -34079,10 +34090,9 @@
         ],
         "impact": 4,
         "effort": 1,
-        "whatToChange": "On the structured gel page, say in the intro (and one FAQ) whether this is what people call builder gel or BIAB, and link to the builder gel page; on the builder gel page, link back and say how the two differ. Keep the title as is unless the owner confirms the names match.",
-        "needsFacts": [
-          "Is our structured gel the same service people call BIAB / “builder in a bottle”? How does it differ from the builder gel set on the additional enhancements page?"
-        ],
+        "whatToChange": "The owner answered on Dec 14: structured gel and builder gel are separate services that use different products, and builder gel is offered at both salons. On each page, say in one sentence how it differs from the other and link between them, so “builder gel” searches reach the builder gel set. Don’t call either one BIAB unless the owner confirms the product.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
@@ -34098,7 +34108,6 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
@@ -34107,47 +34116,6 @@
         "inFlight": null,
         "quadrant": "quick win",
         "rank": 1
-      },
-      {
-        "id": "russian-manicure",
-        "title": "Russian manicure: decide whether we offer it",
-        "area": "content",
-        "action": "service-page section",
-        "targetUrl": "/services/nails-and-pedicures/",
-        "themeIds": [
-          "gel-types"
-        ],
-        "impact": 4,
-        "effort": 2,
-        "whatToChange": "Ask the owner first. If Meraki does Russian (dry, e-file) manicures, add a short section on the nails & pedicures page (what it is, price, which salon) and one FAQ. If not, do nothing and never claim it.",
-        "needsFacts": [
-          "Do we offer a Russian (dry / e-file) manicure? At which salon and at what price?"
-        ],
-        "evidence": [
-          {
-            "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
-            "saw": "“russian manicure” 2,900 and “russian manicure near me” 1,600 a month in Massachusetts (Dec 14 question pull)."
-          },
-          {
-            "url": "Search Console, Nov 13–Dec 13 (non-brand)",
-            "saw": "Russian manicure searches already reach us around position 10 with no page about it (they land on the home page)."
-          },
-          {
-            "url": "Our site, Dec 14 crawl",
-            "saw": "No page or FAQ mentions Russian manicure."
-          }
-        ],
-        "owner": [
-          "The owner",
-          "copywriter",
-          "Design"
-        ],
-        "why": "Large search demand that already finds us; only worth doing if the service is real.",
-        "measure": "Search Console impressions, clicks and position for “russian manicure” queries, 4 weeks after (if built).",
-        "inFlight": null,
-        "quadrant": "quick win",
-        "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-        "rank": 2
       },
       {
         "id": "gift-card-december",
@@ -34180,7 +34148,7 @@
         "measure": "Google profile post views and website clicks; gift card sales in December vs last year (owner’s numbers).",
         "inFlight": null,
         "quadrant": "quick win",
-        "rank": 3
+        "rank": 2
       },
       {
         "id": "mens-nails",
@@ -34193,10 +34161,9 @@
         ],
         "impact": 3,
         "effort": 1,
-        "whatToChange": "One FAQ (“Do you do men’s manicures and pedicures?”) on the nails & pedicures page, naming the services men book most, plus one llms.txt line.",
-        "needsFacts": [
-          "Any services we suggest for men, or anything we’d name differently? (If none, the standard menu applies.)"
-        ],
+        "whatToChange": "The owner answered on Dec 14: men are welcome, and the Signature Manicure and Signature Pedicure are the ones to suggest. One FAQ (“Do you do men’s manicures and pedicures?”) on the nails & pedicures page naming those two, plus one llms.txt line.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
@@ -34208,7 +34175,6 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
@@ -34217,7 +34183,73 @@
         "inFlight": null,
         "quadrant": "quick win",
         "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
+        "rank": 3
+      },
+      {
+        "id": "walk-ins",
+        "title": "Answer “do you take walk-ins?”",
+        "area": "content",
+        "action": "FAQ entry",
+        "targetUrl": "/before-you-book/",
+        "themeIds": [
+          "booking-walkins"
+        ],
+        "impact": 3,
+        "effort": 1,
+        "whatToChange": "The owner answered on Dec 14: walk-ins are welcome. One FAQ, one line on each location page, one llms.txt line. She didn’t name specific services or times, so don’t add any.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
+        "evidence": [
+          {
+            "url": "Search Console, Nov 13–Dec 13 (non-brand)",
+            "saw": "Four “accept walk-ins” searches, around position 4–11."
+          },
+          {
+            "url": "/faqs/",
+            "saw": "Walk-ins appear only in the no-show rule."
+          }
+        ],
+        "owner": [
+          "copywriter",
+          "Design"
+        ],
+        "inFlight": null,
+        "why": "Same item as on the Real questions and Competitor websites lists.",
+        "measure": "Search Console queries containing “walk in”.",
+        "quadrant": "quick win",
+        "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
         "rank": 4
+      },
+      {
+        "id": "waxing-by-area",
+        "title": "Hair length by body area in the waxing guide",
+        "area": "content",
+        "action": "journal article",
+        "targetUrl": "/journal/how-long-should-hair-be-before-waxing/",
+        "themeIds": [
+          "waxing-prep"
+        ],
+        "impact": 3,
+        "effort": 1,
+        "whatToChange": "The owner answered on Dec 14: about a quarter inch. She gave no exceptions by area, which isn’t the same as saying there are none. Add a section naming the searched areas (face, underarm, legs, bikini) with the quarter-inch guide, without claiming it is identical everywhere. A heading that asks “is it the same for every area?” needs her one-line follow-up first.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
+        "evidence": [
+          {
+            "url": "Search Console, Nov 13–Dec 13 (non-brand)",
+            "saw": "About 19 hair-length questions, mostly per area (facial, armpit, bikini), averaging position 26 on this guide."
+          }
+        ],
+        "owner": [
+          "copywriter",
+          "Design"
+        ],
+        "inFlight": null,
+        "why": "The guide is already collecting impressions; the per-area answer is what those searches ask.",
+        "measure": "Search Console position for the guide’s hair-length queries (target: under 15).",
+        "quadrant": "quick win",
+        "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
+        "rank": 5
       },
       {
         "id": "how-long-it-lasts",
@@ -34230,10 +34262,9 @@
         ],
         "impact": 3,
         "effort": 2,
-        "whatToChange": "One FAQ answer per service family on the nails & pedicures page (gel, dip, Gel X, structured gel, acrylic): typical weeks, what shortens it, and a link to the chip policy. Gel “around two weeks” is already published.",
-        "needsFacts": [
-          "Typical wear in weeks for dip, Gel X, structured gel and acrylic at Meraki."
-        ],
+        "whatToChange": "The owner answered on Dec 14: suggest a maintenance or refill visit every 2–3 weeks where it applies, and don’t promise a set wear time for dip, Gel X, structured gel or acrylic. One FAQ on the nails & pedicures page: the 2–3 week rhythm, what shortens wear, and a link to the chip policy. The copywriter also checks the published gel “around two weeks” line and the chip-policy days against the owner’s Dec 14 note (five days, no exceptions for frequent washing or cleaning).",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
@@ -34253,16 +34284,15 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
-        "why": "A top worry in reviews, and an easy assistant answer once the weeks are confirmed.",
+        "why": "A top worry in reviews, and an easy assistant answer now that the maintenance rhythm is confirmed.",
         "measure": "Search Console impressions for “how long does … last” queries on the nails page; fewer chip-related review mentions over time.",
         "inFlight": null,
         "quadrant": "quick win",
         "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-        "rank": 5
+        "rank": 6
       },
       {
         "id": "specialty-pedicures",
@@ -34275,10 +34305,9 @@
         ],
         "impact": 3,
         "effort": 2,
-        "whatToChange": "Only after the owner answers: one FAQ on problem nails, diabetic guests and waterless pedicures, stating what we offer and when to see a podiatrist instead. Never call a service “medical” unless it is.",
-        "needsFacts": [
-          "Do we offer waterless pedicures? How do we handle diabetic guests or problem nails?"
-        ],
+        "whatToChange": "The owner answered on Dec 14: no waterless pedicures, and no specialized pedicures for diabetes or problem nails. One honest FAQ saying so, and that guests with those needs should check with a podiatrist or doctor first. Never call a service “medical”.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
@@ -34290,7 +34319,6 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
@@ -34299,7 +34327,7 @@
         "inFlight": null,
         "quadrant": "quick win",
         "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-        "rank": 6
+        "rank": 7
       },
       {
         "id": "hygiene-products",
@@ -34312,10 +34340,9 @@
         ],
         "impact": 4,
         "effort": 2,
-        "whatToChange": "Already on the Competitor websites list (owner questions asked). No new work here; this theme is why it matters: cleanliness is what guests mention most.",
-        "needsFacts": [
-          "Pedicure tub cleaning, single-use items, waxing hygiene, gel and polish brands (already asked)."
-        ],
+        "whatToChange": "Already on the Competitor websites list, and the owner answered on Dec 14 (pedicure tub liners and disinfectant, no-double-dip waxing, the product brands). No new work here; this theme is why it matters: cleanliness is what guests mention most.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "Google reviews export, Nov 30",
@@ -34333,12 +34360,12 @@
         ],
         "inFlight": {
           "what": "Hygiene and products block",
-          "where": "on the Competitor websites list; needs your answers"
+          "where": "on the Competitor websites list; answered Dec 14, copy next"
         },
         "why": "See the Competitor websites page.",
         "measure": "See the Competitor websites page.",
         "quadrant": "quick win",
-        "rank": 7
+        "rank": 8
       },
       {
         "id": "price-faq",
@@ -34378,7 +34405,7 @@
         "why": "Prices are already confirmed; a question-shaped answer is what Google and assistants lift.",
         "measure": "Search Console impressions and position for “how much” / “price” / “cost” queries on /faqs/ and the nails page, 4 weeks after.",
         "quadrant": "quick win",
-        "rank": 8
+        "rank": 9
       },
       {
         "id": "hours-profiles",
@@ -34417,79 +34444,7 @@
         "why": "“Open now” searches are answered from the Google profile (done Dec 11) and from schema (done Dec 14).",
         "measure": "Rich Results Test shows the special hours; Local Falcon / Localo checks for “open” searches over the holidays.",
         "quadrant": "quick win",
-        "rank": 9
-      },
-      {
-        "id": "walk-ins",
-        "title": "Answer “do you take walk-ins?”",
-        "area": "content",
-        "action": "FAQ entry",
-        "targetUrl": "/before-you-book/",
-        "themeIds": [
-          "booking-walkins"
-        ],
-        "impact": 3,
-        "effort": 1,
-        "whatToChange": "Already asked. When the owner answers: one FAQ, one line on each location page, one llms.txt line.",
-        "needsFacts": [
-          "Do we take walk-ins, at both salons, and is booking ahead recommended?"
-        ],
-        "evidence": [
-          {
-            "url": "Search Console, Nov 13–Dec 13 (non-brand)",
-            "saw": "Four “accept walk-ins” searches, around position 4–11."
-          },
-          {
-            "url": "/faqs/",
-            "saw": "Walk-ins appear only in the no-show rule."
-          }
-        ],
-        "owner": [
-          "The owner",
-          "copywriter"
-        ],
-        "inFlight": {
-          "what": "Walk-in question with the owner",
-          "where": "needs your answer"
-        },
-        "why": "Same item as on the Real questions and Competitor websites lists.",
-        "measure": "Search Console queries containing “walk in”.",
-        "quadrant": "quick win",
         "rank": 10
-      },
-      {
-        "id": "waxing-by-area",
-        "title": "Hair length by body area in the waxing guide",
-        "area": "content",
-        "action": "journal article",
-        "targetUrl": "/journal/how-long-should-hair-be-before-waxing/",
-        "themeIds": [
-          "waxing-prep"
-        ],
-        "impact": 3,
-        "effort": 1,
-        "whatToChange": "Already planned: the by-area paragraph (face, underarm, legs, bikini) once the owner confirms lengths.",
-        "needsFacts": [
-          "Preferred hair length per area (already asked)."
-        ],
-        "evidence": [
-          {
-            "url": "Search Console, Nov 13–Dec 13 (non-brand)",
-            "saw": "About 19 hair-length questions, mostly per area (facial, armpit, bikini), averaging position 26 on this guide."
-          }
-        ],
-        "owner": [
-          "The owner",
-          "copywriter"
-        ],
-        "inFlight": {
-          "what": "By-area waxing paragraph",
-          "where": "needs your answer"
-        },
-        "why": "The guide is already collecting impressions; the per-area answer is what those searches ask.",
-        "measure": "Search Console position for the guide’s hair-length queries (target: under 15).",
-        "quadrant": "quick win",
-        "rank": 11
       },
       {
         "id": "groups-parties",
@@ -34502,9 +34457,9 @@
         ],
         "impact": 3,
         "effort": 2,
-        "whatToChange": "Already on the Competitor websites list (owner decides whether Meraki offers groups). No new work here.",
+        "whatToChange": "Already on the Competitor websites list. The owner answered most of it on Dec 14 (groups are welcome, no deposit, 12 hours’ notice to cancel); two details are still open. No new work here.",
         "needsFacts": [
-          "Do we take groups? Size, deposit, which services (already asked)."
+          "The largest group at each salon, and how to book a group (call, text or online)?"
         ],
         "evidence": [
           {
@@ -34519,12 +34474,12 @@
         ],
         "inFlight": {
           "what": "Groups and parties section",
-          "where": "on the Competitor websites list; needs your answers"
+          "where": "on the Competitor websites list; needs your answer: group size and how to book"
         },
         "why": "See the Competitor websites page.",
         "measure": "See the Competitor websites page.",
         "quadrant": "quick win",
-        "rank": 12
+        "rank": 11
       },
       {
         "id": "hydrafacial-tiers",
@@ -34556,11 +34511,44 @@
         "why": "Higher-value service; the guide helps people choose a tier before booking.",
         "measure": "Search Console clicks to the guide; book taps to HydraFacial services (as a share).",
         "quadrant": "big bet",
+        "rank": 12
+      },
+      {
+        "id": "llms-common-questions",
+        "title": "A “Common questions” block in llms.txt",
+        "area": "seo",
+        "action": "llms.txt line",
+        "targetUrl": "/llms.txt",
+        "themeIds": [
+          "booking-walkins",
+          "gel-longevity",
+          "mens-specialty",
+          "parking-directions",
+          "kids-groups"
+        ],
+        "impact": 2,
+        "effort": 1,
+        "whatToChange": "Add one short line each: parking at each salon, men welcome (Signature Manicure and Pedicure), a maintenance visit every 2–3 weeks for enhancements, lash refill timing, walk-ins welcome, and no minimum age for kids (a parent or guardian is recommended to stay). The owner confirmed these facts on Dec 14. Do it in the same edit as the Competitor websites llms.txt item.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
+        "evidence": [
+          {
+            "url": "/llms.txt",
+            "saw": "Strong on services and policies; no parking, walk-ins, men or how-long-it-lasts facts."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "why": "Assistants answer practical questions from short facts; we have most of them already.",
+        "measure": "Answers in a future Local Falcon AI scan (only with Justin’s yes).",
+        "inFlight": null,
+        "quadrant": "fill-in",
         "rank": 13
       },
       {
         "id": "lash-hybrid",
-        "title": "Say whether light volume is what people call hybrid lashes",
+        "title": "Say that light volume is what people call hybrid lashes",
         "area": "seo",
         "action": "service-page section",
         "targetUrl": "/services/light-volume-lash-extensions/",
@@ -34569,10 +34557,9 @@
         ],
         "impact": 2,
         "effort": 1,
-        "whatToChange": "If light volume (2D–3D) is what most guests call “hybrid”, say so in one sentence on the light volume page and in the lashes FAQ on styles.",
-        "needsFacts": [
-          "Is our light volume set what guests call hybrid lashes?"
-        ],
+        "whatToChange": "The owner answered on Dec 14: light volume and hybrid are the same service at Meraki. Say so in one sentence on the light volume page and in the lashes FAQ on styles.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
@@ -34584,7 +34571,6 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
@@ -34605,10 +34591,9 @@
         ],
         "impact": 2,
         "effort": 1,
-        "whatToChange": "One FAQ: from what age, whether a parent stays, which services suit kids and teens. Later, the “Kids’ manicures” guide already on the journal plan can link here.",
-        "needsFacts": [
-          "Minimum age for junior and mini services; does a parent need to stay?"
-        ],
+        "whatToChange": "The owner answered on Dec 14: no minimum age, and a parent or guardian is recommended to stay. One FAQ saying that, plus which services suit kids and teens. Later, the “Kids’ manicures” guide already on the journal plan can link here.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "Google reviews export, Nov 30",
@@ -34620,7 +34605,6 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
@@ -34642,10 +34626,9 @@
         ],
         "impact": 2,
         "effort": 1,
-        "whatToChange": "One careful FAQ, like the existing facial and waxing ones: what we do differently (if anything) and “check with your doctor if unsure”. No medical claims.",
-        "needsFacts": [
-          "Anything we change for pregnant guests (e.g. foot or leg massage, products)?"
-        ],
+        "whatToChange": "The owner answered on Dec 14: there is no separate nail-service routine for pregnant guests. One careful FAQ, like the existing facial and waxing ones, saying that plus “check with your doctor if unsure”. It describes our service, not a medical safety claim.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
             "url": "/services/waxing/",
@@ -34653,7 +34636,6 @@
           }
         ],
         "owner": [
-          "The owner",
           "copywriter",
           "Design"
         ],
@@ -34665,51 +34647,55 @@
         "rank": 16
       },
       {
-        "id": "llms-common-questions",
-        "title": "A “Common questions” block in llms.txt",
-        "area": "seo",
-        "action": "llms.txt line",
-        "targetUrl": "/llms.txt",
+        "id": "russian-manicure",
+        "title": "Russian manicure: not offered, so no page",
+        "area": "content",
+        "action": "service-page section",
+        "targetUrl": "/services/nails-and-pedicures/",
         "themeIds": [
-          "booking-walkins",
-          "gel-longevity",
-          "mens-specialty",
-          "parking-directions",
-          "kids-groups"
+          "gel-types"
         ],
-        "impact": 2,
-        "effort": 1,
-        "whatToChange": "Add one short line each, as facts are confirmed: parking at each salon, men welcome, how long each nail service usually lasts, lash refill timing, walk-ins, kids’ ages. Do it in the same edit as the Competitor websites llms.txt item.",
-        "needsFacts": [
-          "Walk-ins (already asked)",
-          "Kids’ minimum age (see kids FAQ item)"
-        ],
+        "impact": 4,
+        "effort": 2,
+        "quadrant": "skip",
+        "skipReason": "The owner confirmed on Dec 14 that neither salon offers it. Nothing to build; never list it as a service.",
+        "whatToChange": "The owner answered on Dec 14: Russian manicures are not offered at either salon. Do nothing, and never mention it as a service.",
+        "needsFacts": [],
+        "answered": "2026-12-14",
         "evidence": [
           {
-            "url": "/llms.txt",
-            "saw": "Strong on services and policies; no parking, walk-ins, men or how-long-it-lasts facts."
+            "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
+            "saw": "“russian manicure” 2,900 and “russian manicure near me” 1,600 a month in Massachusetts (Dec 14 question pull)."
+          },
+          {
+            "url": "Search Console, Nov 13–Dec 13 (non-brand)",
+            "saw": "Russian manicure searches already reach us around position 10 with no page about it (they land on the home page)."
+          },
+          {
+            "url": "Our site, Dec 14 crawl",
+            "saw": "No page or FAQ mentions Russian manicure."
           }
         ],
         "owner": [
-          "Design"
+          "copywriter"
         ],
-        "why": "Assistants answer practical questions from short facts; we have most of them already.",
-        "measure": "Answers in a future Local Falcon AI scan (only with Justin’s yes).",
+        "why": "Large search demand that already finds us, but the service isn’t offered, so it stays off the site.",
+        "measure": "Search Console impressions, clicks and position for “russian manicure” queries, 4 weeks after (if built).",
         "inFlight": null,
-        "quadrant": "fill-in",
         "rank": 17
       }
     ],
     "counts": {
       "themes": 14,
       "opportunities": 17,
-      "new": 10,
-      "inFlight": 7,
+      "new": 12,
+      "inFlight": 4,
+      "needsYourAnswer": 1,
       "byQuadrant": {
-        "quick win": 12,
+        "quick win": 11,
         "big bet": 1,
         "fill-in": 4,
-        "skip": 0
+        "skip": 1
       },
       "byAnswerStatus": {
         "none": 1,
@@ -34721,23 +34707,14 @@
       {
         "rank": 1,
         "id": "builder-gel-names",
-        "title": "Use the names people search: builder gel and BIAB",
+        "title": "Say how structured gel and builder gel differ",
         "quadrant": "quick win",
         "impact": 4,
         "effort": 1,
-        "note": "needs one answer from the owner first"
+        "note": "can start now"
       },
       {
         "rank": 2,
-        "id": "russian-manicure",
-        "title": "Russian manicure: decide whether we offer it",
-        "quadrant": "quick win",
-        "impact": 4,
-        "effort": 2,
-        "note": "needs one answer from the owner first"
-      },
-      {
-        "rank": 3,
         "id": "gift-card-december",
         "title": "December gift-card posts on both Google profiles",
         "quadrant": "quick win",
@@ -34746,22 +34723,31 @@
         "note": "can start now"
       },
       {
-        "rank": 4,
+        "rank": 3,
         "id": "mens-nails",
         "title": "Say clearly that men are welcome for manicures and pedicures",
         "quadrant": "quick win",
         "impact": 3,
         "effort": 1,
-        "note": "needs one answer from the owner first"
+        "note": "can start now"
+      },
+      {
+        "rank": 4,
+        "id": "walk-ins",
+        "title": "Answer “do you take walk-ins?”",
+        "quadrant": "quick win",
+        "impact": 3,
+        "effort": 1,
+        "note": "can start now"
       },
       {
         "rank": 5,
-        "id": "how-long-it-lasts",
-        "title": "“How long will it last?” for each nail service",
+        "id": "waxing-by-area",
+        "title": "Hair length by body area in the waxing guide",
         "quadrant": "quick win",
         "impact": 3,
-        "effort": 2,
-        "note": "needs one answer from the owner first"
+        "effort": 1,
+        "note": "can start now"
       }
     ],
     "topQuickWinsNote": "New work only; items already in flight or done (walk-ins, cleaning, waxing by area, holiday-hours schema, groups, HydraFacial guide) are left out so they aren’t counted twice.",
@@ -34792,21 +34778,11 @@
       "points": [
         {
           "id": "builder-gel-names",
-          "label": "Use the names people search: builder gel and BIAB",
+          "label": "Say how structured gel and builder gel differ",
           "x": 1,
           "y": 4,
           "quadrant": "quick win",
           "area": "seo",
-          "inFlight": false,
-          "judgment": false
-        },
-        {
-          "id": "russian-manicure",
-          "label": "Russian manicure: decide whether we offer it",
-          "x": 2,
-          "y": 4,
-          "quadrant": "quick win",
-          "area": "content",
           "inFlight": false,
           "judgment": false
         },
@@ -34823,6 +34799,26 @@
         {
           "id": "mens-nails",
           "label": "Say clearly that men are welcome for manicures and pedicures",
+          "x": 1,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "content",
+          "inFlight": false,
+          "judgment": false
+        },
+        {
+          "id": "walk-ins",
+          "label": "Answer “do you take walk-ins?”",
+          "x": 1,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "content",
+          "inFlight": false,
+          "judgment": false
+        },
+        {
+          "id": "waxing-by-area",
+          "label": "Hair length by body area in the waxing guide",
           "x": 1,
           "y": 3,
           "quadrant": "quick win",
@@ -34881,26 +34877,6 @@
           "judgment": false
         },
         {
-          "id": "walk-ins",
-          "label": "Answer “do you take walk-ins?”",
-          "x": 1,
-          "y": 3,
-          "quadrant": "quick win",
-          "area": "content",
-          "inFlight": true,
-          "judgment": false
-        },
-        {
-          "id": "waxing-by-area",
-          "label": "Hair length by body area in the waxing guide",
-          "x": 1,
-          "y": 3,
-          "quadrant": "quick win",
-          "area": "content",
-          "inFlight": true,
-          "judgment": false
-        },
-        {
           "id": "groups-parties",
           "label": "Groups, parties and bridal",
           "x": 2,
@@ -34921,8 +34897,18 @@
           "judgment": false
         },
         {
+          "id": "llms-common-questions",
+          "label": "A “Common questions” block in llms.txt",
+          "x": 1,
+          "y": 2,
+          "quadrant": "fill-in",
+          "area": "seo",
+          "inFlight": false,
+          "judgment": false
+        },
+        {
           "id": "lash-hybrid",
-          "label": "Say whether light volume is what people call hybrid lashes",
+          "label": "Say that light volume is what people call hybrid lashes",
           "x": 1,
           "y": 2,
           "quadrant": "fill-in",
@@ -34951,12 +34937,12 @@
           "judgment": false
         },
         {
-          "id": "llms-common-questions",
-          "label": "A “Common questions” block in llms.txt",
-          "x": 1,
-          "y": 2,
-          "quadrant": "fill-in",
-          "area": "seo",
+          "id": "russian-manicure",
+          "label": "Russian manicure: not offered, so no page",
+          "x": 2,
+          "y": 4,
+          "quadrant": "skip",
+          "area": "content",
           "inFlight": false,
           "judgment": false
         }
@@ -35089,16 +35075,15 @@
         },
         {
           "id": "top-builder-gel-names",
-          "title": "Use the names people search: builder gel and BIAB",
+          "title": "Say how structured gel and builder gel differ",
           "area": "seo",
           "impact": 4,
           "effort": 1,
           "owner": [
-            "The owner",
             "copywriter",
             "Design"
           ],
-          "whatToChange": "On the structured gel page, say in the intro (and one FAQ) whether this is what people call builder gel or BIAB, and link to the builder gel page; on the builder gel page, link back and say how the two differ. Keep the title as is unless the owner confirms the names match.",
+          "whatToChange": "The owner answered on Dec 14: structured gel and builder gel are separate services that use different products, and builder gel is offered at both salons. On each page, say in one sentence how it differs from the other and link between them, so “builder gel” searches reach the builder gel set. Don’t call either one BIAB unless the owner confirms the product.",
           "why": "The biggest searched name in this theme isn’t on the page that should answer it. One sentence and two links fix that.",
           "measure": "Search Console: impressions and position for queries containing “builder gel” or “biab” on /services/structured-gel/ and /services/additional-nail-enhancements/, 4 weeks after.",
           "evidence": [
@@ -35118,11 +35103,9 @@
           "inFlight": null,
           "action": "service-page section",
           "targetUrl": "/services/structured-gel/",
-          "needsFacts": [
-            "Is our structured gel the same service people call BIAB / “builder in a bottle”? How does it differ from the builder gel set on the additional enhancements page?"
-          ],
-          "alsoIn": "what-people-ask",
           "quadrant": "quick win",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
           "homePage": "google-search",
           "refId": "builder-gel-names",
           "rank": 2
@@ -35200,47 +35183,6 @@
           "rank": 5
         },
         {
-          "id": "top-russian-manicure",
-          "title": "Russian manicure: decide whether we offer it",
-          "area": "content",
-          "impact": 4,
-          "effort": 2,
-          "owner": [
-            "The owner",
-            "copywriter",
-            "Design"
-          ],
-          "whatToChange": "Ask the owner first. If Meraki does Russian (dry, e-file) manicures, add a short section on the nails & pedicures page (what it is, price, which salon) and one FAQ. If not, do nothing and never claim it.",
-          "why": "Large search demand that already finds us; only worth doing if the service is real.",
-          "measure": "Search Console impressions, clicks and position for “russian manicure” queries, 4 weeks after (if built).",
-          "evidence": [
-            {
-              "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
-              "saw": "“russian manicure” 2,900 and “russian manicure near me” 1,600 a month in Massachusetts (Dec 14 question pull)."
-            },
-            {
-              "url": "Search Console, Nov 13–Dec 13 (non-brand)",
-              "saw": "Russian manicure searches already reach us around position 10 with no page about it (they land on the home page)."
-            },
-            {
-              "url": "Our site, Dec 14 crawl",
-              "saw": "No page or FAQ mentions Russian manicure."
-            }
-          ],
-          "inFlight": null,
-          "action": "service-page section",
-          "targetUrl": "/services/nails-and-pedicures/",
-          "needsFacts": [
-            "Do we offer a Russian (dry / e-file) manicure? At which salon and at what price?"
-          ],
-          "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-          "alsoIn": "what-people-ask",
-          "quadrant": "quick win",
-          "homePage": "google-search",
-          "refId": "russian-manicure",
-          "rank": 6
-        },
-        {
           "id": "top-weekly-posts",
           "title": "Weekly Google posts for each salon",
           "area": "gbp",
@@ -35269,6 +35211,30 @@
           "quadrant": "quick win",
           "homePage": "google-maps",
           "refId": "weekly-posts",
+          "rank": 6
+        },
+        {
+          "id": "top-meevo-export",
+          "title": "A weekly booking export from the booking system",
+          "area": "site",
+          "impact": 4,
+          "effort": 2,
+          "owner": [
+            "The owner"
+          ],
+          "whatToChange": "Once a week, export online bookings by salon with first-time vs returning guests.",
+          "why": "The only way to see which book taps turn into real bookings.",
+          "measure": "Bookings by salon, matched to book taps each week.",
+          "evidence": [
+            {
+              "url": "Google Analytics",
+              "saw": "Book taps are tracked; finished bookings are not."
+            }
+          ],
+          "inFlight": null,
+          "quadrant": "quick win",
+          "homePage": "bookings-and-calls",
+          "refId": "meevo-export",
           "rank": 7
         }
       ],
@@ -35310,7 +35276,7 @@
           },
           {
             "id": "top-builder-gel-names",
-            "label": "Use the names people search: builder gel and BIAB",
+            "label": "Say how structured gel and builder gel differ",
             "x": 1,
             "y": 4,
             "quadrant": "quick win",
@@ -35353,17 +35319,6 @@
             "homePage": "google-ads"
           },
           {
-            "id": "top-russian-manicure",
-            "label": "Russian manicure: decide whether we offer it",
-            "x": 2,
-            "y": 4,
-            "quadrant": "quick win",
-            "area": "content",
-            "inFlight": false,
-            "judgment": false,
-            "homePage": "google-search"
-          },
-          {
             "id": "top-weekly-posts",
             "label": "Weekly Google posts for each salon",
             "x": 2,
@@ -35373,12 +35328,24 @@
             "inFlight": false,
             "judgment": false,
             "homePage": "google-maps"
+          },
+          {
+            "id": "top-meevo-export",
+            "label": "A weekly booking export from the booking system",
+            "x": 2,
+            "y": 4,
+            "quadrant": "quick win",
+            "area": "site",
+            "inFlight": false,
+            "judgment": false,
+            "homePage": "bookings-and-calls"
           }
         ]
       },
       "counts": {
         "total": 7,
         "inFlight": 0,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 7,
           "big bet": 0,
@@ -35392,7 +35359,7 @@
       "headline": "More people see us in Google searches that don’t use our name, and clicks from them are up 9%.",
       "whatChanged": "Non-brand showings rose 20% in two weeks; average position dipped because we now appear for more, broader searches.",
       "whyItMatters": "Non-brand searches are new guests who don’t know Meraki yet.",
-      "next": "Use the names people search (builder gel, BIAB) and answer the most-asked questions.",
+      "next": "Say how structured gel and builder gel differ, and turn the owner’s Dec 14 answers into FAQ copy.",
       "stats": [
         {
           "label": "Non-brand clicks (14 days)",
@@ -35434,16 +35401,15 @@
       "opportunities": [
         {
           "id": "builder-gel-names",
-          "title": "Use the names people search: builder gel and BIAB",
+          "title": "Say how structured gel and builder gel differ",
           "area": "seo",
           "impact": 4,
           "effort": 1,
           "owner": [
-            "The owner",
             "copywriter",
             "Design"
           ],
-          "whatToChange": "On the structured gel page, say in the intro (and one FAQ) whether this is what people call builder gel or BIAB, and link to the builder gel page; on the builder gel page, link back and say how the two differ. Keep the title as is unless the owner confirms the names match.",
+          "whatToChange": "The owner answered on Dec 14: structured gel and builder gel are separate services that use different products, and builder gel is offered at both salons. On each page, say in one sentence how it differs from the other and link between them, so “builder gel” searches reach the builder gel set. Don’t call either one BIAB unless the owner confirms the product.",
           "why": "The biggest searched name in this theme isn’t on the page that should answer it. One sentence and two links fix that.",
           "measure": "Search Console: impressions and position for queries containing “builder gel” or “biab” on /services/structured-gel/ and /services/additional-nail-enhancements/, 4 weeks after.",
           "evidence": [
@@ -35463,53 +35429,11 @@
           "inFlight": null,
           "action": "service-page section",
           "targetUrl": "/services/structured-gel/",
-          "needsFacts": [
-            "Is our structured gel the same service people call BIAB / “builder in a bottle”? How does it differ from the builder gel set on the additional enhancements page?"
-          ],
-          "alsoIn": "what-people-ask",
           "quadrant": "quick win",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
           "homePage": "google-search",
           "rank": 1
-        },
-        {
-          "id": "russian-manicure",
-          "title": "Russian manicure: decide whether we offer it",
-          "area": "content",
-          "impact": 4,
-          "effort": 2,
-          "owner": [
-            "The owner",
-            "copywriter",
-            "Design"
-          ],
-          "whatToChange": "Ask the owner first. If Meraki does Russian (dry, e-file) manicures, add a short section on the nails & pedicures page (what it is, price, which salon) and one FAQ. If not, do nothing and never claim it.",
-          "why": "Large search demand that already finds us; only worth doing if the service is real.",
-          "measure": "Search Console impressions, clicks and position for “russian manicure” queries, 4 weeks after (if built).",
-          "evidence": [
-            {
-              "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
-              "saw": "“russian manicure” 2,900 and “russian manicure near me” 1,600 a month in Massachusetts (Dec 14 question pull)."
-            },
-            {
-              "url": "Search Console, Nov 13–Dec 13 (non-brand)",
-              "saw": "Russian manicure searches already reach us around position 10 with no page about it (they land on the home page)."
-            },
-            {
-              "url": "Our site, Dec 14 crawl",
-              "saw": "No page or FAQ mentions Russian manicure."
-            }
-          ],
-          "inFlight": null,
-          "action": "service-page section",
-          "targetUrl": "/services/nails-and-pedicures/",
-          "needsFacts": [
-            "Do we offer a Russian (dry / e-file) manicure? At which salon and at what price?"
-          ],
-          "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-          "alsoIn": "what-people-ask",
-          "quadrant": "quick win",
-          "homePage": "google-search",
-          "rank": 2
         },
         {
           "id": "mens-nails",
@@ -35518,11 +35442,10 @@
           "impact": 3,
           "effort": 1,
           "owner": [
-            "The owner",
             "copywriter",
             "Design"
           ],
-          "whatToChange": "One FAQ (“Do you do men’s manicures and pedicures?”) on the nails & pedicures page, naming the services men book most, plus one llms.txt line.",
+          "whatToChange": "The owner answered on Dec 14: men are welcome, and the Signature Manicure and Signature Pedicure are the ones to suggest. One FAQ (“Do you do men’s manicures and pedicures?”) on the nails & pedicures page naming those two, plus one llms.txt line.",
           "why": "About 700 searches a month for something we already do, with no answer on the site.",
           "measure": "Search Console impressions and clicks for “men’s pedicure / manicure” queries on the nails page, 4 weeks after.",
           "evidence": [
@@ -35538,12 +35461,39 @@
           "inFlight": null,
           "action": "FAQ entry",
           "targetUrl": "/services/nails-and-pedicures/",
-          "needsFacts": [
-            "Any services we suggest for men, or anything we’d name differently? (If none, the standard menu applies.)"
-          ],
           "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-          "alsoIn": "what-people-ask",
           "quadrant": "quick win",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
+          "homePage": "google-search",
+          "rank": 2
+        },
+        {
+          "id": "waxing-by-area",
+          "title": "Hair length by body area in the waxing guide",
+          "area": "content",
+          "impact": 3,
+          "effort": 1,
+          "owner": [
+            "copywriter",
+            "Design"
+          ],
+          "whatToChange": "The owner answered on Dec 14: about a quarter inch. She gave no exceptions by area, which isn’t the same as saying there are none. Add a section naming the searched areas (face, underarm, legs, bikini) with the quarter-inch guide, without claiming it is identical everywhere. A heading that asks “is it the same for every area?” needs her one-line follow-up first.",
+          "why": "The guide is already collecting impressions; the per-area answer is what those searches ask.",
+          "measure": "Search Console position for the guide’s hair-length queries (target: under 15).",
+          "evidence": [
+            {
+              "url": "Search Console, Nov 13–Dec 13 (non-brand)",
+              "saw": "About 19 hair-length questions, mostly per area (facial, armpit, bikini), averaging position 26 on this guide."
+            }
+          ],
+          "inFlight": null,
+          "action": "journal article",
+          "targetUrl": "/journal/how-long-should-hair-be-before-waxing/",
+          "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
+          "quadrant": "quick win",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
           "homePage": "google-search",
           "rank": 3
         },
@@ -35554,12 +35504,11 @@
           "impact": 3,
           "effort": 2,
           "owner": [
-            "The owner",
             "copywriter",
             "Design"
           ],
-          "whatToChange": "One FAQ answer per service family on the nails & pedicures page (gel, dip, Gel X, structured gel, acrylic): typical weeks, what shortens it, and a link to the chip policy. Gel “around two weeks” is already published.",
-          "why": "A top worry in reviews, and an easy assistant answer once the weeks are confirmed.",
+          "whatToChange": "The owner answered on Dec 14: suggest a maintenance or refill visit every 2–3 weeks where it applies, and don’t promise a set wear time for dip, Gel X, structured gel or acrylic. One FAQ on the nails & pedicures page: the 2–3 week rhythm, what shortens wear, and a link to the chip policy. The copywriter also checks the published gel “around two weeks” line and the chip-policy days against the owner’s Dec 14 note (five days, no exceptions for frequent washing or cleaning).",
+          "why": "A top worry in reviews, and an easy assistant answer now that the maintenance rhythm is confirmed.",
           "measure": "Search Console impressions for “how long does … last” queries on the nails page; fewer chip-related review mentions over time.",
           "evidence": [
             {
@@ -35582,12 +35531,10 @@
           "inFlight": null,
           "action": "FAQ entry",
           "targetUrl": "/services/nails-and-pedicures/",
-          "needsFacts": [
-            "Typical wear in weeks for dip, Gel X, structured gel and acrylic at Meraki."
-          ],
           "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-          "alsoIn": "what-people-ask",
           "quadrant": "quick win",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
           "homePage": "google-search",
           "rank": 4
         },
@@ -35624,8 +35571,8 @@
           },
           "action": "FAQ entry",
           "targetUrl": "/faqs/",
-          "alsoIn": "what-people-ask",
           "quadrant": "quick win",
+          "alsoIn": "what-people-ask",
           "homePage": "google-search",
           "rank": 5
         },
@@ -35656,39 +35603,6 @@
           "rank": 6
         },
         {
-          "id": "waxing-by-area",
-          "title": "Hair length by body area in the waxing guide",
-          "area": "content",
-          "impact": 3,
-          "effort": 1,
-          "owner": [
-            "The owner",
-            "copywriter"
-          ],
-          "whatToChange": "Already planned: the by-area paragraph (face, underarm, legs, bikini) once the owner confirms lengths.",
-          "why": "The guide is already collecting impressions; the per-area answer is what those searches ask.",
-          "measure": "Search Console position for the guide’s hair-length queries (target: under 15).",
-          "evidence": [
-            {
-              "url": "Search Console, Nov 13–Dec 13 (non-brand)",
-              "saw": "About 19 hair-length questions, mostly per area (facial, armpit, bikini), averaging position 26 on this guide."
-            }
-          ],
-          "inFlight": {
-            "what": "By-area waxing paragraph",
-            "where": "needs your answer"
-          },
-          "action": "journal article",
-          "targetUrl": "/journal/how-long-should-hair-be-before-waxing/",
-          "needsFacts": [
-            "Preferred hair length per area (already asked)."
-          ],
-          "alsoIn": "what-people-ask",
-          "quadrant": "quick win",
-          "homePage": "google-search",
-          "rank": 7
-        },
-        {
           "id": "gel-aftercare-description",
           "title": "Make the gel aftercare guide’s search description promise the answer",
           "area": "seo",
@@ -35713,6 +35627,43 @@
           "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
           "quadrant": "fill-in",
           "homePage": "google-search",
+          "rank": 7
+        },
+        {
+          "id": "russian-manicure",
+          "title": "Russian manicure: not offered, so no page",
+          "area": "content",
+          "impact": 4,
+          "effort": 2,
+          "owner": [
+            "copywriter"
+          ],
+          "whatToChange": "The owner answered on Dec 14: Russian manicures are not offered at either salon. Do nothing, and never mention it as a service.",
+          "why": "Large search demand that already finds us, but the service isn’t offered, so it stays off the site.",
+          "measure": "Search Console impressions, clicks and position for “russian manicure” queries, 4 weeks after (if built).",
+          "evidence": [
+            {
+              "url": "DataForSEO volumes, Massachusetts (Nov 23 pull and Dec 14 question pull)",
+              "saw": "“russian manicure” 2,900 and “russian manicure near me” 1,600 a month in Massachusetts (Dec 14 question pull)."
+            },
+            {
+              "url": "Search Console, Nov 13–Dec 13 (non-brand)",
+              "saw": "Russian manicure searches already reach us around position 10 with no page about it (they land on the home page)."
+            },
+            {
+              "url": "Our site, Dec 14 crawl",
+              "saw": "No page or FAQ mentions Russian manicure."
+            }
+          ],
+          "inFlight": null,
+          "action": "service-page section",
+          "targetUrl": "/services/nails-and-pedicures/",
+          "skipReason": "The owner confirmed on Dec 14 that neither salon offers it. Nothing to build; never list it as a service.",
+          "quadrant": "skip",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
+          "homePage": "google-search",
+          "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
           "rank": 8
         }
       ],
@@ -35743,7 +35694,7 @@
         "points": [
           {
             "id": "builder-gel-names",
-            "label": "Use the names people search: builder gel and BIAB",
+            "label": "Say how structured gel and builder gel differ",
             "x": 1,
             "y": 4,
             "quadrant": "quick win",
@@ -35753,10 +35704,10 @@
             "homePage": "google-search"
           },
           {
-            "id": "russian-manicure",
-            "label": "Russian manicure: decide whether we offer it",
-            "x": 2,
-            "y": 4,
+            "id": "mens-nails",
+            "label": "Say clearly that men are welcome for manicures and pedicures",
+            "x": 1,
+            "y": 3,
             "quadrant": "quick win",
             "area": "content",
             "inFlight": false,
@@ -35764,8 +35715,8 @@
             "homePage": "google-search"
           },
           {
-            "id": "mens-nails",
-            "label": "Say clearly that men are welcome for manicures and pedicures",
+            "id": "waxing-by-area",
+            "label": "Hair length by body area in the waxing guide",
             "x": 1,
             "y": 3,
             "quadrant": "quick win",
@@ -35808,17 +35759,6 @@
             "homePage": "google-search"
           },
           {
-            "id": "waxing-by-area",
-            "label": "Hair length by body area in the waxing guide",
-            "x": 1,
-            "y": 3,
-            "quadrant": "quick win",
-            "area": "content",
-            "inFlight": true,
-            "judgment": false,
-            "homePage": "google-search"
-          },
-          {
             "id": "gel-aftercare-description",
             "label": "Make the gel aftercare guide’s search description promise the answer",
             "x": 1,
@@ -35828,17 +35768,29 @@
             "inFlight": false,
             "judgment": false,
             "homePage": "google-search"
+          },
+          {
+            "id": "russian-manicure",
+            "label": "Russian manicure: not offered, so no page",
+            "x": 2,
+            "y": 4,
+            "quadrant": "skip",
+            "area": "content",
+            "inFlight": false,
+            "judgment": true,
+            "homePage": "google-search"
           }
         ]
       },
       "counts": {
         "total": 8,
-        "inFlight": 3,
+        "inFlight": 2,
+        "needsYourAnswer": 0,
         "byQuadrant": {
-          "quick win": 7,
+          "quick win": 6,
           "big bet": 0,
           "fill-in": 1,
-          "skip": 0
+          "skip": 1
         }
       }
     },
@@ -35934,8 +35886,8 @@
           "inFlight": null,
           "action": "Google profile Q&A or post",
           "targetUrl": "/gift-cards/",
-          "alsoIn": "what-people-ask",
           "quadrant": "quick win",
+          "alsoIn": "what-people-ask",
           "homePage": "google-maps",
           "rank": 2
         },
@@ -36015,8 +35967,8 @@
             "what": "Photo shot list (151 images)",
             "where": "in the photo shot list"
           },
-          "alsoIn": "competitor-websites",
           "quadrant": "big bet",
+          "alsoIn": "competitor-websites",
           "homePage": "google-maps",
           "rank": 5
         },
@@ -36144,6 +36096,7 @@
       "counts": {
         "total": 6,
         "inFlight": 2,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 4,
           "big bet": 1,
@@ -36198,7 +36151,7 @@
           "owner": [
             "Design"
           ],
-          "whatToChange": "Add one short line each, as facts are confirmed: parking at each salon, men welcome, how long each nail service usually lasts, lash refill timing, walk-ins, kids’ ages. Do it in the same edit as the Competitor websites llms.txt item.",
+          "whatToChange": "Add one short line each: parking at each salon, men welcome (Signature Manicure and Pedicure), a maintenance visit every 2–3 weeks for enhancements, lash refill timing, walk-ins welcome, and no minimum age for kids (a parent or guardian is recommended to stay). The owner confirmed these facts on Dec 14. Do it in the same edit as the Competitor websites llms.txt item.",
           "why": "Assistants answer practical questions from short facts; we have most of them already.",
           "measure": "Answers in a future Local Falcon AI scan (only with Justin’s yes).",
           "evidence": [
@@ -36210,12 +36163,9 @@
           "inFlight": null,
           "action": "llms.txt line",
           "targetUrl": "/llms.txt",
-          "needsFacts": [
-            "Walk-ins (already asked)",
-            "Kids’ minimum age (see kids FAQ item)"
-          ],
-          "alsoIn": "what-people-ask",
           "quadrant": "fill-in",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
           "homePage": "ai-search",
           "rank": 1
         },
@@ -36238,8 +36188,8 @@
             }
           ],
           "inFlight": null,
-          "alsoIn": "competitor-websites",
           "quadrant": "fill-in",
+          "alsoIn": "competitor-websites",
           "homePage": "ai-search",
           "rank": 2
         },
@@ -36296,11 +36246,10 @@
           "impact": 2,
           "effort": 1,
           "owner": [
-            "The owner",
             "copywriter",
             "Design"
           ],
-          "whatToChange": "One careful FAQ, like the existing facial and waxing ones: what we do differently (if anything) and “check with your doctor if unsure”. No medical claims.",
+          "whatToChange": "The owner answered on Dec 14: there is no separate nail-service routine for pregnant guests. One careful FAQ, like the existing facial and waxing ones, saying that plus “check with your doctor if unsure”. It describes our service, not a medical safety claim.",
           "why": "Closes the one gap in an otherwise consistent set of safety answers.",
           "measure": "Search Console impressions for pregnancy queries on the nails page.",
           "evidence": [
@@ -36312,12 +36261,10 @@
           "inFlight": null,
           "action": "FAQ entry",
           "targetUrl": "/services/nails-and-pedicures/",
-          "needsFacts": [
-            "Anything we change for pregnant guests (e.g. foot or leg massage, products)?"
-          ],
           "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
-          "alsoIn": "what-people-ask",
           "quadrant": "fill-in",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
           "homePage": "ai-search",
           "rank": 5
         }
@@ -36407,6 +36354,7 @@
       "counts": {
         "total": 5,
         "inFlight": 0,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 0,
           "big bet": 0,
@@ -36629,6 +36577,7 @@
       "counts": {
         "total": 4,
         "inFlight": 2,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 4,
           "big bet": 0,
@@ -36640,9 +36589,9 @@
     "listings": {
       "checkedOn": "2026-12-14",
       "headline": "Listings outside Google still have old or wrong details, and none of the fixes have started.",
-      "whatChanged": "Nothing changed yet; the step-by-step fixes are ready.",
+      "whatChanged": "The owner approved all six listings on Dec 12; the step-by-step fixes are ready.",
       "whyItMatters": "Wrong addresses and old suite numbers confuse guests and AI tools.",
-      "next": "Pick which listings to claim, then claim Bing and fix the wrong address first.",
+      "next": "Claim Bing and fix the wrong address first.",
       "stats": [
         {
           "label": "Listing fixes done (of 6)",
@@ -36720,29 +36669,6 @@
           "rank": 2
         },
         {
-          "id": "pick-listings",
-          "title": "Choose which listings to claim, and the account email",
-          "area": "seo",
-          "impact": 3,
-          "effort": 1,
-          "owner": [
-            "The owner"
-          ],
-          "whatToChange": "Tick the listings to claim on the Big listings card and name the account email to use.",
-          "why": "Unblocks every other listing fix.",
-          "measure": "Listings cards started.",
-          "evidence": [
-            {
-              "url": "Manual check, Dec 14",
-              "saw": "0 of 6 listing cards done."
-            }
-          ],
-          "inFlight": null,
-          "quadrant": "quick win",
-          "homePage": "listings",
-          "rank": 3
-        },
-        {
           "id": "claim-apple",
           "title": "Claim Apple Maps (Business Connect)",
           "area": "seo",
@@ -36761,6 +36687,32 @@
             }
           ],
           "inFlight": null,
+          "quadrant": "quick win",
+          "homePage": "listings",
+          "rank": 3
+        },
+        {
+          "id": "pick-listings",
+          "title": "Choose which listings to claim, and the account email",
+          "area": "seo",
+          "impact": 3,
+          "effort": 1,
+          "owner": [
+            "The owner"
+          ],
+          "whatToChange": "Done Dec 12: the owner approved all six listings (free only) and named the account email. Setup is now on our list.",
+          "why": "Unblocks every other listing fix.",
+          "measure": "Listings cards started.",
+          "evidence": [
+            {
+              "url": "Manual check, Dec 14",
+              "saw": "All six approved Dec 12; 0 of 6 set up yet."
+            }
+          ],
+          "inFlight": {
+            "what": "Listings choice",
+            "where": "done Dec 12"
+          },
           "quadrant": "quick win",
           "homePage": "listings",
           "rank": 4
@@ -36883,9 +36835,9 @@
             "homePage": "listings"
           },
           {
-            "id": "pick-listings",
-            "label": "Choose which listings to claim, and the account email",
-            "x": 1,
+            "id": "claim-apple",
+            "label": "Claim Apple Maps (Business Connect)",
+            "x": 2,
             "y": 3,
             "quadrant": "quick win",
             "area": "seo",
@@ -36894,13 +36846,13 @@
             "homePage": "listings"
           },
           {
-            "id": "claim-apple",
-            "label": "Claim Apple Maps (Business Connect)",
-            "x": 2,
+            "id": "pick-listings",
+            "label": "Choose which listings to claim, and the account email",
+            "x": 1,
             "y": 3,
             "quadrant": "quick win",
             "area": "seo",
-            "inFlight": false,
+            "inFlight": true,
             "judgment": false,
             "homePage": "listings"
           },
@@ -36941,7 +36893,8 @@
       },
       "counts": {
         "total": 7,
-        "inFlight": 0,
+        "inFlight": 1,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 4,
           "big bet": 1,
@@ -37123,6 +37076,7 @@
       "counts": {
         "total": 3,
         "inFlight": 1,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 2,
           "big bet": 1,
@@ -37313,8 +37267,8 @@
             "what": "Holiday-hours schema",
             "where": "live Dec 14"
           },
-          "alsoIn": "competitor-websites",
           "quadrant": "fill-in",
+          "alsoIn": "competitor-websites",
           "homePage": "website-health",
           "rank": 6
         },
@@ -37452,6 +37406,7 @@
       "counts": {
         "total": 7,
         "inFlight": 2,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 1,
           "big bet": 0,
@@ -37521,6 +37476,39 @@
           "rank": 1
         },
         {
+          "id": "walk-ins",
+          "title": "Answer “do you take walk-ins?”",
+          "area": "content",
+          "impact": 3,
+          "effort": 1,
+          "owner": [
+            "copywriter",
+            "Design"
+          ],
+          "whatToChange": "The owner answered on Dec 14: walk-ins are welcome. One FAQ, one line on each location page, one llms.txt line. She didn’t name specific services or times, so don’t add any.",
+          "why": "Same item as on the Real questions and Competitor websites lists.",
+          "measure": "Search Console queries containing “walk in”.",
+          "evidence": [
+            {
+              "url": "Search Console, Nov 13–Dec 13 (non-brand)",
+              "saw": "Four “accept walk-ins” searches, around position 4–11."
+            },
+            {
+              "url": "/faqs/",
+              "saw": "Walk-ins appear only in the no-show rule."
+            }
+          ],
+          "inFlight": null,
+          "action": "FAQ entry",
+          "targetUrl": "/before-you-book/",
+          "copyRoute": "Copy goes copywriter → SEO → Design as usual. This is a brief, not finished copy. No comparisons with other salons.",
+          "quadrant": "quick win",
+          "answered": "2026-12-14",
+          "alsoIn": "what-people-ask",
+          "homePage": "bookings-and-calls",
+          "rank": 2
+        },
+        {
           "id": "tag-owned-links",
           "title": "Tag our own links (Instagram bio, booking emails, profile button)",
           "area": "site",
@@ -37542,7 +37530,7 @@
           "inFlight": null,
           "quadrant": "quick win",
           "homePage": "bookings-and-calls",
-          "rank": 2
+          "rank": 3
         },
         {
           "id": "nails-page-book-buttons",
@@ -37566,43 +37554,6 @@
             "what": "Nails page Book buttons",
             "where": "queued with Design"
           },
-          "quadrant": "quick win",
-          "homePage": "bookings-and-calls",
-          "rank": 3
-        },
-        {
-          "id": "walk-ins",
-          "title": "Answer “do you take walk-ins?”",
-          "area": "content",
-          "impact": 3,
-          "effort": 1,
-          "owner": [
-            "The owner",
-            "copywriter"
-          ],
-          "whatToChange": "Already asked. When the owner answers: one FAQ, one line on each location page, one llms.txt line.",
-          "why": "Same item as on the Real questions and Competitor websites lists.",
-          "measure": "Search Console queries containing “walk in”.",
-          "evidence": [
-            {
-              "url": "Search Console, Nov 13–Dec 13 (non-brand)",
-              "saw": "Four “accept walk-ins” searches, around position 4–11."
-            },
-            {
-              "url": "/faqs/",
-              "saw": "Walk-ins appear only in the no-show rule."
-            }
-          ],
-          "inFlight": {
-            "what": "Walk-in question with the owner",
-            "where": "needs your answer"
-          },
-          "action": "FAQ entry",
-          "targetUrl": "/before-you-book/",
-          "needsFacts": [
-            "Do we take walk-ins, at both salons, and is booking ahead recommended?"
-          ],
-          "alsoIn": "what-people-ask",
           "quadrant": "quick win",
           "homePage": "bookings-and-calls",
           "rank": 4
@@ -37629,8 +37580,8 @@
             "what": "/book/ top pair",
             "where": "being built, reviewed before it ships"
           },
-          "alsoIn": "competitor-websites",
           "quadrant": "quick win",
+          "alsoIn": "competitor-websites",
           "homePage": "bookings-and-calls",
           "rank": 5
         },
@@ -37656,8 +37607,8 @@
             "what": "Booking deep links",
             "where": "live Dec 14"
           },
-          "alsoIn": "competitor-websites",
           "quadrant": "quick win",
+          "alsoIn": "competitor-websites",
           "homePage": "bookings-and-calls",
           "rank": 6
         },
@@ -37688,8 +37639,8 @@
             "what": "Services-hub A/B test",
             "where": "on the /services/ test"
           },
-          "alsoIn": "competitor-websites",
           "quadrant": "big bet",
+          "alsoIn": "competitor-websites",
           "homePage": "bookings-and-calls",
           "rank": 7
         }
@@ -37731,6 +37682,17 @@
             "homePage": "bookings-and-calls"
           },
           {
+            "id": "walk-ins",
+            "label": "Answer “do you take walk-ins?”",
+            "x": 1,
+            "y": 3,
+            "quadrant": "quick win",
+            "area": "content",
+            "inFlight": false,
+            "judgment": false,
+            "homePage": "bookings-and-calls"
+          },
+          {
             "id": "tag-owned-links",
             "label": "Tag our own links (Instagram bio, booking emails, profile button)",
             "x": 2,
@@ -37748,17 +37710,6 @@
             "y": 4,
             "quadrant": "quick win",
             "area": "site",
-            "inFlight": true,
-            "judgment": false,
-            "homePage": "bookings-and-calls"
-          },
-          {
-            "id": "walk-ins",
-            "label": "Answer “do you take walk-ins?”",
-            "x": 1,
-            "y": 3,
-            "quadrant": "quick win",
-            "area": "content",
             "inFlight": true,
             "judgment": false,
             "homePage": "bookings-and-calls"
@@ -37800,7 +37751,8 @@
       },
       "counts": {
         "total": 7,
-        "inFlight": 5,
+        "inFlight": 4,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 6,
           "big bet": 1,
@@ -37983,6 +37935,7 @@
       "counts": {
         "total": 3,
         "inFlight": 1,
+        "needsYourAnswer": 0,
         "byQuadrant": {
           "quick win": 2,
           "big bet": 0,
@@ -38034,11 +37987,10 @@
           "impact": 4,
           "effort": 2,
           "owner": [
-            "The owner",
             "copywriter",
             "Design"
           ],
-          "whatToChange": "Add a short “Clean tools, clean products” block to both location pages and to the nails, pedicure and waxing pages, plus 2–3 FAQ questions (FAQPage schema is already in place). Use only facts the owner confirms: autoclave and single-use files and buffers (confirmed), how pedicure tubs are cleaned between guests, waxing with no double-dipping, which gel and polish brands are used, and whether HEMA-free gel is offered.",
+          "whatToChange": "Add a short “Clean tools, clean products” block to both location pages and to the nails, pedicure and waxing pages, plus 2–3 FAQ questions (FAQPage schema is already in place). Use only facts the owner confirms. Confirmed: autoclave and single-use files and buffers; a fresh liner in each pedicure tub and disinfectant spray between guests; no-double-dip waxing; OPI, D&D and Shine Legend for polish and gel; Real Image and Dermalogica for skincare (owner, Dec 14). Not confirmed, so leave out: HEMA-free gel and disinfectant contact time.",
           "why": "Hygiene is the first worry for new nail clients, and new clients are the 2027 priority. Clear facts also give AI assistants something specific to quote.",
           "measure": "Book-tap rate on the two location pages and the pedicure pages, 4 weeks before vs after (Google Analytics); AI-assistant mentions in Local Falcon AI scans if one is run later.",
           "evidence": [
@@ -38053,8 +38005,8 @@
           ],
           "inFlight": null,
           "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
-          "alsoIn": "competitor-websites",
           "quadrant": "quick win",
+          "alsoIn": "competitor-websites",
           "homePage": "competitors",
           "rank": 1
         },
@@ -38084,8 +38036,8 @@
           ],
           "inFlight": null,
           "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
-          "alsoIn": "competitor-websites",
           "quadrant": "quick win",
+          "alsoIn": "competitor-websites",
           "homePage": "competitors",
           "rank": 2
         },
@@ -38100,7 +38052,7 @@
             "copywriter",
             "Design"
           ],
-          "whatToChange": "If Meraki takes groups (bridal parties, birthdays, team outings), add a short section or page per salon: group size, how to book (call or a request form), deposit and cancellation terms, and which services work for groups. Link it from Plan your visit and the location pages. Owner decides whether Meraki offers this at all.",
+          "whatToChange": "Meraki takes groups (owner, Dec 14): no deposit, 12 hours’ notice to cancel, otherwise 50% of the cancelled services is charged (the whole party if everyone cancels). Add a short section or page per salon: group size, how to book, those terms, and which services work for groups. Link it from Plan your visit and the location pages. Still needed from the owner: the largest group at each salon and how to book.",
           "why": "Group bookings fill several chairs at once, and both nearby rivals advertise them.",
           "measure": "Calls and form requests tagged as group bookings (front desk count), and Search Console impressions for party/group/bridal queries.",
           "evidence": [
@@ -38117,10 +38069,15 @@
               "saw": "No mention of groups, parties or bridal on the home, Lynnfield or services pages."
             }
           ],
-          "inFlight": null,
-          "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
-          "alsoIn": "competitor-websites",
+          "inFlight": {
+            "what": "Groups and parties section",
+            "where": "needs your answer: group size and how to book"
+          },
+          "needsFacts": [
+            "The largest group at each salon, and how to book a group (call, text or online)?"
+          ],
           "quadrant": "quick win",
+          "alsoIn": "competitor-websites",
           "homePage": "competitors",
           "rank": 3
         },
@@ -38146,8 +38103,8 @@
           ],
           "inFlight": null,
           "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
-          "alsoIn": "competitor-websites",
           "quadrant": "big bet",
+          "alsoIn": "competitor-websites",
           "homePage": "competitors",
           "rank": 4
         },
@@ -38229,7 +38186,7 @@
             "y": 3,
             "quadrant": "quick win",
             "area": "content",
-            "inFlight": false,
+            "inFlight": true,
             "judgment": false,
             "homePage": "competitors"
           },
@@ -38260,6 +38217,7 @@
       "counts": {
         "total": 5,
         "inFlight": 0,
+        "needsYourAnswer": 1,
         "byQuadrant": {
           "quick win": 3,
           "big bet": 1,
