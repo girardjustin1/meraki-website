@@ -78,6 +78,9 @@ export function scrubNames(text) {
       .replace(/\bclickSources\b/g, 'the Book and Call sources')
       .replace(/\bservicePages\b/g, 'the service pages list')
       .replace(/\bsankey\b/g, 'the visit flow')
+      // Internal work streams stay out of the public file.
+      .replace(/;?\s*the careers page is with the Meraki HR session\.?/g, '.')
+      .replace(/\bthe Meraki HR session\b/g, 'the hiring work')
   );
 }
 

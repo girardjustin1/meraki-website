@@ -134,7 +134,10 @@ export function SiteAuditSummary({ data = defaultReport }: Props) {
           <div className={s.card}>
             <span className={s.cardMetric}>Already in flight</span>
             <strong style={{ fontSize: '1.6rem' }}>{c.inFlight}</strong>
-            <span className={s.cardNote}>Started elsewhere, so tagged here rather than counted as new work. {c.new} are new.</span>
+            <span className={s.cardNote}>
+              Started elsewhere, so tagged here rather than counted as new work. {c.new} are new.
+              {c.needsYourAnswer ? ` ${c.needsYourAnswer} more ${c.needsYourAnswer === 1 ? 'waits' : 'wait'} on one answer from you (the grey “${NEEDS_ANSWER}” tag).` : ''}
+            </span>
           </div>
         </div>
       )}
@@ -445,6 +448,7 @@ export function AuditPriorityList({ data = defaultReport, set, prefix = 'audit' 
         const items = au.opportunities.filter((o) => o.quadrant === q.key).sort((x, y) => x.rank - y.rank);
         if (!items.length) return null;
         const flying = items.filter((o) => moving(o.inFlight)).length;
+        const waiting = items.filter((o) => waitsOnOwner(o.inFlight)).length;
         return (
           <section key={q.key} className={a.group}>
             <h4>
@@ -453,6 +457,7 @@ export function AuditPriorityList({ data = defaultReport, set, prefix = 'audit' 
             <p className={a.groupNote}>
               {q.hint}
               {flying ? ` ${flying} already in flight.` : ''}
+              {waiting ? ` ${waiting} ${waiting === 1 ? 'needs' : 'need'} your answer.` : ''}
             </p>
             <ol className={a.items}>
               {items.map((o) => (

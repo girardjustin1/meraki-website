@@ -531,7 +531,7 @@ export interface OpportunitySet {
   checkedOn: string;
   opportunities: AuditOpportunity[];
   chart: CompetitorSiteAudit['chart'];
-  counts?: { total?: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
+  counts?: { total?: number; new: number; inFlight: number; needsYourAnswer?: number; byQuadrant: Record<Quadrant, number> };
 }
 
 /** One headline number on a page. Private counts have no value, only their change. */
@@ -653,7 +653,7 @@ export interface CompetitorSiteAudit {
   comparison: { area: AuditArea; check: string; meraki: string; elysian?: string; miniluxe?: string; leader?: string }[];
   speed: { source: string; caveat: string; rows: { site: string; page: string; url: string; mobile: AuditSpeedScores; desktop: AuditSpeedScores }[] };
   opportunities: AuditOpportunity[];
-  counts?: { total: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
+  counts?: { total: number; new: number; inFlight: number; needsYourAnswer?: number; byQuadrant: Record<Quadrant, number> };
   topQuickWins?: { rank: number; id: string; title: string; quadrant: Quadrant; impact: number; effort: number; note?: string }[];
   topQuickWinsNote?: string;
   chart: {
@@ -697,6 +697,11 @@ export interface SeoReport {
   questionThemes?: QuestionThemes;
   googleSearch?: GoogleSearchPriority;
   pageSolutions?: Partial<Record<PageId, PageSolution>> & { _meta?: unknown };
+  servicePages?: ServicePages;
+  clickSources?: ClickSources;
+  sankey?: VisitFlow;
+  pageHealth?: PageHealth;
+  realQuestions?: RealQuestions;
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
     what: string;
@@ -823,3 +828,118 @@ export const moving = (f?: { where?: string } | null) => !!f && !waitsOnOwner(f)
 
 /** Owners, as the pages name them. */
 export const ownerName = (owner: string) => (/owner/i.test(owner) ? 'The owner' : owner === 'SEO' ? 'SEO check' : owner);
+
+/* ——— D/E sections (Dec 14): service pages, click sources, the visit flow, page health, real questions ——— */
+
+export type ServicePageStatus = 'Getting visits' | 'Shown but not clicked' | 'Not found yet';
+export interface ServicePageRow {
+  path: string;
+  name: string;
+  category: string;
+  type: string;
+  salons?: string[];
+  ga4?: { visited?: boolean; userShare?: number | null };
+  gsc?: { impressions: number; clicks: number; gbpImpressions?: number; position?: number | null; ctr?: number | null };
+  toBook?: { sentToBook?: boolean };
+  status: ServicePageStatus;
+  note?: string | null;
+}
+export interface ServicePages {
+  title: string;
+  window: string;
+  sources?: string[];
+  statusRules?: Partial<Record<ServicePageStatus, string>>;
+  statusCounts?: Partial<Record<ServicePageStatus, number>>;
+  pages: ServicePageRow[];
+  top3ToImprove?: { path: string; why: string; do: string; owner: string; measure?: string }[];
+  takeaways?: string[];
+  measure?: unknown;
+}
+
+export interface ShareGroups {
+  what?: string;
+  totals: Record<string, { share: number }>;
+  daily?: { date: string; groups: Record<string, { share: number }> }[];
+}
+export interface ClickSources {
+  title: string;
+  window: string;
+  book: ShareGroups & { salonPageDetail?: Record<string, number> };
+  calls: ShareGroups & { byPage?: Record<string, number> };
+  takeaways?: string[];
+  comingSoon?: string;
+  caveats?: string[];
+}
+
+export interface FlowNode {
+  id: string;
+  label: string;
+  stage: number;
+}
+export interface FlowLink {
+  source: string;
+  target: string;
+  value: number;
+  share?: number;
+}
+export interface VisitFlow {
+  nodes: FlowNode[];
+  links: FlowLink[];
+  label?: string;
+  window?: string;
+  valueIs?: string;
+  caveat?: string;
+  method?: string[];
+  variants?: { fullDays?: { nodes: FlowNode[]; links: FlowLink[]; label?: string; window?: string; valueIs?: string } };
+}
+
+export interface LandingPageHealth {
+  page: string;
+  sessionShare?: number;
+  bounceRate?: number | null;
+  avgEngagedSeconds?: number | null;
+  bookPageReachRate?: number | null;
+  bookClickRate?: number | null;
+  callRate?: number | null;
+  gsc?: { impressions: number; clicks: number; position?: number | null; ctr?: number | null } | null;
+  explain?: string;
+}
+export interface PageHealth {
+  title: string;
+  window: string;
+  whyThisWindow?: string;
+  definitions?: Record<string, string>;
+  siteWide?: { newVsReturning?: Record<string, number>; device?: Record<string, number>; engagementRate?: number };
+  landingPages: LandingPageHealth[];
+  worstPerformers?: { page: string; bounceRate?: number; bookPageReachRate?: number; explain: string }[];
+  measurementNote?: string;
+  /** real: false marks brand sitelinks that need no action. position is missing on combined rows. */
+  ctrOpportunities?: { what?: string; pages: { page: string; impressions: number; clicks: number; position?: number; action: string; owner: string; real?: boolean }[] };
+  technical?: {
+    coreWebVitals?: { source?: string; field?: { home?: Record<string, number | string> }; lab?: Record<string, Record<string, string | number>>; takeaway?: string };
+    indexing?: { source?: string; newPages?: string; notIndexedYet?: { url: string; state: string; action: string }[] };
+  };
+  questions?: { q: string; answer: string; status: string; need?: string }[];
+  optimizeNext?: { rank: number; do: string; owner: string; effect: string; check: string }[];
+}
+
+export interface RealQuestionRow {
+  query: string;
+  words: number;
+  impressions: number;
+  clicks: number;
+  avgPosition?: number | null;
+  bestPage?: string | null;
+  bestPagePosition?: number | null;
+}
+export interface RealQuestions {
+  title: string;
+  headline: string;
+  method?: { name?: string; idea?: string; dateRange?: string; credit?: string };
+  counts?: { distinctQueries: number; eightPlusWords: number; questionWordQueries: number; sixToSevenWords?: number };
+  themes: { id: string; title: string; plainSummary: string; queryCount: number; impressions: number; clicks: number; pageToAnswer?: string | null; action?: string; owner?: string; status?: string }[];
+  notForUs?: { query: string; why: string }[];
+  lists?: { eightPlusWords?: RealQuestionRow[]; questionWords?: RealQuestionRow[]; sixToSevenWords?: RealQuestionRow[] };
+  caveats?: string[];
+  measure?: string;
+}

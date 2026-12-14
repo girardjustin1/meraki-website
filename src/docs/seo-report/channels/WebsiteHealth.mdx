@@ -3,6 +3,8 @@ import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { AsOf } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
 import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
+import { PageHealthBlock } from '../depth';
+import { WordsOnThisPage } from '../words';
 
 <Meta title="SEO progress/Channels/Website health" />
 
@@ -42,6 +44,12 @@ import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 
 <ChannelMetrics id="website-health" />
 
+## Page by page
+
+Which pages hold visitors and lead to a booking, which need help, how fast the site is and whether Google is reading the new pages.
+
+<PageHealthBlock />
+
 ## Every proposed change
 
 Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
@@ -53,5 +61,7 @@ Each circle is one change, placed by how much it should help (up) and how much w
 <ChannelProgress id="website-health" />
 
 <PageFooter page="website-health" />
+
+<WordsOnThisPage />
 
 </Page>

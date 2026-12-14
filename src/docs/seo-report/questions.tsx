@@ -68,6 +68,7 @@ export function QuestionSummary({ data = defaultReport }: Props) {
   const total = qt.themes.length;
   const quick = qt.opportunities.filter((o) => o.quadrant === 'quick win').length;
   const flying = qt.opportunities.filter((o) => moving(o.inFlight)).length;
+  const waiting = qt.counts?.needsYourAnswer ?? qt.opportunities.filter((o) => waitsOnOwner(o.inFlight)).length;
   const rising = qt.themes.filter((t) => t.demand.trend?.direction === 'up').length;
   return (
     <div className={`${s.root} ${q.root}`}>
@@ -93,7 +94,10 @@ export function QuestionSummary({ data = defaultReport }: Props) {
             </strong>
             <span className={s.cardUnit}>of {qt.opportunities.length} answers</span>
           </span>
-          <span className={s.cardNote}>More impact for little effort. {flying} are already in flight.</span>
+          <span className={s.cardNote}>
+            More impact for little effort. {flying} {flying === 1 ? 'is' : 'are'} already in flight
+            {waiting ? `, and ${waiting} ${waiting === 1 ? 'waits' : 'wait'} on your answer` : ''}.
+          </span>
         </div>
         <div className={s.card}>
           <span className={s.cardMetric}>Topics with rising searches</span>
