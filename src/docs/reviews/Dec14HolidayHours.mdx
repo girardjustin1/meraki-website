@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · Holiday hours for search engines" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14, 2026"
+  title={
+    <>
+      Holiday hours, <em>where search engines read them</em>
+    </>
+  }
+  lead="The location pages already show the holiday hours the owner gave on Dec 9. Now the same hours are in the data search engines and AI assistants read from each page, and in the site’s summary for AI assistants."
+  chips={['Dec 14, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+      <Cta href={docs('Project record/Dec 14 · Price answers on the FAQs')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why
+
+Search engines and AI assistants read opening hours from a page’s structured data, so a holiday listed only in the text can be missed. Google’s own results use the Google profiles, which already have the holiday hours (since Dec 11). This adds them to the site’s own data. The SEO check listed it as a quick win.
+
+## The hours, for both salons
+
+<DocTable>
+
+| Day                                                                                                          | Hours                        |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| Christmas Eve and New Year’s Eve                                                                             | 9:30 AM to 5 PM              |
+| Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving                                                | Closed                       |
+| Monday holidays (Martin Luther King Jr. Day, Presidents’ Day, Patriots’ Day, Memorial Day), and Mother’s Day | Regular hours, so not listed |
+
+</DocTable>
+
+July 4 and Labor Day are left out: they haven’t been answered yet. See the dates as published: [Holiday hours in the search-engine data](?path=/story/prototypes-nov-15-2026-·-new-site-locations--holiday-hours-schema-dec-14).
+
+## What changed
+
+- Each location page, and the home page, now lists each holiday’s next date with its hours: Thursday, December 24 and Thursday, December 31, 9:30 AM to 5 PM; closed Friday, December 25, Friday, January 1, Easter Sunday (March 28, 2027) and Thanksgiving (November 25, 2027).
+- The site’s summary for AI assistants (llms.txt) says the same in one sentence, worded like the hours answer on the FAQs page. The SEO check cleared it.
+- The visible pages don’t change. The old “Sunday & holidays” line was already replaced on Dec 9.
+
+<Callout tone="client" title="The dates keep themselves current">
+  The holidays are stored as rules (“the fourth Thursday of November”), and each time the site is built it publishes the next date of each. The text on the page and the rules must
+  name the same days, or the site won’t build. If Christmas Eve or New Year’s Eve ever falls on a Sunday (next in 2028), the site stops building until the owner confirms that day’s
+  hours.
+</Callout>
+
+## Checked
+
+- Built location pages and home page: six holiday dates per salon, with the right weekday and hours; closed days use the pattern Google documents for “closed all day”.
+- The rules, tested for 2026 to 2030, give the right dates for Easter and Thanksgiving.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

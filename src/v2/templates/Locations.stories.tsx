@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { getLocationV2 } from '../data/site';
 import { LocationPageV2 } from './LocationPageV2';
 import { LocationsIndexV2 } from './LocationsIndexV2';
+import { specialHours } from '../data/salonSchema';
 
 /**
  * Locations index (two salon cards, map, availability matrix) and the
@@ -54,6 +55,47 @@ export const LynnfieldPostcardCaptionDec8: Story = { tags: ['completed'], name: 
 /** The owner's answers, Dec 9, 2026: holiday hours under the hours table (in the hours pill and the Visit section) and in the hours FAQ. Sunday no longer says "& holidays". */
 export const LynnfieldHolidayHoursDec9: Story = { tags: ['completed'], name: 'Lynnfield · Holiday hours (Dec 9)', render: () => <LocationPageV2 location={lynnfield} /> };
 export const NewburyportHolidayHoursMobileDec9: Story = { tags: ['completed'], name: 'Newburyport · Holiday hours (Dec 9, mobile)', globals: mobile, render: () => <LocationPageV2 location={newburyport} /> };
+/** One salon's holiday hours as the schema publishes them, for the story below. */
+function SpecialHoursTable({ slug }: { slug: 'lynnfield' | 'newburyport' }) {
+  const location = getLocationV2(slug)!;
+  const rows = specialHours(location);
+  const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  return (
+    <table style={{ borderCollapse: 'collapse', margin: '0 0 1.5rem', minWidth: 320 }}>
+      <caption style={{ textAlign: 'left', fontWeight: 600, padding: '0 0 0.5rem' }}>{location.name}: holiday hours in the search-engine data</caption>
+      <thead>
+        <tr>
+          <th style={{ textAlign: 'left', padding: '0.3rem 1rem 0.3rem 0' }}>Date</th>
+          <th style={{ textAlign: 'left', padding: '0.3rem 0' }}>Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.validFrom}>
+            <td style={{ padding: '0.3rem 1rem 0.3rem 0' }}>{when(r.validFrom)}</td>
+            <td style={{ padding: '0.3rem 0' }}>{r.opens === '00:00' && r.closes === '00:00' ? 'Closed' : '9:30 AM to 5 PM'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/**
+ * Dec 14: the same holiday hours in the search-engine data (schema) of both location pages and the home page, each holiday's next date
+ * from the day the site is built. The visible pages don't change.
+ */
+export const HolidayHoursSchemaDec14: Story = {
+  tags: ['in-review'],
+  name: 'Holiday hours in the search-engine data (Dec 14)',
+  render: () => (
+    <div style={{ padding: '2rem', fontFamily: 'var(--font-body, system-ui)' }}>
+      <SpecialHoursTable slug="lynnfield" />
+      <SpecialHoursTable slug="newburyport" />
+    </div>
+  ),
+};
+
 /** The plaza doors show no suite numbers, so the directions say to look for Meraki on the door. The address block keeps Ste 5. */
 export const NewburyportDoorDec9: Story = { tags: ['completed'], name: 'Newburyport · Look for Meraki on the door (Dec 9)', render: () => <LocationPageV2 location={newburyport} /> };
 /** Dec 11: brow and lash tinting are offered at Newburyport too (the owner, Dec 10). The page lists the Brows family, links both tint pages, and its intro, nearby-towns line, bullet and FAQ say so. Brow lamination stays in Lynnfield. */

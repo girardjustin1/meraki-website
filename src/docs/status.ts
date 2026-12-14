@@ -42,6 +42,16 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 14 Holiday hours for search engines',
+    status: 'in-review',
+    detail: 'The holiday hours the owner gave on Dec 9 (short days on Christmas Eve and New Year’s Eve; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving) are now in the data search engines and AI assistants read from the location pages and the home page, and in the summary for AI assistants.',
+    where: 'Local branch holiday-schema, Dec 14, 2026. Not merged.',
+    links: [
+      ['The dates', './?path=/story/prototypes-nov-15-2026-·-new-site-locations--holiday-hours-schema-dec-14'],
+      ['What changed', docs('Project record/Dec 14 · Holiday hours for search engines')],
+    ],
+  },
+  {
     title: 'Dec 14 Price answers on the FAQs',
     status: 'in-review',
     detail: 'Three questions people search, answered in plain words under Pricing & payment: how much a pedicure, a gel manicure and a lash set cost. Every price comes from the same service data as the menu pages.',
