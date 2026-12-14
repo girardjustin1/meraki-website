@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { getLocationV2 } from '../data/site';
 import { LocationPageV2 } from './LocationPageV2';
 import { LocationsIndexV2 } from './LocationsIndexV2';
-import { specialHours } from '../data/salonSchema';
+import { salonSchema, specialHours } from '../data/salonSchema';
 
 /**
  * Locations index (two salon cards, map, availability matrix) and the
@@ -92,6 +92,36 @@ export const HolidayHoursSchemaDec14: Story = {
     <div style={{ padding: '2rem', fontFamily: 'var(--font-body, system-ui)' }}>
       <SpecialHoursTable slug="lynnfield" />
       <SpecialHoursTable slug="newburyport" />
+    </div>
+  ),
+};
+
+/**
+ * Dec 14, later: both salons' search-engine data (NailSalon) now gives a price band of "$$", on the location pages and the home page.
+ * A plain band, not a range worked out from the menu (cleared by the SEO check). Google's test listed it as the one optional field missing.
+ */
+export const PriceBandSchemaDec14: Story = {
+  tags: ['in-review'],
+  name: 'Price band in the search-engine data (Dec 14)',
+  render: () => (
+    <div style={{ padding: '2rem', fontFamily: 'var(--font-body, system-ui)' }}>
+      <table style={{ borderCollapse: 'collapse', minWidth: 320 }}>
+        <caption style={{ textAlign: 'left', fontWeight: 600, padding: '0 0 0.5rem' }}>Price band in the search-engine data</caption>
+        <thead>
+          <tr>
+            <th style={{ textAlign: 'left', padding: '0.3rem 1rem 0.3rem 0' }}>Salon</th>
+            <th style={{ textAlign: 'left', padding: '0.3rem 0' }}>Price band</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[lynnfield, newburyport].map((l) => (
+            <tr key={l.slug}>
+              <td style={{ padding: '0.3rem 1rem 0.3rem 0' }}>{l.name}</td>
+              <td style={{ padding: '0.3rem 0' }}>{String((salonSchema(l, 'https://example.com') as Record<string, unknown>).priceRange)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   ),
 };

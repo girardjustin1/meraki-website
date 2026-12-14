@@ -35,6 +35,8 @@ export function nailSalonSchema(location: Location & { googleProfileUrl?: string
     alternateName: `${site.name} ${location.name}`,
     url: page,
     telephone: location.phone,
+    // A plain price band, not a range worked out from the menu (cleared Dec 14, 2026).
+    priceRange: '$$',
     image: abs(origin, location.image.src),
     parentOrganization: { '@id': abs(origin, '/#organization') },
     address: {
