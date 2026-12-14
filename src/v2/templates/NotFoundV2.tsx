@@ -60,7 +60,7 @@ export function NotFoundV2() {
                 <br />
                 <a href={l.tel}>{l.phone}</a>
               </p>
-              <BookButton location={l.slug} label={`Book ${l.name}`} size="sm" />
+              <BookButton location={l.slug} label={`Book ${l.name}`} size="sm" button="not-found" />
             </li>
           ))}
         </ul>

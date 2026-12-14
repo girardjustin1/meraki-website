@@ -491,7 +491,7 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
             </p>
           ))}
           {direct ? (
-            <Pill href={bookingUrl(l)} variant="book" rel="noopener" className={`${s.book} ${single ? s.bookCard : ''}`}>
+            <Pill href={bookingUrl(l)} variant="book" rel="noopener" data-book-button="book-chooser" className={`${s.book} ${single ? s.bookCard : ''}`}>
               {/* Label standard (Justin, Nov 29, 2026): "Book {Salon}" only beside the other salon. */}
               {single ? 'Book now' : `Book ${l.name}`}
             </Pill>
@@ -536,7 +536,7 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
           screens keep the link at the foot of the card, beside the photo.
         */}
         <div className={s.handoffTop} data-salon={here.slug} data-service={carriedTo(here)}>
-          <Pill href={bookingUrl(here)} variant="book" rel="noopener" className={s.handoffBook}>
+          <Pill href={bookingUrl(here)} variant="book" rel="noopener" data-book-button="book-chooser" className={s.handoffBook}>
             Book now
           </Pill>
         </div>
@@ -731,7 +731,7 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
           )}
           {/* data-salon and data-service ride along to GA4's book_click (src/lib/analytics.ts). */}
           <div className={s.actions} data-salon={here.slug} data-service={sv.slug}>
-            <Pill href={bookingUrl(here)} variant="book" rel="noopener" target="_blank" className={s.primary}>
+            <Pill href={bookingUrl(here)} variant="book" rel="noopener" target="_blank" data-book-button="book-chooser-review" className={s.primary}>
               Continue to pick a time
               <span className="visually-hidden"> (opens in a new tab)</span>
             </Pill>
@@ -822,7 +822,7 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
     view === 'handoff' &&
     location &&
     createPortal(
-      <a className={shell.mobileBook} href={bookingUrl(location)} rel="noopener" data-salon={location.slug} data-service={carriedTo(location)}>
+      <a className={shell.mobileBook} href={bookingUrl(location)} rel="noopener" data-salon={location.slug} data-service={carriedTo(location)} data-book-button="book-chooser-mobile-bar">
         Book now
       </a>,
       barSlot,

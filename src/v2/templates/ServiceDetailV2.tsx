@@ -143,7 +143,7 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
               )}
             </dl>
             <div className={t.detailActions}>
-              {target && <BookButton {...target} />}
+              {target && <BookButton {...target} button="service-page" />}
               <Pill href={paused ? hub : menuHref} variant="outline">
                 {paused ? 'About massage' : menuLabel}
               </Pill>

@@ -9,7 +9,7 @@ import { servicesInFamily } from '../../data/services';
 import { site } from '../../data/site';
 import { Accent } from '../../lib/Accent';
 import { asset, url } from '../../lib/asset';
-import { bookHref, locationsV2, mainFamilies, navV2, valueProps, type LocationSlug } from '../data/site';
+import { bookLink, locationsV2, mainFamilies, navV2, valueProps, type LocationSlug } from '../data/site';
 import { enhance } from '../enhance';
 import { HandoffDialog } from './HandoffDialog';
 import { MOBILE_BOOK_SLOT } from './mobileBar';
@@ -177,7 +177,7 @@ function Header({ currentPath = '/', location }: Pick<ShellV2Props, 'currentPath
             </ul>
           </details>
         ))}
-        <BookButton location={location} />
+        <BookButton location={location} button="menu-drawer" />
         <ul className={s.drawerSocial}>
           <li>
             <a href={site.social.instagram} rel="noopener">
@@ -221,7 +221,7 @@ function MobileBar({ location, booking, action }: { location?: LocationSlug; boo
       {booking ? (
         <div id={MOBILE_BOOK_SLOT} className={s.mobileSlot} />
       ) : (
-        <a className={s.mobileBook} href={url(bookHref({ location }))}>
+        <a className={s.mobileBook} {...bookLink({ location }, 'mobile-bar').attrs} href={url(bookLink({ location }).href)}>
           Book now
         </a>
       )}
@@ -252,7 +252,7 @@ function ClosingCta({ title, location, action }: { title: string; location?: Loc
           <h2 id="v2-closing">
             <Accent text={title} />
           </h2>
-          {action ?? <BookButton location={location} />}
+          {action ?? <BookButton location={location} button="closing-band" />}
         </div>
       </div>
     </section>

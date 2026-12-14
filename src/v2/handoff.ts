@@ -58,6 +58,9 @@ export function openHandoff(link: HTMLAnchorElement, params: Params): boolean {
   else delete go.dataset.salon;
   if (params.service && params.service !== 'any') go.dataset.service = params.service;
   else delete go.dataset.service;
+  // Which button opened the screen, so book_click can tell the deep links apart (Dec 14, 2026).
+  if (params.source_button) go.dataset.bookButton = params.source_button;
+  else delete go.dataset.bookButton;
 
   if (!wired) {
     wired = true;
@@ -65,12 +68,12 @@ export function openHandoff(link: HTMLAnchorElement, params: Params): boolean {
     go.addEventListener('click', () => {
       leaving = true;
       stop(dialog);
-      track('book_interstitial', { action: 'continue', salon: go.dataset.salon, service: go.dataset.service });
+      track('book_interstitial', { action: 'continue', salon: go.dataset.salon, service: go.dataset.service, source_button: go.dataset.bookButton });
     });
     // Stay, Escape or a click outside: count it as staying, unless the guest is on the way to Meevo.
     dialog.addEventListener('close', () => {
       stop(dialog);
-      if (!leaving) track('book_interstitial', { action: 'stay', salon: go.dataset.salon, service: go.dataset.service });
+      if (!leaving) track('book_interstitial', { action: 'stay', salon: go.dataset.salon, service: go.dataset.service, source_button: go.dataset.bookButton });
     });
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
@@ -81,7 +84,7 @@ export function openHandoff(link: HTMLAnchorElement, params: Params): boolean {
   stop(dialog);
   dialog.showModal();
   go.focus();
-  track('book_interstitial', { action: 'shown', salon: params.salon, service: params.service });
+  track('book_interstitial', { action: 'shown', salon: params.salon, service: params.service, source_button: params.source_button });
 
   // The countdown: words every second and a bar that fills, then on to Meevo in this tab.
   const seconds = Number(dialog.dataset.seconds ?? 0);
@@ -97,8 +100,8 @@ export function openHandoff(link: HTMLAnchorElement, params: Params): boolean {
       if (left > 0) return;
       leaving = true;
       stop(dialog);
-      track('book_interstitial', { action: 'auto', salon: go.dataset.salon, service: go.dataset.service });
-      track('book_click', { salon: go.dataset.salon ?? 'any', service: go.dataset.service ?? 'any', link_url: go.href });
+      track('book_interstitial', { action: 'auto', salon: go.dataset.salon, service: go.dataset.service, source_button: go.dataset.bookButton });
+      track('book_click', { salon: go.dataset.salon ?? 'any', service: go.dataset.service ?? 'any', source_button: go.dataset.bookButton ?? 'other', link_url: go.href });
       window.location.assign(go.href);
     }, 1000);
   }
