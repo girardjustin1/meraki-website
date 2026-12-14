@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+import { AsOf, BeforeAfterCards, Caveats, Milestones, MonthTiles, NextSteps, WeeklyBars, WeeklyVisits } from './charts';
+import { report } from './data';
+
+<Meta title="SEO progress/Overview" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · updated weekly"
+  title={<>How people are <em>finding the salons</em></>}
+  lead="Where Meraki Spa shows up when people search Google and Google Maps, how many of them click through to the site, and whether that is getting better. Written for the owner, not for a marketer: every chart says in one sentence what it means, and the few terms that can’t be avoided are explained at the bottom."
+  chips={['Weekly', 'Before and after the new site', 'Plain words']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Keywords and maps')}>Search by search</Cta>
+      <Cta href={docs('Project record/Dec 14 · SEO progress report')}>How this report was made</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+{!report && (
+  <Callout tone="client" title="The numbers are not in this copy">
+    This report reads its numbers from a data file kept on the project computer. Until it is agreed that the figures can be public, the published library shows where each number goes, but not the numbers.
+  </Callout>
+)}
+
+## The short version
+
+<BeforeAfterCards />
+
+## Week by week
+
+<WeeklyBars field="clicks" title="Clicks from Google, week by week" unit="clicks" />
+
+<WeeklyBars field="impressions" title="Times the site was shown on Google, week by week" unit="times shown" />
+
+<WeeklyVisits />
+
+## Month by month
+
+<MonthTiles />
+
+## What’s next
+
+<NextSteps />
+
+## What the numbers can’t show yet
+
+<Caveats />
+
+## What changed, and when
+
+<Milestones />
+
+## Words used on this page
+
+<DocTable>
+
+| Word | What it means here |
+| --- | --- |
+| Times shown | How many times the site appeared in someone’s Google results, whether or not they clicked. Google calls these impressions. |
+| Clicks from Google | How many of those people clicked through to the site. |
+| Position | Where the site appeared in the results, on average. 1 is the top; 1 to 10 is the first page. A lower number is better. |
+| Searches without “Meraki” | People who searched for a service or a town (“nail salon newburyport”) rather than the salon’s name. These are new guests finding the salon. |
+| Google profile | The salon’s listing on Google Search and Maps: hours, photos, reviews and the Book and Call buttons. |
+| Profile score | A 0 to 100% check of how complete and active each Google profile is, from the tool that watches the listings. |
+| Map rank | The salon’s place among nearby salons when someone searches on Google Maps. |
+| Clicks to book | Clicks on a Book button that take a guest to the booking system. |
+
+</DocTable>
+
+## How this page is updated
+
+Every week the SEO check writes a new data file. Running one command copies it in, and every number, chart and sentence on this page updates from it; nothing here is typed by hand:
+
+```
+npm run seo:report -- <path to storybook_seo_report.json>
+```
+
+The file stays on the project computer. Site visits, clicks to book and phone calls are shown only as a change (“up 32%”) until it is agreed the counts can be public.
+
+</Page>

@@ -42,6 +42,16 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 14 SEO progress report',
+    status: 'in-review',
+    detail: 'A weekly report on how people find the salons on Google and Google Maps, in plain words, with before and after cards and week-by-week and month-by-month charts. The numbers stay out of the public library until it is decided they can be shown.',
+    where: 'Local branch storybook-catchup, Dec 14, 2026. Not merged.',
+    links: [
+      ['The report', docs('SEO progress/Overview')],
+      ['What changed', docs('Project record/Dec 14 · SEO progress report')],
+    ],
+  },
+  {
     title: 'Dec 11 search, AI and tracking settings',
     status: 'completed',
     detail: 'AI crawlers allowed in robots.txt (the owner’s final decision), Microsoft Clarity paused so the site measures visits with Google Analytics only, and the GitHub Pages copy of the site updating again. Nothing changes for visitors.',

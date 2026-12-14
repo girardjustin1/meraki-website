@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · SEO progress report" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14, 2026"
+  title={<>How people find the salons, <em>week by week</em></>}
+  lead="A report in this library on where Meraki Spa shows up on Google and Google Maps, written for the owner rather than for a marketer: before and after cards, week-by-week and month-by-month charts that each say in one sentence what they mean, the searches for each salon, what’s next and a short list of the words it uses. It updates from one data file each week."
+  chips={['Dec 14, 2026', 'In review', 'Numbers kept private for now']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>Open the report</Cta>
+      <Cta href={docs('Project record/Dec 11 · Search, AI and tracking settings')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was asked | Done | Where |
+| --- | --- | --- |
+| A report anyone can read, not only someone who knows SEO. | A new SEO progress folder. Plain words throughout, a one-sentence summary on every chart, and a short list of the terms that can’t be avoided. | [Overview](?path=/docs/seo-progress-overview--docs) |
+| Before and after. | One card per measure: before, now, and a plain “Better”, “Worse” or “About the same” with an arrow, so color is never the only signal. | [Before and after](?path=/story/seo-progress-blocks--before-and-after) |
+| How we’re doing over the weeks. | Clicks from Google and times shown on Google, by full week, with the weeks that had a change to the site or the Google profiles marked. Visits and clicks to book on one chart, as a change from the first full week. | [Clicks by week](?path=/story/seo-progress-blocks--weekly-clicks), [Times shown by week](?path=/story/seo-progress-blocks--weekly-shown), [Visits and clicks to book](?path=/story/seo-progress-blocks--weekly-visits-and-booking) |
+| Month over month. | Per day, because both months so far are partial. | [Month by month](?path=/story/seo-progress-blocks--month-by-month) |
+| Where we are with keywords. | Every tracked search, before and now, grouped by salon, with the first page of Google shaded. The Google Maps rank for each salon’s searches, first reading to latest. | [Searches](?path=/story/seo-progress-blocks--searches), [Maps](?path=/story/seo-progress-blocks--maps) |
+| Going forward, without editing pages by hand. | The SEO check writes one data file each week; `npm run seo:report` checks its shape and copies it in. Every number, chart and summary sentence comes from it. | [How this page is updated](?path=/docs/seo-progress-overview--docs) |
+| Keep the numbers out of public view until that is decided. | The data file stays on the project computer and is never committed, so the public library shows each block’s placeholder instead. Site visits, clicks to book and phone calls are shown only as a change (“up 32%”) even locally, until it is agreed the counts can be public. | [Without the data](?path=/story/seo-progress-blocks--without-data) |
+
+</DocTable>
+
+<Callout tone="client" title="A decision for the project lead">
+  Can the report’s numbers be shown in the public library? Until then the published copy shows only where each number goes, and the counts of visits, clicks to book and calls are shown as a change everywhere.
+</Callout>
+
+## Checked
+
+- Built with the Dec 14 data and without it: with it, every block fills in; without it, each shows its placeholder and nothing breaks.
+- The script refuses a data file with the wrong shape, an analytics property ID or a private phone number in it.
+- The charts follow the library’s chart rules: one scale per chart, a legend and labels at the line ends where there are two series, a table of the numbers under each chart, and text that never relies on color alone.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

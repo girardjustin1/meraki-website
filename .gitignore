@@ -28,3 +28,6 @@ reference/content/meraki-spa-social-captions.md
 
 # Working notes from choosing the illustration direction. Kept on the working computer only.
 reference/illustration-directions/
+
+# The SEO progress report's numbers (npm run seo:report). Kept on this computer until it is agreed they can be public.
+src/data/seo-report.local.json
