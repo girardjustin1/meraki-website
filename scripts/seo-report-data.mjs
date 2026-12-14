@@ -22,7 +22,9 @@ if (!source) {
   process.exit(1);
 }
 
-const data = JSON.parse(readFileSync(source, 'utf8'));
+// Source notes name the analytics property by its number ("GA4 property 123456789 (ga4-meraki)"). The
+// number never reaches a page, so it becomes plain "Google Analytics" before anything is checked.
+const data = JSON.parse(readFileSync(source, 'utf8').replace(/GA4 property \d{6,}(?: \(ga4-meraki\))?/g, 'Google Analytics'));
 const problems = [];
 const need = (cond, what) => cond || problems.push(what);
 const iso = /^\d{4}-\d{2}-\d{2}$/;

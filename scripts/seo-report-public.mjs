@@ -116,12 +116,14 @@ export function toPublic(data) {
 
 /** Share-link tokens, report keys and tool IDs: never public (the pages don't use them). */
 const ID_KEY = /token|secret|password|permalink|apikey|api_key|reportKey|gridId/i;
+/** Links into the team's own task boards and notes. */
+const INTERNAL_LINK = /trello\.com|granola\.(ai|so)/i;
 const stripIds = (x) => {
   if (Array.isArray(x)) return x.map(stripIds);
   if (x && typeof x === 'object')
     return Object.fromEntries(
       Object.entries(x)
-        .filter(([k]) => !ID_KEY.test(k))
+        .filter(([k, v]) => !ID_KEY.test(k) && !(typeof v === 'string' && INTERNAL_LINK.test(v)))
         .map(([k, v]) => [k, stripIds(v)]),
     );
   return x;
