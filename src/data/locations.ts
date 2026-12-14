@@ -1,6 +1,7 @@
 import { asset } from '../lib/asset';
 import type { SiteImage } from './images';
 import { srcSetFor } from './imageVariants.mjs';
+import type { HolidayHours } from './holidayDates';
 
 /**
  * Real photos of each salon.
@@ -57,6 +58,8 @@ export interface Holidays {
   closed: string;
   /** The short days, as "9:30 AM to 5 PM on …". */
   short: string;
+  /** The same days as rules, for the special hours in the schema (src/data/holidayDates.ts). */
+  days: HolidayHours[];
 }
 
 /**
@@ -66,7 +69,22 @@ export interface Holidays {
 const HOLIDAYS: Holidays = {
   closed: 'Thanksgiving, Christmas Day, New Year’s Day and Easter Sunday',
   short: '9:30 AM to 5 PM on Christmas Eve and New Year’s Eve',
+  // July 4 and Labor Day were never answered, so they are left out (Dec 14, 2026).
+  days: [
+    { rule: 'christmas-eve', name: 'Christmas Eve', opens: '09:30', closes: '17:00' },
+    { rule: 'new-years-eve', name: 'New Year’s Eve', opens: '09:30', closes: '17:00' },
+    { rule: 'christmas-day', name: 'Christmas Day' },
+    { rule: 'new-years-day', name: 'New Year’s Day' },
+    { rule: 'easter-sunday', name: 'Easter Sunday' },
+    { rule: 'thanksgiving', name: 'Thanksgiving' },
+  ],
 };
+
+// The sentences and the rules must name the same days: the build stops if they drift apart.
+for (const d of HOLIDAYS.days) {
+  const sentence = d.opens ? HOLIDAYS.short : HOLIDAYS.closed;
+  if (!sentence.includes(d.name)) throw new Error(`locations.ts: holiday “${d.name}” is in the schema rules but not in the sentence “${sentence}”.`);
+}
 
 /** The line under the hours table. */
 export const holidayLine = ({ closed, short }: Holidays) => `Closed on ${closed}. Open ${short}.`;
