@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · Gel article: structured gel" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14, 2026"
+  title={
+    <>
+      Structured gel, <em>said plainly</em>
+    </>
+  }
+  lead="The gel, dip or structured gel article now answers the question people search, “what’s the difference between structured gel and a gel manicure?”, in its first sentences. Its table no longer calls structured gel builder gel: the owner confirmed on Dec 14 that they are different products."
+  chips={['Dec 14, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+      <Cta href={docs('Project record/Dec 14 · Holiday hours for search engines')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why
+
+People find the article by searching “structured gel vs gel manicure”, but it opened with a general line and didn’t answer that until the table. The table also said structured gel is “builder gel shaped over the nail”. The owner answered on Dec 14 that structured gel and builder gel are separate services made with different products, so that line was wrong.
+
+## What changed
+
+<DocTable>
+
+| Where                               | Before                                                                                                                                    | Now                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Opening paragraph                   | Gel, dip and structured gel all give you a glossy, chip-resistant finish. The difference is in how they go on and what they are best for. | What’s the difference between structured gel and a gel manicure? A gel manicure is gel color brushed onto your natural nails and cured under a lamp. Structured gel adds a thicker layer of gel shaped over the nail, for extra strength while your nails grow. Dip powder is the third option: layers of colored powder for a sturdy, lamp-free finish. All three give you a glossy, chip-resistant finish. |
+| Table, “Applied as”, structured gel | Builder gel shaped over the nail                                                                                                          | A thicker gel shaped over the nail                                                                                                                                                                                                                                                                                                                                                                           |
+
+</DocTable>
+
+Every fact in the new opening comes from the article’s own table, and “a thicker gel” is the nails page’s own wording for structured gel. Prices stay in the table. The two Storybook examples of the comparison table use the corrected row too.
+
+See it: [the article’s opening and table](?path=/story/prototypes-nov-15-2026-·-new-site-journal--gel-article-dec-14) and [on a phone](?path=/story/prototypes-nov-15-2026-·-new-site-journal--gel-article-mobile-dec-14).
+
+## Checked
+
+- The wording was checked for search before it was built.
+- No page on the site calls structured gel builder gel any more.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>
