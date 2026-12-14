@@ -9,7 +9,7 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
   eyebrow="Working round · Dec 14, 2026"
   title={<>One step fewer <em>to book</em></>}
   lead="Since launch, every Book button has gone to the booking chooser first, even on a salon’s own page where the salon is already known. Fewer visitors tapped Book after that change, although nearly everyone who reaches the chooser goes on. Book buttons tied to one salon now go straight to that salon’s booking page."
-  chips={['Dec 14, 2026', 'In review', 'Local branch, not live']}
+  chips={['Dec 14, 2026', 'Live Dec 14']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
@@ -52,5 +52,6 @@ Every click to a salon’s booking page already sends the booking click event wi
 - Clicked in a browser at phone and desktop width: the explaining screen shows, then the booking page, and the booking click carries the salon and the button.
 - The site’s checks pass, and the Storybook build passes.
 - One switch, `BOOK_DEEP_LINKS` in src/v2/data/site.ts, sends every button back to the chooser.
+- Live Dec 14, 2026, 9:52 AM Eastern. On the live Lynnfield page all 12 Book buttons go straight to the Lynnfield booking page (the “other salon” button to Newburyport), each naming the button it came from.
 
 </Page>

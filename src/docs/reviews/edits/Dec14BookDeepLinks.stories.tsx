@@ -11,7 +11,7 @@ export default {
   title: 'Project record/Dec 14 · Book buttons straight to the salon/Edits',
   // Pinned to the folder's first sidebar path ("Reviews/…"), so links to these stories still work.
   id: 'reviews-dec-14-·-book-buttons-straight-to-the-salon-edits',
-  tags: ['in-review'],
+  tags: ['completed'],
 } satisfies Meta;
 
-export const DeepLinksDec14 = { ...reshow(AnalyticsStories, 'DeepLinksDec14'), name: 'Analytics events · Book buttons straight to the salon (Dec 14)', tags: ['in-review'] };
+export const DeepLinksDec14 = { ...reshow(AnalyticsStories, 'DeepLinksDec14'), name: 'Analytics events · Book buttons straight to the salon (Dec 14)', tags: ['completed'] };

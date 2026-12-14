@@ -291,4 +291,4 @@ function DeepLinksDemo() {
  * book_click and book_interstitial carry source_button, so the report can tell them apart.
  * Switch: BOOK_DEEP_LINKS in src/v2/data/site.ts.
  */
-export const DeepLinksDec14: Story = { name: 'Book buttons straight to the salon (Dec 14)', tags: ['in-review'], render: () => <DeepLinksDemo /> };
+export const DeepLinksDec14: Story = { name: 'Book buttons straight to the salon (Dec 14)', tags: ['completed'], render: () => <DeepLinksDemo /> };

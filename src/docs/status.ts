@@ -43,9 +43,9 @@ const services = `${NOV15}/Services`;
 export const statusItems: StatusItem[] = [
   {
     title: 'Dec 14 Book buttons straight to the salon',
-    status: 'in-review',
+    status: 'completed',
     detail: 'Book buttons tied to one salon (its own page, salon cards, map pop-ups, one-salon services) go straight to that salon’s booking page instead of the chooser. Each booking click now says which button it came from.',
-    where: 'Local branch book-deeplinks, Dec 14, 2026. Not merged.',
+    where: 'Live on the site since Dec 14, 2026, 9:52 AM Eastern.',
     links: [
       ['The buttons, before and after', './?path=/story/design-system-site-components-·-nov-15-analytics-events--deep-links-dec-14'],
       ['What changed', docs('Project record/Dec 14 · Book buttons straight to the salon')],
