@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · Price answers on the FAQs" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14, 2026"
+  title={<>What it costs, <em>in plain words</em></>}
+  lead="People search “how much is a pedicure” and similar questions, and the site had no short answer to them. The FAQs page now answers three of them under Pricing & payment, with each price read from the same data as the menu."
+  chips={['Dec 14, 2026', 'Local, not merged']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 14 · Book buttons straight to the salon')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why
+
+The SEO check’s look at what people ask found price searches near the top: about 1,770 a month in Massachusetts. “How much is a pedicure” already brings us up in Google, but nothing on the site answers it in one place. The copywriter wrote the answers, the SEO check cleared them, and the nails and lashes pages stay the main answer: these are short summaries that link to them.
+
+## The three answers
+
+<DocTable>
+
+| Question | What it says | Links to |
+| --- | --- | --- |
+| How much is a pedicure? | From the Express Pedicure price, then the Signature, Gel and Seasonal Spa Pedicures | The pedicure menu, and gel manicures and pedicures |
+| How much is a gel manicure? | The Gel Manicure, and the Gel Application On Nails for gel color without the manicure | The gel menu |
+| How much is a lash set? | The Classic, Light Volume and Russian Volume full sets, and the lowest refill | The lash menu |
+
+</DocTable>
+
+They sit right after “Where can I see your prices?”. The same words feed the FAQ structured data Google reads, with the links as plain words. See them on the page: [FAQs, price answers](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-prices-dec-14) and [on a phone](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-prices-mobile-dec-14).
+
+## Left out on purpose
+
+The Meraki Works Pedicure (a PDF-only listing whose current availability isn’t confirmed), junior services (waiting on the owner), manicure and pedicure combinations, lash lift and tint, and structured gel, builder gel and dip.
+
+<Callout tone="client" title="The prices can’t drift">
+  No price is typed into these answers. Each is read from the service data the menu pages use, so a price change on the menu changes the answer too. If the Express Pedicure stops being the lowest-priced pedicure, the site won’t build until the answer is reworded, so it can never say “start at” a wrong price.
+</Callout>
+
+## Checked
+
+- The three answers on the built /faqs/ page and in its FAQ structured data match the cleared copy word for word ($35, $50, $65, $70; $45 and $35; $175, $225, $275 and refills from $65).
+- With the Express Pedicure set to $55 as a test, the build stops with a message saying which answer to reword. The data was put back after.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

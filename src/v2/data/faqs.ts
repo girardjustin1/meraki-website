@@ -11,6 +11,7 @@
  * Service questions (how long gel lasts, lash aftercare) stay on service pages.
  */
 import { locations } from '../../data/locations';
+import { serviceRecords } from '../../data/services.generated';
 import type { Faq } from '../components/sections';
 
 const [lynnfield, newburyport] = locations;
@@ -28,6 +29,40 @@ const holidays = sameHolidays ? lynnfield.holidays : undefined;
 const hoursAnswer = sameHours
   ? `Both salons keep the same hours: ${hoursLine(lynnfield.hours)}.${holidays ? ` Both close on ${holidays.closed}, and are open ${holidays.short}.` : ''}`
   : `Lynnfield: ${hoursLine(lynnfield.hours)}. Newburyport: ${hoursLine(newburyport.hours)}.`;
+
+// Price answers (copy FAQ_PRICES_DEC14 v1.1, SEO cleared Dec 14, 2026). Every price is read from the
+// service data the menu pages use, so these answers can't drift from the menu. A missing price stops the build.
+const price = (slug: string, option?: string | RegExp): number => {
+  const options = serviceRecords.find((r) => r.slug === slug)?.options ?? [];
+  const o = option === undefined ? options[0] : options.find((x) => (typeof option === 'string' ? x.name === option : option.test(x.name)));
+  if (typeof o?.price !== 'number') throw new Error(`faqs.ts: no price for ${slug}${option ? ` (${option})` : ''} in services.generated.ts`);
+  return o.price;
+};
+const usd = (n: number) => `$${n}`;
+
+const pedicure = {
+  express: price('express-pedicure'),
+  signature: price('signature-pedicure'),
+  gel: price('gel-manicure-pedicure', 'Gel Pedicure'),
+  seasonal: price('seasonal-spa-pedicure'),
+};
+// The answer says pedicures “start at” the Express Pedicure price: stop the build rather than print a wrong “start at”.
+if (Object.values(pedicure).some((p) => p < pedicure.express)) {
+  throw new Error('faqs.ts: the Express Pedicure is no longer the lowest-priced pedicure; reword “How much is a pedicure?”');
+}
+const gel = { manicure: price('gel-manicure-pedicure', 'Gel Manicure'), application: price('gel-application-on-nails') };
+const lashSlugs = ['classic-lash-extensions', 'light-volume-lash-extensions', 'russian-volume-lash-extensions'];
+const lashRefills = lashSlugs.flatMap((slug) =>
+  (serviceRecords.find((r) => r.slug === slug)?.options ?? []).filter((o) => /\brefill\b/i.test(o.name) && typeof o.price === 'number').map((o) => o.price as number),
+);
+if (!lashRefills.length) throw new Error('faqs.ts: no lash refill price in services.generated.ts');
+const lash = {
+  classic: price('classic-lash-extensions', /full set/i),
+  light: price('light-volume-lash-extensions', /full set/i),
+  russian: price('russian-volume-lash-extensions', /full set/i),
+  // The lowest refill across the three sets.
+  refill: Math.min(...lashRefills),
+};
 
 export interface FaqCategory {
   /** Anchor id on the hub page. */
@@ -163,6 +198,18 @@ export const faqCategories: FaqCategory[] = [
       {
         question: 'Where can I see your prices?',
         answer: 'On the services menu. Every service lists its base price and its time, so you know both before you book.',
+      },
+      {
+        question: 'How much is a pedicure?',
+        answer: `Pedicures at Meraki Spa start at ${usd(pedicure.express)} for an Express Pedicure. A Signature Pedicure is ${usd(pedicure.signature)}, a Gel Pedicure is ${usd(pedicure.gel)} and a Seasonal Spa Pedicure is ${usd(pedicure.seasonal)}. See the [pedicure menu](/services/nails-and-pedicures/#pedicures) for times; the Gel Pedicure is listed with [gel manicures and pedicures](/services/nails-and-pedicures/#gel).`,
+      },
+      {
+        question: 'How much is a gel manicure?',
+        answer: `A Gel Manicure is ${usd(gel.manicure)}: a full manicure with a soak, cuticle care, shaping, a hot towel and a massage, finished in gel polish. For gel color without the manicure, a Gel Application On Nails is ${usd(gel.application)}. Both are on the [gel menu](/services/nails-and-pedicures/#gel).`,
+      },
+      {
+        question: 'How much is a lash set?',
+        answer: `A full set of lash extensions starts at ${usd(lash.classic)} for a Classic Lash Set. A Light Volume Set is ${usd(lash.light)} and a Russian Volume Set is ${usd(lash.russian)}, and refills start at ${usd(lash.refill)}. See the times and refill prices on the [lash menu](/services/lashes/#menu).`,
       },
       {
         question: 'What does the base price include?',
