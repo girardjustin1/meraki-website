@@ -26629,7 +26629,7 @@
       },
       {
         "query": "nail salon receptionist jobs near me / spas hiring front desk near me",
-        "why": "Job searches. Already land on the site."
+        "why": "Job searches. They already land on the careers page."
       }
     ],
     "lists": {
@@ -32484,7 +32484,7 @@
         "id": "groups-parties",
         "title": "A “Groups and parties” section for each salon",
         "area": "content",
-        "whatToChange": "Meraki takes groups (owner, Dec 14): no deposit, 12 hours’ notice to cancel, otherwise 50% of the cancelled services is charged (the whole party if everyone cancels). Add a short section or page per salon: group size, how to book, those terms, and which services work for groups. Link it from Plan your visit and the location pages. Still needed from the owner: the largest group at each salon and how to book.",
+        "whatToChange": "Meraki takes groups (owner, Dec 14): no deposit, 12 hours’ notice to cancel, otherwise 50% of the price of the canceled services is charged, or of the whole party’s services if everyone cancels. Add a short section or page per salon: group size, how to book, those terms, and which services work for groups. Link it from Plan your visit and the location pages. Still needed from the owner: the largest group at each salon and how to book.",
         "needsFacts": [
           "The largest group at each salon, and how to book a group (call, text or online)?"
         ],
@@ -32709,7 +32709,7 @@
         "id": "llms-extend",
         "title": "Add the new facts to llms.txt",
         "area": "seo",
-        "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and the location .md files. The holiday-hours line went in on Dec 14.",
+        "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and to the plain-text copies of the salon pages. The holiday-hours line went in on Dec 14.",
         "impact": 2,
         "effort": 1,
         "evidence": [
@@ -33079,7 +33079,7 @@
       "Guest topics: counts of review mentions from the Nov 30 Google reviews export (both salons); no review text used.",
       "Our answers: all 76 sitemap pages read on Dec 14 (about 300 FAQ questions), the journal and the journal plan, and llms.txt."
     ],
-    "headline": "Most questions people ask are already answered somewhere on the site. The gaps that matter: men’s and “medical” pedicure questions (nothing on the site), naming (builder gel, hybrid lashes), how long each nail service lasts, walk-ins and cleaning. The owner answered the open questions on Dec 14, so these are now copy work; only group size and how to book a group are still open. Russian manicure (about 4,500 searches a month in Massachusetts) isn’t offered, so it stays off the site.",
+    "headline": "Most questions people ask are already answered somewhere on the site. The gaps that matter: men’s and “medical” pedicure questions (nothing on the site), naming (builder gel, hybrid lashes), how long each nail service lasts, walk-ins and cleaning. The owner answered the open questions on Dec 14, so these are now copy work; only group size and how to book a group are still open. Russian manicure (about 5,100 searches a month in Massachusetts) isn’t offered, so it stays off the site.",
     "themes": [
       {
         "id": "mens-specialty",
@@ -33167,29 +33167,29 @@
         "demand": {
           "level": "high",
           "searchVolumeMonthly": 5040,
-          "searchVolumeNote": "Massachusetts monthly volume summed over held keywords (DataForSEO, Nov 23 pull). Russian manicure searches (5,110/month) are left out until we know whether it is offered. Includes the Dec 14 question-keyword pull.",
-          "volumeKeywordCount": 38,
+          "searchVolumeNote": "Massachusetts monthly volume summed over held keywords (DataForSEO, Nov 23 pull). Russian manicure searches (5,110/month) are left out: the owner confirmed on Dec 14 that it isn’t offered. Includes the Dec 14 question-keyword pull.",
+          "volumeKeywordCount": 34,
           "searchVolumeMonthlyUS": 172990,
           "topKeywords": [
             {
-              "keyword": "russian manicure",
-              "volume": 2900
-            },
-            {
               "keyword": "builder gel nails",
               "volume": 2400
-            },
-            {
-              "keyword": "russian manicure near me",
-              "volume": 1600
             },
             {
               "keyword": "builder gel nails near me",
               "volume": 880
             },
             {
-              "keyword": "what is a russian manicure",
+              "keyword": "what is builder gel",
               "volume": 590
+            },
+            {
+              "keyword": "japanese manicure",
+              "volume": 260
+            },
+            {
+              "keyword": "gel x vs acrylic",
+              "volume": 210
             }
           ],
           "searchConsole": {
@@ -34686,6 +34686,11 @@
       }
     ],
     "counts": {
+      "quickWins": {
+        "total": 11,
+        "inFlight": 3,
+        "needsYourAnswer": 1
+      },
       "themes": 14,
       "opportunities": 17,
       "new": 12,
@@ -34966,7 +34971,7 @@
       "status": "run Dec 14 by the team on Justin’s direct yes (about $0.36 in total: a first pass returned only 10 rows, so Justin approved a full re-run); volumes merged into the themes",
       "wouldChangeRanking": true,
       "actualCostUsd": 0.36,
-      "why": "Done: the question pull moved men’s and specialty pedicures to the top (medical pedicure 390/month), lifted how long nails last (40 → 500/month), walk-ins (30 → 420) and waxing (0 → 540), and confirmed Russian manicure demand (4,500/month). Kids and parking stay low.",
+      "why": "Done: the question pull moved men’s and specialty pedicures to the top (medical pedicure 390/month), lifted how long nails last (40 → 500/month), walk-ins (30 → 420) and waxing (0 → 540), and confirmed Russian manicure demand (about 5,100/month). Kids and parking stay low.",
       "calls": [
         {
           "endpoint": "keywords_data/google_ads/search_volume/live",
@@ -36178,7 +36183,7 @@
           "owner": [
             "Design"
           ],
-          "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and the location .md files. The holiday-hours line went in on Dec 14.",
+          "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and to the plain-text copies of the salon pages. The holiday-hours line went in on Dec 14.",
           "why": "AI assistants answer “nail salon near Lynnfield that…” from facts like these.",
           "measure": "AI-assistant answers in a future Local Falcon AI scan (only with Justin’s yes).",
           "evidence": [
@@ -38052,7 +38057,7 @@
             "copywriter",
             "Design"
           ],
-          "whatToChange": "Meraki takes groups (owner, Dec 14): no deposit, 12 hours’ notice to cancel, otherwise 50% of the cancelled services is charged (the whole party if everyone cancels). Add a short section or page per salon: group size, how to book, those terms, and which services work for groups. Link it from Plan your visit and the location pages. Still needed from the owner: the largest group at each salon and how to book.",
+          "whatToChange": "Meraki takes groups (owner, Dec 14): no deposit, 12 hours’ notice to cancel, otherwise 50% of the price of the canceled services is charged, or of the whole party’s services if everyone cancels. Add a short section or page per salon: group size, how to book, those terms, and which services work for groups. Link it from Plan your visit and the location pages. Still needed from the owner: the largest group at each salon and how to book.",
           "why": "Group bookings fill several chairs at once, and both nearby rivals advertise them.",
           "measure": "Calls and form requests tagged as group bookings (front desk count), and Search Console impressions for party/group/bridal queries.",
           "evidence": [

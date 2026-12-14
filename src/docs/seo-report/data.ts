@@ -607,7 +607,13 @@ export interface QuestionThemes extends OpportunitySet {
   method: string[];
   headline: string;
   themes: QuestionTheme[];
-  counts?: OpportunitySet['counts'] & { themes?: number; opportunities?: number; byAnswerStatus?: Record<AnswerStatus, number> };
+  counts?: OpportunitySet['counts'] & {
+    themes?: number;
+    opportunities?: number;
+    byAnswerStatus?: Record<AnswerStatus, number>;
+    /** The quick wins alone (Dec 14), so the quick-wins card matches the list under it. */
+    quickWins?: { total: number; inFlight: number; needsYourAnswer?: number };
+  };
   topQuickWins?: { rank: number; id: string; title: string; quadrant: Quadrant; impact: number; effort: number; note?: string }[];
   topQuickWinsNote?: string;
   dataForSeoProposal?: { status: string; wouldChangeRanking?: boolean; why?: string; estTotalUsd?: number };
