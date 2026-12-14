@@ -46,6 +46,7 @@ export const channelHref = (id: string) => docs(`SEO progress/Channels/${CHANNEL
 
 const STATUS: Record<ChannelStatus, { icon: string; words: string; cls: string }> = {
   'on track': { icon: '✓', words: 'On track', cls: s.onTrack },
+  measuring: { icon: '◷', words: 'Measuring', cls: s.measuring },
   'needs work': { icon: '!', words: 'Needs work', cls: s.needsWork },
   'not started': { icon: '○', words: 'Not started', cls: s.notStarted },
 };
@@ -241,7 +242,8 @@ export function Scorecard({ data }: Props) {
     <div>
       <p className={s.lead}>
         <strong>
-          {count('on track')} of {r.channels.length} channels are on track, {count('needs work')} need work and {count('not started')}{' '}
+          {count('on track')} of {r.channels.length} channels are on track,{count('measuring') ? ` ${count('measuring')} ${count('measuring') === 1 ? 'is' : 'are'} being measured after a change,` : ''}{' '}
+          {count('needs work')} need work and {count('not started')}{' '}
           {count('not started') === 1 ? 'hasn’t' : 'haven’t'} started.
         </strong>
       </p>

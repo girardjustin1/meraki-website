@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DataFrom } from './channel';
 import { Figure, NoData } from './charts';
-import { day, num, plain, report as defaultReport, salonName, type CompetitorRow, type Competitors as CompetitorData, type SeoReport } from './data';
+import { day, num, plain, report as defaultReport, salonName, type CompetitorLinks, type CompetitorRow, type Competitors as CompetitorData, type SeoReport } from './data';
 import r from './report.module.css';
 import s from './places.module.css';
 
@@ -38,6 +38,52 @@ function Verdict({ verdict }: { verdict: string }) {
 }
 
 const share = (v: number | null) => (v === null ? 'not found' : `${num(Math.round(v))}%`);
+/** Nov 23 → Dec 14 when the re-scan has a value, else the one value. */
+const shareThen = (then: number | null, now: number | null | undefined) =>
+  now === undefined ? (
+    share(then)
+  ) : (
+    <>
+      {share(then)} → <strong>{share(now)}</strong>
+    </>
+  );
+
+const LINKS: { key: keyof CompetitorLinks; label: string; icon: string }[] = [
+  { key: 'website', label: 'Website', icon: '🌐' },
+  { key: 'googleMaps', label: 'Google Maps', icon: '📍' },
+  { key: 'instagram', label: 'Instagram', icon: '📷' },
+  { key: 'facebook', label: 'Facebook', icon: '👥' },
+  { key: 'tiktok', label: 'TikTok', icon: '🎵' },
+  { key: 'bookingPage', label: 'Booking', icon: '📅' },
+];
+
+/** A competitor's own pages, as labeled links. "—" where a page could not be verified. Internal library only. */
+export function CompetitorLinkRow({ links }: { links?: CompetitorLinks }) {
+  if (!links) return null;
+  return (
+    <span className={s.links}>
+      {LINKS.map(({ key, label, icon }, i) => {
+        const href = links[key];
+        return (
+          <span key={key}>
+            {i > 0 && <span aria-hidden="true"> · </span>}
+            {href ? (
+              <a href={href} target="_blank" rel="noopener noreferrer nofollow">
+                <span aria-hidden="true">{icon} </span>
+                {label}
+              </a>
+            ) : (
+              <span className={s.linkMissing}>
+                {label}: <span aria-label="not verified">—</span>
+              </span>
+            )}
+          </span>
+        );
+      })}
+      {links.confidence && <span className={s.linkNote}>Note: {plain(links.confidence)}</span>}
+    </span>
+  );
+}
 
 type Series = { name: string; values: CompetitorRow['top3SharePct']; us?: boolean };
 
@@ -105,6 +151,19 @@ export function SalonCompetitors({ data, salon }: Props & { salon: string }) {
         <Verdict verdict={x.verdict} />
       </div>
       <blockquote className={s.pull}>{plain(x.sentence)}</blockquote>
+      {x.rescanDec14 && (
+        <div className={s.rescan}>
+          <p>
+            <strong>Map re-scan, {day(x.rescanDec14.scanDate ?? '2026-12-14')}:</strong> {plain(x.rescanDec14.sentence)}
+          </p>
+          {x.rescanDec14.strongInTop3NotInTable.length > 0 && (
+            <p>
+              Also strong now, though not in the table below:{' '}
+              {x.rescanDec14.strongInTop3NotInTable.map((t) => `${t.name}, top 3 at ${t.top3Spots} of ${t.of} spots`).join('; ')}.
+            </p>
+          )}
+        </div>
+      )}
       <Figure
         title={`${salonName(salon)}: how often each salon is in the map’s top 3`}
         takeaway={
@@ -114,7 +173,7 @@ export function SalonCompetitors({ data, salon }: Props & { salon: string }) {
         }
         caption={
           <>
-            Share of points on a 7 × 7 map grid around the salon where each business shows in the top 3{scanDate ? `, scanned ${scanDate}` : ''}.{' '}
+            Share of points on a 7 × 7 map grid around the salon where each business shows in the top 3{scanDate ? `, scanned ${scanDate}` : ''}{x.us.top3SharePctDec14 ? '; in the table, Nov 23 → Dec 14 on the same grid' : ''}.{' '}
             <DataFrom sources={/localo/i.test(c.source) ? ['Local Falcon', 'Localo'] : 'Local Falcon'} />
           </>
         }
@@ -140,7 +199,7 @@ export function SalonCompetitors({ data, salon }: Props & { salon: string }) {
               <td>–</td>
               <td>{x.us.googleRating !== null ? `${x.us.googleRating} (${num(x.us.googleReviews ?? 0)} reviews)` : '–'}</td>
               {SEARCHES.map((q) => (
-                <td key={q.key}>{share(x.us.top3SharePct[q.key])}</td>
+                <td key={q.key}>{shareThen(x.us.top3SharePct[q.key], x.us.top3SharePctDec14?.[q.key])}</td>
               ))}
               <td>–</td>
             </tr>
@@ -149,13 +208,14 @@ export function SalonCompetitors({ data, salon }: Props & { salon: string }) {
                 <th scope="row">
                   {t.name}
                   {x.directCompetitors.includes(t.name) && <span className={s.directTag}> ⚑ direct</span>}
+                  <CompetitorLinkRow links={t.links} />
                 </th>
                 <td>
                   {plain(t.town)}, {t.distanceFromUs}
                 </td>
                 <td>{t.googleRating !== null ? `${t.googleRating} (${num(t.googleReviews ?? 0)} reviews)` : '–'}</td>
                 {SEARCHES.map((q) => (
-                  <td key={q.key}>{share(t.top3SharePct[q.key])}</td>
+                  <td key={q.key}>{shareThen(t.top3SharePct[q.key], t.top3SharePctDec14?.[q.key])}</td>
                 ))}
                 <td>{plain(t.beatsUs ?? t.note) || '–'}</td>
               </tr>
@@ -163,6 +223,23 @@ export function SalonCompetitors({ data, salon }: Props & { salon: string }) {
           </tbody>
         </table>
       </Figure>
+      {x.watch && x.watch.length > 0 && (
+        <section className={s.watch}>
+          <h4>Watching</h4>
+          <ul>
+            {x.watch.map((w) => (
+              <li key={w.name}>
+                <strong>{w.name}</strong>, {plain(w.town)}
+                {w.googleRating !== null && ` · Google ${w.googleRating}★ (${num(w.googleReviews ?? 0)} reviews)`}
+                <br />
+                {plain(w.sentence)}
+                <br />
+                <CompetitorLinkRow links={w.links} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className={s.twoCol}>
         <section>
           <h4>What they do that we don’t</h4>

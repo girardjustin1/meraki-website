@@ -302,3 +302,47 @@
 .gaps.gaps > li {
   margin: 0;
 }
+
+/* Competitor links (internal library only): labeled, never icons alone. */
+.links {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.links a {
+  color: #1d5fae;
+}
+
+.linkMissing {
+  color: #6b6b6b;
+}
+
+.linkNote {
+  display: block;
+  margin-top: 0.15rem;
+  color: #6b6b6b;
+  font-style: italic;
+}
+
+.rescan {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #191919;
+  background: #f7f7f7;
+  font-size: 0.92rem;
+}
+
+.rescan p {
+  margin: 0.2rem 0;
+}
+
+.watch {
+  margin: 1rem 0;
+}
+
+.watch li {
+  margin-bottom: 0.6rem;
+  line-height: 1.45;
+}

@@ -1,0 +1,72 @@
+/* Google Maps demand and map priority (Dec 14, 2026). Cards reuse searchpriority.module.css. */
+.wrap {
+  white-space: normal;
+}
+
+.top3 {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* One bar per keyword family: one hue (magnitude), the value in ink beside it. */
+.bars {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.75rem 0 0.5rem;
+  padding: 0;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 9rem) 1fr minmax(4.5rem, auto);
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.label {
+  color: var(--ink);
+}
+
+.track {
+  display: block;
+  height: 14px;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: #257de0;
+}
+
+.value {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.total {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Phones: the label sits above its bar so the bar keeps its length. */
+@media (max-width: 560px) {
+  .bar {
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 0.75rem;
+  }
+
+  .label {
+    grid-column: 1 / -1;
+  }
+}

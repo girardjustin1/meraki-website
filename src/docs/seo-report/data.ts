@@ -71,6 +71,79 @@ export interface Keyword {
   impressionsNow: number | null;
   beforeDates: string;
   nowDates: string;
+  /** Google Search priority (Dec 14): clicks per search and where it sits in the focus list. */
+  clicksBefore?: number | null;
+  clicksNow?: number | null;
+  ctrNow?: number | null;
+  /** The same search over a month (Nov 16–Dec 14 scaled to 30 days); missed clicks are worked out from these. */
+  impressionsMonth?: number | null;
+  clicksMonth?: number | null;
+  ctrMonth?: number | null;
+  positionMonth?: number | null;
+  monthDates?: string;
+  priority?: QueryPriority;
+}
+
+/** A change that can’t go ahead until the owner answers. Never shown as approved or done. */
+export interface WaitingOn {
+  status: string;
+  what: string;
+  who?: string;
+  askedOn?: string;
+}
+
+/** Where a search sits in the focus list: rank 1 is first; group is a focus-list id, or "ignore". */
+export interface QueryPriority {
+  rank: number;
+  group: string;
+  /** Clicks a month we miss against a good click rate for that position. */
+  missedClicks: number | null;
+  action?: string;
+  why?: string;
+}
+
+/** One group of searches to focus on, ranked like the 80/20 lists. */
+export interface FocusGroup {
+  id: string;
+  rank: number;
+  title: string;
+  action: string;
+  totalImpressions?: number | null;
+  missedClicks?: number | null;
+  avgPosition?: number | null;
+  owner?: string[];
+  evidenceQueries?: string[];
+  impact?: number;
+  effort?: number;
+  quadrant?: string;
+  area?: string;
+  queryCount?: number;
+  inFlight?: { what: string; where: string } | null;
+  waitingOn?: WaitingOn | null;
+  why?: string;
+}
+
+export interface GoogleSearchPriority {
+  checkedOn?: string;
+  queries?: Keyword[];
+  focusList?: FocusGroup[];
+  /** Groups we keep an eye on but don’t work on yet; same shape as the focus list. */
+  watchList?: FocusGroup[];
+  priorityMethod?: string;
+  /** Null when the SEO check uses flat targets (targetCtr) instead of a curve: then no curve is shown. */
+  goodCtrByPosition?: Record<string, number> | null;
+  targetCtr?: { brand: number; nonBrand: number };
+  missedClicksPeriod?: string;
+  monthDates?: string;
+  beforeDates?: string;
+  nowDates?: string;
+  rowRule?: string;
+  periodNote?: string;
+  corrections?: string[];
+  counts?: { rows?: number; ignored?: number; missedClicksFocus?: number };
+  brandChecks?: { note?: string } & Record<string, string | undefined>;
+  source?: string;
+  chart?: unknown;
 }
 
 export interface MapRank {
@@ -85,7 +158,7 @@ export interface MapRank {
 
 /* ——— Dec 14 layout: channels, tools and map grids ——— */
 
-export type ChannelStatus = 'on track' | 'needs work' | 'not started';
+export type ChannelStatus = 'on track' | 'measuring' | 'needs work' | 'not started';
 
 export interface ChannelMetric {
   name: string;
@@ -131,11 +204,25 @@ export interface GridPoint {
   /** null: not in the top 20 at this point. */
   ourRank: number | null;
   top1: string | null;
+  /** The point's place in the grid; a "now" point carries its "before" point's i. */
+  i?: number;
+  top3?: string[];
 }
 
 export interface GridScan {
   scanDate: string;
-  summary: { points: number; foundIn: number; avgRankWhenFound: number | null; avgRankAll: number | null; top3SharePct: number; top1Leader: string | null };
+  summary: {
+    points: number;
+    foundIn: number;
+    avgRankWhenFound: number | null;
+    avgRankAll: number | null;
+    top3SharePct: number;
+    top1Leader: string | null;
+    top3Count?: number;
+    foundLabel?: string;
+    top3Label?: string;
+    sentence?: string;
+  };
   points: GridPoint[];
 }
 
@@ -149,6 +236,74 @@ export interface MapGrid {
   before: GridScan;
   /** A scan, or { status: 'pending', note } when no like-for-like re-scan exists yet. */
   now: GridScan | { status: string; note: string };
+  id?: string;
+  salonPin?: { lat: number; lng: number; label: string };
+  /** Before to now, when the two scans match point for point. */
+  change?: { top3Count: number; foundIn: number; avgRankWhenFound: number | null; withinNoise?: boolean };
+  pointChanges?: PointChanges;
+  plain?: string;
+}
+
+export interface PointChanges {
+  better: number;
+  worse: number;
+  same: number;
+  newlyFound: number;
+  lost: number;
+  notFoundBoth: number;
+  leaderChangedAtPoints: number;
+}
+
+export interface RescanSide {
+  date: string;
+  top3Label: string;
+  top3SharePct: number;
+  foundIn: number;
+  avgRankWhenFound: number | null;
+  leader: string | null;
+}
+
+/** The like-for-like Local Falcon re-scan: the same five searches on the same grids, two dates. */
+export interface MapRescan {
+  title: string;
+  what: string;
+  scanDate: string;
+  baselineDate: string;
+  source: string;
+  /** A move of this many top-3 points or fewer is treated as noise. */
+  noiseBandTop3Points: number;
+  complete: boolean;
+  rows: {
+    salon: string;
+    keyword: string;
+    gridId: string;
+    status: string;
+    before: RescanSide;
+    now: RescanSide | null;
+    change: { top3Count: number; foundIn: number; avgRankWhenFound: number | null; withinNoise: boolean } | null;
+    pointChanges: PointChanges | null;
+    plain: string;
+    class: string;
+    /** Searches a month in Massachusetts for this search’s family, and its rank (1 = most searched). */
+    demandMonthlyMA?: number | null;
+    demandRank?: number | null;
+  }[];
+  perSalon: { salon: string; sentence: string }[];
+  noise: string;
+  confounders: string[];
+  nextCheck: string;
+  demand?: MapDemand;
+}
+
+/** How many people search for each map keyword in Massachusetts (Dec 14). Search volumes are public. */
+export interface MapDemand {
+  source: string;
+  rule?: string;
+  families: { keyword: string; label: string; monthlyMA: number; covers: string; parts: { keywords: string[]; monthly: number }[]; demandRank: number; plain: string }[];
+  line: string;
+  /** Which maps to work on first. status "waiting on owner" is shown as a neutral tag, never as done. */
+  mapPriority: { rank: number; salon: string; keyword: string; why: string; status?: string; waitingOn?: string }[];
+  mapPriorityNote?: string;
 }
 
 export const isScan = (s: MapGrid['now']): s is GridScan => 'points' in s;
@@ -162,6 +317,33 @@ export interface CompetitorRow {
   top3SharePct: { nailSalon: number | null; pedicure: number | null; gelNails: number | null };
   beatsUs: string | null;
   note: string | null;
+  /** Top-3 share on the Dec 14 re-scan of the same grid, when there is one. */
+  top3SharePctDec14?: CompetitorRow['top3SharePct'];
+  links?: CompetitorLinks;
+}
+
+/** A competitor's own pages, checked by hand. null: could not be verified, never guessed. */
+export interface CompetitorLinks {
+  website: string | null;
+  googleMaps: string | null;
+  instagram: string | null;
+  facebook: string | null;
+  tiktok: string | null;
+  bookingPage: string | null;
+  checkedOn: string;
+  confidence: string | null;
+}
+
+/** A business not in the main table that is worth watching. */
+export interface CompetitorWatch {
+  name: string;
+  town: string;
+  googleRating: number | null;
+  googleReviews: number | null;
+  milesFromSalon?: number | null;
+  sentence: string;
+  status: string;
+  links?: CompetitorLinks;
 }
 
 export interface Competitors {
@@ -172,10 +354,25 @@ export interface Competitors {
     verdict: string;
     directCompetitors: string[];
     sentence: string;
-    us: { name: string; googleRating: number | null; googleReviews: number | null; top3SharePct: CompetitorRow['top3SharePct'] };
+    us: {
+      name: string;
+      googleRating: number | null;
+      googleReviews: number | null;
+      top3SharePct: CompetitorRow['top3SharePct'];
+      top3SharePctDec14?: CompetitorRow['top3SharePct'];
+    };
     table: CompetitorRow[];
     whatTheyDoThatWeDont: string[];
     catchUp: string[];
+    rescanDec14?: {
+      scanDate?: string;
+      leaderBefore: string | null;
+      leaderNow: string | null;
+      leaderChanged: boolean;
+      sentence: string;
+      strongInTop3NotInTable: { name: string; top3Spots: number; of: number; vsMeraki: string | number }[];
+    };
+    watch?: CompetitorWatch[];
   }[];
   recentPositionsNote: string | null;
   needsPaidPull: string | null;
@@ -223,6 +420,251 @@ export interface Conversions {
   caveats: string[];
 }
 
+/** One tagged (UTM) link we expect to bring visitors, and when Google Analytics first showed it. */
+export interface CampaignLink {
+  id: string;
+  label: string;
+  utm: { source: string; medium: string; campaign: string; content?: string[] };
+  linksTo: string;
+  owner: string;
+  /** A task-board reference: never shown. */
+  card?: string;
+  status: 'seen' | 'not seen yet' | 'planned' | string;
+  firstSeen: string | null;
+  lastSeen: string | null;
+  daysSeen: number;
+  contentSeen: string[];
+  setUp?: string;
+  expectedFrom?: string;
+  note?: string;
+}
+
+export interface CampaignWatch {
+  what: string;
+  source: string;
+  window: string;
+  dataThrough: string;
+  retrieved?: string;
+  checkCadence: string;
+  expected: CampaignLink[];
+  otherCampaignsSeen?: { campaign: string; firstSeen: string; note?: string }[];
+  summary?: { seen: number; notSeenYet: number; planned: number; total: number };
+}
+
+/** The /services/ A/B test: the plan now, a weekly readout once it is live. */
+export interface AbTest {
+  id: string;
+  title: string;
+  owner: string;
+  status: 'planned' | 'live' | 'done' | string;
+  question: string;
+  variants: Record<string, string>;
+  assignment: string;
+  baseline?: Record<string, { window: string; rate: number; unit: string; source?: string; note?: string }>;
+  metrics: {
+    primary: { name: string; definition: string; why: string };
+    secondary: { name: string; why: string }[];
+    guardrails: { name: string; rule: string; threshold?: number }[];
+  };
+  sample?: {
+    method: string;
+    primary?: { from: number; to: number; perVersion: number; note?: string };
+    landingOnly?: { from: number; to: number; perVersion: number; note?: string };
+    traffic?: string;
+    duration?: string;
+  };
+  stoppingRule: string[];
+  decisionRule: string[];
+  tracking?: {
+    parameter: string;
+    customDimension?: { required: boolean; why: string; settings?: Record<string, string>; whoDoesIt?: string; registered?: boolean; registeredCheckedOn?: string; status?: string };
+    consentNote?: string;
+    seoNote?: string;
+  };
+  cadence?: string;
+  readout?: {
+    verdict?: string;
+    mixedSessionsPct?: number;
+    mixedThresholdPct?: number;
+    mixedTripped?: boolean;
+    mixedAction?: string;
+    [key: string]: unknown;
+  };
+}
+
+/** Competitor websites vs ours (Dec 14, 2026): an 80/20 list of changes to our site. */
+export type AuditArea = 'content' | 'site' | 'seo' | 'gbp' | 'ads';
+export type Quadrant = 'quick win' | 'big bet' | 'fill-in' | 'skip';
+type SharesBySearch = { nailSalon: number; pedicure: number; gelNails: number };
+
+export interface AuditOpportunity {
+  rank: number;
+  id: string;
+  title: string;
+  area: AuditArea;
+  whatToChange: string;
+  beatsOrMatches?: { beats: string[]; matches: string[] };
+  impact: number;
+  effort: number;
+  quadrant: Quadrant;
+  evidence?: { url: string; saw: string }[];
+  owner: string[];
+  inFlight: { what: string; where: string } | null;
+  why?: string;
+  measure?: string;
+  copyRoute?: string;
+  /** Why it is skipped whatever its scores (a judgment call). */
+  skipReason?: string;
+  /** Question themes only: the kind of answer, where it goes, its themes and the facts it waits on. */
+  action?: string;
+  targetUrl?: string;
+  themeIds?: string[];
+  needsFacts?: string[];
+  /** Per-page solutions only: the page that owns the item, the full list it also sits in, and (overview top picks) the original id. */
+  homePage?: string;
+  alsoIn?: 'competitor-websites' | 'what-people-ask' | null;
+  refId?: string;
+}
+
+/** The chart, list and counts both 80/20 pages share. */
+export interface OpportunitySet {
+  checkedOn: string;
+  opportunities: AuditOpportunity[];
+  chart: CompetitorSiteAudit['chart'];
+  counts?: { total?: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
+}
+
+/** One headline number on a page. Private counts have no value, only their change. */
+export interface PageStat {
+  label: string;
+  value: string | number | null;
+  change: string;
+  changePct: number | null;
+  good: boolean | null;
+  source: string;
+  period: string;
+  privateValueHidden?: boolean;
+}
+
+/** One page's plain-English answer and its proposed solutions, ranked by impact and effort. */
+export interface PageSolution extends OpportunitySet {
+  headline: string;
+  whatChanged?: string;
+  whyItMatters?: string;
+  next?: string;
+  stats: PageStat[];
+}
+
+export type PageId =
+  | 'overview'
+  | 'google-search'
+  | 'google-maps'
+  | 'ai-search'
+  | 'reviews'
+  | 'listings'
+  | 'google-ads'
+  | 'website-health'
+  | 'bookings-and-calls'
+  | 'where-we-show-up'
+  | 'competitors';
+
+export type AnswerStatus = 'none' | 'partial' | 'good';
+
+export interface QuestionTheme {
+  id: string;
+  rank: number;
+  title: string;
+  question: string;
+  salons: string[];
+  demand: {
+    level: 'high' | 'medium' | 'low';
+    searchVolumeMonthly: number | null;
+    /** The same wordings across the US (0 or null when there is no figure). */
+    searchVolumeMonthlyUS?: number | null;
+    searchVolumeNote?: string;
+    volumeKeywordCount?: number;
+    topKeywords?: { keyword: string; volume: number }[];
+    searchConsole?: { queries: number; impressions: number; clicks: number; range: string };
+    trend?: { direction: 'up' | 'flat' | 'down' | 'new' | 'none'; impressionsNov13to27?: number; impressionsNov28toDec12?: number };
+    guestReviewMentions?: number | null;
+  };
+  examples: string[];
+  gscPosition?: number | null;
+  landingPages?: string[];
+  answerStatus: AnswerStatus;
+  answerUrl: string | null;
+  alsoAnsweredOn?: string[];
+  inLlmsTxt?: boolean;
+  gap?: string;
+  helpsAI?: boolean;
+  aiWhy?: string;
+  opportunityIds?: string[];
+}
+
+export interface QuestionThemes extends OpportunitySet {
+  title: string;
+  what: string;
+  method: string[];
+  headline: string;
+  themes: QuestionTheme[];
+  counts?: OpportunitySet['counts'] & { themes?: number; opportunities?: number; byAnswerStatus?: Record<AnswerStatus, number> };
+  topQuickWins?: { rank: number; id: string; title: string; quadrant: Quadrant; impact: number; effort: number; note?: string }[];
+  topQuickWinsNote?: string;
+  dataForSeoProposal?: { status: string; wouldChangeRanking?: boolean; why?: string; estTotalUsd?: number };
+  rules: string[];
+  notForUs?: string[];
+  nextCheck: string;
+}
+
+export interface AuditSpeedScores {
+  performance: number;
+  accessibility: number;
+  seo: number;
+  lcp: string;
+  cls: string;
+  tbt: string;
+}
+
+export interface CompetitorSiteAudit {
+  title: string;
+  what: string;
+  checkedOn: string;
+  method: string[];
+  headline: string;
+  mapContext?: { text: string; lynnfieldTop3SharePct?: Record<string, { nov23: SharesBySearch; dec14: SharesBySearch }>; source: string };
+  competitors: {
+    id: string;
+    name: string;
+    site: string;
+    where: string;
+    platform: string;
+    bookingTool: string;
+    mapShareLynnfield?: { nov23: SharesBySearch; dec14: SharesBySearch };
+    whyTheyRank: string;
+    doesWell: string[];
+    doesBadly: string[];
+  }[];
+  merakiStrengths: string[];
+  lessonsFromTheirMistakes: string[];
+  comparison: { area: AuditArea; check: string; meraki: string; elysian: string; miniluxe: string; leader: string }[];
+  speed: { source: string; caveat: string; rows: { site: string; page: string; url: string; mobile: AuditSpeedScores; desktop: AuditSpeedScores }[] };
+  opportunities: AuditOpportunity[];
+  counts?: { total: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
+  topQuickWins?: { rank: number; id: string; title: string; quadrant: Quadrant; impact: number; effort: number; note?: string }[];
+  topQuickWinsNote?: string;
+  chart: {
+    x: { key: string; label: string; min: number; max: number };
+    y: { key: string; label: string; min: number; max: number };
+    dividers: { x: number; y: number };
+    quadrants: { topLeft: Quadrant; topRight: Quadrant; bottomLeft: Quadrant; bottomRight: Quadrant };
+    points: { id: string; label: string; x: number; y: number; quadrant: Quadrant; area: AuditArea; inFlight: boolean; judgment?: boolean }[];
+    note?: string;
+  };
+  rules: string[];
+  evidence?: string;
+  nextCheck: string;
+}
+
 export interface SeoReport {
   asOf: string;
   /** A list of tools since Dec 14 (a sentence before). */
@@ -244,6 +686,22 @@ export interface SeoReport {
   whereWeShowUp?: WhereWeShowUp;
   bookAndCall?: BookAndCall;
   conversions?: Conversions;
+  mapRescan?: MapRescan;
+  campaignWatch?: CampaignWatch;
+  abTest?: AbTest;
+  competitorSiteAudit?: CompetitorSiteAudit;
+  questionThemes?: QuestionThemes;
+  googleSearch?: GoogleSearchPriority;
+  pageSolutions?: Partial<Record<PageId, PageSolution>> & { _meta?: unknown };
+  /** Towns proposed as each Google profile's service area (report only). */
+  serviceAreas?: {
+    what: string;
+    evidence: string;
+    expectation?: string;
+    measure?: string;
+    status?: string;
+    salons: Record<string, { rank: number; town: string; milesFromSalon: number; townSearchesPerMonth: number | null; why: string }[]>;
+  };
 }
 
 /** The local file, if this copy of the library has one, then the public copy. Vite's glob returns nothing for a missing file. */
@@ -336,12 +794,23 @@ export const plain = (text: string | null | undefined) => {
     .replace(/Krysteen/g, 'the owner')
     .replace(/,?\s*card\s*\d+/gi, '')
     .replace(/\bTrello cards?\b/g, 'task cards')
-    .replace(/\b(Trello|Granola)\b/g, 'our notes');
+    .replace(/\b(Trello|Granola)\b/g, 'our notes')
+    .replace(/\b(the )?meraki-ce( session)?(['’]s)?/g, (_m, _the, _s, poss) => `the team${poss ?? ''}`)
+    .replace(/\bSEO Connectors session\b/g, 'SEO check')
+    .replace(/\bthis session\b/g, 'the SEO check')
+    // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
+    .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '');
   if (!PRIVATE_COUNTS_CLEARED) {
     t = t
       .replace(/\s*\((\d[\d,]*\s*(vs|of|taps?)\b[^)]*)\)/gi, '')
       .replace(/\s*\(\d[\d,]*\s+taps?[^)]*\)/gi, '')
       .replace(/\b\d[\d,]* of its \d[\d,]*\b/gi, 'most');
+    // Traffic per day is a visit count too: drop the sentence that states it.
+    t = t
+      .split(/(?<=[.!?])\s+(?=[A-Z“"])/)
+      .filter((sentence) => !/\b\d[\d,.]*\s+(sessions? (a|per) (day|week)|users)\b/i.test(sentence))
+      .join(' ')
+      .trim();
   }
   return t.replace(/^the owner/, 'The owner');
 };

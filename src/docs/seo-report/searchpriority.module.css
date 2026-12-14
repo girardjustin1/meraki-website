@@ -1,0 +1,275 @@
+/* Google Search priority (Dec 14, 2026). Uses template.module.css for the ordinals and tags. */
+.pending {
+  margin: 0.5rem 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: #f6f6f4;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+/* Focus on these: five cards in rank order */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  gap: 0.8rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.cardBody {
+  min-width: 0;
+}
+
+.card .cardTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:hover,
+.cardLink:focus-visible {
+  text-decoration: underline;
+}
+
+.card .cardAction {
+  margin: 0.3rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.card .cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: center;
+  margin: 0.55rem 0 0;
+  font-size: 0.85rem;
+}
+
+.missed {
+  color: #a3262a;
+  font-weight: 650;
+}
+
+.badge {
+  padding: 0.05rem 0.5rem;
+  border-radius: 6px;
+  background: #f0f0f0;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.card .cardNote {
+  margin: 0.35rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* Waiting on the owner: neutral grey, never green or “done”. */
+.tagWaiting {
+  border: 1px solid rgba(11, 11, 11, 0.18);
+  background: #f4f4f2;
+  color: var(--ink-2);
+}
+
+/* Also watching */
+.watch {
+  margin: -0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed rgba(11, 11, 11, 0.18);
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+.watch .watchTitle {
+  margin: 0 0 0.35rem;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.watch li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+}
+
+.watchAction {
+  color: var(--ink-2);
+}
+
+.card .cardWho {
+  margin: 0.35rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+/* Sort toggles */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.toolbarLabel {
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.toggles button {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(11, 11, 11, 0.18);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.toggles button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.toggles button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Groups */
+.group {
+  margin: 0 0 0.75rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.group > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  align-items: baseline;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+/* Tags in a group’s title row keep the small size they have on the cards. */
+.group > summary > span:nth-child(n + 3) {
+  font-size: 0.75rem;
+}
+
+.groupTitle {
+  font-weight: 650;
+}
+
+.groupMeta {
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
+
+.ignore {
+  background: #fafafa;
+}
+
+.ignore .groupTitle {
+  color: var(--ink-2);
+}
+
+.scroll {
+  position: relative; /* keeps the screen-reader-only labels inside the scroll box */
+  overflow-x: auto;
+  padding: 0 1rem 0.75rem;
+}
+
+.pending + .scroll {
+  padding: 0;
+}
+
+.table {
+  min-width: 640px;
+}
+
+.table .searchCell {
+  min-width: 11rem;
+}
+
+.numCell {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.actionCell {
+  min-width: 14rem;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
+
+.moveUp {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.moveDown {
+  color: #a3262a;
+  font-weight: 600;
+}
+
+.moveNew {
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+.method {
+  margin: 1rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.corrections {
+  margin: 0.75rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+
+.corrections > summary {
+  cursor: pointer;
+}
+
+.corrections li {
+  margin: 0.3rem 0;
+  line-height: 1.5;
+}

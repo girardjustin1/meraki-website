@@ -3,6 +3,8 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
 import { AsOf, BeforeAfterCards, Caveats, Milestones } from './charts';
 import { DecisionsWaiting, Scorecard, channelHref } from './channel';
 import { report } from './data';
+import { MapGrids } from './mapgrid';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 
 <Meta title="SEO progress/Overview" />
 
@@ -35,6 +37,20 @@ import { report } from './data';
   </Callout>
 )}
 
+## How are we doing?
+
+<PageAnswer page="overview" />
+
+## Fix first
+
+<FixFirst page="overview" />
+
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="overview" />
+
 ## Every channel at a glance
 
 Each tile is one way people find the salons. The badge says whether it’s on track; the line under it is the biggest change since the new site. Open a tile for its full page.
@@ -50,6 +66,12 @@ These need a yes or no before the work can go on. Each one links to the channel 
 ## The short version
 
 <BeforeAfterCards />
+
+## Where we show on the map
+
+The Google map around each salon, search by search, Nov 23 and Dec 14. Switch salons and searches above the map; more on the [Google Maps page](?path=/docs/seo-progress-channels-google-maps-and-profiles--docs).
+
+<MapGrids source="Local Falcon" />
 
 ## What the numbers can’t show yet
 
@@ -88,5 +110,7 @@ npm run seo:report -- <path to storybook_seo_report.json>
 ```
 
 The full file stays on the project computer. The same command writes a public copy for this online library, in which site visits, clicks to book and phone calls are an index rather than counts; everywhere, they are shown only as a change (“up 32%”) until it is agreed the counts can be public.
+
+<PageFooter page="overview" />
 
 </Page>

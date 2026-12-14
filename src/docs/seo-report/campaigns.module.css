@@ -1,0 +1,114 @@
+/* Tagged links and the /services/ test (Dec 14, 2026). Shares report.module.css's variables through .root. */
+.waiting {
+  color: #7a4f00;
+  background: #fdf3e1;
+}
+
+.tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  overflow-wrap: break-word;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.statusCell {
+  min-width: 9.5rem;
+}
+
+.statusCell > span:first-child {
+  white-space: nowrap;
+}
+
+.sub {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+.variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.variant {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--grid);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.variant h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+}
+
+.variant p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.block {
+  margin-top: 1.1rem;
+}
+
+.block h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.block p,
+.block li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.block ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.figureTile {
+  flex: 1 1 180px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: #f6f6f4;
+}
+
+.figureTile strong {
+  display: block;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.figureTile span {
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+
+.checklist {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.checklist li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.linkCell {
+  width: 26%;
+}

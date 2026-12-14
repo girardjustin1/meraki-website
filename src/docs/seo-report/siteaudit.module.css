@@ -1,0 +1,393 @@
+/* Competitor websites (Dec 14, 2026). Shares report.module.css's variables through .root. */
+.root {
+  --area-content: #257de0;
+  --area-site: #f47230;
+  --area-seo: #00b894;
+  /* Google profile work: checked against content and seo, the only areas it shares a chart with. */
+  --area-gbp: #f2a600;
+  /* Google Ads: checked against content, seo and gbp, the areas it shares the overview chart with. */
+  --area-ads: #c2399b;
+}
+
+/* The 2×2 chart */
+.chartWrap {
+  position: relative;
+  max-width: 720px;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.quadrantFill {
+  fill: #f7f7f5;
+}
+
+.quadrantFillWin {
+  fill: #eef6ee;
+}
+
+.quadrantLabel {
+  fill: var(--ink-2);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.divider {
+  stroke: var(--axis);
+  stroke-dasharray: 4 4;
+}
+
+.axisLine {
+  stroke: var(--axis);
+}
+
+.axisText {
+  fill: var(--ink-2);
+  font-size: 12px;
+}
+
+.axisTitle {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.point {
+  cursor: pointer;
+  outline: none;
+}
+
+.point circle.hit {
+  fill: transparent;
+}
+
+.point circle.dot {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.point.hollow circle.dot {
+  fill: #fff;
+  stroke-width: 3;
+}
+
+.point text {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.point:hover circle.ring,
+.point:focus-visible circle.ring,
+.point.selected circle.ring {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: none;
+}
+
+.point circle.judgment {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.swatchJudgment {
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+}
+
+.point circle.ring {
+  fill: none;
+  stroke: none;
+}
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  max-width: 260px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 16px));
+}
+
+.tip strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.85rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.swatchHollow {
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--ink-2);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.detail {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--grid);
+  border-left: 4px solid var(--ink);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.detail h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.detail p {
+  margin: 0.35rem 0;
+}
+
+.closeBtn {
+  float: right;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Chips and tags */
+.chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  vertical-align: middle;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--grid);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.inFlight {
+  border-color: #b9d6f6;
+  background: #eef5fd;
+  color: #1757ac;
+}
+
+/* Priority list */
+.group {
+  margin-top: 1.25rem;
+}
+
+.group h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.groupNote {
+  margin: 0 0 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.25rem 0.6rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--grid);
+  scroll-margin-top: 1rem;
+}
+
+.item.highlight {
+  background: #fffbea;
+}
+
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: #f0f0f0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.itemBody {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.itemBody p {
+  margin: 0.3rem 0;
+}
+
+.meta {
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+
+/* Rival cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.9rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.card {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--grid);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.card h4 {
+  margin: 0 0 0.15rem;
+  font-size: 1.05rem;
+}
+
+.card h5 {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 0.88rem;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.card li {
+  margin: 0.15rem 0;
+}
+
+.cardUs {
+  border-color: #b7dcbb;
+  background: #f7fbf7;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.1rem 0.75rem;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores span:nth-child(3n + 1) {
+  color: var(--ink-2);
+}
+
+.scoresHead {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.link {
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: #f6f6f4;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Facts a change waits on (question themes) */
+.needs {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #b9770e;
+  border-radius: 0 8px 8px 0;
+  background: #fdf6e8;
+  font-size: 0.88rem;
+}
+
+.needs ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}

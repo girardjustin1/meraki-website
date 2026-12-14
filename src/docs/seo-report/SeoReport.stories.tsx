@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BeforeAfterCards, KeywordPositions, MapRanks, MonthTiles, WeeklyBars, WeeklyVisits } from './charts';
 import { MapGrids } from './mapgrid';
+import { MapRescanTable } from './rescan';
+import { AbTestPlan, CampaignWatchTable } from './campaigns';
+import { AuditPriorityList, ImpactEffortChart, RivalCards, SiteAuditSummary, SpeedTable, WebsiteComparison } from './siteaudit';
+import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSummary, QuestionThemeCards } from './questions';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 import { BookAndCallSection, ButtonMap } from './bookcall';
+import { FocusOnThese, SearchPriorityTable } from './searchpriority';
+import { MapDemand, MapPriority } from './mapdemand';
 
 /**
  * The blocks of the SEO progress report, one per story, so each can be
@@ -105,10 +112,182 @@ export const MapGridNewburyport: Story = {
   ),
 };
 export const MapGridLocalFalcon: Story = {
-  name: 'Map grid, Local Falcon baseline (Dec 14)',
+  name: 'Map grid, Local Falcon Nov 23 and Dec 14 (Dec 14)',
   render: () => (
     <div style={mapWide}>
       <MapGrids salon="lynnfield" source="Local Falcon" keyword="nail salon" />
+    </div>
+  ),
+};
+/** Dec 14, later: the like-for-like re-scan, with a business picked so the points it leads are ringed. */
+export const MapGridRescanLeader: Story = {
+  name: 'Map grid, re-scan with #1 ringed (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="newburyport" source="Local Falcon" keyword="nail salon" />
+    </div>
+  ),
+};
+export const MapGridServiceAreas: Story = {
+  name: 'Map grid with the proposed service areas, Newburyport (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="newburyport" source="Local Falcon" showServiceAreas />
+    </div>
+  ),
+};
+export const MapRescan: Story = {
+  name: 'Map re-scan, Nov 23 vs Dec 14 (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapRescanTable />
+    </div>
+  ),
+};
+export const MapRescanWithoutData: Story = {
+  name: 'Map re-scan without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapRescanTable data={null} />
+    </div>
+  ),
+};
+export const TaggedLinks: Story = {
+  name: 'Tagged links, first seen (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <CampaignWatchTable />
+    </div>
+  ),
+};
+export const ServicesTestPlan: Story = {
+  name: 'The /services/ A/B test plan (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <AbTestPlan />
+    </div>
+  ),
+};
+export const TaggedLinksAndTestWithoutData: Story = {
+  name: 'Tagged links and the test without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <CampaignWatchTable data={null} />
+      <AbTestPlan data={null} />
+    </div>
+  ),
+};
+export const CompetitorWebsitesSummary: Story = {
+  name: 'Competitor websites, summary (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <SiteAuditSummary />
+    </div>
+  ),
+};
+export const ImpactAndEffort: Story = {
+  name: 'Competitor websites, impact and effort (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <ImpactEffortChart />
+      <AuditPriorityList />
+    </div>
+  ),
+};
+export const CompetitorWebsiteCards: Story = {
+  name: 'Competitor websites, does well and badly (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <RivalCards />
+    </div>
+  ),
+};
+export const CompetitorWebsitesSideBySide: Story = {
+  name: 'Competitor websites, side by side and speed (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <WebsiteComparison />
+      <SpeedTable />
+    </div>
+  ),
+};
+export const CompetitorWebsitesWithoutData: Story = {
+  name: 'Competitor websites without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <SiteAuditSummary data={null} />
+      <ImpactEffortChart data={null} />
+    </div>
+  ),
+};
+export const WhatPeopleAskSummary: Story = {
+  name: 'What people ask, summary (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionSummary />
+      <QuestionMethod />
+    </div>
+  ),
+};
+export const WhatPeopleAskThemes: Story = {
+  name: 'What people ask, topic cards (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionThemeCards />
+    </div>
+  ),
+};
+export const WhatPeopleAskImpactAndEffort: Story = {
+  name: 'What people ask, impact and effort (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionImpactEffort />
+      <QuestionPriorityList />
+    </div>
+  ),
+};
+export const WhatPeopleAskWithoutData: Story = {
+  name: 'What people ask without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <QuestionSummary data={null} />
+      <QuestionThemeCards data={null} />
+      <QuestionImpactEffort data={null} />
+    </div>
+  ),
+};
+export const PageTemplateAnswer: Story = {
+  name: 'Page template: how are we doing (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageAnswer page="overview" />
+    </div>
+  ),
+};
+export const PageTemplateFixFirst: Story = {
+  name: 'Page template: fix first (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <FixFirst page="overview" />
+    </div>
+  ),
+};
+export const PageTemplateSolutions: Story = {
+  name: 'Page template: every proposed change (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageSolutions page="overview" />
+      <PageFooter page="overview" />
+    </div>
+  ),
+};
+export const PageTemplateWithoutData: Story = {
+  name: 'Page template without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageAnswer data={null} page="overview" />
+      <FixFirst data={null} page="overview" />
+      <PageSolutions data={null} page="overview" />
     </div>
   ),
 };
@@ -144,6 +323,57 @@ export const BookAndCallWithoutData: Story = {
   render: () => (
     <div style={bookWide}>
       <BookAndCallSection data={null} />
+    </div>
+  ),
+};
+
+export const SearchFocus: Story = {
+  name: 'Google Search: focus on these (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <FocusOnThese />
+    </div>
+  ),
+};
+export const SearchPriorityOrder: Story = {
+  name: 'Google Search: every search, in priority order (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <SearchPriorityTable />
+    </div>
+  ),
+};
+export const SearchPriorityWithoutData: Story = {
+  name: 'Google Search priority without the data (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <FocusOnThese data={null} />
+      <SearchPriorityTable data={null} />
+    </div>
+  ),
+};
+export const MapPriorityCards: Story = {
+  name: 'Google Maps: start with these maps (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <MapPriority />
+    </div>
+  ),
+};
+export const MapDemandBars: Story = {
+  name: 'Google Maps: how many people search for each (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapDemand />
+    </div>
+  ),
+};
+export const MapDemandWithoutData: Story = {
+  name: 'Google Maps demand and priority without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapPriority data={null} />
+      <MapDemand data={null} />
     </div>
   ),
 };

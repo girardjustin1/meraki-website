@@ -66,6 +66,50 @@
   color: var(--mg-muted);
 }
 
+/* Before to now in words, with a tag saying whether the move is bigger than the usual week-to-week wobble. */
+.changeLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: baseline;
+  margin: 0 0 0.75rem;
+  color: var(--mg-muted);
+}
+
+.noiseTag,
+.realTag {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--mg-line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.realTag {
+  border-color: var(--mg-ink);
+  color: var(--mg-ink);
+}
+
+.pointTally {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+}
+
+.chipsLabel {
+  align-self: center;
+  margin-right: 0.2rem;
+  color: var(--mg-muted);
+  font-size: 0.88rem;
+}
+
+
+.ledNote {
+  margin: 0.35rem 0 0;
+  color: var(--mg-muted);
+  font-size: 0.88rem;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -350,4 +394,19 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* A point where the chosen business is #1: a dark ring around the rank circle, so it reads without color. */
+.point.led {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4.5px var(--mg-ink);
+}
+
+/* Proposed service-area towns (Dec 14): numbered, with a teal edge. */
+.areaTown {
+  border: 1.5px solid #0f7d6b;
+  background: #ffffff;
+  color: #0b5e50;
+  font-style: normal;
 }

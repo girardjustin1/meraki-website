@@ -1,0 +1,365 @@
+/* SEO progress page template (Dec 14, 2026). Shares report.module.css's variables through .root. Lots of white space; one alert color. */
+.root {
+  --alert: #c0392b;
+  --alert-tint: #fdeeec;
+  --good-tint: #e9f5ea;
+  --line: rgba(11, 11, 11, 0.1);
+}
+
+/* Breadcrumb, headline, meta */
+.root .crumb {
+  margin: 0 0 1.25rem;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+.root .headline {
+  max-width: 34ch;
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.root .meta {
+  margin: 0 0 0.35rem;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.root .dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+.root .dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  vertical-align: 0.05em;
+}
+
+.dotGood {
+  background: var(--good);
+}
+
+.dotBad {
+  background: var(--alert);
+}
+
+/* Headline numbers */
+.root .tiles {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.75rem;
+}
+
+.root .tile {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.tileLabel {
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.tileValue {
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.tileNote {
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+.tileFoot {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+}
+
+.trend {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.good {
+  background: var(--good-tint);
+  color: var(--good);
+}
+
+.bad {
+  background: var(--alert-tint);
+  color: #a3262a;
+}
+
+.neutral {
+  background: #f0f0f0;
+  color: var(--ink-2);
+}
+
+/* What changed / why it matters / what we'll do next */
+.story {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.5rem;
+  margin: 0 0 1rem;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.story h4 {
+  margin: 0 0 0.35rem;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.story p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Fix first */
+.root .fixLead {
+  margin: 0 0 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+.fixes {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.fix {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr minmax(170px, 230px);
+  gap: 0.5rem 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ordinal {
+  color: var(--alert);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fixBody {
+  min-width: 0;
+}
+
+.root .fixTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.root .fixHow {
+  margin: 0.25rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.root .fixTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0;
+}
+
+.root .fixTags:empty {
+  display: none;
+}
+
+.tag {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.tagFlight {
+  background: #e8f0fb;
+  color: #1f4f8a;
+}
+
+.tagWait {
+  background: #fdf3df;
+  color: #8a5a00;
+}
+
+.root .fixActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+.btn {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(11, 11, 11, 0.18);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--ink);
+}
+
+.linkBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.fixSide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: flex-end;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.impact {
+  padding: 0.1rem 0.55rem;
+  border-radius: 6px;
+  background: #f0f0f0;
+  color: var(--ink-2);
+  font-weight: 650;
+}
+
+.impactHigh {
+  background: var(--alert-tint);
+  color: #a3262a;
+}
+
+.scope {
+  overflow-wrap: anywhere;
+}
+
+.fullList {
+  margin-top: 0.5rem;
+}
+
+/* Glossary tip */
+.term {
+  position: relative;
+  border-bottom: 1px dotted currentColor;
+  cursor: help;
+}
+
+.termTip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: min(260px, 70vw);
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: #191919;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  display: none;
+  pointer-events: none;
+}
+
+.term:hover .termTip,
+.term:focus .termTip {
+  display: block;
+}
+
+.root .footer,
+.footer {
+  margin: 2.5rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .fix {
+    grid-template-columns: 2.75rem 1fr;
+  }
+
+  .ordinal {
+    font-size: 1.5rem;
+  }
+
+  .fixSide {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

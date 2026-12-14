@@ -22,7 +22,9 @@ if (!source) {
   process.exit(1);
 }
 
-const data = JSON.parse(readFileSync(source, 'utf8'));
+// Source notes name the analytics property by its number ("GA4 property 123456789 (ga4-meraki)"). The
+// number never reaches a page, so it becomes plain "Google Analytics" before anything is checked.
+const data = JSON.parse(readFileSync(source, 'utf8').replace(/GA4 property \d{6,}(?: \(ga4-meraki\))?/g, 'Google Analytics'));
 const problems = [];
 const need = (cond, what) => cond || problems.push(what);
 const iso = /^\d{4}-\d{2}-\d{2}$/;
@@ -60,7 +62,7 @@ if (!problems.length) {
   data.mapRanks.forEach((m, i) => need(Array.isArray(m.points) && m.points.every((p) => iso.test(p.date ?? '')), `mapRanks[${i}].points`));
   data.milestones.forEach((m, i) => need(iso.test(m.date ?? '') && typeof m.label === 'string', `milestones[${i}]`));
   // The Dec 14 layout (optional, but checked when present).
-  const statuses = ['on track', 'needs work', 'not started'];
+  const statuses = ['on track', 'measuring', 'needs work', 'not started'];
   (data.channels ?? []).forEach((c, i) => {
     need(typeof c.id === 'string' && typeof c.name === 'string' && typeof c.what === 'string', `channels[${i}] id, name, what`);
     need(statuses.includes(c.status), `channels[${i}].status (${statuses.join(' / ')})`);
