@@ -2,7 +2,20 @@ import { useId, useState, type ReactNode } from 'react';
 import { docs } from '../components';
 import { CHANNEL_PAGES, channelHref } from './channel';
 import { NoData } from './charts';
-import { NEEDS_ANSWER, day, ownerName, plain, report as defaultReport, type AuditOpportunity, type PageId, type PageSolution, type PageStat, type SeoReport } from './data';
+import {
+  NEEDS_ANSWER,
+  day,
+  moving,
+  ownerName,
+  waitsOnOwner,
+  plain,
+  report as defaultReport,
+  type AuditOpportunity,
+  type PageId,
+  type PageSolution,
+  type PageStat,
+  type SeoReport,
+} from './data';
 import { AuditPriorityList, ImpactEffortChart, showInList } from './siteaudit';
 import { WordsOnThisPage } from './words';
 import t from './template.module.css';
@@ -243,6 +256,9 @@ const firstSentence = (x: string) => {
   return m ? m[0] : plain(x);
 };
 const owners = (list: string[]) => list.map(ownerName).join(', ');
+/** Grey tag: the item needs facts from the owner, or its in-flight work is parked on her answer. */
+const needsAnswer = (o: AuditOpportunity) => !!o.needsFacts?.length || waitsOnOwner(o.inFlight);
+const answerNeeded = (o: AuditOpportunity) => [...(o.needsFacts ?? []), ...(waitsOnOwner(o.inFlight) && o.inFlight ? [o.inFlight.what] : [])].map(plain).join(' ');
 
 /** A plain-text ticket for the task board, from one item. */
 export function ticketText(o: AuditOpportunity) {
@@ -256,7 +272,7 @@ export function ticketText(o: AuditOpportunity) {
     o.needsFacts?.length ? `Needs from the owner first: ${o.needsFacts.map(plain).join(' ')}` : '',
     `Who: ${owners(o.owner)}`,
     `Impact ${o.impact} of 5 · effort ${o.effort} of 5`,
-    o.inFlight ? `Already in flight: ${plain(o.inFlight.what)} (${plain(o.inFlight.where)})` : '',
+    o.inFlight ? (waitsOnOwner(o.inFlight) ? `${NEEDS_ANSWER}: ${plain(o.inFlight.what)}` : `Already in flight: ${plain(o.inFlight.what)} (${plain(o.inFlight.where)})`) : '',
   ];
   return lines.filter((l, i) => l || i === 1).join('\n');
 }
@@ -304,9 +320,9 @@ export function FixFirst({ data = defaultReport, page, max = 5 }: Props & { max?
                 </p>
                 <p className={t.fixHow}>{firstSentence(o.whatToChange)}</p>
                 <p className={t.fixTags}>
-                  {o.inFlight && <span className={`${t.tag} ${t.tagFlight}`}>↻ Already in flight</span>}
-                  {o.needsFacts?.length ? (
-                    <span className={`${t.tag} ${t.tagWait}`} title={o.needsFacts.map(plain).join(' ')}>
+                  {moving(o.inFlight) && <span className={`${t.tag} ${t.tagFlight}`}>↻ Already in flight</span>}
+                  {needsAnswer(o) ? (
+                    <span className={`${t.tag} ${t.tagWait}`} title={answerNeeded(o)}>
                       {NEEDS_ANSWER}
                     </span>
                   ) : null}
@@ -343,9 +359,9 @@ export function FixFirst({ data = defaultReport, page, max = 5 }: Props & { max?
           );
         })}
       </ol>
-      {(more > 0 || shown.some((o) => o.needsFacts?.length)) && (
+      {(more > 0 || shown.some(needsAnswer)) && (
         <p className={s.caption}>
-          {shown.some((o) => o.needsFacts?.length) ? `A grey “${NEEDS_ANSWER}” tag means we need one answer from you before we can start. ` : ''}
+          {shown.some(needsAnswer) ? `A grey “${NEEDS_ANSWER}” tag means we need one answer from you before we can start. ` : ''}
           {more > 0 ? `${more} more ${more === 1 ? 'change is' : 'changes are'} on the chart and in the full list below.` : ''}
         </p>
       )}

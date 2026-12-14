@@ -216,6 +216,12 @@
   border-radius: 50%;
 }
 
+.waitChip {
+  border-color: rgba(11, 11, 11, 0.18);
+  background: #f4f4f2;
+  color: var(--ink-2);
+}
+
 .inFlight {
   border-color: #b9d6f6;
   background: #eef5fd;

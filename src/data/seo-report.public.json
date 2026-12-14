@@ -1929,9 +1929,9 @@
         "compare": "Dec 7–13 vs Nov 30–Dec 6"
       },
       {
-        "metric": "Book taps per day (book_click)",
+        "metric": "Book taps per day",
         "change": "+6%",
-        "compare": "new-site book_click vs old-site outbound booking clicks"
+        "compare": "new-site Book taps vs old-site outbound booking clicks"
       },
       {
         "metric": "Book taps per day (outbound clicks, like for like)",
@@ -1967,7 +1967,7 @@
       "note": "Key events per visit, Dec 11–14. Google profile links convert best. On the old site Google traffic converted at about 60% and direct at about 53%; Google profile links had no tags then, so they sat inside those two."
     },
     "reconciliation": {
-      "verdict": "Use book_click. Both count the same taps on the /book/ page's two salon buttons (Newburyport and Lynnfield links). book_click is the site's own event, sent the moment the button is tapped. Google Analytics's automatic outbound click is sent as the browser leaves the page, and phones drop some of those. So book_click runs 10–15% higher. The outbound count also includes gift-card taps. Use outbound clicks only to compare with the old site, because it's the only measure both sites have."
+      "verdict": "Use the Book-tap event. Both count the same taps on the /book/ page's two salon buttons (Newburyport and Lynnfield links). The Book-tap event is the site's own event, sent the moment the button is tapped. Google Analytics's automatic outbound click is sent as the browser leaves the page, and phones drop some of those. So the Book-tap event runs 10–15% higher. The outbound count also includes gift-card taps. Use outbound clicks only to compare with the old site, because it's the only measure both sites have."
     },
     "likelyCause": "On the old site, every Book link went straight to Meevo. On the new site, every Book button goes to /book/ first, and the salon is picked there. That's one extra step, and it fits the drop in the share of visits that tap Book, most of all for direct visitors (returning clients). This is the known 'deep-link Book buttons after launch' item from Dec 8.",
     "nextStep": "Done Dec 14: each location page’s Book button now goes straight to that salon’s booking page (live Dec 14, 14:52 UTC). Measuring: the share of visits with a book tap before (52%) vs after, rechecked Dec 21; target back above 50%.",
@@ -2227,7 +2227,7 @@
       ]
     },
     "callStartPages": {
-      "source": "Google Analytics phone_click by page, Dec 10–14",
+      "source": "Google Analytics Call taps by page, Dec 10–14",
       "rows": [
         {
           "page": "/locations/newburyport/",
@@ -3806,7 +3806,7 @@
           "private": true,
           "beforeDate": "2026-11-14/2026-12-09",
           "nowDate": "2026-12-11/2026-12-13",
-          "note": "New site uses book_click; old site counted outbound clicks.",
+          "note": "New site uses the Book-tap event; old site counted outbound clicks.",
           "rawCountsHidden": true
         },
         {
@@ -3844,7 +3844,7 @@
       "doneSoFar": [
         {
           "date": "2026-12-11",
-          "done": "book_click and phone_click switched on as Google Analytics key events"
+          "done": "The Book-tap and Call-tap events switched on as Google Analytics key events"
         },
         {
           "date": "2026-12-11",
@@ -3881,7 +3881,7 @@
           "source": "Manual check",
           "private": false,
           "nowDate": "2026-12-14",
-          "note": "Yelp, Apple Maps, Bing Places, Nextdoor, Foursquare, Facebook: all in Justin todo, waiting on the owner’s ticks on Big listings."
+          "note": "Yelp, Apple Maps, Bing Places, Nextdoor, Foursquare, Facebook: all on Justin’s list, needs your answer: which listings to claim (Big listings)."
         },
         {
           "name": "Directories with the old suite number",
@@ -26378,7 +26378,7 @@
         "pageToAnswer": "/before-you-book/ FAQ and both salon pages",
         "action": "Once the owner confirms, add one FAQ answer (\"Walk-ins welcome when a technician is free; booking guarantees your time\", or whatever is true).",
         "owner": "The owner → copywriter → SEO check → Design",
-        "status": "on hold: waiting for the owner's answer",
+        "status": "on hold: needs your answer",
         "needsOwner": "Do both salons take walk-ins, and for which services? Asked Dec 14; hold any walk-in claim until answered.",
         "note": null,
         "queries": [
@@ -29131,7 +29131,7 @@
       }
     },
     "calls": {
-      "what": "phone_click taps, by the page where the tap happened.",
+      "what": "Call taps, by the page where the tap happened.",
       "totals": {
         "Newburyport page": {
           "share": 30.8
@@ -29213,7 +29213,7 @@
       "On the booking page, about 7 in 10 salon choices are Newburyport.",
       "Call taps are few: about a third on the Newburyport page, the rest spread across home, service pages and the booking page."
     ],
-    "comingSoon": "Now that the deep-link fix is live (Dec 14), once Justin sets up the source_button custom dimension, this can show the exact button that was tapped. Service-page Book buttons will then fire book_click on the service page itself, which makes the service-page share exact instead of inferred from the referrer.",
+    "comingSoon": "Now that the deep-link fix is live (Dec 14), once Justin sets up the source_button custom dimension, this can show the exact button that was tapped. Service-page Book buttons will then fire the Book-tap event on the service page itself, which makes the service-page share exact instead of inferred from the referrer.",
     "caveats": [
       "Page referrer is blank when the browser hides it; those count under 'Direct or no referrer'.",
       "'The booking page itself' is a reload or a salon switch on /book/.",
@@ -29304,12 +29304,12 @@
       },
       {
         "id": "bk_lf",
-        "label": "Chose Lynnfield (book_click)",
+        "label": "Chose Lynnfield",
         "stage": 4
       },
       {
         "id": "bk_nb",
-        "label": "Chose Newburyport (book_click)",
+        "label": "Chose Newburyport",
         "stage": 4
       },
       {
@@ -29586,13 +29586,13 @@
     "method": [
       "Stage 1, channel: Google Analytics session source, medium and campaign. 'Google profile' = utm campaigns gbp-website, gbp-menu and gbp-post-lynnfield. 'Google search' = google / organic without a gbp campaign. Bing, Yahoo and DuckDuckGo are a separate node.",
       "Stage 2, landing group: Google Analytics landing page.",
-      "Stage 3, next step: 'Reached the booking page' = sessions with a /book/ page view (an event-scoped filter, so Google Analytics counts the sessions that did it). 'Tapped to call' = sessions with phone_click that did not also reach /book/; a session that did both counts once, under the booking page. 'Left' = the rest.",
-      "Stage 4: sessions with a book_click, by the salon chosen. A session that chose both salons is scaled down so stage 4 never exceeds stage 3.",
+      "Stage 3, next step: 'Reached the booking page' = sessions with a /book/ page view (an event-scoped filter, so Google Analytics counts the sessions that did it). 'Tapped to call' = sessions with the Call-tap event that did not also reach /book/; a session that did both counts once, under the booking page. 'Left' = the rest.",
+      "Stage 4: sessions with a Book tap, by the salon chosen. A session that chose both salons is scaled down so stage 4 never exceeds stage 3.",
       "All joins use date + source + medium + campaign + landing page, so the numbers flow without double-counting. Small mismatches are trimmed and listed under 'adjustments'.",
       "Values are sessions (🔒). 'share' is the % of the source node's sessions that took that path.",
       "What Google Analytics can't see: whether the booking was completed in Meevo. Stage 4 stops at the salon choice."
     ],
-    "caveat": "Dec 10 was the DNS switch-over day. Some visitors still saw the old Wix site, whose Book button went to login.meevo.com and never fired book_click. That makes 'Home page → Left' look bigger in this view. The fullDays variant (Dec 11–13) is the cleaner picture; Design may want to show it by default.",
+    "caveat": "Dec 10 was the DNS switch-over day. Some visitors still saw the old Wix site, whose Book button went to login.meevo.com and never sent a Book tap. That makes 'Home page → Left' look bigger in this view. The fullDays variant (Dec 11–13) is the cleaner picture; Design may want to show it by default.",
     "variants": {
       "fullDays": {
         "nodes": [
@@ -29678,12 +29678,12 @@
           },
           {
             "id": "bk_lf",
-            "label": "Chose Lynnfield (book_click)",
+            "label": "Chose Lynnfield",
             "stage": 4
           },
           {
             "id": "bk_nb",
-            "label": "Chose Newburyport (book_click)",
+            "label": "Chose Newburyport",
             "stage": 4
           },
           {
@@ -29975,8 +29975,8 @@
       "avgEngagedSeconds": "Engaged time ÷ sessions.",
       "viewsPerSessionAdjusted": "Page views ÷ sessions ÷ 2, because this Google Analytics property double-counts page views.",
       "bookPageReachRate": "% of sessions starting here that reached /book/.",
-      "bookClickRate": "% that chose a salon (book_click).",
-      "callRate": "% with a phone_click."
+      "bookClickRate": "% that chose a salon.",
+      "callRate": "% with a Call tap."
     },
     "siteWide": {
       "newVsReturning": {
@@ -30537,7 +30537,7 @@
         "explain": "45% bounce, but 45% of home visits are returning visitors and 59% are direct. Many people check hours or the phone number and leave satisfied, and 45% go on to the booking page. Not a problem page; watch it."
       }
     ],
-    "measurementNote": "book_click and phone_click have been Google Analytics key events since Dec 11, 3:08 pm ET. Only a small share of /book/ bounces in this window chose a salon, so the bounce rates here are mostly real. Meevo opens in the same tab after the hand-off countdown and gtag sends events by beacon, so book_click survives the navigation. Recheck the /book/ bounce rate on Dec 21.",
+    "measurementNote": "The Book-tap and Call-tap events have been Google Analytics key events since Dec 11, 3:08 pm ET. Only a small share of /book/ bounces in this window chose a salon, so the bounce rates here are mostly real. Meevo opens in the same tab after the hand-off countdown and gtag sends events by beacon, so the Book-tap event survives the navigation. Recheck the /book/ bounce rate on Dec 21.",
     "ctrOpportunities": {
       "what": "Pages and searches with impressions but few clicks. Title and description fixes go copywriter → SEO → Design.",
       "pages": [
@@ -30787,7 +30787,7 @@
         "q": "How many book_clicks become finished Meevo bookings?",
         "answer": "Unknown. Meevo runs on its own domain, without our Google Analytics.",
         "status": "needs Meevo",
-        "need": "A weekly Meevo report of online bookings by location, to compare with book_click by location. Later, a Google Ads offline conversion import."
+        "need": "A weekly Meevo report of online bookings by location, to compare with Book taps by salon. Later, a Google Ads offline conversion import."
       },
       {
         "q": "Are review requests followed up after visits?",
@@ -30879,8 +30879,8 @@
         "rank": 9,
         "do": "A weekly Meevo export of online bookings by location, with first-time vs returning clients.",
         "owner": "The owner",
-        "effect": "Closes the loop from book_click to finished booking; shows repeat rate and gift-card sales.",
-        "check": "Compare with book_click by location each week."
+        "effect": "Closes the loop from the Book-tap event to finished booking; shows repeat rate and gift-card sales.",
+        "check": "Compare with Book taps by salon each week."
       },
       {
         "rank": 10,
@@ -30907,7 +30907,7 @@
         "window": "2026-12-11/2026-12-13",
         "rate": 45,
         "unit": "users",
-        "source": "Google Analytics funnel report: page_view on /services/ → later /book/ page view, book_click or phone_click (closed funnel)",
+        "source": "Google Analytics funnel report: page_view on /services/ → later /book/ page view, the Book-tap event or the Call-tap event (closed funnel)",
         "note": "45% of people who saw /services/ took a next step; 95% range roughly 26–64% on a small sample. Most of them reached /services/ from another page on the site."
       },
       "landingOnly": {
@@ -30920,7 +30920,7 @@
     "metrics": {
       "primary": {
         "name": "Next-step rate",
-        "definition": "Share of sessions with a /services/ page view (any entry point) that also have a /book/ page view, a book_click or a phone_click, counted per variant.",
+        "definition": "Share of sessions with a /services/ page view (any entry point) that also have a /book/ page view, a Book tap or a Call tap, counted per variant.",
         "why": "It is what the change is meant to move, and taking every viewer, not only those who land on the page, gives about three times the traffic, so the test finishes in about three weeks instead of six."
       },
       "secondary": [
@@ -30937,7 +30937,7 @@
           "why": "Did B shorten the hunt for a price, or make people read longer?"
         },
         {
-          "name": "book_click rate (salon chosen)",
+          "name": "Book-tap rate (salon chosen)",
           "why": "The step beyond reaching /book/."
         }
       ],
@@ -32294,7 +32294,7 @@
       {
         "area": "seo",
         "check": "Holiday hours in schema",
-        "meraki": "No (text only)"
+        "meraki": "Yes, both salons (live Dec 14)"
       },
       {
         "area": "seo",
@@ -32501,7 +32501,7 @@
         ],
         "inFlight": {
           "what": "Walk-in question already with the owner",
-          "where": "waiting for the owner’s answer"
+          "where": "needs your answer"
         },
         "why": "A common question before a first visit; unanswered questions push people to call or go elsewhere.",
         "measure": "Search Console queries containing “walk in” for our pages.",
@@ -32696,32 +32696,10 @@
         "rank": 11
       },
       {
-        "id": "holiday-schema",
-        "title": "Holiday hours in the schema",
-        "area": "seo",
-        "whatToChange": "Add the holiday-hours field to each salon’s NailSalon schema for the confirmed dates (Christmas Eve and New Year’s Eve 9:30–5; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving). The text is already on the pages.",
-        "impact": 2,
-        "effort": 1,
-        "evidence": [
-          {
-            "url": "https://www.merakispainc.com/locations/lynnfield/",
-            "saw": "Holiday hours in the text, but not in the JSON-LD."
-          }
-        ],
-        "owner": [
-          "Design"
-        ],
-        "why": "Search engines and AI assistants read hours from schema; Google itself uses the Google profile’s holiday hours, so set those too.",
-        "measure": "Rich Results Test shows the special hours; Search Console enhancements stay error-free.",
-        "inFlight": null,
-        "quadrant": "fill-in",
-        "rank": 12
-      },
-      {
         "id": "llms-extend",
         "title": "Add the new facts to llms.txt",
         "area": "seo",
-        "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and the location .md files. Holiday hours can go in now.",
+        "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and the location .md files. The holiday-hours line went in on Dec 14.",
         "impact": 2,
         "effort": 1,
         "evidence": [
@@ -32737,7 +32715,7 @@
         "measure": "AI-assistant answers in a future Local Falcon AI scan (only with Justin’s yes).",
         "inFlight": null,
         "quadrant": "fill-in",
-        "rank": 13
+        "rank": 12
       },
       {
         "id": "redirects",
@@ -32756,6 +32734,31 @@
         },
         "why": "Duplicates split ranking signals.",
         "measure": "Search Console page indexing report.",
+        "quadrant": "fill-in",
+        "rank": 13
+      },
+      {
+        "id": "holiday-schema",
+        "title": "Holiday hours in the schema",
+        "area": "seo",
+        "whatToChange": "Done Dec 14: each salon’s NailSalon schema now has the holiday-hours field for the confirmed dates (Christmas Eve and New Year’s Eve 9:30–5; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving), matching the page text and both Google profiles. Rich Results Test: valid, no errors; its one optional warning (no price range) was cleared the same day with a “$$” price range on both salons.",
+        "impact": 2,
+        "effort": 1,
+        "evidence": [
+          {
+            "url": "https://www.merakispainc.com/locations/lynnfield/",
+            "saw": "Holiday hours in the text and, since Dec 14, in the structured data (6 dates per salon)."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "inFlight": {
+          "what": "Holiday-hours schema",
+          "where": "live Dec 14"
+        },
+        "why": "Search engines and AI assistants read hours from schema; Google itself uses the Google profile’s holiday hours (set Dec 11).",
+        "measure": "Rich Results Test shows the special hours; Search Console enhancements stay error-free.",
         "quadrant": "fill-in",
         "rank": 14
       },
@@ -32802,8 +32805,8 @@
     ],
     "counts": {
       "total": 16,
-      "new": 8,
-      "inFlight": 8,
+      "new": 7,
+      "inFlight": 9,
       "byQuadrant": {
         "quick win": 7,
         "big bet": 4,
@@ -32850,8 +32853,8 @@
       },
       {
         "rank": 12,
-        "id": "holiday-schema",
-        "title": "Holiday hours in the schema",
+        "id": "llms-extend",
+        "title": "Add the new facts to llms.txt",
         "quadrant": "fill-in",
         "impact": 2,
         "effort": 1,
@@ -32995,16 +32998,6 @@
           "judgment": false
         },
         {
-          "id": "holiday-schema",
-          "label": "Holiday hours in the schema",
-          "x": 1,
-          "y": 2,
-          "quadrant": "fill-in",
-          "area": "seo",
-          "inFlight": false,
-          "judgment": false
-        },
-        {
           "id": "llms-extend",
           "label": "Add the new facts to llms.txt",
           "x": 1,
@@ -33017,6 +33010,16 @@
         {
           "id": "redirects",
           "label": "Clean redirects and one URL per page",
+          "x": 1,
+          "y": 2,
+          "quadrant": "fill-in",
+          "area": "seo",
+          "inFlight": true,
+          "judgment": false
+        },
+        {
+          "id": "holiday-schema",
+          "label": "Holiday hours in the schema",
           "x": 1,
           "y": 2,
           "quadrant": "fill-in",
@@ -33065,7 +33068,7 @@
       "Guest topics: counts of review mentions from the Nov 30 Google reviews export (both salons); no review text used.",
       "Our answers: all 76 sitemap pages read on Dec 14 (about 300 FAQ questions), the journal and the journal plan, and llms.txt."
     ],
-    "headline": "Most questions people ask are already answered somewhere on the site. The gaps that matter: men’s and “medical” pedicure questions (nothing on the site), naming (builder gel, BIAB, hybrid lashes), how long each nail service lasts, and the facts still waiting for the owner (walk-ins, cleaning, waxing by area). One more big one is a decision, not copy: whether Meraki offers a Russian manicure (about 4,500 searches a month in Massachusetts).",
+    "headline": "Most questions people ask are already answered somewhere on the site. The gaps that matter: men’s and “medical” pedicure questions (nothing on the site), naming (builder gel, BIAB, hybrid lashes), how long each nail service lasts, and the facts that still need your answer (walk-ins, cleaning, waxing by area). One more big one is a decision, not copy: whether Meraki offers a Russian manicure (about 4,500 searches a month in Massachusetts).",
     "themes": [
       {
         "id": "mens-specialty",
@@ -33358,7 +33361,7 @@
           "/faqs/"
         ],
         "inLlmsTxt": true,
-        "gap": "The site answers it (seven days, Sunday 10–5, holiday dates in the text). Most of this demand is “near me … open” on Google Maps, which reads the Google profile’s hours (hours and holiday hours updated Dec 11). Holiday hours are not yet in the site schema.",
+        "gap": "The site answers it (seven days, Sunday 10–5, holiday dates in the text). Most of this demand is “near me … open” on Google Maps, which reads the Google profile’s hours (hours and holiday hours updated Dec 11). Holiday hours are in the site schema too (Dec 14).",
         "helpsAI": true,
         "aiWhy": "Assistants answer “open now / open Sunday” from structured hours; schema plus matching profile hours make the answer consistent.",
         "opportunityIds": [
@@ -33875,7 +33878,7 @@
           "/services/waxing/"
         ],
         "inLlmsTxt": true,
-        "gap": "The guide answers the general question and is picking up impressions fast, but it sits around position 26. People ask per body area (face, underarm, bikini); the by-area paragraph is waiting for the owner’s answer.",
+        "gap": "The guide answers the general question and is picking up impressions fast, but it sits around position 26. People ask per body area (face, underarm, bikini); the by-area paragraph needs your answer.",
         "helpsAI": true,
         "aiWhy": "A short by-area table is the kind of answer assistants lift whole.",
         "opportunityIds": [
@@ -34330,7 +34333,7 @@
         ],
         "inFlight": {
           "what": "Hygiene and products block",
-          "where": "on the Competitor websites list, waiting for the owner’s answers"
+          "where": "on the Competitor websites list; needs your answers"
         },
         "why": "See the Competitor websites page.",
         "measure": "See the Competitor websites page.",
@@ -34388,7 +34391,7 @@
         ],
         "impact": 3,
         "effort": 1,
-        "whatToChange": "Profile hours and holiday hours went live on both Google profiles on Dec 11. What’s left is holiday hours in each salon’s schema, already on the Competitor websites list. No new work; listed so it isn’t counted twice.",
+        "whatToChange": "Done. Profile hours and holiday hours went live on both Google profiles on Dec 11, and holiday hours went into each salon’s structured data on Dec 14. No new work; listed so it isn’t counted twice.",
         "needsFacts": [],
         "evidence": [
           {
@@ -34401,7 +34404,7 @@
           },
           {
             "url": "/locations/lynnfield/",
-            "saw": "Holiday hours in the page text, not in the JSON-LD."
+            "saw": "Holiday hours in the page text and, since Dec 14, in the structured data."
           }
         ],
         "owner": [
@@ -34409,9 +34412,9 @@
         ],
         "inFlight": {
           "what": "Holiday-hours schema",
-          "where": "on the Competitor websites list"
+          "where": "live Dec 14"
         },
-        "why": "“Open now” searches are answered from the Google profile (done) and from schema (still to do).",
+        "why": "“Open now” searches are answered from the Google profile (done Dec 11) and from schema (done Dec 14).",
         "measure": "Rich Results Test shows the special hours; Local Falcon / Localo checks for “open” searches over the holidays.",
         "quadrant": "quick win",
         "rank": 9
@@ -34447,7 +34450,7 @@
         ],
         "inFlight": {
           "what": "Walk-in question with the owner",
-          "where": "waiting for the owner’s answer"
+          "where": "needs your answer"
         },
         "why": "Same item as on the Real questions and Competitor websites lists.",
         "measure": "Search Console queries containing “walk in”.",
@@ -34481,7 +34484,7 @@
         ],
         "inFlight": {
           "what": "By-area waxing paragraph",
-          "where": "waiting for the owner’s answer"
+          "where": "needs your answer"
         },
         "why": "The guide is already collecting impressions; the per-area answer is what those searches ask.",
         "measure": "Search Console position for the guide’s hair-length queries (target: under 15).",
@@ -34516,7 +34519,7 @@
         ],
         "inFlight": {
           "what": "Groups and parties section",
-          "where": "on the Competitor websites list, waiting for the owner’s answers"
+          "where": "on the Competitor websites list; needs your answers"
         },
         "why": "See the Competitor websites page.",
         "measure": "See the Competitor websites page.",
@@ -34761,7 +34764,7 @@
         "note": "needs one answer from the owner first"
       }
     ],
-    "topQuickWinsNote": "New work only; items already in flight (walk-ins, cleaning, waxing by area, holiday-hours schema, groups, HydraFacial guide) are left out so they aren’t counted twice.",
+    "topQuickWinsNote": "New work only; items already in flight or done (walk-ins, cleaning, waxing by area, holiday-hours schema, groups, HydraFacial guide) are left out so they aren’t counted twice.",
     "chart": {
       "type": "scatter",
       "x": {
@@ -35673,7 +35676,7 @@
           ],
           "inFlight": {
             "what": "By-area waxing paragraph",
-            "where": "waiting for the owner’s answer"
+            "where": "needs your answer"
           },
           "action": "journal article",
           "targetUrl": "/journal/how-long-should-hair-be-before-waxing/",
@@ -36225,7 +36228,7 @@
           "owner": [
             "Design"
           ],
-          "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and the location .md files. Holiday hours can go in now.",
+          "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and the location .md files. The holiday-hours line went in on Dec 14.",
           "why": "AI assistants answer “nail salon near Lynnfield that…” from facts like these.",
           "measure": "AI-assistant answers in a future Local Falcon AI scan (only with Justin’s yes).",
           "evidence": [
@@ -37131,9 +37134,9 @@
     "website-health": {
       "checkedOn": "2026-12-14",
       "headline": "The website is fast and Google can read it; one key page still needs to be indexed.",
-      "whatChanged": "Home page speed on phones went from 79 to 100; the sitemap has 76 pages and no errors.",
+      "whatChanged": "Home page speed on phones went from 79 to 100; the sitemap has 76 pages and no errors; holiday hours and a price range went into each salon’s structured data on Dec 14.",
       "whyItMatters": "Fast, readable pages rank better and keep visitors.",
-      "next": "Request indexing for /services/ and add holiday hours to the schema.",
+      "next": "Request indexing for /services/; holiday hours went into the schema on Dec 14.",
       "stats": [
         {
           "label": "Home page speed (phones)",
@@ -37197,30 +37200,6 @@
           "rank": 1
         },
         {
-          "id": "holiday-schema",
-          "title": "Holiday hours in the schema",
-          "area": "seo",
-          "impact": 2,
-          "effort": 1,
-          "owner": [
-            "Design"
-          ],
-          "whatToChange": "Add the holiday-hours field to each salon’s NailSalon schema for the confirmed dates (Christmas Eve and New Year’s Eve 9:30–5; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving). The text is already on the pages.",
-          "why": "Search engines and AI assistants read hours from schema; Google itself uses the Google profile’s holiday hours, so set those too.",
-          "measure": "Rich Results Test shows the special hours; Search Console enhancements stay error-free.",
-          "evidence": [
-            {
-              "url": "https://www.merakispainc.com/locations/lynnfield/",
-              "saw": "Holiday hours in the text, but not in the JSON-LD."
-            }
-          ],
-          "inFlight": null,
-          "alsoIn": "competitor-websites",
-          "quadrant": "fill-in",
-          "homePage": "website-health",
-          "rank": 2
-        },
-        {
           "id": "internal-traffic-filter",
           "title": "Filter out salon and team visits in Google Analytics",
           "area": "site",
@@ -37241,7 +37220,7 @@
           "inFlight": null,
           "quadrant": "fill-in",
           "homePage": "website-health",
-          "rank": 3
+          "rank": 2
         },
         {
           "id": "psi-cookie-preview",
@@ -37264,7 +37243,7 @@
           "inFlight": null,
           "quadrant": "fill-in",
           "homePage": "website-health",
-          "rank": 4
+          "rank": 3
         },
         {
           "id": "one-hop-redirects",
@@ -37287,7 +37266,7 @@
           "inFlight": null,
           "quadrant": "fill-in",
           "homePage": "website-health",
-          "rank": 5
+          "rank": 4
         },
         {
           "id": "old-sitemap",
@@ -37308,6 +37287,33 @@
             }
           ],
           "inFlight": null,
+          "quadrant": "fill-in",
+          "homePage": "website-health",
+          "rank": 5
+        },
+        {
+          "id": "holiday-schema",
+          "title": "Holiday hours in the schema",
+          "area": "seo",
+          "impact": 2,
+          "effort": 1,
+          "owner": [
+            "Design"
+          ],
+          "whatToChange": "Done Dec 14: each salon’s NailSalon schema now has the holiday-hours field for the confirmed dates (Christmas Eve and New Year’s Eve 9:30–5; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving), matching the page text and both Google profiles. Rich Results Test: valid, no errors; its one optional warning (no price range) was cleared the same day with a “$$” price range on both salons.",
+          "why": "Search engines and AI assistants read hours from schema; Google itself uses the Google profile’s holiday hours (set Dec 11).",
+          "measure": "Rich Results Test shows the special hours; Search Console enhancements stay error-free.",
+          "evidence": [
+            {
+              "url": "https://www.merakispainc.com/locations/lynnfield/",
+              "saw": "Holiday hours in the text and, since Dec 14, in the structured data (6 dates per salon)."
+            }
+          ],
+          "inFlight": {
+            "what": "Holiday-hours schema",
+            "where": "live Dec 14"
+          },
+          "alsoIn": "competitor-websites",
           "quadrant": "fill-in",
           "homePage": "website-health",
           "rank": 6
@@ -37376,17 +37382,6 @@
             "homePage": "website-health"
           },
           {
-            "id": "holiday-schema",
-            "label": "Holiday hours in the schema",
-            "x": 1,
-            "y": 2,
-            "quadrant": "fill-in",
-            "area": "seo",
-            "inFlight": false,
-            "judgment": false,
-            "homePage": "website-health"
-          },
-          {
             "id": "internal-traffic-filter",
             "label": "Filter out salon and team visits in Google Analytics",
             "x": 1,
@@ -37431,6 +37426,17 @@
             "homePage": "website-health"
           },
           {
+            "id": "holiday-schema",
+            "label": "Holiday hours in the schema",
+            "x": 1,
+            "y": 2,
+            "quadrant": "fill-in",
+            "area": "seo",
+            "inFlight": true,
+            "judgment": false,
+            "homePage": "website-health"
+          },
+          {
             "id": "aftercare-404",
             "label": "Redirect /gel-manicure-aftercare to the journal guide",
             "x": 1,
@@ -37445,7 +37451,7 @@
       },
       "counts": {
         "total": 7,
-        "inFlight": 1,
+        "inFlight": 2,
         "byQuadrant": {
           "quick win": 1,
           "big bet": 0,
@@ -37589,7 +37595,7 @@
           ],
           "inFlight": {
             "what": "Walk-in question with the owner",
-            "where": "waiting for the owner’s answer"
+            "where": "needs your answer"
           },
           "action": "FAQ entry",
           "targetUrl": "/before-you-book/",

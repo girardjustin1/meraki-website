@@ -816,5 +816,10 @@ export const plain = (text: string | null | undefined) => {
 /** The owner reads these pages: anything waiting on her answer carries this neutral grey tag, never shown as approved or done. */
 export const NEEDS_ANSWER = 'Needs your answer';
 
+/** Work the SEO data lists as in flight, but parked on the owner's answer ("where": "needs your answer"). It shows the grey tag, not "Already in flight". */
+export const waitsOnOwner = (f?: { where?: string } | null) => !!f?.where && /needs your answers?/i.test(f.where);
+/** Work that is moving now: in flight and not parked on the owner. */
+export const moving = (f?: { where?: string } | null) => !!f && !waitsOnOwner(f);
+
 /** Owners, as the pages name them. */
 export const ownerName = (owner: string) => (/owner/i.test(owner) ? 'The owner' : owner === 'SEO' ? 'SEO check' : owner);

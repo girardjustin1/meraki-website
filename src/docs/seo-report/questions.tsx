@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NoData } from './charts';
-import { NEEDS_ANSWER, day, plain, report as defaultReport, type AnswerStatus, type QuestionTheme, type QuestionThemes, type SeoReport } from './data';
+import { NEEDS_ANSWER, day, moving, plain, waitsOnOwner, report as defaultReport, type AnswerStatus, type QuestionTheme, type QuestionThemes, type SeoReport } from './data';
 import { AuditPriorityList, ImpactEffortChart, showInList } from './siteaudit';
 import { AnswerTop } from './answertop';
 import q from './questions.module.css';
@@ -67,7 +67,7 @@ export function QuestionSummary({ data = defaultReport }: Props) {
   const by = qt.counts?.byAnswerStatus ?? ORDER.reduce((acc, k) => ({ ...acc, [k]: qt.themes.filter((t) => t.answerStatus === k).length }), {} as Record<AnswerStatus, number>);
   const total = qt.themes.length;
   const quick = qt.opportunities.filter((o) => o.quadrant === 'quick win').length;
-  const flying = qt.opportunities.filter((o) => o.inFlight).length;
+  const flying = qt.opportunities.filter((o) => moving(o.inFlight)).length;
   const rising = qt.themes.filter((t) => t.demand.trend?.direction === 'up').length;
   return (
     <div className={`${s.root} ${q.root}`}>
@@ -247,7 +247,7 @@ function ThemeCard({ t, data }: { t: QuestionTheme; data: QuestionThemes }) {
                 <button type="button" className={q.winLink} onClick={() => showInList(QUESTIONS_PREFIX, o.id)}>
                   {o.rank}. {o.title}
                 </button>
-                {o.inFlight ? ' (already in flight)' : ''}
+                {o.inFlight ? (waitsOnOwner(o.inFlight) ? ` (${NEEDS_ANSWER.toLowerCase()})` : ' (already in flight)') : ''}
               </li>
             ))}
           </ul>
