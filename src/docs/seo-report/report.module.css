@@ -10,7 +10,11 @@
   --good: #006c10;
   --bad: #a3262a;
   --page1: #eef6ee;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
   color: var(--ink);
 }
 

@@ -8,6 +8,7 @@
 import { useState, type ReactNode } from 'react';
 import {
   PRIVATE_COUNTS_CLEARED,
+  and,
   changeWords,
   dates,
   day,
@@ -17,6 +18,7 @@ import {
   num,
   report as defaultReport,
   span,
+  tools,
   type BeforeAfter,
   type Direction,
   type Keyword,
@@ -41,7 +43,7 @@ export function NoData({ what }: { what: string }) {
   );
 }
 
-function Figure({ title, takeaway, children, caption }: { title: string; takeaway?: ReactNode; children: ReactNode; caption?: ReactNode }) {
+export function Figure({ title, takeaway, children, caption }: { title: string; takeaway?: ReactNode; children: ReactNode; caption?: ReactNode }) {
   return (
     <figure className={`${s.root} ${s.figure}`}>
       <h3 className={s.title}>{title}</h3>
@@ -64,7 +66,7 @@ const words: Record<Direction, string> = {
 };
 
 /** A 1–2–5 rounded top for an axis. */
-function niceMax(v: number) {
+export function niceMax(v: number) {
   const p = 10 ** Math.floor(Math.log10(v));
   return ([1, 2, 2.5, 5, 10].find((m) => m * p >= v) ?? 10) * p;
 }
@@ -722,7 +724,7 @@ export function AsOf({ data }: Props) {
   if (!r) return <p className={`${s.root} ${s.asOf}`}>No data in this copy of the library. See “How this page is updated” below.</p>;
   return (
     <p className={`${s.root} ${s.asOf}`}>
-      Data as of {day(r.asOf)}, {r.asOf.slice(0, 4)}, from {r.sources}. “Before”: {r.baseline.label.replace(/^./, (c) => c.toLowerCase())}.
+      Data as of {day(r.asOf)}, {r.asOf.slice(0, 4)}, from {typeof r.sources === 'string' ? r.sources : and(tools(r).map((t) => t.tool))}. “Before”: {r.baseline.label.replace(/^./, (c) => c.toLowerCase())}.
     </p>
   );
 }

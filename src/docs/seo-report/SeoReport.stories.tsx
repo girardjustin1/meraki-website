@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BeforeAfterCards, KeywordPositions, MapRanks, MonthTiles, WeeklyBars, WeeklyVisits } from './charts';
+import { MapGrids } from './mapgrid';
+import { BookAndCallSection, ButtonMap } from './bookcall';
 
 /**
  * The blocks of the SEO progress report, one per story, so each can be
@@ -80,6 +82,68 @@ export const WithoutData: Story = {
     <div style={wide}>
       <BeforeAfterCards data={null} />
       <WeeklyBars data={null} field="clicks" title="Clicks from Google, week by week" unit="clicks" />
+    </div>
+  ),
+};
+
+const mapWide = { maxWidth: 1040 };
+
+export const MapGridLynnfield: Story = {
+  name: 'Map grid, Lynnfield (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="lynnfield" source="Localo" />
+    </div>
+  ),
+};
+export const MapGridNewburyport: Story = {
+  name: 'Map grid, Newburyport (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="newburyport" source="Localo" />
+    </div>
+  ),
+};
+export const MapGridLocalFalcon: Story = {
+  name: 'Map grid, Local Falcon baseline (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="lynnfield" source="Local Falcon" keyword="nail salon" />
+    </div>
+  ),
+};
+export const MapGridWithoutData: Story = {
+  name: 'Map grid without the data (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids data={null} />
+    </div>
+  ),
+};
+
+const bookWide = { maxWidth: 1040 };
+
+export const BookAndCall: Story = {
+  name: 'Book and call clicks (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <BookAndCallSection />
+    </div>
+  ),
+};
+export const BookButtonsMap: Story = {
+  name: 'Every Book and Call button (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <ButtonMap />
+    </div>
+  ),
+};
+export const BookAndCallWithoutData: Story = {
+  name: 'Book and call clicks without the data (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <BookAndCallSection data={null} />
     </div>
   ),
 };

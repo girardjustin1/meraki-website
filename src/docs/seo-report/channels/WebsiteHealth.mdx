@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf } from '../charts';
+import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+
+<Meta title="SEO progress/Channels/Website health" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      <em>Website health</em>
+    </>
+  }
+  lead="Whether Google can find, read and load every page of the site quickly, on phones first."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ChannelIntro id="website-health" />
+
+## Before and now
+
+<ChannelMetrics id="website-health" />
+
+## Done and next
+
+<ChannelProgress id="website-health" />
+
+</Page>

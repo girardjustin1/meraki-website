@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf, WeeklyBars, MonthTiles, KeywordPositions, CloseToPage1 } from '../charts';
+import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+
+<Meta title="SEO progress/Channels/Google Search" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      <em>Google Search</em>
+    </>
+  }
+  lead="How often the site shows up in Google’s search results, how many people click through, and where it ranks for the searches that bring new guests."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ChannelIntro id="google-search" />
+
+## Before and now
+
+<ChannelMetrics id="google-search" />
+
+## Week by week
+
+<WeeklyBars field="clicks" title="Clicks from Google, week by week" unit="clicks" />
+
+<WeeklyBars field="impressions" title="Times the site was shown on Google, week by week" unit="times shown" />
+
+## Month by month
+
+<MonthTiles />
+
+## Search by search
+
+<KeywordPositions />
+
+## Close to the first page
+
+These searches already show the site just below the first page, so they are the quickest to win.
+
+<CloseToPage1 />
+
+## Done and next
+
+<ChannelProgress id="google-search" />
+
+</Page>

@@ -1,0 +1,465 @@
+[
+  {
+    "shot": "phone-home",
+    "title": "Home page, phone",
+    "device": "phone",
+    "width": 390,
+    "height": 520,
+    "file": "phone-home.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, home page hero",
+        "kind": "book",
+        "x": 116,
+        "y": 90,
+        "w": 157,
+        "h": 48
+      },
+      {
+        "n": 2,
+        "label": "Book now, phone bar (every page)",
+        "kind": "book",
+        "x": 12,
+        "y": 462,
+        "w": 276,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Call, phone bar (every page)",
+        "kind": "call",
+        "x": 296,
+        "y": 462,
+        "w": 82,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "phone-lynnfield",
+    "title": "Lynnfield page, phone",
+    "device": "phone",
+    "width": 390,
+    "height": 537,
+    "file": "phone-lynnfield.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, Lynnfield page top",
+        "kind": "book",
+        "x": 20,
+        "y": 91,
+        "w": 157,
+        "h": 48
+      },
+      {
+        "n": 2,
+        "label": "Call, Lynnfield page top",
+        "kind": "call",
+        "x": 20,
+        "y": 148,
+        "w": 213,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Book now, phone bar",
+        "kind": "book",
+        "x": 12,
+        "y": 479,
+        "w": 276,
+        "h": 48
+      },
+      {
+        "n": 4,
+        "label": "Call, phone bar",
+        "kind": "call",
+        "x": 296,
+        "y": 479,
+        "w": 82,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "phone-lynnfield-online",
+    "title": "Lynnfield page, “Book online” card, phone",
+    "device": "phone",
+    "width": 390,
+    "height": 229,
+    "file": "phone-lynnfield-online.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, “Book online” card",
+        "kind": "book",
+        "x": 20,
+        "y": 90,
+        "w": 350,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "phone-newburyport",
+    "title": "Newburyport page, phone",
+    "device": "phone",
+    "width": 390,
+    "height": 537,
+    "file": "phone-newburyport.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, Newburyport page top",
+        "kind": "book",
+        "x": 20,
+        "y": 91,
+        "w": 157,
+        "h": 48
+      },
+      {
+        "n": 2,
+        "label": "Call, Newburyport page top",
+        "kind": "call",
+        "x": 20,
+        "y": 148,
+        "w": 210,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Book now, phone bar",
+        "kind": "book",
+        "x": 12,
+        "y": 479,
+        "w": 276,
+        "h": 48
+      },
+      {
+        "n": 4,
+        "label": "Call, phone bar",
+        "kind": "call",
+        "x": 296,
+        "y": 479,
+        "w": 82,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "phone-service",
+    "title": "Nails and pedicures page, phone",
+    "device": "phone",
+    "width": 390,
+    "height": 457,
+    "file": "phone-service.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book Lynnfield, service page",
+        "kind": "book",
+        "x": 92,
+        "y": 90,
+        "w": 207,
+        "h": 48
+      },
+      {
+        "n": 2,
+        "label": "Book Newburyport, service page",
+        "kind": "book",
+        "x": 74,
+        "y": 148,
+        "w": 242,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Book now, phone bar",
+        "kind": "book",
+        "x": 12,
+        "y": 399,
+        "w": 276,
+        "h": 48
+      },
+      {
+        "n": 4,
+        "label": "Call, phone bar",
+        "kind": "call",
+        "x": 296,
+        "y": 399,
+        "w": 82,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "phone-book",
+    "title": "/book/ salon chooser, phone",
+    "device": "phone",
+    "width": 390,
+    "height": 634,
+    "file": "phone-book.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book Lynnfield, salon chooser",
+        "kind": "book",
+        "x": 44,
+        "y": 90,
+        "w": 207,
+        "h": 48
+      },
+      {
+        "n": 2,
+        "label": "Call, phone bar",
+        "kind": "call",
+        "x": 12,
+        "y": 576,
+        "w": 366,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "phone-book-newburyport",
+    "title": "/book/ salon chooser, second card, phone",
+    "device": "phone",
+    "width": 390,
+    "height": 537,
+    "file": "phone-book-newburyport.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book Newburyport, salon chooser",
+        "kind": "book",
+        "x": 44,
+        "y": 91,
+        "w": 242,
+        "h": 48
+      },
+      {
+        "n": 2,
+        "label": "Call, phone bar",
+        "kind": "call",
+        "x": 12,
+        "y": 479,
+        "w": 366,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "desktop-home",
+    "title": "Home page, computer",
+    "device": "computer",
+    "width": 1440,
+    "height": 705,
+    "file": "desktop-home.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, header (every page)",
+        "kind": "book",
+        "x": 1219,
+        "y": 68,
+        "w": 145,
+        "h": 44
+      },
+      {
+        "n": 2,
+        "label": "Call, header (every page)",
+        "kind": "call",
+        "x": 1380,
+        "y": 66,
+        "w": 48,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Book now, home page hero",
+        "kind": "book",
+        "x": 545,
+        "y": 586,
+        "w": 157,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "desktop-lynnfield",
+    "title": "Lynnfield page, computer",
+    "device": "computer",
+    "width": 1440,
+    "height": 900,
+    "file": "desktop-lynnfield.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, header",
+        "kind": "book",
+        "x": 1219,
+        "y": 68,
+        "w": 145,
+        "h": 44
+      },
+      {
+        "n": 2,
+        "label": "Call, header",
+        "kind": "call",
+        "x": 1380,
+        "y": 66,
+        "w": 48,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Book now, Lynnfield page top",
+        "kind": "book",
+        "x": 64,
+        "y": 800,
+        "w": 157,
+        "h": 48
+      },
+      {
+        "n": 4,
+        "label": "Call, Lynnfield page top",
+        "kind": "call",
+        "x": 233,
+        "y": 800,
+        "w": 213,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "desktop-lynnfield-online",
+    "title": "Lynnfield page, “Book online” card, computer",
+    "device": "computer",
+    "width": 700,
+    "height": 143,
+    "file": "desktop-lynnfield-online.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, “Book online” card",
+        "kind": "book",
+        "x": 64,
+        "y": 71,
+        "w": 584,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "desktop-newburyport",
+    "title": "Newburyport page, computer",
+    "device": "computer",
+    "width": 1440,
+    "height": 900,
+    "file": "desktop-newburyport.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, header",
+        "kind": "book",
+        "x": 1219,
+        "y": 68,
+        "w": 145,
+        "h": 44
+      },
+      {
+        "n": 2,
+        "label": "Call, header",
+        "kind": "call",
+        "x": 1380,
+        "y": 66,
+        "w": 48,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Book now, Newburyport page top",
+        "kind": "book",
+        "x": 64,
+        "y": 831,
+        "w": 157,
+        "h": 48
+      },
+      {
+        "n": 4,
+        "label": "Call, Newburyport page top",
+        "kind": "call",
+        "x": 233,
+        "y": 831,
+        "w": 210,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "desktop-service",
+    "title": "Nails and pedicures page, computer",
+    "device": "computer",
+    "width": 1440,
+    "height": 702,
+    "file": "desktop-service.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book now, header",
+        "kind": "book",
+        "x": 1219,
+        "y": 68,
+        "w": 145,
+        "h": 44
+      },
+      {
+        "n": 2,
+        "label": "Book Lynnfield, service page",
+        "kind": "book",
+        "x": 491,
+        "y": 584,
+        "w": 207,
+        "h": 48
+      },
+      {
+        "n": 3,
+        "label": "Book Newburyport, service page",
+        "kind": "book",
+        "x": 707,
+        "y": 584,
+        "w": 242,
+        "h": 48
+      }
+    ]
+  },
+  {
+    "shot": "desktop-book",
+    "title": "/book/ salon chooser, computer",
+    "device": "computer",
+    "width": 1440,
+    "height": 398,
+    "file": "desktop-book.webp",
+    "markers": [
+      {
+        "n": 1,
+        "label": "Book Lynnfield, salon chooser",
+        "kind": "book",
+        "x": 88,
+        "y": 260,
+        "w": 207,
+        "h": 48
+      },
+      {
+        "n": 2,
+        "label": "Book Newburyport, salon chooser",
+        "kind": "book",
+        "x": 754,
+        "y": 260,
+        "w": 242,
+        "h": 48
+      }
+    ]
+  }
+]

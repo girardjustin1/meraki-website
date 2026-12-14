@@ -1,0 +1,326 @@
+/* SEO report by channel: scorecard, channel template and tools. Light docs surface; status repeats its words with an icon. */
+.root {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  color: #191919;
+}
+
+.lead {
+  margin: 0 0 0.75rem;
+}
+
+/* Status: words and an icon; the tint only repeats them. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.55rem 0.1rem 0.2rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.statusIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: #fff;
+}
+.onTrack {
+  background: #e9f5ea;
+  color: #006c10;
+}
+.onTrack .statusIcon {
+  background: #006c10;
+}
+.needsWork {
+  background: #fdf1e2;
+  color: #8a4a00;
+}
+.needsWork .statusIcon {
+  background: #8a4a00;
+}
+.notStarted {
+  background: #f0f0f0;
+  color: #5c5c5c;
+}
+.notStarted .statusIcon {
+  background: #8a8a8a;
+}
+
+.dataFrom {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid rgba(11, 11, 11, 0.14);
+  border-radius: 10px;
+  font-size: 0.75rem;
+  color: #5c5c5c;
+}
+.paid {
+  border-color: #8a4a00;
+  color: #8a4a00;
+}
+
+/* Scorecard */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 14px;
+  background: #fff;
+}
+.tileHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.tileName {
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+.tileWhat {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #5c5c5c;
+}
+.tileHeadline {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.tile > .dataFrom {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.decisions,
+.timeline,
+.next,
+.waiting ul,
+.tiles {
+  list-style: none;
+}
+.decisions {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0;
+}
+.decisions li {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #8a4a00;
+  background: #fdf8f1;
+  border-radius: 0 8px 8px 0;
+}
+.decisions a {
+  margin-left: 0.25rem;
+  font-size: 0.85rem;
+}
+
+/* Channel page */
+.intro {
+  margin: 0 0 1rem;
+}
+.what {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+.introMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.5rem;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 14px;
+  background: #fff;
+}
+.metric > .dataFrom {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.metricName {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #5c5c5c;
+}
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0;
+}
+.before {
+  font-size: 1rem;
+  color: #5c5c5c;
+}
+.arrow {
+  color: #5c5c5c;
+}
+.now {
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.change {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: #f0f0f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.lock {
+  font-size: 0.78rem;
+  color: #5c5c5c;
+}
+.note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #5c5c5c;
+}
+.salon {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+}
+
+.progress {
+  margin: 0.5rem 0 1.5rem;
+}
+.waiting {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e3c79f;
+  border-left: 4px solid #8a4a00;
+  border-radius: 10px;
+  background: #fdf8f1;
+}
+.waitingTitle {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  color: #8a4a00;
+}
+.waiting ul {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.columns h4 {
+  margin: 0 0 0.5rem;
+}
+.timeline,
+.next {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+}
+.date {
+  display: inline-block;
+  min-width: 4.2rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #5c5c5c;
+}
+.owner {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: #eef3fb;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1b4f91;
+}
+
+/* By tool */
+.toolCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.5rem;
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 14px;
+  background: #fff;
+}
+.toolName {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.toolMeasures {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.feeds {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.details summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.details ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* The docs theme sets a size on spans; these chips stay small wherever they sit. */
+.dataFrom.dataFrom {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.metric.metric p,
+.tile.tile p,
+.tool.tool p {
+  margin: 0;
+}
+.timeline.timeline li,
+.next.next li {
+  margin: 0;
+}

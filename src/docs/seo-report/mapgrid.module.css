@@ -1,0 +1,353 @@
+.root {
+  --mg-ink: #16231d;
+  --mg-muted: #4a554e;
+  --mg-line: #d9dfdb;
+  --mg-top3: #1b6b3a;
+  --mg-top10: #f2b705;
+  --mg-top20: #b3261e;
+  --mg-miss: #ffffff;
+  color: var(--mg-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.controls {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.group,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.toggle,
+.chip {
+  min-height: 36px;
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid var(--mg-ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mg-ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip {
+  border-color: var(--mg-line);
+  font-weight: 500;
+}
+
+.toggle[aria-pressed='true'],
+.chip[aria-pressed='true'] {
+  border-color: var(--mg-ink);
+  background: var(--mg-ink);
+  color: #fff;
+}
+
+.toggle:focus-visible,
+.chip:focus-visible,
+.point:focus-visible {
+  outline: 3px solid #257de0;
+  outline-offset: 2px;
+}
+
+.sentence {
+  margin: 0 0 0.5rem;
+  font-size: 1.02rem;
+}
+
+.change {
+  color: var(--mg-muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .sides {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.side {
+  min-width: 0;
+  margin: 0;
+}
+
+.sideHead {
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.stats dt {
+  font-size: 0.78rem;
+  color: var(--mg-muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stats dd span {
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--mg-muted);
+}
+
+.mapWrap {
+  position: relative;
+}
+
+.map {
+  height: 360px;
+  border: 1px solid var(--mg-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eef0ee;
+}
+
+.mapFailed {
+  position: absolute;
+  inset: 40% 1rem auto;
+  margin: 0;
+  text-align: center;
+  color: var(--mg-muted);
+}
+
+/* Rank circles: the number is always shown; color only repeats it. */
+.point {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  font:
+    700 11px/1 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+
+.static {
+  cursor: default;
+}
+
+.top3 {
+  background: var(--mg-top3);
+  color: #fff;
+}
+
+.top10 {
+  background: var(--mg-top10);
+  color: #1a1a1a;
+}
+
+.top20 {
+  background: var(--mg-top20);
+  color: #fff;
+}
+
+.missing {
+  border: 1.5px dashed var(--mg-top20);
+  background: var(--mg-miss);
+  color: #333;
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 3;
+  display: none;
+  width: max-content;
+  max-width: 220px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  background: var(--mg-ink, #16231d);
+  color: #fff;
+  font:
+    500 12px/1.35 system-ui,
+    sans-serif;
+  text-align: left;
+  white-space: normal;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tipLeft {
+  left: -4px;
+  transform: none;
+}
+
+.tipRight {
+  right: -4px;
+  left: auto;
+  transform: none;
+}
+
+.tipBelow {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+
+.point:hover,
+.point:focus-visible,
+.point:focus {
+  z-index: 5;
+}
+
+.point:hover .tip,
+.point:focus .tip {
+  display: block;
+}
+
+.town {
+  padding: 0 0.2rem;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.75);
+  color: #333;
+  font:
+    italic 600 11px/1.2 system-ui,
+    sans-serif;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.salon {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  pointer-events: none;
+}
+
+.salonDot {
+  width: 14px;
+  height: 14px;
+  border: 3px solid #fff;
+  border-radius: 3px;
+  background: #12343b;
+  box-shadow: 0 0 0 1.5px #12343b;
+  transform: rotate(45deg);
+}
+
+.salonLabel {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: #12343b;
+  color: #fff;
+  font:
+    600 11px/1.2 system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+
+.dataFrom {
+  display: inline-block;
+  margin: 0.4rem 0 0;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--mg-line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--mg-muted);
+}
+
+.points {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.points summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.points table {
+  width: 100%;
+  margin-top: 0.4rem;
+  border-collapse: collapse;
+}
+
+.points th,
+.points td {
+  padding: 0.2rem 0.4rem;
+  border-top: 1px solid var(--mg-line);
+  text-align: left;
+}
+
+.pending {
+  align-self: start;
+  padding: 1rem 1.1rem;
+  border: 1.5px dashed #9aa59e;
+  border-radius: 10px;
+  background: #f7f8f6;
+}
+
+.pending p {
+  margin: 0 0 0.5rem;
+}
+
+.pendingTitle {
+  font-weight: 700;
+}
+
+.pendingCost {
+  font-size: 0.88rem;
+  color: var(--mg-muted);
+}
+
+.none {
+  color: var(--mg-muted);
+}
+
+.footnote {
+  margin: 0.8rem 0 0;
+  font-size: 0.85rem;
+  color: var(--mg-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

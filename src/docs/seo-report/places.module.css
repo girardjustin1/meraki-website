@@ -1,0 +1,304 @@
+/* Where we show up + Competitors. Text in text inks; bars carry the series color; words and icons repeat any color meaning. */
+
+/* Sorted horizontal bars */
+.hbars ol {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+}
+.readout {
+  min-height: 1.4em;
+  margin: 0 0 0.5rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.hint {
+  color: #5c5c5c;
+}
+.hrow {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9.5rem) 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.15rem 0.25rem;
+  border-radius: 6px;
+  outline: none;
+}
+.hrow:focus-visible {
+  box-shadow: 0 0 0 2px #257de0;
+}
+.hrowActive,
+.hrow:hover {
+  background: #f4f6f9;
+}
+.hlabel {
+  font-size: 0.86rem;
+  text-align: right;
+}
+.htrack {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.hbar {
+  flex: none;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: #257de0;
+}
+.hvalue {
+  flex: none;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: #191919;
+  white-space: nowrap;
+}
+
+/* Grouped bars (competitors) */
+.groups {
+  display: grid;
+  gap: 0.9rem;
+}
+.group {
+  display: grid;
+  gap: 2px;
+}
+.groupLabel {
+  margin: 0 0 0.15rem;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.grow {
+  grid-template-columns: 1fr;
+  padding: 0 0.25rem;
+}
+.usTag {
+  font-weight: 700;
+}
+
+/* Then → now moves */
+.better {
+  color: #006c10;
+  font-weight: 600;
+}
+.worse {
+  color: #a3262a;
+  font-weight: 600;
+}
+.same {
+  color: #5c5c5c;
+}
+.missing {
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  color: #5c5c5c;
+}
+
+/* Map read per keyword */
+.gridCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.5rem;
+}
+.gridCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 14px;
+  background: #fff;
+}
+.gridCard > :last-child {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.gridKeyword {
+  margin: 0;
+  font-size: 1rem;
+}
+.gridSentence {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.gridFacts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.6rem;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.gridFacts dt {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.gridFacts dd {
+  margin: 0;
+}
+.gridMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #5c5c5c;
+}
+
+/* Gaps */
+.gaps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1.25rem;
+  padding: 0;
+}
+.gap {
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-left: 4px solid #8a4a00;
+  border-radius: 10px;
+  background: #fff;
+}
+.gap p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.gapTown {
+  margin: 0;
+  font-size: 1rem;
+}
+.gapLabel {
+  display: inline-block;
+  min-width: 6.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #5c5c5c;
+}
+.steps {
+  margin: 0.5rem 0 1.25rem;
+  padding-left: 1.3rem;
+  line-height: 1.5;
+}
+.caveats {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #5c5c5c;
+}
+
+/* Competitors */
+.salonBlock {
+  margin: 1.5rem 0 2.5rem;
+}
+.salonHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.salonName {
+  margin: 0;
+}
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #fdf1e2;
+  color: #8a4a00;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.pull {
+  margin: 0.75rem 0 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid #257de0;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  font-weight: 550;
+}
+.compTable {
+  margin-top: 1rem;
+  display: block;
+  overflow-x: auto;
+}
+.usRow {
+  background: #f4f8fd;
+}
+.directTag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8a4a00;
+  white-space: nowrap;
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.twoCol h4 {
+  margin: 0 0 0.4rem;
+}
+.twoCol ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+.notes {
+  margin: 1rem 0;
+}
+.since {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: #e9f5ea;
+}
+.waitingNote {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #e3c79f;
+  border-left: 4px solid #8a4a00;
+  border-radius: 10px;
+  background: #fdf8f1;
+}
+
+@media (max-width: 480px) {
+  .hrow {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .grow {
+    grid-template-columns: 1fr;
+  }
+  .hlabel {
+    text-align: left;
+  }
+}
+
+/* The docs theme styles dt, dd and ol; keep these tight and plain. */
+.gridFacts.gridFacts dt,
+.gridFacts.gridFacts dd {
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.gaps.gaps,
+.hbars.hbars ol {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+.gaps.gaps > li {
+  margin: 0;
+}

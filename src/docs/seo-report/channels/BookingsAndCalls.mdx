@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf, WeeklyVisits } from '../charts';
+import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { BookAndCallSection } from '../bookcall';
+
+<Meta title="SEO progress/Channels/Bookings and calls" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      <em>Bookings and calls</em>
+    </>
+  }
+  lead="How many visitors tap Book or Call, from which pages and devices, and where people drop off on the way to booking."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ChannelIntro id="bookings-and-calls" />
+
+## Before and now
+
+<ChannelMetrics id="bookings-and-calls" />
+
+## Visits to the site
+
+<WeeklyVisits />
+
+## Book and call taps
+
+<BookAndCallSection />
+
+## Done and next
+
+<ChannelProgress id="bookings-and-calls" />
+
+</Page>

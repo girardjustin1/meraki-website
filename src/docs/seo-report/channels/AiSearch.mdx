@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf } from '../charts';
+import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+
+<Meta title="SEO progress/Channels/AI search" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      <em>AI search</em>
+    </>
+  }
+  lead="Whether answer engines such as ChatGPT, Gemini and Google’s AI answers can read the site and name the salons correctly."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/By tool')}>Where the numbers come from</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<ChannelIntro id="ai-search" />
+
+## Before and now
+
+<ChannelMetrics id="ai-search" />
+
+## Done and next
+
+<ChannelProgress id="ai-search" />
+
+</Page>

@@ -79,9 +79,150 @@ export interface MapRank {
   }[];
 }
 
+/* ——— Dec 14 layout: channels, tools and map grids ——— */
+
+export type ChannelStatus = 'on track' | 'needs work' | 'not started';
+
+export interface ChannelMetric {
+  name: string;
+  /** Numbers or words ("85% (33/39)", "live"); null when there is no before. Private ones are null with rawCountsHidden. */
+  before: number | string | null;
+  now: number | string | null;
+  change: string;
+  source: string;
+  private: boolean;
+  rawCountsHidden?: boolean;
+  beforeDate?: string;
+  nowDate?: string;
+  note?: string | null;
+}
+
+export interface Channel {
+  id: string;
+  name: string;
+  what: string;
+  status: ChannelStatus;
+  dataFrom: string[];
+  reuses: string[] | null;
+  metrics: ChannelMetric[];
+  perSalon?: { salon: string; metrics: ChannelMetric[] }[];
+  doneSoFar: { date: string; done: string }[];
+  next: { action: string; owner: string }[];
+  nextCheck: string | null;
+  needsDecision: string | null;
+}
+
+export interface Tool {
+  tool: string;
+  measures: string;
+  lastPull: string | null;
+  cost: string;
+  feeds: string[];
+  metrics: { channel: string; metric: string }[];
+}
+
+export interface GridPoint {
+  lat: number;
+  lng: number;
+  /** null: not in the top 20 at this point. */
+  ourRank: number | null;
+  top1: string | null;
+}
+
+export interface GridScan {
+  scanDate: string;
+  summary: { points: number; foundIn: number; avgRankWhenFound: number | null; avgRankAll: number | null; top3SharePct: number; top1Leader: string | null };
+  points: GridPoint[];
+}
+
+export interface MapGrid {
+  keyword: string;
+  salon: string;
+  source: 'Local Falcon' | 'Localo' | string;
+  center: { lat: number; lng: number };
+  gridSize: string;
+  radiusMi: number;
+  before: GridScan;
+  /** A scan, or { status: 'pending', note } when no like-for-like re-scan exists yet. */
+  now: GridScan | { status: string; note: string };
+}
+
+export const isScan = (s: MapGrid['now']): s is GridScan => 'points' in s;
+
+export interface CompetitorRow {
+  name: string;
+  town: string;
+  distanceFromUs: string;
+  googleRating: number | null;
+  googleReviews: number | null;
+  top3SharePct: { nailSalon: number | null; pedicure: number | null; gelNails: number | null };
+  beatsUs: string | null;
+  note: string | null;
+}
+
+export interface Competitors {
+  title: string;
+  source: string;
+  salons: {
+    salon: string;
+    verdict: string;
+    directCompetitors: string[];
+    sentence: string;
+    us: { name: string; googleRating: number | null; googleReviews: number | null; top3SharePct: CompetitorRow['top3SharePct'] };
+    table: CompetitorRow[];
+    whatTheyDoThatWeDont: string[];
+    catchUp: string[];
+  }[];
+  recentPositionsNote: string | null;
+  needsPaidPull: string | null;
+  caveats: string[];
+}
+
+export interface WhereWeShowUp {
+  title: string;
+  windows: { then: string; now: string; townTotals: string };
+  salons: {
+    salon: string;
+    townKeywords: { query: string; positionThen: number | null; positionNow: number | null; change: number | null; impressionsThen: number | null; impressionsNow: number | null }[];
+    townKeywordsMissing: string[];
+    mapGrid: { keyword: string; source: string; rank: number | null; visibility: number | null; strong: string; weak: string; sentence: string }[];
+    localFalconBaselineNov23: { keyword: string; avgRankWhereFound: number | null; top3SharePct: number | null; foundPointsOf49: number | null }[];
+    gaps: { town: string; evidence: string; nextStep: string }[];
+  }[];
+  stepsForEveryGap: string[];
+  searchByTown: { town: string; clicks: number; impressions: number; note?: string | null }[];
+  nearMe: { window: string; clicks: number; impressions: number; top: { query: string; clicks: number; impressions: number; position: number }[]; note: string };
+  demandByTown: { source: string; rows: { town: string; searchesPerMonth: number }[] };
+  caveats: string[];
+}
+
+export interface BookAndCall {
+  window: string;
+  privacyNote: string;
+  ratesPer100Sessions: { mobile: { book: number; call: number }; desktop: { book: number; call: number }; note: string };
+  deviceShare: { bookTapsMobilePct: number; callTapsMobilePct: number; sessionsMobilePct: number };
+  salonShare: { newburyportPct: number; lynnfieldPct: number };
+  funnel: { window: string; steps: { step: string; pctOfVisits: number }[]; note: string };
+  entryPagesToBook: { source: string; rows: { page: string; sharePct: number; note?: string }[] };
+  callStartPages: { source: string; rows: { page: string; sharePct: number; note?: string }[] };
+  explain: { newburyportVsLynnfield: string; phoneTapsLow: string };
+  nextStep: string;
+}
+
+export interface Conversions {
+  pctChange: { metric: string; change: string; compare: string }[];
+  bySalon: { newburyportShareOfBookTaps: string; lynnfieldShareOfBookTaps: string; note: string };
+  byChannel: Record<string, string>;
+  reconciliation: { verdict: string };
+  likelyCause: string;
+  nextStep: string;
+  caveats: string[];
+}
+
 export interface SeoReport {
   asOf: string;
-  sources: string;
+  /** A list of tools since Dec 14 (a sentence before). */
+  sources: Tool[] | string;
   baseline: { label: string; date: string };
   beforeAfter: BeforeAfter[];
   weekly: Week[];
@@ -92,6 +233,13 @@ export interface SeoReport {
   milestones: { date: string; label: string }[];
   next: string[];
   caveats: string[];
+  channels?: Channel[];
+  mapGrids?: MapGrid[];
+  mapGridsMeta?: { note: string; ourRank: string; summaryFields: string; freshScanCost: string; headline: string[] };
+  competitors?: Competitors;
+  whereWeShowUp?: WhereWeShowUp;
+  bookAndCall?: BookAndCall;
+  conversions?: Conversions;
 }
 
 /** The local file, if this copy of the library has one. Vite's glob returns nothing when it is missing. */
@@ -159,3 +307,36 @@ export const changeWords = (before: number, after: number) => {
 
 /** Full weeks only: a week the source marks as partial is left out of week-by-week charts. */
 export const fullWeeks = (weeks: Week[]) => weeks.filter((w) => !/^partial/i.test(w.note ?? ''));
+
+/** The tools, whatever shape the file uses. */
+export const tools = (r: SeoReport): Tool[] => (Array.isArray(r.sources) ? r.sources : []);
+
+/** "Search Console, GA4 and Localo". */
+export const and = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+
+const SALONS: Record<string, string> = { lynnfield: 'Lynnfield', newburyport: 'Newburyport' };
+export const salonName = (slug: string) => SALONS[slug] ?? slug;
+
+/**
+ * Text from the data file, made fit for these pages: the owner is “the owner”, never by name;
+ * no board card numbers or tool names for internal notes; and no raw counts in brackets (visits, taps), which stay private
+ * until PRIVATE_COUNTS_CLEARED. Applied to every sentence the pages print from the file.
+ */
+export const plain = (text: string | null | undefined) => {
+  if (!text) return '';
+  let t = text
+    .replace(/Krysteen/g, 'the owner')
+    .replace(/,?\s*card\s*\d+/gi, '')
+    .replace(/\bTrello cards?\b/g, 'task cards')
+    .replace(/\b(Trello|Granola)\b/g, 'our notes');
+  if (!PRIVATE_COUNTS_CLEARED) {
+    t = t
+      .replace(/\s*\((\d[\d,]*\s*(vs|of|taps?)\b[^)]*)\)/gi, '')
+      .replace(/\s*\(\d[\d,]*\s+taps?[^)]*\)/gi, '')
+      .replace(/\b\d[\d,]* of its \d[\d,]*\b/gi, 'most');
+  }
+  return t.replace(/^the owner/, 'The owner');
+};
+
+/** Owners, as the pages name them. */
+export const ownerName = (owner: string) => (/krysteen|owner/i.test(owner) ? 'The owner' : owner === 'SEO' ? 'SEO check' : owner);
