@@ -15,3 +15,4 @@ export default {
 } satisfies Meta;
 
 export const HolidayHoursSchemaDec14 = { ...reshow(LocationsStories, 'HolidayHoursSchemaDec14'), name: 'Locations · Holiday hours in the search-engine data (Dec 14)', tags: ['in-review'] };
+export const PriceBandSchemaDec14 = { ...reshow(LocationsStories, 'PriceBandSchemaDec14'), name: 'Locations · Price band in the search-engine data (Dec 14)', tags: ['in-review'] };

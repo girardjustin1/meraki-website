@@ -45,9 +45,10 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 14 Holiday hours for search engines',
     status: 'in-review',
     detail: 'The holiday hours the owner gave on Dec 9 (short days on Christmas Eve and New Year’s Eve; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving) are now in the data search engines and AI assistants read from the location pages and the home page, and in the summary for AI assistants.',
-    where: 'Live on the site since Dec 14, 2026 (location pages, home page and llms.txt).',
+    where: 'Live on the site since Dec 14, 2026 (location pages, home page and llms.txt). Later on Dec 14: the same data gives a “$$” price band for both salons.',
     links: [
       ['The dates', './?path=/story/prototypes-nov-15-2026-·-new-site-locations--holiday-hours-schema-dec-14'],
+      ['The price band', './?path=/story/prototypes-nov-15-2026-·-new-site-locations--price-band-schema-dec-14'],
       ['What changed', docs('Project record/Dec 14 · Holiday hours for search engines')],
     ],
   },

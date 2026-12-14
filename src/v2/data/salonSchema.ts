@@ -1,6 +1,6 @@
 /**
  * The full NailSalon node for one salon: Google-profile name, address, phone,
- * sameAs and booking (nailSalonSchema), plus geo, hours and the map link.
+ * price band, sameAs and booking (nailSalonSchema), plus geo, hours and the map link.
  * Used by the location pages and, since Nov 23, 2026, the home page, so both
  * publish the same node under the same @id.
  *
