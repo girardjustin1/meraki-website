@@ -45,7 +45,7 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 14 Price answers on the FAQs',
     status: 'in-review',
     detail: 'Three questions people search, answered in plain words under Pricing & payment: how much a pedicure, a gel manicure and a lash set cost. Every price comes from the same service data as the menu pages.',
-    where: 'Local branch faq-prices, Dec 14, 2026. Not merged.',
+    where: 'Live on the site since Dec 14, 2026. The Gel Pedicure link now goes to the Gel Manicure & Pedicure page (Dec 14, later).',
     links: [
       ['The FAQs', './?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-prices-dec-14'],
       ['What changed', docs('Project record/Dec 14 · Price answers on the FAQs')],
@@ -64,8 +64,8 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 14 SEO progress report',
     status: 'in-review',
-    detail: 'A weekly report on how people find the salons online, in plain words: a scorecard of ten channels, one page per channel, map grids, where we show up by town, competitors, book and call clicks, and where each number comes from. In the public library too (Justin, Dec 14), with visits, book clicks and calls shown only as a change, and no speed comparison with named competitors.',
-    where: 'In the online library since Dec 14, 2026. The Dec 14 map re-scan, rivals’ links, tagged links, the /services/ test plan and the competitor websites and what people ask pages, the new page layout on the overview, Google Search in priority order, the Google Maps page in the new layout with how many people search for each map keyword, and the map with keyboard use and service areas: local branch seo-report-dec14b, not merged.',
+    detail: 'A weekly report on how people find the salons online, in plain words: a scorecard of ten channels, one page per channel, map grids, where we show up by town, competitors, book and call clicks, and where each number comes from. In the public library too (Justin, Dec 14), with visits, book clicks and calls shown only as a change, and no comparison with named competitors.',
+    where: 'In the online library since Dec 14, 2026. The Dec 14 map re-scan, rivals’ links, tagged links, the /services/ test plan and the competitor websites and what people ask pages, the new page layout on the overview, Google Search in priority order, the Google Maps page in the new layout with how many people search for each map keyword, and the map with keyboard use and service areas: in the online library since Dec 14 too.',
     links: [
       ['The report', docs('SEO progress/Overview')],
       ['What changed', docs('Project record/Dec 14 · SEO progress report')],

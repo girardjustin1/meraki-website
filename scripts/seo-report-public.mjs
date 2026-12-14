@@ -18,9 +18,10 @@
  *     (“93 vs 31”, “16 taps …”) are removed, as the pages already do.
  *   - The owner is “the owner”; no task-card numbers or note-tool names.
  *   - Share links and IDs for the map-scan tools (tokens, report keys, grid IDs) are dropped.
- *   - No speed comparison with named competitors (Justin, Dec 14): the speed table keeps our own
- *     pages, rivals’ speed lines and the side-by-side speed row are dropped, and speed is said
- *     about our site only. The local copy keeps the full comparison.
+ *   - No comparison with named competitors (Justin, Dec 14): the rivals are named once, as the sites
+ *     reviewed; their cards keep what their sites offer (no “does badly”, map rank or speed); our side
+ *     keeps our own facts; “puts us ahead of” lines and critical notes from their pages are dropped.
+ *     The improvement list stays. The local copy keeps the full comparison.
  * The script stops, writing nothing, if a private count would still be in the output.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -36,24 +37,49 @@ const PRIVATE_COUNT =
 
 const round = (n) => Math.round(n * 10) / 10;
 
+/**
+ * Names that never reach a page, local or public: the owner is “the owner”, no task-card numbers or note-tool names,
+ * no internal working-session names, no map-scan report keys. Runs on the local file at import too, so the pages
+ * (and the Storybook bundle) don’t need to carry these words to scrub them.
+ */
+export function scrubNames(text) {
+  if (typeof text !== 'string') return text;
+  return (
+    text
+      .replace(/\bKrysteen['’]s\b/g, 'the owner’s')
+      .replace(/\bKrysteen\b/g, 'the owner')
+      .replace(/,?\s*card\s*\d+/gi, '')
+      .replace(/\bTrello cards?\b/g, 'task cards')
+      .replace(/\b(Trello|Granola)\b/g, 'our notes')
+      // Internal working-session names: the team, the SEO check.
+      .replace(/\b(the )?meraki-ce( session)?(['’]s)?/g, (_m, _the, _s, poss) => `the team${poss ?? ''}`)
+      .replace(/\bSEO Connectors session\b/g, 'SEO check')
+      .replace(/\bthis session\b/g, 'the SEO check')
+      // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
+      .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '')
+  );
+}
+
+/** scrubNames on every string in the data. */
+export const scrubNamesDeep = (x) => {
+  if (typeof x === 'string') return scrubNames(x);
+  if (Array.isArray(x)) return x.map(scrubNamesDeep);
+  if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, scrubNamesDeep(v)]));
+  return x;
+};
+
+/** The words scrubNames removes: the import stops if any is still there. */
+export const INTERNAL_NAME = /Krysteen|Trello|Granola|card\s*\d|meraki-ce|Connectors session|this session/i;
+
 export function cleanText(text) {
   if (typeof text !== 'string') return text;
-  let t = text
-    .replace(/\bKrysteen['’]s\b/g, 'the owner’s')
-    .replace(/\bKrysteen\b/g, 'the owner')
-    .replace(/,?\s*card\s*\d+/gi, '')
-    .replace(/\bTrello cards?\b/g, 'task cards')
-    .replace(/\b(Trello|Granola)\b/g, 'our notes')
-    // Internal working-session names: the team, the SEO check.
-    .replace(/\b(the )?meraki-ce( session)?(['’]s)?/g, (_m, _the, _s, poss) => `the team${poss ?? ''}`)
-    .replace(/\bSEO Connectors session\b/g, 'SEO check')
+  let t = scrubNames(text)
+    // No quality claims against named competitors (Dec 14): “; our website is already stronger than theirs”.
+    .replace(/[;,]\s*our (?:web)?site is (?:already )?(?:stronger|better|faster) than theirs/gi, '')
     // File paths and script names from the SEO check's own folders (mirrors its sanitize_public.py).
     .replace(/\s*\((?:raw|research)\/[^)]*\)/g, '')
     .replace(/\bre-?run \w+\.py\b/gi, 're-run the report build')
     .replace(/\b(?:meraki-website )?src\/data\/services\.generated\.ts\b/g, 'the website’s service list')
-    .replace(/\bthis session\b/g, 'the SEO check')
-    // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
-    .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '')
     // Counts in brackets: “(93 vs 31)”, “(Newburyport 193 vs 172, …)”, “(16 taps Dec 10–14)”. Not ratings like 4.8 vs 4.7.
     .replace(/\s*\([^)]*\b\d{2,}[\d,]*\s*vs\.?\s*\d{2,}[^)]*\)/g, '')
     .replace(/\s*\(\d[\d,]*\s+(taps?|calls?|visits?)\b[^)]*\)/gi, '')
@@ -95,55 +121,102 @@ function indexRows(rows, anchorOrder) {
   });
 }
 
-/** Speed words, for the rule below. “load” is left out: “loads a booking widget” isn’t about speed. */
+/** Speed words. “load” is left out: “loads a booking widget” isn’t about speed. */
 const SPEED = /\b(slow(er|est)?|fast(er|est)?|speed|Largest Contentful Paint|LCP|Lighthouse|performance \d|PageSpeed)\b/i;
 const OURS = /meraki/i;
+/** Words that rank us against someone: “ahead”, “behind”, “beats”, “of the three”, “vs”. */
+const RANKING = /\b(ahead|behind|beats?|better than|worse than|fastest|slowest|of the three|vs\.?|versus|unlike|against)\b/i;
+/** A note from a rival’s page that says what it lacks or gets wrong (kept only in the local copy). */
+const CRITICAL_WORDS =
+  /^(no|not|only|none|never|without|404|a second|one embedded|booking widget sits inside|shopping instructions only|most of)\b|\b(both serve|may differ|appears once|with no|but not)\b/i;
+/** “no double-dipping” is a rival’s good practice, not a gap. */
+const critical = (saw) => CRITICAL_WORDS.test(String(saw ?? '').replace(/\bno double-dipping\b/gi, ''));
+const rivalUrl = (url) => typeof url === 'string' && /^https?:/.test(url) && !OURS.test(url);
+const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
-/** Public copy: speed is a fact about our own site, never a comparison with a named competitor. */
-function ownSpeedOnly(d) {
+/**
+ * Public copy (Justin, Dec 14): no comparison with named competitors. The rivals are named once, as the sites
+ * reviewed; their cards keep what their sites offer; our side keeps our own facts; speed is about our site only;
+ * the improvement list stays. The local copy keeps the full comparison.
+ */
+function neutralCompetitors(d) {
   const au = d.competitorSiteAudit;
   if (au) {
+    au.publicView = true;
+    const names = (au.competitors ?? []).map((c) => c.name.replace(/\s*\(.*\)\s*$/, ''));
+    au.title = 'What two leading nail salons do online, and what we’ll improve';
+    if (names.length) au.what = `A review of the websites of ${andList(names)} for content, booking and SEO, turned into one list of changes to our own site.`;
+    if (typeof au.headline === 'string')
+      au.headline = au.headline
+        .replace(/\balready ahead on speed,\s*([^.]+)\./i, 'already fast, with $1 in place.')
+        .replace(/\balready ahead on ([^.]+)\./i, 'already has $1.');
+    delete au.mapContext;
     if (au.speed?.rows) au.speed.rows = au.speed.rows.filter((r) => OURS.test(r.site));
-    if (au.comparison) au.comparison = au.comparison.filter((r) => !SPEED.test(r.check));
+    if (au.comparison) au.comparison = au.comparison.filter((r) => !SPEED.test(r.check)).map((r) => ({ area: r.area, check: r.check, meraki: r.meraki }));
     for (const c of au.competitors ?? []) {
-      for (const k of ['doesWell', 'doesBadly']) if (Array.isArray(c[k])) c[k] = c[k].filter((x) => !SPEED.test(x));
+      c.doesBadly = [];
+      if (Array.isArray(c.doesWell)) c.doesWell = c.doesWell.filter((x) => !SPEED.test(x) && !RANKING.test(x));
+      delete c.mapShareLynnfield;
+      // Card details keep what their site is and uses, not what it lacks (“; no per-service or deep link”).
+      for (const k of ['where', 'platform', 'bookingTool']) if (typeof c[k] === 'string') c[k] = c[k].replace(/;\s*(?:no|not|only)\b[^;.]*/gi, '');
+      delete c.whyTheyRank;
     }
     if (Array.isArray(au.merakiStrengths))
       au.merakiStrengths = au.merakiStrengths
         .map((x) => x.replace(/^Fastest of the three on every page tested/, 'Fast on every page tested'))
-        .filter((x) => !(SPEED.test(x) && /of the three|than (both|either|the rivals|Elysian|MiniLuxe)|Elysian|MiniLuxe/i.test(x)));
-    if (typeof au.headline === 'string') au.headline = au.headline.replace(/\balready ahead on speed,\s*/i, 'already fast, and ahead on ');
+        .filter((x) => !RANKING.test(x) && !/Elysian|MiniLuxe/i.test(x));
   }
-  // Evidence seen on a rival’s site: keep what it shows, drop how slow the page is.
-  const evidence = (x) => {
-    if (Array.isArray(x)) return x.forEach(evidence);
-    if (!x || typeof x !== 'object') return;
-    if (typeof x.saw === 'string' && typeof x.url === 'string' && /^https?:/.test(x.url) && !OURS.test(x.url) && SPEED.test(x.saw)) {
-      x.saw = x.saw.replace(/\s*on a slow page\s*\([^)]*\)/i, '').replace(/\s*\([^)]*Largest Contentful Paint[^)]*\)/i, '');
-      if (SPEED.test(x.saw)) x.saw = x.saw.split(/(?<=[.!?])\s+/).filter((s) => !SPEED.test(s)).join(' ');
+  // Everywhere: no “puts us ahead of …” lines; “neither rival does this” goes; notes from a rival’s page
+  // keep what it offers and drop what it lacks or how slow it is.
+  const walk = (x) => {
+    if (Array.isArray(x)) {
+      x.forEach(walk);
+      return;
     }
-    Object.values(x).forEach(evidence);
+    if (!x || typeof x !== 'object') return;
+    delete x.beatsOrMatches;
+    for (const k of ['why', 'whatToChange']) {
+      if (typeof x[k] === 'string') x[k] = x[k].replace(/\bNeither rival does this;\s*(\w)/i, (_m, c) => c.toUpperCase());
+    }
+    if (Array.isArray(x.evidence))
+      x.evidence = x.evidence.filter((e) => !(rivalUrl(e?.url) && (critical(e.saw) || SPEED.test(e.saw ?? ''))));
+    Object.values(x).forEach(walk);
   };
-  evidence(d);
+  walk(d);
   return d;
 }
 
-/** Where a named competitor’s speed would still show in the public copy. */
-export function rivalSpeed(pub) {
+/** Where the public copy would still compare us with a named competitor. */
+export function rivalComparison(pub) {
   const found = [];
   const au = pub.competitorSiteAudit;
   if (au) {
     (au.speed?.rows ?? []).forEach((r) => !OURS.test(r.site) && found.push(`speed row for ${r.site}`));
-    (au.comparison ?? []).forEach((r) => SPEED.test(r.check) && found.push(`side-by-side row “${r.check}”`));
-    (au.competitors ?? []).forEach((c) => [...(c.doesWell ?? []), ...(c.doesBadly ?? [])].forEach((x) => SPEED.test(x) && found.push(`${c.name}: “${x.slice(0, 60)}”`)));
-    (au.merakiStrengths ?? []).forEach((x) => SPEED.test(x) && /of the three|Elysian|MiniLuxe/i.test(x) && found.push(`our strengths: “${x.slice(0, 60)}”`));
-    if (/ahead on speed|faster than/i.test(au.headline ?? '')) found.push('headline compares speed');
+    (au.comparison ?? []).forEach((r) => Object.keys(r).some((k) => !['area', 'check', 'meraki'].includes(k)) && found.push(`side-by-side row “${r.check}” scores the rivals`));
+    (au.competitors ?? []).forEach((c) => {
+      if (c.doesBadly?.length) found.push(`${c.name}: does-badly lines`);
+      if (c.whyTheyRank || c.mapShareLynnfield) found.push(`${c.name}: map ranking`);
+      (c.doesWell ?? []).forEach((x) => (SPEED.test(x) || RANKING.test(x)) && found.push(`${c.name}: “${x.slice(0, 60)}”`));
+    });
+    (au.merakiStrengths ?? []).forEach((x) => (RANKING.test(x) || /Elysian|MiniLuxe/i.test(x)) && found.push(`our strengths: “${x.slice(0, 60)}”`));
+    for (const k of ['headline', 'what']) if (RANKING.test(au[k] ?? '')) found.push(`${k}: “${String(au[k]).slice(0, 60)}”`);
+    if (au.mapContext) found.push('map comparison');
   }
+  const text = JSON.stringify(pub);
+  if (/"beatsOrMatches"/.test(text)) found.push('“puts us ahead of” lines');
+  for (const m of text.match(/[^."]*\b(?:stronger|better|faster|weaker|worse|slower) than (?:theirs|them|the rivals?|competitors?)\b[^."]*/gi) ?? []) found.push(`“${m.trim().slice(0, 80)}”`);
+  const ev = (x) => {
+    if (Array.isArray(x)) return x.forEach(ev);
+    if (!x || typeof x !== 'object') return;
+    if (rivalUrl(x.url) && typeof x.saw === 'string' && (critical(x.saw) || SPEED.test(x.saw))) found.push(`critical note on ${x.url}: “${x.saw.slice(0, 60)}”`);
+    Object.values(x).forEach(ev);
+  };
+  ev(pub);
   const strings = [];
   const collect = (x) => (typeof x === 'string' ? strings.push(x) : Array.isArray(x) ? x.forEach(collect) : x && typeof x === 'object' ? Object.values(x).forEach(collect) : null);
-  collect(pub);
-  for (const s of strings) for (const sent of s.split(/(?<=[.!?])\s+/)) if (/Elysian|MiniLuxe/i.test(sent) && SPEED.test(sent)) found.push(`“${sent.slice(0, 80)}”`);
-  return found.map((x) => `rival speed: ${x}`);
+  collect(au ?? {});
+  for (const s of strings) for (const sent of s.split(/(?<=[.!?])\s+/)) if (/Elysian|MiniLuxe|rival/i.test(sent) && (SPEED.test(sent) || RANKING.test(sent))) found.push(`“${sent.slice(0, 80)}”`);
+  return found.map((x) => `rival comparison: ${x}`);
 }
 
 export function toPublic(data) {
@@ -176,7 +249,7 @@ export function toPublic(data) {
   };
   blank(d.channels);
 
-  return walkText(stripIds(ownSpeedOnly(d)));
+  return walkText(stripIds(neutralCompetitors(d)));
 }
 
 /** Share-link tokens, report keys and tool IDs: never public (the pages don't use them). */
@@ -240,7 +313,7 @@ export function leaks(pub, local) {
       const n = Number(m[0].replace(/,/g, ''));
       if (n >= 30 && n !== 100 && priv.has(n)) warnings.push(`${p}: ${m[0]} (a private count) in “${s.slice(0, 100)}”`);
     }
-    if (/Krysteen|Trello|Granola|card\s*\d|meraki-ce|Connectors session|this session/i.test(s)) found.push(`${p}: internal name in “${s.slice(0, 80)}”`);
+    if (INTERNAL_NAME.test(s)) found.push(`${p}: internal name in “${s.slice(0, 80)}”`);
     if (/\/Users\/|\b\w+\.py\b|services\.generated\.ts|\b(?:research|raw|reference)\/[\w-]/.test(s)) found.push(`${p}: a file path in “${s.slice(0, 80)}”`);
     if (/\(\s*[0-9a-f]{10,}\s*[,)]/.test(s)) found.push(`${p}: map-scan report key in “${s.slice(0, 80)}”`);
   }
@@ -249,7 +322,7 @@ export function leaks(pub, local) {
   if (/"research\/\d{4}-/.test(text)) found.push('a research-folder path');
   if (/\bG-[A-Z0-9]{8,}\b|property\s*\d{6,}/i.test(text)) found.push('analytics property ID');
   if (/(api[_-]?key|token|secret|password|permalink)["']?\s*[:=]/i.test(text)) found.push('a secret-looking field');
-  found.push(...rivalSpeed(pub));
+  found.push(...rivalComparison(pub));
   return { found, warnings };
 }
 

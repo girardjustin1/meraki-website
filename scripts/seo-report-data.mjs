@@ -12,7 +12,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { leaks, publicPath, toPublic } from './seo-report-public.mjs';
+import { INTERNAL_NAME, leaks, publicPath, scrubNamesDeep, toPublic } from './seo-report-public.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const out = path.join(root, 'src/data/seo-report.local.json');
@@ -24,7 +24,8 @@ if (!source) {
 
 // Source notes name the analytics property by its number ("GA4 property 123456789 (ga4-meraki)"). The
 // number never reaches a page, so it becomes plain "Google Analytics" before anything is checked.
-const data = JSON.parse(readFileSync(source, 'utf8').replace(/GA4 property \d{6,}(?: \(ga4-meraki\))?/g, 'Google Analytics'));
+// Names scrubbed on the way in (the owner, task cards, note tools, session names), so the pages never carry them.
+const data = scrubNamesDeep(JSON.parse(readFileSync(source, 'utf8').replace(/GA4 property \d{6,}(?: \(ga4-meraki\))?/g, 'Google Analytics')));
 const problems = [];
 const need = (cond, what) => cond || problems.push(what);
 const iso = /^\d{4}-\d{2}-\d{2}$/;
@@ -83,6 +84,7 @@ if (!problems.length) {
 const text = JSON.stringify(data);
 need(!/\b781[-. )]*502[-. ]*6250\b/.test(text), 'no private phone number');
 need(!/\bG-[A-Z0-9]{8,}\b|property\s*\d{6,}/i.test(text), 'no analytics property ID');
+need(!INTERNAL_NAME.test(text), 'no internal names (owner, task cards, note tools, session names)');
 
 if (problems.length) {
   console.error(`Not written. The data file is missing or has the wrong shape for:\n  - ${problems.join('\n  - ')}`);

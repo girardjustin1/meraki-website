@@ -9,6 +9,7 @@ import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 import { FocusOnThese, SearchPriorityTable } from './searchpriority';
 import { MapDemand, MapPriority } from './mapdemand';
+import { publicReport } from './data';
 
 /**
  * The blocks of the SEO progress report, one per story, so each can be
@@ -195,7 +196,7 @@ export const ImpactAndEffort: Story = {
   ),
 };
 export const CompetitorWebsiteCards: Story = {
-  name: 'Competitor websites, does well and badly (Dec 14)',
+  name: 'Competitor websites, the two sites we reviewed (Dec 14)',
   render: () => (
     <div style={wide}>
       <RivalCards />
@@ -203,7 +204,7 @@ export const CompetitorWebsiteCards: Story = {
   ),
 };
 export const CompetitorWebsitesSideBySide: Story = {
-  name: 'Competitor websites, side by side and speed (Dec 14)',
+  name: 'Competitor websites, check by check and speed (Dec 14)',
   render: () => (
     <div style={wide}>
       <WebsiteComparison />
@@ -211,6 +212,19 @@ export const CompetitorWebsitesSideBySide: Story = {
     </div>
   ),
 };
+/** The public copy, as the online library shows it: no comparison with named competitors. */
+export const CompetitorWebsitesPublicView: Story = {
+  name: 'Competitor websites, public copy (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <SiteAuditSummary data={publicReport} />
+      <RivalCards data={publicReport} />
+      <WebsiteComparison data={publicReport} />
+      <SpeedTable data={publicReport} />
+    </div>
+  ),
+};
+
 export const CompetitorWebsitesWithoutData: Story = {
   name: 'Competitor websites without the data (Dec 14)',
   render: () => (
