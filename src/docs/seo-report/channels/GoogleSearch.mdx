@@ -2,6 +2,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { AsOf, WeeklyBars, MonthTiles, KeywordPositions, CloseToPage1 } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 import { FocusOnThese, SearchPriorityTable } from '../searchpriority';
 
 <Meta title="SEO progress/Channels/Google Search" />
@@ -30,6 +31,14 @@ import { FocusOnThese, SearchPriorityTable } from '../searchpriority';
 
 <ChannelIntro id="google-search" />
 
+## How are we doing?
+
+<PageAnswer page="google-search" />
+
+## Focus on these
+
+<FixFirst page="google-search" />
+
 ## Before and now
 
 <ChannelMetrics id="google-search" />
@@ -46,7 +55,7 @@ import { FocusOnThese, SearchPriorityTable } from '../searchpriority';
 
 ## Search by search
 
-### Focus on these
+### The searches to work on first
 
 The searches where more clicks are within reach, grouped into five pieces of work, most worth doing first, and two more we’re watching.
 
@@ -68,8 +77,16 @@ These searches already show the site just below the first page, so they are the 
 
 <CloseToPage1 />
 
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="google-search" />
+
 ## Done and next
 
 <ChannelProgress id="google-search" />
+
+<PageFooter page="google-search" />
 
 </Page>

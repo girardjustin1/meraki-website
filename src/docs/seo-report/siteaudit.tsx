@@ -12,6 +12,7 @@ import {
   type Quadrant,
   type SeoReport,
 } from './data';
+import { AnswerTop } from './answertop';
 import a from './siteaudit.module.css';
 import s from './report.module.css';
 
@@ -104,7 +105,7 @@ export function SiteAuditSummary({ data = defaultReport }: Props) {
   const names: Record<string, string> = { meraki: 'Meraki Spa Lynnfield (us)', elysian: 'Elysian Nail Bar', miniluxe: 'MiniLuxe Lynnfield' };
   return (
     <div className={`${s.root} ${a.root}`}>
-      <p className={s.takeaway}>{plain(au.headline)}</p>
+      <AnswerTop name="Competitor websites" headline={au.headline} checkedOn={au.checkedOn} from="the public pages of each site" />
       <p>{plain(au.what)}</p>
       {c && (
         <div className={s.cards}>
@@ -465,7 +466,7 @@ export function AuditPriorityList({ data = defaultReport, set, prefix = 'audit' 
                     )}
                     {o.needsFacts?.length ? (
                       <div className={a.needs}>
-                        <strong>Needs from the owner first:</strong>
+                        <strong>Needs your answer first:</strong>
                         <ul>
                           {o.needsFacts.map((f) => (
                             <li key={f}>{plain(f)}</li>

@@ -45,7 +45,7 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 14 Holiday hours for search engines',
     status: 'in-review',
     detail: 'The holiday hours the owner gave on Dec 9 (short days on Christmas Eve and New Year’s Eve; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving) are now in the data search engines and AI assistants read from the location pages and the home page, and in the summary for AI assistants.',
-    where: 'Local branch holiday-schema, Dec 14, 2026. Not merged.',
+    where: 'Live on the site since Dec 14, 2026 (location pages, home page and llms.txt).',
     links: [
       ['The dates', './?path=/story/prototypes-nov-15-2026-·-new-site-locations--holiday-hours-schema-dec-14'],
       ['What changed', docs('Project record/Dec 14 · Holiday hours for search engines')],
@@ -74,7 +74,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 14 SEO progress report',
     status: 'in-review',
-    detail: 'A weekly report on how people find the salons online, in plain words: a scorecard of ten channels, one page per channel, map grids, where we show up by town, competitors, book and call clicks, and where each number comes from. In the public library too (Justin, Dec 14), with visits, book clicks and calls shown only as a change, and no comparison with named competitors.',
+    detail: 'A weekly report on how people find the salons online, in plain words: a scorecard of ten channels, one page per channel, map grids, where we show up by town, competitors, book and call clicks, and where each number comes from. In the public library too (Justin, Dec 14), with visits, book clicks and calls shown only as a change, and no comparison with named competitors. Since Dec 14, every channel page opens on the same answer and “Focus on these”, written for the owner.',
     where: 'In the online library since Dec 14, 2026. The Dec 14 map re-scan, rivals’ links, tagged links, the /services/ test plan and the competitor websites and what people ask pages, the new page layout on the overview, Google Search in priority order, the Google Maps page in the new layout with how many people search for each map keyword, and the map with keyboard use and service areas: in the online library since Dec 14 too.',
     links: [
       ['The report', docs('SEO progress/Overview')],

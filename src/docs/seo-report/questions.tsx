@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { NoData } from './charts';
-import { day, plain, report as defaultReport, type AnswerStatus, type QuestionTheme, type QuestionThemes, type SeoReport } from './data';
+import { NEEDS_ANSWER, day, plain, report as defaultReport, type AnswerStatus, type QuestionTheme, type QuestionThemes, type SeoReport } from './data';
 import { AuditPriorityList, ImpactEffortChart, showInList } from './siteaudit';
+import { AnswerTop } from './answertop';
 import q from './questions.module.css';
 import s from './report.module.css';
 
@@ -70,7 +71,7 @@ export function QuestionSummary({ data = defaultReport }: Props) {
   const rising = qt.themes.filter((t) => t.demand.trend?.direction === 'up').length;
   return (
     <div className={`${s.root} ${q.root}`}>
-      <p className={s.takeaway}>{plain(qt.headline)}</p>
+      <AnswerTop name="What people ask" headline={qt.headline} checkedOn={qt.checkedOn} from="Google Search Console and Massachusetts search volumes" />
       <div className={s.cards}>
         <div className={s.card}>
           <span className={s.cardMetric}>Questions we answer well</span>
@@ -128,7 +129,11 @@ export function QuestionSummary({ data = defaultReport }: Props) {
                 <button type="button" className={q.winLink} onClick={() => showInList(QUESTIONS_PREFIX, w.id)}>
                   {w.title}
                 </button>{' '}
-                {w.note && <span className={`${q.pill} ${/owner/.test(w.note) ? q.pillWait : q.pillGo}`}>{w.note.charAt(0).toUpperCase() + w.note.slice(1)}</span>}
+                {w.note && (
+                  <span className={`${q.pill} ${/owner/.test(w.note) ? q.pillWait : q.pillGo}`}>
+                    {/owner/.test(w.note) ? NEEDS_ANSWER : w.note.charAt(0).toUpperCase() + w.note.slice(1)}
+                  </span>
+                )}
               </li>
             ))}
           </ol>

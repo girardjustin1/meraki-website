@@ -2,6 +2,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { AsOf, WeeklyVisits } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 import { BookAndCallSection } from '../bookcall';
 import { AbTestPlan, CampaignWatchTable } from '../campaigns';
 
@@ -31,6 +32,14 @@ import { AbTestPlan, CampaignWatchTable } from '../campaigns';
 
 <ChannelIntro id="bookings-and-calls" />
 
+## How are we doing?
+
+<PageAnswer page="bookings-and-calls" />
+
+## Focus on these
+
+<FixFirst page="bookings-and-calls" />
+
 ## Before and now
 
 <ChannelMetrics id="bookings-and-calls" />
@@ -55,8 +64,16 @@ A test of whether “from” prices on each service family and a Book button nea
 
 <AbTestPlan />
 
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="bookings-and-calls" />
+
 ## Done and next
 
 <ChannelProgress id="bookings-and-calls" />
+
+<PageFooter page="bookings-and-calls" />
 
 </Page>

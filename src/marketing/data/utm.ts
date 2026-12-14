@@ -98,9 +98,9 @@ export const trackedLinks: TrackedLink[] = [
     note: 'Still counts as Organic Search in GA4; the campaign separates profile clicks from ordinary search visits.',
   })),
   ...salons.map((salon) => ({
-    place: `Google profile, Appointment button (${salon === 'lynnfield' ? 'Lynnfield' : 'Newburyport'})`,
+    place: `Google profile, Booking link (${salon === 'lynnfield' ? 'Lynnfield' : 'Newburyport'})`,
     url: gbp('gbp-appointment', salon),
-    note: 'Only once the /book/ deep-link fix ships after launch. Until then the button stays on Meevo with no tags: GA4 cannot see Meevo, so a tag there does nothing.',
+    note: 'Live since Dec 14, 2026 at both salons. Opens /book/ with this salon already chosen, then hands off to Meevo.',
   })),
   {
     place: 'Review stand QR code to the Google review form',

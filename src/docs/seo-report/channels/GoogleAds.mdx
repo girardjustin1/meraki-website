@@ -2,6 +2,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { AsOf } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 
 <Meta title="SEO progress/Channels/Google Ads" />
 
@@ -29,12 +30,28 @@ import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
 
 <ChannelIntro id="google-ads" />
 
+## How are we doing?
+
+<PageAnswer page="google-ads" />
+
+## Focus on these
+
+<FixFirst page="google-ads" />
+
 ## Before and now
 
 <ChannelMetrics id="google-ads" />
 
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="google-ads" />
+
 ## Done and next
 
 <ChannelProgress id="google-ads" />
+
+<PageFooter page="google-ads" />
 
 </Page>

@@ -1,5 +1,5 @@
 import { NoData } from './charts';
-import { plain, report as defaultReport, salonName, type SeoReport } from './data';
+import { NEEDS_ANSWER, plain, report as defaultReport, salonName, type SeoReport } from './data';
 import m from './mapdemand.module.css';
 import p from './searchpriority.module.css';
 import t from './template.module.css';
@@ -8,7 +8,7 @@ import s from './report.module.css';
 /**
  * Google Maps, in the new page layout (Dec 14, 2026): which maps to work on
  * first, and how many people in Massachusetts search for each map keyword.
- * Search volumes are public numbers. “Waiting on owner” is a neutral tag,
+ * Search volumes are public numbers. “Needs your answer” is a neutral tag,
  * never shown as approved or done. Local Falcon grids only, never mixed with
  * Localo’s.
  */
@@ -16,7 +16,7 @@ import s from './report.module.css';
 type Props = { data?: SeoReport | null };
 
 const n = (v: number) => v.toLocaleString('en-US');
-const WAITING = /waiting on owner/i;
+const WAITING = /waiting on (the )?owner|needs your answer/i;
 
 /** “Start with these maps”: the map priority, in the same card style as “Focus on these”. */
 export function MapPriority({ data = defaultReport }: Props) {
@@ -58,8 +58,8 @@ export function MapPriority({ data = defaultReport }: Props) {
                   )}
                   {fam && <span className={`${p.badge} ${m.wrap}`}>≈{n(fam.monthlyMA)} searches a month in Massachusetts</span>}
                   {waiting && (
-                    <span className={`${t.tag} ${p.tagWaiting}`} title={x.waitingOn ? plain(x.waitingOn) : undefined}>
-                      Waiting on owner
+                    <span className={`${t.tag} ${t.tagWait}`} title={x.waitingOn ? plain(x.waitingOn) : undefined}>
+                      {NEEDS_ANSWER}
                     </span>
                   )}
                 </p>

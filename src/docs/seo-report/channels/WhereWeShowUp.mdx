@@ -2,6 +2,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { AsOf } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 import { TownPositions, MapGridSummary, SearchByTown, DemandByTown, NearMe, TownGaps, StepsForEveryGap, WhereCaveats } from '../geo';
 import { MapGrids } from '../mapgrid';
 
@@ -30,6 +31,14 @@ import { MapGrids } from '../mapgrid';
 <AsOf />
 
 <ChannelIntro id="where-we-show-up" />
+
+## How are we doing?
+
+<PageAnswer page="where-we-show-up" />
+
+## Focus on these
+
+<FixFirst page="where-we-show-up" />
 
 ## Before and now
 
@@ -75,8 +84,16 @@ import { MapGrids } from '../mapgrid';
 
 <WhereCaveats />
 
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="where-we-show-up" />
+
 ## Done and next
 
 <ChannelProgress id="where-we-show-up" />
+
+<PageFooter page="where-we-show-up" />
 
 </Page>

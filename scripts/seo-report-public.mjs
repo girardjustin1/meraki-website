@@ -57,8 +57,29 @@ export function scrubNames(text) {
       .replace(/\bthis session\b/g, 'the SEO check')
       // Map-scan report keys listed in a sentence: “(594e0760d38c240, 0d85b2a6a764ab7)”.
       .replace(/\s*\((?:[0-9a-f]{10,}(?:,\s*)?)+\)/g, '')
+      // The owner reads these pages (Dec 14): the SEO check’s field names and code words, in plain words.
+      .replace(/\bSee competitorSiteAudit\b/g, 'See the Competitor websites page')
+      .replace(/\bcompetitorSiteAudit\b/g, 'the Competitor websites page')
+      .replace(/\bSee the abTest readout\b/g, 'See the /services/ test results')
+      .replace(/\bSee (pageHealth|serviceAreas|realQuestions)\b/g, (_m, k) => `See the ${READER_NAMES[k]}`)
+      .replace(/\b(?:the )?(pageHealth|serviceAreas|realQuestions|abTest)\b/g, (_m, k) => `the ${READER_NAMES[k]}`)
+      .replace(/\s*\(see paidOption\)/g, '')
+      .replace(/\bleft null rather than guessed\b/g, 'left blank rather than guessed')
+      .replace(/\bsessionStorage-sticky assignment\b/g, 'keeping each visitor on one version for the whole visit')
+      .replace(/\bin sessionStorage\b/g, 'in the browser for that visit')
+      .replace(/\bspecialOpeningHoursSpecification\b/g, 'the holiday-hours field')
+      .replace(/\bGBP\b/g, 'Google profile')
+      .replace(/\bGA4\b/g, 'Google Analytics')
   );
 }
+
+/** The SEO check’s section names, as a reader would say them. */
+const READER_NAMES = {
+  pageHealth: 'page health check',
+  serviceAreas: 'service areas check',
+  realQuestions: 'real-questions check',
+  abTest: '/services/ test',
+};
 
 /** scrubNames on every string in the data. */
 export const scrubNamesDeep = (x) => {
