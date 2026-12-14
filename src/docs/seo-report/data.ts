@@ -301,7 +301,7 @@ export interface MapDemand {
   rule?: string;
   families: { keyword: string; label: string; monthlyMA: number; covers: string; parts: { keywords: string[]; monthly: number }[]; demandRank: number; plain: string }[];
   line: string;
-  /** Which maps to work on first. status "waiting on owner" is shown as a neutral tag, never as done. */
+  /** Which maps to work on first. status "waiting on owner" is shown as a neutral “Needs your answer” tag, never as done. */
   mapPriority: { rank: number; salon: string; keyword: string; why: string; status?: string; waitingOn?: string }[];
   mapPriorityNote?: string;
 }
@@ -812,6 +812,9 @@ export const plain = (text: string | null | undefined) => {
   }
   return t.replace(/^the owner/, 'The owner');
 };
+
+/** The owner reads these pages: anything waiting on her answer carries this neutral grey tag, never shown as approved or done. */
+export const NEEDS_ANSWER = 'Needs your answer';
 
 /** Owners, as the pages name them. */
 export const ownerName = (owner: string) => (/owner/i.test(owner) ? 'The owner' : owner === 'SEO' ? 'SEO check' : owner);

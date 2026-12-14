@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NoData } from './charts';
-import { day, num, ownerName, plain, report as defaultReport, type FocusGroup, type Keyword, type SeoReport } from './data';
+import { NEEDS_ANSWER, day, num, ownerName, plain, report as defaultReport, type FocusGroup, type Keyword, type SeoReport } from './data';
 import { periodWords } from './template';
 import p from './searchpriority.module.css';
 import t from './template.module.css';
@@ -11,7 +11,7 @@ import s from './report.module.css';
  * groups of searches to focus on and the ones we’re watching, then every
  * search grouped under them, sortable by priority, times shown, clicks or
  * position. Searches not worth chasing (rival names, spam) sit folded at the
- * bottom. “Waiting on owner” is a neutral badge: never shown as approved or done.
+ * bottom. “Needs your answer” is a neutral badge: never shown as approved or done.
  */
 
 type Props = { data?: SeoReport | null };
@@ -76,8 +76,8 @@ function GroupTags({ f }: { f: FocusGroup }) {
     <>
       {f.inFlight && <span className={`${t.tag} ${t.tagFlight}`}>↻ Already in flight</span>}
       {f.waitingOn && (
-        <span className={`${t.tag} ${p.tagWaiting}`} title={`${plain(f.waitingOn.what)}${f.waitingOn.askedOn ? ` (asked ${day(f.waitingOn.askedOn)})` : ''}`}>
-          Waiting on owner
+        <span className={`${t.tag} ${t.tagWait}`} title={`${plain(f.waitingOn.what)}${f.waitingOn.askedOn ? ` (asked ${day(f.waitingOn.askedOn)})` : ''}`}>
+          {NEEDS_ANSWER}
         </span>
       )}
     </>

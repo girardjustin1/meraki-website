@@ -2,8 +2,9 @@ import { useId, useState, type ReactNode } from 'react';
 import { docs } from '../components';
 import { CHANNEL_PAGES, channelHref } from './channel';
 import { NoData } from './charts';
-import { day, ownerName, plain, report as defaultReport, type AuditOpportunity, type PageId, type PageSolution, type PageStat, type SeoReport } from './data';
+import { NEEDS_ANSWER, day, ownerName, plain, report as defaultReport, type AuditOpportunity, type PageId, type PageSolution, type PageStat, type SeoReport } from './data';
 import { AuditPriorityList, ImpactEffortChart, showInList } from './siteaudit';
+import { WordsOnThisPage } from './words';
 import t from './template.module.css';
 import s from './report.module.css';
 
@@ -280,7 +281,7 @@ function CopyTicket({ item }: { item: AuditOpportunity }) {
 
 export function FixFirst({ data = defaultReport, page, max = 5 }: Props & { max?: number }) {
   const ps = solution(data, page);
-  if (!ps?.opportunities?.length) return <NoData what="Fix first" />;
+  if (!ps?.opportunities?.length) return <NoData what="Focus on these" />;
   const order = { 'quick win': 0, 'big bet': 1, 'fill-in': 2, skip: 3 } as const;
   const items = [...ps.opportunities].filter((o) => o.quadrant !== 'skip').sort((a, b) => order[a.quadrant] - order[b.quadrant] || a.rank - b.rank);
   const shown = items.slice(0, max);
@@ -304,7 +305,11 @@ export function FixFirst({ data = defaultReport, page, max = 5 }: Props & { max?
                 <p className={t.fixHow}>{firstSentence(o.whatToChange)}</p>
                 <p className={t.fixTags}>
                   {o.inFlight && <span className={`${t.tag} ${t.tagFlight}`}>↻ Already in flight</span>}
-                  {o.needsFacts?.length ? <span className={`${t.tag} ${t.tagWait}`}>Needs an answer from the owner first</span> : null}
+                  {o.needsFacts?.length ? (
+                    <span className={`${t.tag} ${t.tagWait}`} title={o.needsFacts.map(plain).join(' ')}>
+                      {NEEDS_ANSWER}
+                    </span>
+                  ) : null}
                 </p>
                 <p className={t.fixActions}>
                   <CopyTicket item={o} />
@@ -338,9 +343,10 @@ export function FixFirst({ data = defaultReport, page, max = 5 }: Props & { max?
           );
         })}
       </ol>
-      {more > 0 && (
+      {(more > 0 || shown.some((o) => o.needsFacts?.length)) && (
         <p className={s.caption}>
-          {more} more {more === 1 ? 'change is' : 'changes are'} on the chart and in the full list below.
+          {shown.some((o) => o.needsFacts?.length) ? `A grey “${NEEDS_ANSWER}” tag means we need one answer from you before we can start. ` : ''}
+          {more > 0 ? `${more} more ${more === 1 ? 'change is' : 'changes are'} on the chart and in the full list below.` : ''}
         </p>
       )}
     </div>
@@ -380,11 +386,15 @@ export function PageFooter({ data = defaultReport, page }: Props) {
   if (!ps) return null;
   const sources = [...new Set(ps.stats.map((x) => x.source))];
   return (
-    <div className={`${s.root} ${t.root}`}>
-      <p className={t.footer}>
-        Numbers from {sources.join(', ')}, checked {day(ps.checkedOn)}. Counts marked 🔒 are kept private and shown only as a change. Proposed changes are scored by the SEO check;
-        copy goes from the copywriter to the SEO check to Design, and the owner confirms facts first.
-      </p>
-    </div>
+    <>
+      {/* The overview has its own table of words. */}
+      {page !== 'overview' && <WordsOnThisPage />}
+      <div className={`${s.root} ${t.root}`}>
+        <p className={t.footer}>
+          Numbers from {sources.join(', ')}, checked {day(ps.checkedOn)}. Counts marked 🔒 are kept private and shown only as a change. Proposed changes are scored by the SEO
+          check; new wording goes from the copywriter to the SEO check to Design, and you confirm the facts first.
+        </p>
+      </div>
+    </>
   );
 }

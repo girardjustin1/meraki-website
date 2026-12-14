@@ -2,6 +2,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { AsOf } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 import { SalonCompetitors, CompetitorNotes } from '../competitors';
 
 <Meta title="SEO progress/Channels/Competitors" />
@@ -31,6 +32,14 @@ import { SalonCompetitors, CompetitorNotes } from '../competitors';
 
 <ChannelIntro id="competitors" />
 
+## How are we doing?
+
+<PageAnswer page="competitors" />
+
+## Focus on these
+
+<FixFirst page="competitors" />
+
 ## Before and now
 
 <ChannelMetrics id="competitors" />
@@ -45,8 +54,16 @@ import { SalonCompetitors, CompetitorNotes } from '../competitors';
 
 <CompetitorNotes />
 
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="competitors" />
+
 ## Done and next
 
 <ChannelProgress id="competitors" />
+
+<PageFooter page="competitors" />
 
 </Page>

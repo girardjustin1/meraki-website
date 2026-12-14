@@ -279,7 +279,7 @@ export const PageTemplateAnswer: Story = {
   ),
 };
 export const PageTemplateFixFirst: Story = {
-  name: 'Page template: fix first (Dec 14)',
+  name: 'Page template: focus on these (Dec 14)',
   render: () => (
     <div style={wide}>
       <FixFirst page="overview" />
@@ -292,6 +292,45 @@ export const PageTemplateSolutions: Story = {
     <div style={wide}>
       <PageSolutions page="overview" />
       <PageFooter page="overview" />
+    </div>
+  ),
+};
+/** Dec 14: every channel page opens the same way. Reviews as the example. */
+export const PageTemplateChannel: Story = {
+  name: 'Page template on a channel page: Reviews (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageAnswer page="reviews" />
+      <FixFirst page="reviews" />
+    </div>
+  ),
+};
+/** The same top at phone width, as the owner may read it. */
+export const PageTemplateChannelPhone: Story = {
+  name: 'Page template on a channel page, phone width: Bookings and calls (Dec 14)',
+  render: () => (
+    <div style={{ maxWidth: 390 }}>
+      <PageAnswer page="bookings-and-calls" />
+      <FixFirst page="bookings-and-calls" />
+    </div>
+  ),
+};
+/** The neutral grey tag for anything that needs the owner’s answer: never shown as approved or done. */
+export const PageTemplateNeedsAnswer: Story = {
+  name: 'Page template: “Needs your answer” tag (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <FixFirst page="google-search" />
+    </div>
+  ),
+};
+/** “Words on this page”: explains only the technical words the page actually uses. */
+export const PageTemplateWords: Story = {
+  name: 'Page template: words on this page (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <PageSolutions page="website-health" />
+      <PageFooter page="website-health" />
     </div>
   ),
 };
