@@ -284,11 +284,26 @@ export interface MapRescan {
     pointChanges: PointChanges | null;
     plain: string;
     class: string;
+    /** Searches a month in Massachusetts for this search’s family, and its rank (1 = most searched). */
+    demandMonthlyMA?: number | null;
+    demandRank?: number | null;
   }[];
   perSalon: { salon: string; sentence: string }[];
   noise: string;
   confounders: string[];
   nextCheck: string;
+  demand?: MapDemand;
+}
+
+/** How many people search for each map keyword in Massachusetts (Dec 14). Search volumes are public. */
+export interface MapDemand {
+  source: string;
+  rule?: string;
+  families: { keyword: string; label: string; monthlyMA: number; covers: string; parts: { keywords: string[]; monthly: number }[]; demandRank: number; plain: string }[];
+  line: string;
+  /** Which maps to work on first. status "waiting on owner" is shown as a neutral tag, never as done. */
+  mapPriority: { rank: number; salon: string; keyword: string; why: string; status?: string; waitingOn?: string }[];
+  mapPriorityNote?: string;
 }
 
 export const isScan = (s: MapGrid['now']): s is GridScan => 'points' in s;

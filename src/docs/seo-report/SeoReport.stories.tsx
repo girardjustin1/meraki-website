@@ -8,6 +8,7 @@ import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSum
 import { FixFirst, PageAnswer, PageFooter, PageSolutions } from './template';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 import { FocusOnThese, SearchPriorityTable } from './searchpriority';
+import { MapDemand, MapPriority } from './mapdemand';
 
 /**
  * The blocks of the SEO progress report, one per story, so each can be
@@ -348,6 +349,31 @@ export const SearchPriorityWithoutData: Story = {
     <div style={bookWide}>
       <FocusOnThese data={null} />
       <SearchPriorityTable data={null} />
+    </div>
+  ),
+};
+export const MapPriorityCards: Story = {
+  name: 'Google Maps: start with these maps (Dec 14)',
+  render: () => (
+    <div style={bookWide}>
+      <MapPriority />
+    </div>
+  ),
+};
+export const MapDemandBars: Story = {
+  name: 'Google Maps: how many people search for each (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapDemand />
+    </div>
+  ),
+};
+export const MapDemandWithoutData: Story = {
+  name: 'Google Maps demand and priority without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapPriority data={null} />
+      <MapDemand data={null} />
     </div>
   ),
 };

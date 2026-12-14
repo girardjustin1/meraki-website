@@ -4,6 +4,8 @@ import { AsOf, MapRanks } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
 import { MapGrids } from '../mapgrid';
 import { MapRescanTable } from '../rescan';
+import { MapDemand, MapPriority } from '../mapdemand';
+import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 
 <Meta title="SEO progress/Channels/Google Maps and profiles" />
 
@@ -31,6 +33,26 @@ import { MapRescanTable } from '../rescan';
 
 <ChannelIntro id="google-maps" />
 
+## How are we doing?
+
+<PageAnswer page="google-maps" />
+
+## Start with these maps
+
+The maps to work on first: the most-searched keywords where we lost ground. Each card links to its salon’s re-scan below.
+
+<MapPriority />
+
+## How many people search for each
+
+How many people across Massachusetts search for each map keyword in a month, so a lost spot on a busy search counts for more than one on a quiet search.
+
+<MapDemand />
+
+## Fix first
+
+<FixFirst page="google-maps" />
+
 ## Before and now
 
 <ChannelMetrics id="google-maps" />
@@ -51,8 +73,16 @@ Each circle is a spot on the map where someone searched. The number is where the
 
 <MapRanks />
 
+## Every proposed change
+
+Each circle is one change, placed by how much it should help (up) and how much work it is (right). Quick wins sit top left. Point at a circle for the change, or open the full list under the chart.
+
+<PageSolutions page="google-maps" />
+
 ## Done and next
 
 <ChannelProgress id="google-maps" />
+
+<PageFooter page="google-maps" />
 
 </Page>

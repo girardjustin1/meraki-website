@@ -35,8 +35,9 @@ export function MapRescanTable({ data = defaultReport, salon }: { data?: SeoRepo
       {salons.map((sal) => {
         const rows = r.rows.filter((row) => row.salon === sal);
         const sentence = r.perSalon.find((p) => p.salon === sal)?.sentence;
+        const demand = rows.some((row) => row.demandMonthlyMA != null);
         return (
-          <figure key={sal} className={s.figure}>
+          <figure key={sal} id={`map-rescan-${sal}`} className={s.figure}>
             <figcaption>
               <p className={s.title}>
                 {salonName(sal)}: {day(r.baselineDate)} vs {day(r.scanDate)}, same searches, same grid
@@ -47,6 +48,7 @@ export function MapRescanTable({ data = defaultReport, salon }: { data?: SeoRepo
               <thead>
                 <tr>
                   <th scope="col">Search</th>
+                  {demand && <th scope="col">Searches a month in Massachusetts</th>}
                   <th scope="col">In the top 3</th>
                   <th scope="col">Shows up at</th>
                   <th scope="col">Average rank where shown</th>
@@ -58,6 +60,16 @@ export function MapRescanTable({ data = defaultReport, salon }: { data?: SeoRepo
                 {rows.map((row) => (
                   <tr key={row.gridId}>
                     <th scope="row">“{row.keyword}”</th>
+                    {demand && (
+                      <td>
+                        {row.demandMonthlyMA != null ? `≈${row.demandMonthlyMA.toLocaleString('en-US')}` : '–'}
+                        {row.demandRank != null && (
+                          <span className={s.caption} style={{ display: 'block' }}>
+                            {row.demandRank === 1 ? 'most searched' : `#${row.demandRank} of ${new Set(r.rows.map((x) => x.keyword)).size}`}
+                          </span>
+                        )}
+                      </td>
+                    )}
                     <td>
                       {row.before.top3Label} → <strong>{row.now?.top3Label ?? '–'}</strong>
                     </td>
@@ -90,6 +102,7 @@ export function MapRescanTable({ data = defaultReport, salon }: { data?: SeoRepo
             </table>
             <p className={s.caption}>
               Lower rank is better. A move of {r.noiseBandTop3Points} or fewer top-3 points is treated as noise. Data from: {r.source}.
+              {demand ? ' Searches a month are for all of Massachusetts (Google Ads search volume); town-level numbers are too small to compare.' : ''}
             </p>
           </figure>
         );

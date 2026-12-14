@@ -55,7 +55,7 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 14 SEO progress report',
     status: 'in-review',
     detail: 'A weekly report on how people find the salons online, in plain words: a scorecard of ten channels, one page per channel, map grids, where we show up by town, competitors, book and call clicks, and where each number comes from. In the public library too (Justin, Dec 14), with visits, book clicks and calls shown only as a change.',
-    where: 'In the online library since Dec 14, 2026. The Dec 14 map re-scan, rivals’ links, tagged links, the /services/ test plan and the competitor websites and what people ask pages, the new page layout on the overview, Google Search in priority order, and the map with keyboard use and service areas: local branch seo-report-dec14b, not merged.',
+    where: 'In the online library since Dec 14, 2026. The Dec 14 map re-scan, rivals’ links, tagged links, the /services/ test plan and the competitor websites and what people ask pages, the new page layout on the overview, Google Search in priority order, the Google Maps page in the new layout with how many people search for each map keyword, and the map with keyboard use and service areas: local branch seo-report-dec14b, not merged.',
     links: [
       ['The report', docs('SEO progress/Overview')],
       ['What changed', docs('Project record/Dec 14 · SEO progress report')],
