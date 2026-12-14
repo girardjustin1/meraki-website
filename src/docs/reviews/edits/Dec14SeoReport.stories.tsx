@@ -37,4 +37,7 @@ export const MapGridRescanLeader = { ...reshow(SeoReportStories, 'MapGridRescanL
 export const TaggedLinks = { ...reshow(SeoReportStories, 'TaggedLinks'), name: 'Blocks · Tagged links, first seen (Dec 14)', tags: ['in-review'] };
 export const ServicesTestPlan = { ...reshow(SeoReportStories, 'ServicesTestPlan'), name: 'Blocks · The /services/ A/B test plan (Dec 14)', tags: ['in-review'] };
 export const TaggedLinksAndTestWithoutData = { ...reshow(SeoReportStories, 'TaggedLinksAndTestWithoutData'), name: 'Blocks · Tagged links and the test without the data (Dec 14)', tags: ['in-review'] };
+export const ImpactAndEffort = { ...reshow(SeoReportStories, 'ImpactAndEffort'), name: 'Blocks · Competitor websites, impact and effort (Dec 14)', tags: ['in-review'] };
+export const CompetitorWebsiteCards = { ...reshow(SeoReportStories, 'CompetitorWebsiteCards'), name: 'Blocks · Competitor websites, does well and badly (Dec 14)', tags: ['in-review'] };
+export const CompetitorWebsitesSideBySide = { ...reshow(SeoReportStories, 'CompetitorWebsitesSideBySide'), name: 'Blocks · Competitor websites, side by side and speed (Dec 14)', tags: ['in-review'] };
 export const WithoutData = { ...reshow(SeoReportStories, 'WithoutData'), name: 'Blocks · Without the data: the published library (Dec 14)', tags: ['in-review'] };

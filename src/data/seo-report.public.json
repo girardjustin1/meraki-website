@@ -1946,7 +1946,7 @@
       {
         "metric": "Phone taps",
         "change": "new",
-        "compare": "not tracked before Dec 11"
+        "compare": "tracked since Dec 11, so there is no earlier number to compare"
       },
       {
         "metric": "Gift card purchases",
@@ -2263,7 +2263,7 @@
   },
   "competitors": {
     "title": "Who we're up against",
-    "source": "Local Falcon map grids, Nov 23 (existing scans; 7x7, Lynnfield 2 mi, Newburyport 3 mi). top3SharePct = % of the map where the business is in Google's top 3. Ratings and review counts are public Google figures (Nov 23, with Localo updates to Dec 14). Dec 14 re-scan: same settings (the team, Justin's yes); see top3SharePctDec14 and rescanDec14.",
+    "source": "Local Falcon map grids, Nov 23 (existing scans; 7x7, Lynnfield 2 mi, Newburyport 3 mi). top3SharePct = % of the map where the business is in Google's top 3. Ratings and review counts are public Google figures (Nov 23, with Localo updates to Dec 14). Dec 14 re-scan: same settings (on Justin's yes); see top3SharePctDec14 and rescanDec14.",
     "salons": [
       {
         "salon": "lynnfield",
@@ -2526,7 +2526,7 @@
               "googleMaps": "https://www.google.com/maps/place/?q=place_id:ChIJ22B9IXUL44kRnf85Rxz6x2Y"
             },
             "infoFrom": "Local Falcon Dec 14 report data (Google listing fields), read free. Rating and reviews as of Dec 14.",
-            "flagRule": "Flag the team if, on the Dec 18 Localo check, it is in the top 3 ahead of Meraki at more than 3 points on either Lynnfield near-me map (baseline: 3 of 39 on both, Nov 29 and Dec 11), or shows up in the top 3 on a Lynnfield town-name map.",
+            "flagRule": "Flag it to the team if, on the Dec 18 Localo check, it is in the top 3 ahead of Meraki at more than 3 points on either Lynnfield near-me map (baseline: 3 of 39 on both, Nov 29 and Dec 11), or shows up in the top 3 on a Lynnfield town-name map.",
             "nextCheck": "2026-12-18 (Localo, free)",
             "milesFromSalon": 1.4,
             "localFalcon": {
@@ -2874,7 +2874,7 @@
       "internalOnly": "For the internal Competitors page in Storybook only. Never link to competitors from the public site."
     }
   },
-  "reportStructure": "channels (standard from 2026-12-14): every weekly and monthly report uses channels + sources + mapGrids; plus realQuestions (Search Console long-search filter) from 2026-12-14 Plus servicePages, clickSources, sankey and pageHealth (from Dec 14). Plus abTest (from Dec 14). Plus campaignWatch (from Dec 14). Plus mapRescan (from Dec 14). Plus serviceAreas (from Dec 14).",
+  "reportStructure": "channels (standard from 2026-12-14): every weekly and monthly report uses channels + sources + mapGrids; plus realQuestions (Search Console long-search filter) from 2026-12-14 Plus servicePages, clickSources, sankey and pageHealth (from Dec 14). Plus abTest (from Dec 14). Plus campaignWatch (from Dec 14). Plus mapRescan (from Dec 14). Plus serviceAreas (from Dec 14). Plus competitorSiteAudit (from Dec 14).",
   "channels": [
     {
       "id": "google-search",
@@ -3611,7 +3611,8 @@
         "Local Falcon"
       ],
       "reuses": [
-        "competitors"
+        "competitors",
+        "competitorSiteAudit"
       ],
       "metrics": [
         {
@@ -25706,7 +25707,7 @@
     "note": "Local Falcon grids (7×7, 2 mi at Lynnfield, 3 mi at Newburyport) are the like-for-like Nov 23 baseline. Localo grids track different, town-named keywords on wider rings (up to about 14 mi); compare Localo with Localo only. The Nov 30 Local Falcon scans (5-mile radius) are left out.",
     "ourRank": "null means Meraki isn't in the top 20 at that point.",
     "summaryFields": "avgRankWhenFound averages only the points where we show up; avgRankAll counts a miss as 21; top3SharePct is the share of all points where we're 1–3; top1Leader is the business that's #1 on the most points.",
-    "freshScanCost": "Done Dec 14: 10 like-for-like grids, 490 credits (the team, Justin's yes). The next one, about Jan 8, needs Justin's yes again.",
+    "freshScanCost": "Done Dec 14: 10 like-for-like grids, 490 credits (on Justin's yes). The next one, about Jan 8, needs Justin's yes again.",
     "headline": [
       "Local Falcon re-scan (Dec 14 vs Nov 23, same settings): Lynnfield — On the nail searches: fewer top-3 spots for nail salon, pedicure; top-3 spots about the same but shown at fewer points for gel nails. The drops are in the same direction as Localo's town-name maps (Nov 29 → Dec 11), so this looks like a real dip, not just noise, but it's three days after the Google profile changes went live; recheck before acting. Newburyport — On the nail searches: more top-3 spots for nail salon; top-3 spots about the same but shown at fewer points for gel nails; about the same for pedicure.",
       "Lynnfield's town-name map positions dropped between Nov 29 and Dec 11: top-3 share fell from 85% to 51% on “nail salon lynnfield” and from 87% to 36% on “lynnfield nail salon”. MiniLuxe Lynnfield and Faith Nails Lynnfield took the #1 spots. Recheck on the next free scan (about Dec 18) before acting.",
@@ -28964,7 +28965,7 @@
     ],
     "noSlashCheck": {
       "checked": "2026-12-14",
-      "finding": "No problem to fix. Every internal link on the live site and in the meraki-website source ends in a slash. The slashless URLs (/services/massage, /services/brows, /services/facials, /services/waxing) answer 308 to the slashed URL in one hop.",
+      "finding": "No problem to fix. Every internal link on the live site and in the meraki-website source ends in a slash. The slashless URLs (/services/massage, /services/brows, /services/facials, /services/waxing) answer 308 to the slashed URL in one hop. Google Analytics shows the same tiny pattern on all four, so it was most likely one visitor or a crawler typing them.",
       "related": "Old Wix URLs take two hops: a 308 that adds the slash (/nails → /nails/), then a 301 to the new page (/services/nails-and-pedicures/). Collapsing that to one hop would help Google swap the old URLs out faster. Owner: Design."
     },
     "measure": {
@@ -29429,17 +29430,17 @@
         "share": 4.7
       },
       {
-        "source": "ch_gbp",
-        "target": "lp_home",
-        "value": 1.97,
-        "share": 8.5
-      },
-      {
         "source": "lp_lf",
         "target": "st_left",
         "value": 1.97,
         "share": 35.7,
         "salon": "Lynnfield"
+      },
+      {
+        "source": "ch_gbp",
+        "target": "lp_home",
+        "value": 1.97,
+        "share": 8.5
       },
       {
         "source": "lp_nails",
@@ -29478,16 +29479,16 @@
         "share": 4
       },
       {
-        "source": "ch_gbp",
-        "target": "lp_services",
-        "value": 0.66,
-        "share": 2.8
-      },
-      {
         "source": "lp_nails",
         "target": "st_book",
         "value": 0.66,
         "share": 27.8
+      },
+      {
+        "source": "ch_gbp",
+        "target": "lp_services",
+        "value": 0.66,
+        "share": 2.8
       },
       {
         "source": "ch_direct",
@@ -29495,6 +29496,12 @@
         "value": 0.52,
         "share": 1.2,
         "salon": "Lynnfield"
+      },
+      {
+        "source": "ch_other",
+        "target": "lp_home",
+        "value": 0.39,
+        "share": 60
       },
       {
         "source": "ch_direct",
@@ -29509,16 +29516,16 @@
         "share": 100
       },
       {
-        "source": "ch_other",
-        "target": "lp_home",
-        "value": 0.39,
-        "share": 60
-      },
-      {
         "source": "ch_google",
         "target": "lp_services",
         "value": 0.39,
         "share": 1.4
+      },
+      {
+        "source": "ch_othersearch",
+        "target": "lp_services",
+        "value": 0.26,
+        "share": 10
       },
       {
         "source": "ch_ref",
@@ -29532,12 +29539,6 @@
         "value": 0.26,
         "share": 0.6,
         "salon": "Newburyport"
-      },
-      {
-        "source": "ch_othersearch",
-        "target": "lp_services",
-        "value": 0.26,
-        "share": 10
       },
       {
         "source": "ch_other",
@@ -29559,17 +29560,17 @@
         "share": 0.6
       },
       {
-        "source": "ch_google",
-        "target": "lp_nails",
-        "value": 0.13,
-        "share": 0.5
-      },
-      {
         "source": "ch_othersearch",
         "target": "lp_nb",
         "value": 0.13,
         "share": 5,
         "salon": "Newburyport"
+      },
+      {
+        "source": "ch_google",
+        "target": "lp_nails",
+        "value": 0.13,
+        "share": 0.5
       }
     ],
     "label": "Launch to date",
@@ -29753,17 +29754,17 @@
             "share": 10.5
           },
           {
-            "source": "ch_direct",
-            "target": "lp_other",
-            "value": 4.57,
-            "share": 10
-          },
-          {
             "source": "lp_lf",
             "target": "st_book",
             "value": 4.57,
             "share": 61,
             "salon": "Lynnfield"
+          },
+          {
+            "source": "ch_direct",
+            "target": "lp_other",
+            "value": 4.57,
+            "share": 10
           },
           {
             "source": "lp_other",
@@ -29785,22 +29786,16 @@
             "share": 47.7
           },
           {
-            "source": "lp_services",
-            "target": "st_left",
-            "value": 2.93,
-            "share": 100
-          },
-          {
             "source": "ch_direct",
             "target": "lp_nails",
             "value": 2.93,
             "share": 6.4
           },
           {
-            "source": "ch_gbp",
-            "target": "lp_home",
-            "value": 2.74,
-            "share": 9.1
+            "source": "lp_services",
+            "target": "st_left",
+            "value": 2.93,
+            "share": 100
           },
           {
             "source": "lp_lf",
@@ -29810,22 +29805,28 @@
             "salon": "Lynnfield"
           },
           {
+            "source": "ch_gbp",
+            "target": "lp_home",
+            "value": 2.74,
+            "share": 9.1
+          },
+          {
             "source": "lp_nails",
             "target": "st_left",
             "value": 2.38,
             "share": 72.2
           },
           {
-            "source": "ch_direct",
-            "target": "lp_services",
-            "value": 1.83,
-            "share": 4
-          },
-          {
             "source": "ch_othersearch",
             "target": "lp_home",
             "value": 1.83,
             "share": 90.9
+          },
+          {
+            "source": "ch_direct",
+            "target": "lp_services",
+            "value": 1.83,
+            "share": 4
           },
           {
             "source": "lp_home",
@@ -29846,10 +29847,10 @@
             "share": 4.3
           },
           {
-            "source": "ch_gbp",
-            "target": "lp_services",
+            "source": "ch_ref",
+            "target": "lp_home",
             "value": 0.91,
-            "share": 3
+            "share": 71.4
           },
           {
             "source": "lp_nails",
@@ -29858,10 +29859,10 @@
             "share": 27.8
           },
           {
-            "source": "ch_ref",
-            "target": "lp_home",
+            "source": "ch_gbp",
+            "target": "lp_services",
             "value": 0.91,
-            "share": 71.4
+            "share": 3
           },
           {
             "source": "ch_direct",
@@ -29897,13 +29898,13 @@
           },
           {
             "source": "ch_other",
-            "target": "lp_other",
+            "target": "lp_home",
             "value": 0.37,
             "share": 50
           },
           {
             "source": "ch_other",
-            "target": "lp_home",
+            "target": "lp_other",
             "value": 0.37,
             "share": 50
           },
@@ -29915,22 +29916,10 @@
             "salon": "Lynnfield"
           },
           {
-            "source": "ch_google",
-            "target": "lp_services",
-            "value": 0.18,
-            "share": 0.9
-          },
-          {
             "source": "ch_gbp",
             "target": "lp_nails",
             "value": 0.18,
             "share": 0.6
-          },
-          {
-            "source": "ch_google",
-            "target": "lp_nails",
-            "value": 0.18,
-            "share": 0.9
           },
           {
             "source": "ch_othersearch",
@@ -29938,6 +29927,18 @@
             "value": 0.18,
             "share": 9.1,
             "salon": "Newburyport"
+          },
+          {
+            "source": "ch_google",
+            "target": "lp_services",
+            "value": 0.18,
+            "share": 0.9
+          },
+          {
+            "source": "ch_google",
+            "target": "lp_nails",
+            "value": 0.18,
+            "share": 0.9
           }
         ],
         "label": "Full new-site days",
@@ -30719,7 +30720,7 @@
           {
             "url": "/gel-manicure-aftercare",
             "state": "404, unknown to Google",
-            "action": "Design is adding a redirect to /journal/gel-manicure-aftercare/ (the team asked)."
+            "action": "Design is adding a redirect to /journal/gel-manicure-aftercare/."
           }
         ],
         "softFourOhFours": "The Search Console API has no coverage report. None of the 30 inspected URLs is a soft 404. Justin can check Indexing → Pages in the Search Console UI for the full list.",
@@ -30920,7 +30921,7 @@
       "secondary": [
         {
           "name": "Next-step rate for sessions that start on /services/",
-          "why": ""
+          "why": "Answers the Google profile Menu question directly, but few sessions start on /services/, so it needs about 6 weeks (see sample)."
         },
         {
           "name": "Bounce rate on /services/ (landing sessions)",
@@ -30943,7 +30944,7 @@
         {
           "name": "Mixed sessions",
           "threshold": 10,
-          "rule": "Sessions that saw both versions = (A sessions + B sessions) − all /services/ sessions, as a % of all /services/ sessions. Checked every weekly readout. Above 10%: SEO flags the team that week and Design switches from cookie-free to sessionStorage-sticky assignment (Justin, Dec 14). Mixed sessions stay in both arms but weaken the test."
+          "rule": "Sessions that saw both versions = (A sessions + B sessions) − all /services/ sessions, as a % of all /services/ sessions. Checked every weekly readout. Above 10%: SEO flags it to the team that week and Design switches from cookie-free to sessionStorage-sticky assignment (Justin, Dec 14). Mixed sessions stay in both arms but weaken the test."
         },
         {
           "name": "Harm",
@@ -30963,9 +30964,9 @@
         "from": 5,
         "to": 25,
         "perVersion": 55,
-        "note": "the team's ~45 is close: the normal approximation gives 49, but with these small rates Fisher needs about 55 per version for 80% power (45 per version gives about 71%)."
+        "note": "The earlier estimate of ~45 is close: the normal approximation gives 49, but with these small rates Fisher needs about 55 per version for 80% power (45 per version gives about 71%)."
       },
-      "traffic": "",
+      "traffic": "Daily traffic is private (🔒). At current traffic the primary readout takes about 21 days and the landing-only secondary about 5–6 weeks.",
       "duration": "Primary: about 21 days. Landing-only secondary: about 5–6 weeks."
     },
     "stoppingRule": [
@@ -30990,7 +30991,7 @@
       ],
       "customDimension": {
         "required": true,
-        "why": "GA4 only reports an event parameter (in standard reports, explorations and the Data API the SEO check reads) after it is registered as a custom dimension, and only from that moment on. It is not retroactive, so it must be registered BEFORE the test goes live.",
+        "why": "GA4 only reports an event parameter (in standard reports, explorations and the Data API the SEO reports read) after it is registered as a custom dimension, and only from that moment on. It is not retroactive, so it must be registered BEFORE the test goes live.",
         "settings": {
           "where": "GA4 Admin → Data display → Custom definitions → Create custom dimension",
           "Dimension name": "services_variant",
@@ -30999,8 +31000,12 @@
           "Event parameter": "services_variant",
           "Data API name after creation": "customEvent:services_variant"
         },
-        "capacity": "7 of 50 event-scoped custom dimensions are in use today; this makes 8.",
-        "whoDoesIt": "Justin (a GA4 admin write). Not done by the SEO check."
+        "capacity": "7 of 50 event-scoped custom dimensions are in use (checked 2026-12-14); services_variant makes 8.",
+        "whoDoesIt": "Justin (a GA4 admin write). Not done by the SEO check.",
+        "registered": false,
+        "registeredCheckedOn": "2026-12-14",
+        "sourceButtonRegistered": false,
+        "status": "Not registered yet (checked 2026-12-14). Justin registers it on launch; the test can't launch before."
       },
       "consentNote": "No cookie and no personal data. Visitors who opted out via the privacy pill send no GA4 events, which affects both versions equally.",
       "seoNote": "Same-URL testing is fine with Google if Googlebot isn't singled out, the canonical stays /services/, and the test is temporary. Remove the losing version when done."
@@ -31285,7 +31290,7 @@
   "mapRescan": {
     "title": "Map re-scan: Nov 23 vs Dec 14 (Local Falcon, like for like)",
     "what": "Same settings as the Nov 23 baseline: Google Maps, 7×7 grid (49 points), same center on each salon, Lynnfield 2 mi, Newburyport 3 mi, same five keywords. Top 3 = the map pack people see first. Local Falcon's SoLV is the same thing as top-3 share; ARP is its average rank at the points where Meraki shows up (lower is better; blank when Meraki isn't on the map).",
-    "settings": "Run by the team on Justin's direct yes, Dec 14 about 10:27 am ET: 10 scans, 490 credits. Reading the reports is free; no further scans were run here. The Nov 30 5-mile scans use a different radius and stay out of this comparison.",
+    "settings": "Run on Justin's direct yes, Dec 14 about 10:27 am ET: 10 scans, 490 credits. Reading the reports is free; no further scans were run here. The Nov 30 5-mile scans use a different radius and stay out of this comparison.",
     "scanDate": "2026-12-14",
     "baselineDate": "2026-11-23",
     "source": "Local Falcon",
@@ -31876,5 +31881,1384 @@
       ]
     },
     "status": "proposed (Dec 14); Justin adds them"
+  },
+  "competitorSiteAudit": {
+    "title": "Competitor websites: where Meraki’s site can win",
+    "what": "A check of two rivals’ websites (Elysian Nail Bar and MiniLuxe Lynnfield) against merakispainc.com on content, booking experience and SEO, turned into one 80/20 list of changes to OUR site.",
+    "checkedOn": "2026-12-14",
+    "method": [
+      "Public pages fetched and read as source (home, services, location, booking, contact, FAQ) on Dec 14.",
+      "robots.txt, sitemaps and llms.txt checked directly.",
+      "PageSpeed Insights (lab), mobile and desktop, for each home page and one service or location page.",
+      "Data we already hold: Local Falcon Dec 14 grids (top-3 share) and competitor links. No paid tools, no new scans, no Yelp."
+    ],
+    "headline": "Our site is already ahead on speed, schema, booking links and local pages. The gaps are content the owner can confirm quickly: hygiene and products, a pedicure/manicure comparison table, groups and parties, and walk-ins.",
+    "mapContext": {
+      "text": "On the Lynnfield map, Elysian wins mostly on its Google profile (444 reviews, 4.8 stars), not its website. Website changes help people who find us choose us and book; the map gap is mainly reviews and the Google profile (tracked in competitors and mapRescan).",
+      "lynnfieldTop3SharePct": {
+        "meraki": {
+          "nov23": {
+            "nailSalon": 26.5,
+            "pedicure": 36.7,
+            "gelNails": 8.2
+          },
+          "dec14": {
+            "nailSalon": 14.3,
+            "pedicure": 28.6,
+            "gelNails": 6.1
+          }
+        },
+        "elysian": {
+          "nov23": {
+            "nailSalon": 44.9,
+            "pedicure": 38.8,
+            "gelNails": 42.9
+          },
+          "dec14": {
+            "nailSalon": 44.9,
+            "pedicure": 44.9,
+            "gelNails": 44.9
+          }
+        },
+        "miniluxe": {
+          "nov23": {
+            "nailSalon": 26.5,
+            "pedicure": 20.4,
+            "gelNails": 18.4
+          },
+          "dec14": {
+            "nailSalon": 28.6,
+            "pedicure": 24.5,
+            "gelNails": 14.3
+          }
+        }
+      },
+      "source": "Local Falcon 7×7 grids, Nov 23 and Dec 14 (existing reports)"
+    },
+    "competitors": [
+      {
+        "id": "elysian",
+        "name": "Elysian Nail Bar",
+        "site": "https://www.elysiannailbar.com/home",
+        "where": "2 First Avenue, Centennial Park, Peabody, MA (per its Contact page)",
+        "platform": "Google Sites (5 pages: Home, Services, Book Appointment, Group Bookings, Contact)",
+        "bookingTool": "MySalonOnline booking widget embedded on the Book Appointment page; no per-service or deep link",
+        "mapShareLynnfield": {
+          "nov23": {
+            "nailSalon": 44.9,
+            "pedicure": 38.8,
+            "gelNails": 42.9
+          },
+          "dec14": {
+            "nailSalon": 44.9,
+            "pedicure": 44.9,
+            "gelNails": 44.9
+          }
+        },
+        "whyTheyRank": "Elysian is #1 most often on our Lynnfield map grids because of its Google profile (444 reviews, 4.8 stars, reviews added every week) and its spot between Lynnfield and Peabody, not because of its website. The website itself is thin.",
+        "doesWell": [
+          "Clear price ladder on the Services page: Express, Classic, Spa and Deluxe, each listing exactly which steps it includes (soak, cuticle care, callus removal, hot stone, paraffin).",
+          "A Group Bookings page, and Sundays are kept for group events.",
+          "Very simple navigation: five items, with Book Appointment at the top level.",
+          "Hours, address and phone on one Contact page."
+        ],
+        "doesBadly": [
+          "No meta descriptions; titles are just “Elysian Nail Bar - Services” with no town or service words.",
+          "No schema at all (no NailSalon/LocalBusiness, no FAQ).",
+          "No robots.txt, no sitemap and no llms.txt (all return 404).",
+          "Phone number is plain text on every page; no tap-to-call link.",
+          "Mobile first screen is a hero photo with no Book button or phone number.",
+          "Slow on mobile: home page performance 61 with a 26.2 s Largest Contentful Paint; Services page 21.7 s.",
+          "All 5 images on the home page have no alt text; color-contrast check fails.",
+          "Prices shown without a $ sign, no durations, no FAQ, no reviews, no gift cards, no hygiene or product information.",
+          "Town names: only “Peabody” once, on the Contact page.",
+          "Two URLs serve the same home page (/ and /home) with no canonical tag."
+        ]
+      },
+      {
+        "id": "miniluxe",
+        "name": "MiniLuxe (Lynnfield studio + brand site)",
+        "site": "https://miniluxe.com/pages/lynnfield",
+        "where": "245 Market Street, Lynnfield, MA (MarketStreet Lynnfield)",
+        "platform": "Shopify (brand store + studio pages); about 20+ studios in one site",
+        "bookingTool": "MiniLuxe's own scheduling site (scheduling.miniluxe.com) with a Lynnfield-studio link on the location page; the brand home page's Book link goes to the all-studios picker",
+        "mapShareLynnfield": {
+          "nov23": {
+            "nailSalon": 26.5,
+            "pedicure": 20.4,
+            "gelNails": 18.4
+          },
+          "dec14": {
+            "nailSalon": 28.6,
+            "pedicure": 24.5,
+            "gelNails": 14.3
+          }
+        },
+        "whyTheyRank": "MiniLuxe ranks on its Google profile and the MarketStreet location; its Google profile's website link points to the Lynnfield page (per our competitor links, Dec 14).",
+        "doesWell": [
+          "The Lynnfield page answers sanitation in detail: autoclave sterilization, single-use files and buffers, surfaces disinfected between guests, clean-air ventilation, hand washing and fresh gloves, illness rescheduling.",
+          "It names the products for each finish: The GelBottle for gel (HEMA-free option), Dazzle Dry for “performance” polish, its own 8-free polish. Waxing: low-temperature wax and “no double-dipping, ever”.",
+          "It answers walk-ins (“we accept walk-ins at all studios, but recommend booking”) and parking on the location page.",
+          "Studio-specific booking link and a tap-to-call link on the Lynnfield page; a Book bar sits at the top of the mobile screen.",
+          "Services page lists tiers (Classic, Deluxe, Ultimate) with “starting at” prices and add-on prices; teen services; group booking page; gift cards sold online.",
+          "Reviews are labeled by studio (for example “Nicole C., Lynnfield Studio”).",
+          "Lots of real studio and nail photos; a blog with 25 articles in its sitemap."
+        ],
+        "doesBadly": [
+          "Two Lynnfield URLs (/pages/lynnfield and /pages/lynnfield-location), each canonical to itself and both in the sitemap, so they compete with each other.",
+          "Test and template pages are in the public sitemap (for example locations-test, location-template-tampa).",
+          "Template copy leak: the Lynnfield page says “MiniLuxe’s Water Street Tampa location is its first in Florida”.",
+          "Hours conflict: the meta description says Monday–Friday 10 to 8; the page itself says Monday 10 to 6.",
+          "Location page schema is Organization only: no NailSalon/LocalBusiness, address or hours in schema, and no FAQPage despite a visible FAQ.",
+          "Three H1s on the Lynnfield page; the brand home page H1 is empty.",
+          "Slow on mobile: Lynnfield page performance 51 with a 23.2 s Largest Contentful Paint; Services page 48 with 1.2 s of blocking time.",
+          "On mobile the cookie banner covers about half the first screen, including the phone number.",
+          "No service durations; the FAQ page's meta description still leads with COVID; agents.md and llms.txt cover product shopping only, not booking a service."
+        ]
+      }
+    ],
+    "merakiStrengths": [
+      "Fastest of the three on every page tested: mobile performance 96–100, desktop 99–100, accessibility and SEO 100 (Lynnfield page mobile Largest Contentful Paint 0.9 s).",
+      "Full local schema: NailSalon with address, hours and booking action; FAQPage, Service/Offer and breadcrumbs on location and service pages.",
+      "Every page has a town-and-service title and a meta description; one clean URL per page; sitemap and robots.txt in order.",
+      "Sticky Book Now + Call bar on mobile; tap-to-call for both salons; per-salon booking links.",
+      "Prices and times on the services menu (48 prices, 29 durations on /services/); “what’s included” on every service page.",
+      "Holiday hours stated on the location pages and the FAQ.",
+      "llms.txt and llms-full.txt with per-salon facts, services and policies for AI assistants.",
+      "The location pages are the Google profile website landing pages (gbp-website links seen in Google Analytics since the UTM change).",
+      "Journal (7 guides) and a full FAQ page; gift cards page with online eGift."
+    ],
+    "lessonsFromTheirMistakes": [
+      "Never publish a location page at two URLs; keep test pages out of the sitemap.",
+      "Check that hours match everywhere (page, meta description, schema, Google profile).",
+      "Don’t let template text from one salon appear on the other salon’s page.",
+      "Keep the privacy notice small on phones so Book and Call stay visible (our opt-out pill already does this)."
+    ],
+    "comparison": [
+      {
+        "area": "content",
+        "check": "Service pages: depth",
+        "meraki": "Own page per service (60+), what’s included, price, time, FAQ",
+        "elysian": "One Services page, tier lists",
+        "miniluxe": "One Services page + tier blurbs on location page",
+        "leader": "meraki"
+      },
+      {
+        "area": "content",
+        "check": "Prices shown",
+        "meraki": "Yes, “from” prices on hub and service pages",
+        "elysian": "Yes, but no $ sign",
+        "miniluxe": "Yes, “starting at” + add-ons",
+        "leader": "tie"
+      },
+      {
+        "area": "content",
+        "check": "Durations shown",
+        "meraki": "Yes",
+        "elysian": "No",
+        "miniluxe": "No",
+        "leader": "meraki"
+      },
+      {
+        "area": "content",
+        "check": "Side-by-side tier comparison (what each manicure/pedicure includes)",
+        "meraki": "No (generic list per service page)",
+        "elysian": "Yes (Express → Deluxe steps)",
+        "miniluxe": "Partly (tier names + prices)",
+        "leader": "elysian"
+      },
+      {
+        "area": "content",
+        "check": "Location / town pages",
+        "meraki": "Two location pages, town names throughout",
+        "elysian": "None (address on Contact only)",
+        "miniluxe": "One studio page (duplicated at two URLs)",
+        "leader": "meraki"
+      },
+      {
+        "area": "content",
+        "check": "Journal / blog",
+        "meraki": "7 guides",
+        "elysian": "None",
+        "miniluxe": "25 articles (brand-wide)",
+        "leader": "miniluxe"
+      },
+      {
+        "area": "content",
+        "check": "Photos",
+        "meraki": "Painted stand-ins (real-photo shot list in progress)",
+        "elysian": "A few real studio photos",
+        "miniluxe": "Many real studio and nail photos",
+        "leader": "miniluxe"
+      },
+      {
+        "area": "content",
+        "check": "Reviews on site",
+        "meraki": "Star rating + quotes on home, location and service pages",
+        "elysian": "None",
+        "miniluxe": "Quotes labeled by studio",
+        "leader": "tie"
+      },
+      {
+        "area": "content",
+        "check": "Gift cards",
+        "meraki": "Page + online eGift",
+        "elysian": "None",
+        "miniluxe": "Online gift cards",
+        "leader": "tie"
+      },
+      {
+        "area": "content",
+        "check": "Groups and parties",
+        "meraki": "Nothing on the site",
+        "elysian": "Group Bookings page; Sundays for groups",
+        "miniluxe": "Group booking page",
+        "leader": "competitors"
+      },
+      {
+        "area": "content",
+        "check": "Hygiene detail",
+        "meraki": "Autoclave + single-use (short lines)",
+        "elysian": "None",
+        "miniluxe": "Seven measures listed on Lynnfield page",
+        "leader": "miniluxe"
+      },
+      {
+        "area": "content",
+        "check": "Products named",
+        "meraki": "A brand or two in the FAQ",
+        "elysian": "None",
+        "miniluxe": "Brand per finish, HEMA-free, 8-free, wax type",
+        "leader": "miniluxe"
+      },
+      {
+        "area": "content",
+        "check": "Walk-ins answered",
+        "meraki": "Not yet (question with the owner)",
+        "elysian": "No",
+        "miniluxe": "Yes",
+        "leader": "miniluxe"
+      },
+      {
+        "area": "content",
+        "check": "Staff bios",
+        "meraki": "No",
+        "elysian": "No",
+        "miniluxe": "No",
+        "leader": "none"
+      },
+      {
+        "area": "site",
+        "check": "Taps from home to the booking tool",
+        "meraki": "1 (Book → salon booking page)",
+        "elysian": "1 (Book page; widget inside it)",
+        "miniluxe": "1 from studio page; 2+ from brand home",
+        "leader": "tie"
+      },
+      {
+        "area": "site",
+        "check": "Booking deep links",
+        "meraki": "Per salon (and per service, live Dec 14)",
+        "elysian": "No",
+        "miniluxe": "Per studio",
+        "leader": "meraki"
+      },
+      {
+        "area": "site",
+        "check": "Mobile first screen",
+        "meraki": "Headline, Book + Menu buttons, rating, sticky Book/Call bar",
+        "elysian": "Photo only, no button",
+        "miniluxe": "Book bar, then cookie banner covers half",
+        "leader": "meraki"
+      },
+      {
+        "area": "site",
+        "check": "Tap-to-call",
+        "meraki": "Yes, both salons, sticky",
+        "elysian": "No",
+        "miniluxe": "Yes",
+        "leader": "meraki"
+      },
+      {
+        "area": "site",
+        "check": "Accessibility (Lighthouse)",
+        "meraki": "100",
+        "elysian": "86–96, contrast and alt fail",
+        "miniluxe": "100",
+        "leader": "tie"
+      },
+      {
+        "area": "site",
+        "check": "Speed, mobile (Lighthouse performance)",
+        "meraki": "96–100",
+        "elysian": "61–66",
+        "miniluxe": "48–58",
+        "leader": "meraki"
+      },
+      {
+        "area": "seo",
+        "check": "Titles and meta descriptions",
+        "meraki": "Unique, town + service",
+        "elysian": "Brand only, no meta",
+        "miniluxe": "Mostly fine; hours conflict in Lynnfield meta",
+        "leader": "meraki"
+      },
+      {
+        "area": "seo",
+        "check": "H1",
+        "meraki": "One per page",
+        "elysian": "Two on home",
+        "miniluxe": "Three on Lynnfield page; empty on home",
+        "leader": "meraki"
+      },
+      {
+        "area": "seo",
+        "check": "Schema",
+        "meraki": "NailSalon, FAQPage, Service/Offer, Breadcrumb",
+        "elysian": "None",
+        "miniluxe": "Organization only",
+        "leader": "meraki"
+      },
+      {
+        "area": "seo",
+        "check": "Holiday hours in schema",
+        "meraki": "No (text only)",
+        "elysian": "No",
+        "miniluxe": "No",
+        "leader": "none"
+      },
+      {
+        "area": "seo",
+        "check": "Sitemap / robots",
+        "meraki": "Clean",
+        "elysian": "Both missing",
+        "miniluxe": "Present, but lists test pages and a duplicate",
+        "leader": "meraki"
+      },
+      {
+        "area": "seo",
+        "check": "Canonical / duplicates",
+        "meraki": "Clean",
+        "elysian": "/ and /home duplicate",
+        "miniluxe": "Two Lynnfield URLs",
+        "leader": "meraki"
+      },
+      {
+        "area": "seo",
+        "check": "Google profile landing page",
+        "meraki": "Location page",
+        "elysian": "Unknown (site has no location page)",
+        "miniluxe": "Lynnfield page",
+        "leader": "tie"
+      },
+      {
+        "area": "seo",
+        "check": "AI-assistant friendliness",
+        "meraki": "llms.txt + llms-full.txt, FAQ schema, clear facts",
+        "elysian": "Nothing",
+        "miniluxe": "Shopping-only agents.md/llms.txt",
+        "leader": "meraki"
+      }
+    ],
+    "speed": {
+      "source": "PageSpeed Insights API (Lighthouse lab data, one run per page and device), 2026-12-14",
+      "caveat": "Lab scores move a few points between runs. Treat gaps of 20+ points as real, small gaps as noise.",
+      "rows": [
+        {
+          "site": "Meraki",
+          "page": "Home",
+          "mobile": {
+            "performance": 96,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "2.7 s",
+            "cls": "0",
+            "tbt": "10 ms"
+          },
+          "desktop": {
+            "performance": 100,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "0.6 s",
+            "cls": "0.001",
+            "tbt": "0 ms"
+          },
+          "url": "https://www.merakispainc.com/"
+        },
+        {
+          "site": "Meraki",
+          "page": "Lynnfield location",
+          "mobile": {
+            "performance": 100,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "0.9 s",
+            "cls": "0",
+            "tbt": "10 ms"
+          },
+          "desktop": {
+            "performance": 100,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "0.4 s",
+            "cls": "0",
+            "tbt": "60 ms"
+          },
+          "url": "https://www.merakispainc.com/locations/lynnfield/"
+        },
+        {
+          "site": "Meraki",
+          "page": "Gel manicure & pedicure (service)",
+          "mobile": {
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "2.0 s",
+            "cls": "0",
+            "tbt": "50 ms"
+          },
+          "desktop": {
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "0.4 s",
+            "cls": "0",
+            "tbt": "100 ms"
+          },
+          "url": "https://www.merakispainc.com/services/gel-manicure-pedicure/"
+        },
+        {
+          "site": "Elysian Nail Bar",
+          "page": "Home",
+          "mobile": {
+            "performance": 61,
+            "accessibility": 90,
+            "seo": 82,
+            "lcp": "26.2 s",
+            "cls": "0.172",
+            "tbt": "60 ms"
+          },
+          "desktop": {
+            "performance": 75,
+            "accessibility": 86,
+            "seo": 82,
+            "lcp": "4.3 s",
+            "cls": "0.102",
+            "tbt": "30 ms"
+          },
+          "url": "https://www.elysiannailbar.com/home"
+        },
+        {
+          "site": "Elysian Nail Bar",
+          "page": "Services",
+          "mobile": {
+            "performance": 66,
+            "accessibility": 96,
+            "seo": 91,
+            "lcp": "21.7 s",
+            "cls": "0",
+            "tbt": "50 ms"
+          },
+          "desktop": {
+            "performance": 77,
+            "accessibility": 91,
+            "seo": 91,
+            "lcp": "3.7 s",
+            "cls": "0",
+            "tbt": "20 ms"
+          },
+          "url": "https://www.elysiannailbar.com/services"
+        },
+        {
+          "site": "MiniLuxe",
+          "page": "Home (brand)",
+          "mobile": {
+            "performance": 58,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "6.2 s",
+            "cls": "0.089",
+            "tbt": "510 ms"
+          },
+          "desktop": {
+            "performance": 84,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "1.4 s",
+            "cls": "0.001",
+            "tbt": "250 ms"
+          },
+          "url": "https://miniluxe.com/"
+        },
+        {
+          "site": "MiniLuxe",
+          "page": "Lynnfield location",
+          "mobile": {
+            "performance": 51,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "23.2 s",
+            "cls": "0.089",
+            "tbt": "670 ms"
+          },
+          "desktop": {
+            "performance": 54,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "4.5 s",
+            "cls": "0.007",
+            "tbt": "410 ms"
+          },
+          "url": "https://miniluxe.com/pages/lynnfield"
+        },
+        {
+          "site": "MiniLuxe",
+          "page": "Services",
+          "mobile": {
+            "performance": 48,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "11.4 s",
+            "cls": "0.014",
+            "tbt": "1,180 ms"
+          },
+          "desktop": {
+            "performance": 65,
+            "accessibility": 100,
+            "seo": 100,
+            "lcp": "2.1 s",
+            "cls": "0.021",
+            "tbt": "610 ms"
+          },
+          "url": "https://miniluxe.com/pages/miniluxe-services"
+        }
+      ]
+    },
+    "opportunities": [
+      {
+        "id": "hygiene-products",
+        "title": "Spell out how we clean and what we use",
+        "area": "content",
+        "whatToChange": "Add a short “Clean tools, clean products” block to both location pages and to the nails, pedicure and waxing pages, plus 2–3 FAQ questions (FAQPage schema is already in place). Use only facts the owner confirms: autoclave and single-use files and buffers (confirmed), how pedicure tubs are cleaned between guests, waxing with no double-dipping, which gel and polish brands are used, and whether HEMA-free gel is offered.",
+        "impact": 4,
+        "effort": 2,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "FAQ lists seven sanitation measures and names a brand for each finish (gel, performance polish, regular polish) plus low-temp wax with no double-dipping."
+          },
+          {
+            "url": "https://www.elysiannailbar.com/services",
+            "saw": "No sanitation or product information on any of the five pages."
+          },
+          {
+            "url": "https://www.merakispainc.com/locations/lynnfield/",
+            "saw": "One bullet: “Tools sterilized in a medical-grade autoclave”; FAQ names one or two brands; nothing on waxing hygiene or gel brand."
+          }
+        ],
+        "owner": [
+          "The owner",
+          "copywriter",
+          "Design"
+        ],
+        "why": "Hygiene is the first worry for new nail clients, and new clients are the 2027 priority. Clear facts also give AI assistants something specific to quote.",
+        "measure": "Book-tap rate on the two location pages and the pedicure pages, 4 weeks before vs after (Google Analytics); AI-assistant mentions in Local Falcon AI scans if one is run later.",
+        "inFlight": null,
+        "quadrant": "quick win",
+        "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar"
+          ],
+          "matches": [
+            "MiniLuxe"
+          ]
+        },
+        "rank": 1
+      },
+      {
+        "id": "tier-table",
+        "title": "A side-by-side table of manicure and pedicure options",
+        "area": "content",
+        "whatToChange": "On the nails & pedicures page (not /services/, which is locked for the A/B test), add one table: each manicure and pedicure option in a row, with ticks for soak, cuticle care, scrub, massage, mask, paraffin and finish, plus minutes and “from” price. Steps must be confirmed by the owner.",
+        "impact": 3,
+        "effort": 2,
+        "evidence": [
+          {
+            "url": "https://www.elysiannailbar.com/services",
+            "saw": "Express, Classic, Spa and Deluxe tiers, each listing exactly which steps it includes."
+          },
+          {
+            "url": "https://miniluxe.com/pages/miniluxe-services",
+            "saw": "Classic, Deluxe, Ultimate with “starting at” prices, but not which steps each includes."
+          },
+          {
+            "url": "https://www.merakispainc.com/services/express-pedicure/",
+            "saw": "A generic “What’s included in your manicure or pedicure?” list, the same on each service page; no way to compare options."
+          }
+        ],
+        "owner": [
+          "The owner",
+          "copywriter",
+          "Design"
+        ],
+        "why": "People comparing “which pedicure” choose faster with one table; tables are also easy for Google and AI assistants to lift as an answer.",
+        "measure": "Clicks from the nails & pedicures page to Book (Google Analytics), and Search Console impressions for “pedicure prices” style queries on that page, 4 weeks after.",
+        "inFlight": null,
+        "quadrant": "quick win",
+        "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
+        "beatsOrMatches": {
+          "beats": [
+            "MiniLuxe"
+          ],
+          "matches": [
+            "Elysian Nail Bar"
+          ]
+        },
+        "rank": 2
+      },
+      {
+        "id": "groups-parties",
+        "title": "A “Groups and parties” section for each salon",
+        "area": "content",
+        "whatToChange": "If Meraki takes groups (bridal parties, birthdays, team outings), add a short section or page per salon: group size, how to book (call or a request form), deposit and cancellation terms, and which services work for groups. Link it from Plan your visit and the location pages. Owner decides whether Meraki offers this at all.",
+        "impact": 3,
+        "effort": 2,
+        "evidence": [
+          {
+            "url": "https://www.elysiannailbar.com/group-bookings",
+            "saw": "Group Bookings page in the main menu; Contact page says Sundays are closed except for group events."
+          },
+          {
+            "url": "https://miniluxe.com/pages/group-booking",
+            "saw": "Group booking page linked from every page."
+          },
+          {
+            "url": "https://www.merakispainc.com/",
+            "saw": "No mention of groups, parties or bridal on the home, Lynnfield or services pages."
+          }
+        ],
+        "owner": [
+          "The owner",
+          "copywriter",
+          "Design"
+        ],
+        "why": "Group bookings fill several chairs at once, and both nearby rivals advertise them.",
+        "measure": "Calls and form requests tagged as group bookings (front desk count), and Search Console impressions for party/group/bridal queries.",
+        "inFlight": null,
+        "quadrant": "quick win",
+        "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
+        "beatsOrMatches": {
+          "beats": [],
+          "matches": [
+            "Elysian Nail Bar",
+            "MiniLuxe"
+          ]
+        },
+        "rank": 3
+      },
+      {
+        "id": "walk-ins",
+        "title": "Answer “do you take walk-ins?”",
+        "area": "content",
+        "whatToChange": "Once the owner answers (already asked on stakeholder), add one line to each location page and one FAQ answer, and add it to llms.txt.",
+        "impact": 3,
+        "effort": 1,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "FAQ: “We accept walk-ins at all studios, but we recommend booking ahead.”"
+          },
+          {
+            "url": "https://www.merakispainc.com/faqs/",
+            "saw": "Walk-ins appear only in the no-show policy (“guests with three no-shows are taken as walk-ins only”); no answer to whether walk-ins are welcome."
+          }
+        ],
+        "owner": [
+          "The owner",
+          "copywriter"
+        ],
+        "inFlight": {
+          "what": "Walk-in question already with the owner",
+          "where": "Stakeholder (realQuestions walk-ins theme)"
+        },
+        "why": "A common question before a first visit; unanswered questions push people to call or go elsewhere.",
+        "measure": "Search Console queries containing “walk in” for our pages.",
+        "quadrant": "quick win",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar"
+          ],
+          "matches": [
+            "MiniLuxe"
+          ]
+        },
+        "rank": 4
+      },
+      {
+        "id": "book-top-pair",
+        "title": "Book page: salon buttons on the first phone screen",
+        "area": "site",
+        "whatToChange": "Already in progress: Design’s compact salon pair on /book/. No new work.",
+        "impact": 3,
+        "effort": 2,
+        "evidence": [
+          {
+            "url": "https://www.elysiannailbar.com/book-appointment",
+            "saw": "Booking widget sits inside an embedded frame on a slow page (mobile Largest Contentful Paint over 20 s on this site)."
+          },
+          {
+            "url": "https://www.merakispainc.com/book/",
+            "saw": "Salon buttons start below the first phone screen today (Design’s measurement)."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "inFlight": {
+          "what": "/book/ top pair",
+          "where": "pageHealth.optimizeNext; Design local branch"
+        },
+        "why": "See pageHealth.",
+        "measure": "/book/ to booking-tool click rate (Dec 21 recheck).",
+        "quadrant": "quick win",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar"
+          ],
+          "matches": [
+            "MiniLuxe"
+          ]
+        },
+        "rank": 5
+      },
+      {
+        "id": "deep-links",
+        "title": "Per-salon and per-service booking links",
+        "area": "site",
+        "whatToChange": "Done Dec 14 (deep links live). Listed so it isn’t counted twice.",
+        "impact": 3,
+        "effort": 2,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "Studio-specific booking link."
+          },
+          {
+            "url": "https://www.elysiannailbar.com/book-appointment",
+            "saw": "One embedded widget; no per-service link."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "inFlight": {
+          "what": "Booking deep links",
+          "where": "Live 2026-12-14 (PR #22)"
+        },
+        "why": "Fewer taps to a time slot.",
+        "measure": "Dec 21 /book/ recheck.",
+        "quadrant": "quick win",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar"
+          ],
+          "matches": [
+            "MiniLuxe"
+          ]
+        },
+        "rank": 6
+      },
+      {
+        "id": "service-areas",
+        "title": "Nearby town names, including Peabody",
+        "area": "seo",
+        "whatToChange": "Already planned: the service-area lists (8 towns per salon, Peabody included) go on the Google profiles and in one line on each location page. No new work.",
+        "impact": 3,
+        "effort": 2,
+        "evidence": [
+          {
+            "url": "https://www.elysiannailbar.com/contact",
+            "saw": "Elysian sits in Peabody; “Peabody” appears once on its site."
+          },
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "Only “Lynnfield” on the page; no nearby towns."
+          }
+        ],
+        "owner": [
+          "Justin",
+          "copywriter"
+        ],
+        "inFlight": {
+          "what": "Service areas",
+          "where": "serviceAreas key; launch"
+        },
+        "why": "See serviceAreas.",
+        "measure": "Local Falcon and Localo map checks for town-name searches.",
+        "quadrant": "quick win",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar",
+            "MiniLuxe"
+          ],
+          "matches": []
+        },
+        "rank": 7
+      },
+      {
+        "id": "team-bios",
+        "title": "Meet the team: short bios with real photos",
+        "area": "content",
+        "whatToChange": "A team section per salon: first name, specialty (gel art, lashes, facials), years of experience, one photo. Only with each person’s consent; owner decides.",
+        "impact": 3,
+        "effort": 4,
+        "evidence": [
+          {
+            "url": "https://www.elysiannailbar.com/home",
+            "saw": "No staff information."
+          },
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "No staff information on the studio page."
+          },
+          {
+            "url": "https://www.merakispainc.com/about/",
+            "saw": "No technician bios."
+          }
+        ],
+        "owner": [
+          "The owner",
+          "copywriter",
+          "Design"
+        ],
+        "why": "Neither rival does this; people often rebook a specific technician, and bios give the site a reason to rank for specialties.",
+        "measure": "Visits to team sections and book taps from them (Google Analytics).",
+        "inFlight": null,
+        "quadrant": "big bet",
+        "copyRoute": "Copy goes copywriter → SEO → Design as usual; this is a recommendation, not finished copy. No comparisons with other salons in the copy.",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar",
+            "MiniLuxe"
+          ],
+          "matches": []
+        },
+        "rank": 8
+      },
+      {
+        "id": "services-ab",
+        "title": "Prices and Book near the top of the services page",
+        "area": "site",
+        "whatToChange": "Already being tested: the /services/ A/B test puts prices and a Book button near the top. No new work; listed so it isn’t counted twice.",
+        "impact": 4,
+        "effort": 3,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/pages/miniluxe-services",
+            "saw": "Tier prices and a Book Now link in each section."
+          },
+          {
+            "url": "https://www.merakispainc.com/services/",
+            "saw": "Prices and times are on the page today; the test moves them and Book higher."
+          }
+        ],
+        "owner": [
+          "Design",
+          "Justin"
+        ],
+        "inFlight": {
+          "what": "Services-hub A/B test",
+          "where": "abTest key; launch"
+        },
+        "why": "See the abTest readout.",
+        "measure": "The A/B readout (book-tap rate per variant).",
+        "quadrant": "big bet",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar"
+          ],
+          "matches": [
+            "MiniLuxe"
+          ]
+        },
+        "rank": 9
+      },
+      {
+        "id": "real-photos",
+        "title": "Real photos of the salons, nails and team",
+        "area": "content",
+        "whatToChange": "Already planned: the photo shot list replaces painted stand-ins with real photos. When photos land, give each one a plain description in its alt text (the painted ones stay decorative until then).",
+        "impact": 4,
+        "effort": 4,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/",
+            "saw": "181 images, mostly real studio and nail photos."
+          },
+          {
+            "url": "https://www.merakispainc.com/",
+            "saw": "26 images on the home page; 25 are painted stand-ins with empty (decorative) alt text."
+          }
+        ],
+        "owner": [
+          "The owner",
+          "Justin",
+          "Design"
+        ],
+        "inFlight": {
+          "what": "Photo shot list (151 images)",
+          "where": "Photo shot list Google Doc + private our notes board, Dec 10"
+        },
+        "why": "Real photos build trust before a first visit and are reused on the Google profiles.",
+        "measure": "Book-tap rate on pages after photos swap in; Google profile photo views.",
+        "quadrant": "big bet",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar"
+          ],
+          "matches": [
+            "MiniLuxe"
+          ]
+        },
+        "rank": 10
+      },
+      {
+        "id": "journal-growth",
+        "title": "Keep growing the Journal from real questions",
+        "area": "content",
+        "whatToChange": "Already planned: new guides come from the realQuestions themes (searches people actually type). No extra work beyond that plan.",
+        "impact": 3,
+        "effort": 3,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/blogs/nail-files",
+            "saw": "25 articles in the sitemap, brand-wide (Boston focus)."
+          },
+          {
+            "url": "https://www.merakispainc.com/journal/",
+            "saw": "7 guides, local and service-specific."
+          }
+        ],
+        "owner": [
+          "copywriter",
+          "Design"
+        ],
+        "inFlight": {
+          "what": "realQuestions content plan",
+          "where": "realQuestions key; Jan 18 check"
+        },
+        "why": "See realQuestions.",
+        "measure": "Search Console clicks to /journal/ pages.",
+        "quadrant": "big bet",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar"
+          ],
+          "matches": []
+        },
+        "rank": 11
+      },
+      {
+        "id": "holiday-schema",
+        "title": "Holiday hours in the schema",
+        "area": "seo",
+        "whatToChange": "Add specialOpeningHoursSpecification to each salon’s NailSalon schema for the confirmed dates (Christmas Eve and New Year’s Eve 9:30–5; closed Christmas Day, New Year’s Day, Easter Sunday and Thanksgiving). The text is already on the pages.",
+        "impact": 2,
+        "effort": 1,
+        "evidence": [
+          {
+            "url": "https://www.merakispainc.com/locations/lynnfield/",
+            "saw": "Holiday hours in the text, but not in the JSON-LD."
+          },
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "“Holiday hours may differ” with no dates."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "why": "Search engines and AI assistants read hours from schema; Google itself uses the Google profile’s holiday hours, so set those too.",
+        "measure": "Rich Results Test shows the special hours; Search Console enhancements stay error-free.",
+        "inFlight": null,
+        "quadrant": "fill-in",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar",
+            "MiniLuxe"
+          ],
+          "matches": []
+        },
+        "rank": 12
+      },
+      {
+        "id": "llms-extend",
+        "title": "Add the new facts to llms.txt",
+        "area": "seo",
+        "whatToChange": "When the hygiene/products, walk-in and groups facts are confirmed, add one line each to llms.txt and the location .md files. Holiday hours can go in now.",
+        "impact": 2,
+        "effort": 1,
+        "evidence": [
+          {
+            "url": "https://www.merakispainc.com/llms.txt",
+            "saw": "Strong already: per-salon facts, services, policies, journal."
+          },
+          {
+            "url": "https://miniluxe.com/llms.txt",
+            "saw": "Shopping instructions only (products, cart, checkout)."
+          },
+          {
+            "url": "https://www.elysiannailbar.com/llms.txt",
+            "saw": "404."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "why": "AI assistants answer “nail salon near Lynnfield that…” from facts like these.",
+        "measure": "AI-assistant answers in a future Local Falcon AI scan (only with Justin’s yes).",
+        "inFlight": null,
+        "quadrant": "fill-in",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar",
+            "MiniLuxe"
+          ],
+          "matches": []
+        },
+        "rank": 13
+      },
+      {
+        "id": "redirects",
+        "title": "Clean redirects and one URL per page",
+        "area": "seo",
+        "whatToChange": "Already done and monitored (old Wix URLs redirect; one canonical URL per page). Keep it that way: never publish a second URL for a location page, and keep test pages out of the sitemap.",
+        "impact": 2,
+        "effort": 1,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/pages/lynnfield-location",
+            "saw": "A second Lynnfield page, canonical to itself; both in the sitemap."
+          },
+          {
+            "url": "https://www.elysiannailbar.com/",
+            "saw": "/ and /home both serve the home page with no canonical."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "inFlight": {
+          "what": "Redirects",
+          "where": "Earlier redirect PRs; pageHealth technical checks"
+        },
+        "why": "Duplicates split ranking signals.",
+        "measure": "Search Console page indexing report.",
+        "quadrant": "fill-in",
+        "beatsOrMatches": {
+          "beats": [
+            "Elysian Nail Bar",
+            "MiniLuxe"
+          ],
+          "matches": []
+        },
+        "rank": 14
+      },
+      {
+        "id": "review-schema",
+        "title": "Star-rating (AggregateRating) schema for our own Google reviews",
+        "area": "seo",
+        "whatToChange": "Do not add. Google does not show review stars for a business’s own reviews of itself on its own site (self-serving review rule), and marking up Google reviews this way risks a manual action. Keep the visible star line as it is.",
+        "impact": 1,
+        "effort": 2,
+        "quadrant": "skip",
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/pages/lynnfield",
+            "saw": "Shows review quotes with no review schema."
+          },
+          {
+            "url": "https://www.merakispainc.com/",
+            "saw": "Visible star line, no review schema (correct)."
+          }
+        ],
+        "owner": [
+          "Design"
+        ],
+        "why": "Listed so nobody adds it by mistake.",
+        "measure": "n/a",
+        "inFlight": null,
+        "beatsOrMatches": {
+          "beats": [],
+          "matches": []
+        },
+        "rank": 15
+      },
+      {
+        "id": "online-shop",
+        "title": "An online product shop",
+        "area": "site",
+        "whatToChange": "Not recommended now. MiniLuxe is a product brand; a shop would be a new business line for Meraki, not an SEO fix.",
+        "impact": 1,
+        "effort": 5,
+        "evidence": [
+          {
+            "url": "https://miniluxe.com/",
+            "saw": "Most of the brand home page is polish and hand-care products."
+          }
+        ],
+        "owner": [
+          "The owner"
+        ],
+        "why": "Out of scope.",
+        "measure": "n/a",
+        "inFlight": null,
+        "quadrant": "skip",
+        "beatsOrMatches": {
+          "beats": [],
+          "matches": []
+        },
+        "rank": 16
+      }
+    ],
+    "counts": {
+      "total": 16,
+      "new": 8,
+      "inFlight": 8,
+      "byQuadrant": {
+        "quick win": 7,
+        "big bet": 4,
+        "fill-in": 3,
+        "skip": 2
+      }
+    },
+    "topQuickWins": [
+      {
+        "rank": 1,
+        "id": "hygiene-products",
+        "title": "Spell out how we clean and what we use",
+        "quadrant": "quick win",
+        "impact": 4,
+        "effort": 2,
+        "note": "new work"
+      },
+      {
+        "rank": 2,
+        "id": "tier-table",
+        "title": "A side-by-side table of manicure and pedicure options",
+        "quadrant": "quick win",
+        "impact": 3,
+        "effort": 2,
+        "note": "new work"
+      },
+      {
+        "rank": 3,
+        "id": "groups-parties",
+        "title": "A “Groups and parties” section for each salon",
+        "quadrant": "quick win",
+        "impact": 3,
+        "effort": 2,
+        "note": "new work"
+      },
+      {
+        "rank": 4,
+        "id": "walk-ins",
+        "title": "Answer “do you take walk-ins?”",
+        "quadrant": "quick win",
+        "impact": 3,
+        "effort": 1,
+        "note": "question already with the owner; the page work is new"
+      },
+      {
+        "rank": 12,
+        "id": "holiday-schema",
+        "title": "Holiday hours in the schema",
+        "quadrant": "fill-in",
+        "impact": 2,
+        "effort": 1,
+        "note": "new work"
+      }
+    ],
+    "topQuickWinsNote": "New work only: items already in flight (deep links, /book/ top pair, service areas, the /services/ A/B test, redirects) are left out so they aren’t counted twice.",
+    "chart": {
+      "type": "scatter",
+      "x": {
+        "key": "effort",
+        "label": "Effort (1 = an hour, 5 = weeks)",
+        "min": 0.5,
+        "max": 5.5
+      },
+      "y": {
+        "key": "impact",
+        "label": "Impact (1 = small, 5 = large)",
+        "min": 0.5,
+        "max": 5.5
+      },
+      "dividers": {
+        "x": 2.5,
+        "y": 2.5
+      },
+      "quadrants": {
+        "topLeft": "quick win",
+        "topRight": "big bet",
+        "bottomLeft": "fill-in",
+        "bottomRight": "skip"
+      },
+      "points": [
+        {
+          "id": "hygiene-products",
+          "label": "Spell out how we clean and what we use",
+          "x": 2,
+          "y": 4,
+          "quadrant": "quick win",
+          "area": "content",
+          "inFlight": false
+        },
+        {
+          "id": "tier-table",
+          "label": "A side-by-side table of manicure and pedicure options",
+          "x": 2,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "content",
+          "inFlight": false
+        },
+        {
+          "id": "groups-parties",
+          "label": "A “Groups and parties” section for each salon",
+          "x": 2,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "content",
+          "inFlight": false
+        },
+        {
+          "id": "walk-ins",
+          "label": "Answer “do you take walk-ins?”",
+          "x": 1,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "content",
+          "inFlight": true
+        },
+        {
+          "id": "book-top-pair",
+          "label": "Book page: salon buttons on the first phone screen",
+          "x": 2,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "site",
+          "inFlight": true
+        },
+        {
+          "id": "deep-links",
+          "label": "Per-salon and per-service booking links",
+          "x": 2,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "site",
+          "inFlight": true
+        },
+        {
+          "id": "service-areas",
+          "label": "Nearby town names, including Peabody",
+          "x": 2,
+          "y": 3,
+          "quadrant": "quick win",
+          "area": "seo",
+          "inFlight": true
+        },
+        {
+          "id": "team-bios",
+          "label": "Meet the team: short bios with real photos",
+          "x": 4,
+          "y": 3,
+          "quadrant": "big bet",
+          "area": "content",
+          "inFlight": false
+        },
+        {
+          "id": "services-ab",
+          "label": "Prices and Book near the top of the services page",
+          "x": 3,
+          "y": 4,
+          "quadrant": "big bet",
+          "area": "site",
+          "inFlight": true
+        },
+        {
+          "id": "real-photos",
+          "label": "Real photos of the salons, nails and team",
+          "x": 4,
+          "y": 4,
+          "quadrant": "big bet",
+          "area": "content",
+          "inFlight": true
+        },
+        {
+          "id": "journal-growth",
+          "label": "Keep growing the Journal from real questions",
+          "x": 3,
+          "y": 3,
+          "quadrant": "big bet",
+          "area": "content",
+          "inFlight": true
+        },
+        {
+          "id": "holiday-schema",
+          "label": "Holiday hours in the schema",
+          "x": 1,
+          "y": 2,
+          "quadrant": "fill-in",
+          "area": "seo",
+          "inFlight": false
+        },
+        {
+          "id": "llms-extend",
+          "label": "Add the new facts to llms.txt",
+          "x": 1,
+          "y": 2,
+          "quadrant": "fill-in",
+          "area": "seo",
+          "inFlight": false
+        },
+        {
+          "id": "redirects",
+          "label": "Clean redirects and one URL per page",
+          "x": 1,
+          "y": 2,
+          "quadrant": "fill-in",
+          "area": "seo",
+          "inFlight": true
+        },
+        {
+          "id": "review-schema",
+          "label": "Star-rating (AggregateRating) schema for our own Google reviews",
+          "x": 2,
+          "y": 1,
+          "quadrant": "skip",
+          "area": "seo",
+          "inFlight": false
+        },
+        {
+          "id": "online-shop",
+          "label": "An online product shop",
+          "x": 5,
+          "y": 1,
+          "quadrant": "skip",
+          "area": "site",
+          "inFlight": false
+        }
+      ],
+      "note": "Points with the same score sit on top of each other; nudge them slightly when drawing. In-flight items can be drawn hollow."
+    },
+    "rules": [
+      "Recommendations describe what we add or change; no comparisons with other salons in site copy.",
+      "Copy changes go copywriter → SEO → Design. Facts marked for the owner need her confirmation first.",
+      "Competitor links are for this internal page only; never link to competitors from the public site."
+    ],
+    "evidence": "research/2026-12-14/raw/competitor_site_audit/ (page facts, PSI summary, mobile screenshots)",
+    "nextCheck": "Re-run this audit after the hygiene/table/groups changes ship, or in 90 days (mid-March 2027)."
   }
 }

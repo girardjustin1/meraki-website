@@ -389,7 +389,7 @@ export interface AbTest {
   decisionRule: string[];
   tracking?: {
     parameter: string;
-    customDimension?: { required: boolean; why: string; settings?: Record<string, string>; whoDoesIt?: string; registered?: boolean };
+    customDimension?: { required: boolean; why: string; settings?: Record<string, string>; whoDoesIt?: string; registered?: boolean; registeredCheckedOn?: string; status?: string };
     consentNote?: string;
     seoNote?: string;
   };
@@ -402,6 +402,78 @@ export interface AbTest {
     mixedAction?: string;
     [key: string]: unknown;
   };
+}
+
+/** Competitor websites vs ours (Dec 14, 2026): an 80/20 list of changes to our site. */
+export type AuditArea = 'content' | 'site' | 'seo';
+export type Quadrant = 'quick win' | 'big bet' | 'fill-in' | 'skip';
+type SharesBySearch = { nailSalon: number; pedicure: number; gelNails: number };
+
+export interface AuditOpportunity {
+  rank: number;
+  id: string;
+  title: string;
+  area: AuditArea;
+  whatToChange: string;
+  beatsOrMatches?: { beats: string[]; matches: string[] };
+  impact: number;
+  effort: number;
+  quadrant: Quadrant;
+  evidence?: { url: string; saw: string }[];
+  owner: string[];
+  inFlight: { what: string; where: string } | null;
+  why?: string;
+  measure?: string;
+  copyRoute?: string;
+}
+
+export interface AuditSpeedScores {
+  performance: number;
+  accessibility: number;
+  seo: number;
+  lcp: string;
+  cls: string;
+  tbt: string;
+}
+
+export interface CompetitorSiteAudit {
+  title: string;
+  what: string;
+  checkedOn: string;
+  method: string[];
+  headline: string;
+  mapContext?: { text: string; lynnfieldTop3SharePct?: Record<string, { nov23: SharesBySearch; dec14: SharesBySearch }>; source: string };
+  competitors: {
+    id: string;
+    name: string;
+    site: string;
+    where: string;
+    platform: string;
+    bookingTool: string;
+    mapShareLynnfield?: { nov23: SharesBySearch; dec14: SharesBySearch };
+    whyTheyRank: string;
+    doesWell: string[];
+    doesBadly: string[];
+  }[];
+  merakiStrengths: string[];
+  lessonsFromTheirMistakes: string[];
+  comparison: { area: AuditArea; check: string; meraki: string; elysian: string; miniluxe: string; leader: string }[];
+  speed: { source: string; caveat: string; rows: { site: string; page: string; url: string; mobile: AuditSpeedScores; desktop: AuditSpeedScores }[] };
+  opportunities: AuditOpportunity[];
+  counts?: { total: number; new: number; inFlight: number; byQuadrant: Record<Quadrant, number> };
+  topQuickWins?: { rank: number; id: string; title: string; quadrant: Quadrant; impact: number; effort: number; note?: string }[];
+  topQuickWinsNote?: string;
+  chart: {
+    x: { key: string; label: string; min: number; max: number };
+    y: { key: string; label: string; min: number; max: number };
+    dividers: { x: number; y: number };
+    quadrants: { topLeft: Quadrant; topRight: Quadrant; bottomLeft: Quadrant; bottomRight: Quadrant };
+    points: { id: string; label: string; x: number; y: number; quadrant: Quadrant; area: AuditArea; inFlight: boolean }[];
+    note?: string;
+  };
+  rules: string[];
+  evidence?: string;
+  nextCheck: string;
 }
 
 export interface SeoReport {
@@ -428,6 +500,7 @@ export interface SeoReport {
   mapRescan?: MapRescan;
   campaignWatch?: CampaignWatch;
   abTest?: AbTest;
+  competitorSiteAudit?: CompetitorSiteAudit;
 }
 
 /** The local file, if this copy of the library has one, then the public copy. Vite's glob returns nothing for a missing file. */

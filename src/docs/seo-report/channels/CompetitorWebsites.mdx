@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { AsOf } from '../charts';
+import { AuditPriorityList, ImpactEffortChart, RivalCards, SiteAuditMethod, SiteAuditSummary, SpeedTable, WebsiteComparison } from '../siteaudit';
+
+<Meta title="SEO progress/Channels/Competitor websites" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel"
+  title={
+    <>
+      Competitor websites: <em>Elysian vs MiniLuxe vs us</em>
+    </>
+  }
+  lead="Two rivals’ websites checked against ours for content, booking and SEO, and one list of changes to our site, most impact for the least effort first."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/Channels/Competitors')}>Who we’re up against on the map</Cta>
+    </CtaRow>
+  }
+/>
+
+<AsOf />
+
+<SiteAuditSummary />
+
+## What to change, by impact and effort
+
+<ImpactEffortChart />
+
+## The list, in order
+
+Quick wins first, then big bets. Items already started elsewhere are tagged “Already in flight” so they aren’t counted twice. Nothing here is finished site copy: copy goes from the copywriter to the SEO check to Design, and facts about the salons are confirmed by the owner first.
+
+<AuditPriorityList />
+
+## What each site does well and badly
+
+<RivalCards />
+
+## Side by side
+
+<WebsiteComparison />
+
+## Speed
+
+<SpeedTable />
+
+## How this was checked
+
+<SiteAuditMethod />
+
+</Page>

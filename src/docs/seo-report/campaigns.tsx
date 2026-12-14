@@ -203,6 +203,7 @@ export function AbTestPlan({ data = defaultReport }: { data?: SeoReport | null }
           </div>
           {all?.note && <p>{plain(all.note)}</p>}
           <p>{plain(t.metrics.primary.why)}</p>
+          {t.sample?.traffic && <p className={s.caption}>{plain(t.sample.traffic)}</p>}
         </div>
 
         {secondary.length > 0 && (
@@ -264,6 +265,7 @@ export function AbTestPlan({ data = defaultReport }: { data?: SeoReport | null }
                 <span>
                   Register <span className={c.tag}>{t.tracking?.parameter.split(',')[0]}</span> as a custom dimension in Google Analytics, so the two versions can be told apart.{' '}
                   {dim.whoDoesIt ? `Who: ${plain(dim.whoDoesIt).split(/[.(]/)[0].trim()}.` : ''}
+                  {dim.registeredCheckedOn ? ` ${dim.registered ? 'Registered' : 'Not registered yet'} (checked ${day(dim.registeredCheckedOn)}).` : ''}
                 </span>
               </li>
             </ul>

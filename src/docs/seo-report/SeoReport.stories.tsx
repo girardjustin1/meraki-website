@@ -3,6 +3,7 @@ import { BeforeAfterCards, KeywordPositions, MapRanks, MonthTiles, WeeklyBars, W
 import { MapGrids } from './mapgrid';
 import { MapRescanTable } from './rescan';
 import { AbTestPlan, CampaignWatchTable } from './campaigns';
+import { AuditPriorityList, ImpactEffortChart, RivalCards, SiteAuditSummary, SpeedTable, WebsiteComparison } from './siteaudit';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 
 /**
@@ -161,6 +162,49 @@ export const TaggedLinksAndTestWithoutData: Story = {
     <div style={wide}>
       <CampaignWatchTable data={null} />
       <AbTestPlan data={null} />
+    </div>
+  ),
+};
+export const CompetitorWebsitesSummary: Story = {
+  name: 'Competitor websites, summary (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <SiteAuditSummary />
+    </div>
+  ),
+};
+export const ImpactAndEffort: Story = {
+  name: 'Competitor websites, impact and effort (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <ImpactEffortChart />
+      <AuditPriorityList />
+    </div>
+  ),
+};
+export const CompetitorWebsiteCards: Story = {
+  name: 'Competitor websites, does well and badly (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <RivalCards />
+    </div>
+  ),
+};
+export const CompetitorWebsitesSideBySide: Story = {
+  name: 'Competitor websites, side by side and speed (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <WebsiteComparison />
+      <SpeedTable />
+    </div>
+  ),
+};
+export const CompetitorWebsitesWithoutData: Story = {
+  name: 'Competitor websites without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <SiteAuditSummary data={null} />
+      <ImpactEffortChart data={null} />
     </div>
   ),
 };
