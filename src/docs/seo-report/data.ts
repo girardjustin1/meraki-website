@@ -131,11 +131,25 @@ export interface GridPoint {
   /** null: not in the top 20 at this point. */
   ourRank: number | null;
   top1: string | null;
+  /** The point's place in the grid; a "now" point carries its "before" point's i. */
+  i?: number;
+  top3?: string[];
 }
 
 export interface GridScan {
   scanDate: string;
-  summary: { points: number; foundIn: number; avgRankWhenFound: number | null; avgRankAll: number | null; top3SharePct: number; top1Leader: string | null };
+  summary: {
+    points: number;
+    foundIn: number;
+    avgRankWhenFound: number | null;
+    avgRankAll: number | null;
+    top3SharePct: number;
+    top1Leader: string | null;
+    top3Count?: number;
+    foundLabel?: string;
+    top3Label?: string;
+    sentence?: string;
+  };
   points: GridPoint[];
 }
 
@@ -149,6 +163,59 @@ export interface MapGrid {
   before: GridScan;
   /** A scan, or { status: 'pending', note } when no like-for-like re-scan exists yet. */
   now: GridScan | { status: string; note: string };
+  id?: string;
+  salonPin?: { lat: number; lng: number; label: string };
+  /** Before to now, when the two scans match point for point. */
+  change?: { top3Count: number; foundIn: number; avgRankWhenFound: number | null; withinNoise?: boolean };
+  pointChanges?: PointChanges;
+  plain?: string;
+}
+
+export interface PointChanges {
+  better: number;
+  worse: number;
+  same: number;
+  newlyFound: number;
+  lost: number;
+  notFoundBoth: number;
+  leaderChangedAtPoints: number;
+}
+
+export interface RescanSide {
+  date: string;
+  top3Label: string;
+  top3SharePct: number;
+  foundIn: number;
+  avgRankWhenFound: number | null;
+  leader: string | null;
+}
+
+/** The like-for-like Local Falcon re-scan: the same five searches on the same grids, two dates. */
+export interface MapRescan {
+  title: string;
+  what: string;
+  scanDate: string;
+  baselineDate: string;
+  source: string;
+  /** A move of this many top-3 points or fewer is treated as noise. */
+  noiseBandTop3Points: number;
+  complete: boolean;
+  rows: {
+    salon: string;
+    keyword: string;
+    gridId: string;
+    status: string;
+    before: RescanSide;
+    now: RescanSide | null;
+    change: { top3Count: number; foundIn: number; avgRankWhenFound: number | null; withinNoise: boolean } | null;
+    pointChanges: PointChanges | null;
+    plain: string;
+    class: string;
+  }[];
+  perSalon: { salon: string; sentence: string }[];
+  noise: string;
+  confounders: string[];
+  nextCheck: string;
 }
 
 export const isScan = (s: MapGrid['now']): s is GridScan => 'points' in s;
@@ -162,6 +229,33 @@ export interface CompetitorRow {
   top3SharePct: { nailSalon: number | null; pedicure: number | null; gelNails: number | null };
   beatsUs: string | null;
   note: string | null;
+  /** Top-3 share on the Dec 14 re-scan of the same grid, when there is one. */
+  top3SharePctDec14?: CompetitorRow['top3SharePct'];
+  links?: CompetitorLinks;
+}
+
+/** A competitor's own pages, checked by hand. null: could not be verified, never guessed. */
+export interface CompetitorLinks {
+  website: string | null;
+  googleMaps: string | null;
+  instagram: string | null;
+  facebook: string | null;
+  tiktok: string | null;
+  bookingPage: string | null;
+  checkedOn: string;
+  confidence: string | null;
+}
+
+/** A business not in the main table that is worth watching. */
+export interface CompetitorWatch {
+  name: string;
+  town: string;
+  googleRating: number | null;
+  googleReviews: number | null;
+  milesFromSalon?: number | null;
+  sentence: string;
+  status: string;
+  links?: CompetitorLinks;
 }
 
 export interface Competitors {
@@ -172,10 +266,25 @@ export interface Competitors {
     verdict: string;
     directCompetitors: string[];
     sentence: string;
-    us: { name: string; googleRating: number | null; googleReviews: number | null; top3SharePct: CompetitorRow['top3SharePct'] };
+    us: {
+      name: string;
+      googleRating: number | null;
+      googleReviews: number | null;
+      top3SharePct: CompetitorRow['top3SharePct'];
+      top3SharePctDec14?: CompetitorRow['top3SharePct'];
+    };
     table: CompetitorRow[];
     whatTheyDoThatWeDont: string[];
     catchUp: string[];
+    rescanDec14?: {
+      scanDate?: string;
+      leaderBefore: string | null;
+      leaderNow: string | null;
+      leaderChanged: boolean;
+      sentence: string;
+      strongInTop3NotInTable: { name: string; top3Spots: number; of: number; vsMeraki: string | number }[];
+    };
+    watch?: CompetitorWatch[];
   }[];
   recentPositionsNote: string | null;
   needsPaidPull: string | null;
@@ -244,6 +353,7 @@ export interface SeoReport {
   whereWeShowUp?: WhereWeShowUp;
   bookAndCall?: BookAndCall;
   conversions?: Conversions;
+  mapRescan?: MapRescan;
 }
 
 /** The local file, if this copy of the library has one, then the public copy. Vite's glob returns nothing for a missing file. */

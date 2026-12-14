@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BeforeAfterCards, KeywordPositions, MapRanks, MonthTiles, WeeklyBars, WeeklyVisits } from './charts';
 import { MapGrids } from './mapgrid';
+import { MapRescanTable } from './rescan';
 import { BookAndCallSection, ButtonMap } from './bookcall';
 
 /**
@@ -105,10 +106,35 @@ export const MapGridNewburyport: Story = {
   ),
 };
 export const MapGridLocalFalcon: Story = {
-  name: 'Map grid, Local Falcon baseline (Dec 14)',
+  name: 'Map grid, Local Falcon Nov 23 and Dec 14 (Dec 14)',
   render: () => (
     <div style={mapWide}>
       <MapGrids salon="lynnfield" source="Local Falcon" keyword="nail salon" />
+    </div>
+  ),
+};
+/** Dec 14, later: the like-for-like re-scan, with a business picked so the points it leads are ringed. */
+export const MapGridRescanLeader: Story = {
+  name: 'Map grid, re-scan with #1 ringed (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="newburyport" source="Local Falcon" keyword="nail salon" />
+    </div>
+  ),
+};
+export const MapRescan: Story = {
+  name: 'Map re-scan, Nov 23 vs Dec 14 (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapRescanTable />
+    </div>
+  ),
+};
+export const MapRescanWithoutData: Story = {
+  name: 'Map re-scan without the data (Dec 14)',
+  render: () => (
+    <div style={wide}>
+      <MapRescanTable data={null} />
     </div>
   ),
 };

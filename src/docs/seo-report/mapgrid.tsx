@@ -17,7 +17,7 @@ type Source = 'Localo' | 'Local Falcon';
 
 const SOURCES: { key: Source; label: string }[] = [
   { key: 'Localo', label: 'Town-name searches (Localo)' },
-  { key: 'Local Falcon', label: 'Service searches, Nov 23 baseline (Local Falcon)' },
+  { key: 'Local Falcon', label: 'Service searches (Local Falcon)' },
 ];
 
 /** Town centres used for the labels and the one-line summary. */
@@ -73,7 +73,8 @@ const BANDS: { key: Band; label: string; sample: string }[] = [
   { key: 'missing', label: 'Not in the top 20', sample: '–' },
 ];
 const rankText = (rank: number | null) => (rank === null ? '–' : String(rank));
-const tip = (p: GridPoint) => `${p.ourRank === null ? 'Not in the top 20' : `Our rank: ${p.ourRank}`}${p.top1 ? ` · #1 here: ${p.top1}` : ''}`;
+const tip = (p: GridPoint, from?: { lat: number; lng: number }) =>
+  `${p.ourRank === null ? 'Not in the top 20' : `Our rank: ${p.ourRank}`}${p.top1 ? ` · #1 here: ${p.top1}` : ''}${from ? ` · ${round1(miles(p, from))} mi from the salon` : ''}`;
 const round1 = (n: number) => (Math.round(n * 10) / 10).toString();
 
 /** Miles between two points (good enough at this scale). */
@@ -146,7 +147,7 @@ function loadMaplibre() {
   return maplibre;
 }
 
-function GridMap({ grid, scan, title }: { grid: MapGrid; scan: GridScan; title: string }) {
+function GridMap({ grid, scan, title, leader }: { grid: MapGrid; scan: GridScan; title: string; leader?: string | null }) {
   const el = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -205,8 +206,8 @@ function GridMap({ grid, scan, title }: { grid: MapGrid; scan: GridScan; title: 
           dot.type = 'button';
           // Out of the Tab order: the "See the points" table lists every point for keyboard and screen reader users.
           dot.tabIndex = -1;
-          dot.className = `${s.point} ${s[band(p.ourRank)]}`;
-          dot.setAttribute('aria-label', `Point ${i + 1}: ${tip(p)}`);
+          dot.className = `${s.point} ${s[band(p.ourRank)]} ${leader && p.top1 === leader ? s.led : ''}`;
+          dot.setAttribute('aria-label', `Point ${i + 1}: ${tip(p, grid.center)}`);
           const num = document.createElement('span');
           num.textContent = rankText(p.ourRank);
           num.setAttribute('aria-hidden', 'true');
@@ -214,7 +215,7 @@ function GridMap({ grid, scan, title }: { grid: MapGrid; scan: GridScan; title: 
           // Near an edge the tip opens inward, so the frame does not cut it off.
           const at = m.project([p.lng, p.lat]);
           bubble.className = [s.tip, at.x < 120 ? s.tipLeft : at.x > width - 120 ? s.tipRight : '', at.y < 60 ? s.tipBelow : ''].join(' ');
-          bubble.textContent = tip(p);
+          bubble.textContent = tip(p, grid.center);
           bubble.setAttribute('aria-hidden', 'true');
           dot.append(num, bubble);
           new lib.Marker({ element: dot, anchor: 'center' }).setLngLat([p.lng, p.lat]).addTo(m);
@@ -233,7 +234,7 @@ function GridMap({ grid, scan, title }: { grid: MapGrid; scan: GridScan; title: 
       resize?.disconnect();
       map?.remove();
     };
-  }, [grid, scan]);
+  }, [grid, scan, leader]);
 
   return (
     <div className={s.mapWrap}>
@@ -245,7 +246,7 @@ function GridMap({ grid, scan, title }: { grid: MapGrid; scan: GridScan; title: 
 
 /* ——— One side: before or now ——— */
 
-function Side({ grid, scan, which }: { grid: MapGrid; scan: GridScan; which: 'Before' | 'Now' }) {
+function Side({ grid, scan, which, leader }: { grid: MapGrid; scan: GridScan; which: 'Before' | 'Now'; leader?: string | null }) {
   const sum = scan.summary;
   const title = `${which}: “${grid.keyword}” near ${salonName(grid.salon)}, ${grid.source}, ${day(scan.scanDate)}`;
   return (
@@ -273,7 +274,12 @@ function Side({ grid, scan, which }: { grid: MapGrid; scan: GridScan; which: 'Be
       <p className={s.visuallyHidden}>
         {title}. {gridSentence(scan, grid.salon as Salon)}
       </p>
-      <GridMap grid={grid} scan={scan} title={title} />
+      <GridMap grid={grid} scan={scan} title={title} leader={leader} />
+      {leader && (
+        <p className={s.ledNote}>
+          {leader} is #1 at {scan.points.filter((p) => p.top1 === leader).length} of {scan.points.length} points (ringed).
+        </p>
+      )}
       <p className={s.dataFrom}>Data from: {grid.source}</p>
       <details className={s.points}>
         <summary>See the points</summary>
@@ -283,6 +289,7 @@ function Side({ grid, scan, which }: { grid: MapGrid; scan: GridScan; which: 'Be
               <th scope="col">Point</th>
               <th scope="col">Our rank</th>
               <th scope="col">#1 there</th>
+              <th scope="col">Miles from the salon</th>
             </tr>
           </thead>
           <tbody>
@@ -291,12 +298,43 @@ function Side({ grid, scan, which }: { grid: MapGrid; scan: GridScan; which: 'Be
                 <td>{i + 1}</td>
                 <td>{p.ourRank === null ? 'Not in the top 20' : p.ourRank}</td>
                 <td>{p.top1 ?? '–'}</td>
+                <td>{round1(miles(p, grid.center))}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </details>
     </figure>
+  );
+}
+
+/** The businesses that are #1 at the most points of a scan, most first. */
+function topLeaders(points: GridPoint[], max = 4) {
+  const counts = new Map<string, number>();
+  points.forEach((p) => p.top1 && counts.set(p.top1, (counts.get(p.top1) ?? 0) + 1));
+  return [...counts]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, max)
+    .map(([name, n]) => ({ name, points: n }));
+}
+
+/** Before to now for one grid, in words: the change, whether it is within the noise, and point by point. */
+function ChangeLine({ grid }: { grid: MapGrid }) {
+  const pc = grid.pointChanges;
+  const noise = grid.change?.withinNoise;
+  if (!grid.plain && !pc) return null;
+  return (
+    <p className={s.changeLine}>
+      {grid.plain && <span>{plain(grid.plain)} </span>}
+      {noise !== undefined && <span className={noise ? s.noiseTag : s.realTag}>{noise ? 'Within the noise' : 'More than the noise'}</span>}
+      {pc && (
+        <span className={s.pointTally}>
+          Point by point: better at {pc.better}, worse at {pc.worse}, the same at {pc.same}
+          {pc.newlyFound ? `, newly found at ${pc.newlyFound}` : ''}
+          {pc.lost ? `, lost at ${pc.lost}` : ''}.
+        </span>
+      )}
+    </p>
   );
 }
 
@@ -319,11 +357,14 @@ export function MapGrids({
   const options = useMemo(() => grids.filter((g) => g.salon === salon && g.source === source), [grids, salon, source]);
   const [picked, setPicked] = useState<string | undefined>(keyword);
   const grid = options.find((g) => g.keyword === picked) ?? options[0];
+  const [leader, setLeader] = useState<string | null>(null);
 
   if (!data || !grids.length) return <NoData what="Map grids near each salon" />;
 
   const now = grid && isScan(grid.now) ? grid.now : null;
   const latest = now ?? grid?.before;
+  const leaders = latest ? topLeaders(latest.points) : [];
+  const shownLeader = leader && leaders.some((l) => l.name === leader) ? leader : null;
   const meta = data.mapGridsMeta;
 
   return (
@@ -372,6 +413,7 @@ export function MapGrids({
               </span>
             )}
           </p>
+          {now && <ChangeLine grid={grid} />}
           <ul className={`sb-unstyled ${s.legend}`} aria-label="Key">
             {BANDS.map((b) => (
               <li key={b.key}>
@@ -382,10 +424,23 @@ export function MapGrids({
               </li>
             ))}
           </ul>
+          {leaders.length > 0 && (
+            <div className={s.chips} role="group" aria-label="Who is #1">
+              <span className={s.chipsLabel}>Ring the points where #1 is:</span>
+              <button type="button" className={s.chip} aria-pressed={!shownLeader} onClick={() => setLeader(null)}>
+                Nobody
+              </button>
+              {leaders.map((l) => (
+                <button key={l.name} type="button" className={s.chip} aria-pressed={shownLeader === l.name} onClick={() => setLeader(l.name)}>
+                  {l.name} ({l.points})
+                </button>
+              ))}
+            </div>
+          )}
           <div className={s.sides}>
-            <Side grid={grid} scan={grid.before} which="Before" />
+            <Side grid={grid} scan={grid.before} which="Before" leader={shownLeader} />
             {now ? (
-              <Side grid={grid} scan={now} which="Now" />
+              <Side grid={grid} scan={now} which="Now" leader={shownLeader} />
             ) : (
               <div className={s.pending}>
                 <p className={s.pendingTitle}>No re-scan yet</p>

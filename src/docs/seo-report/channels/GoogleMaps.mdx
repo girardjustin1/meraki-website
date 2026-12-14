@@ -3,6 +3,7 @@ import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { AsOf, MapRanks } from '../charts';
 import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
 import { MapGrids } from '../mapgrid';
+import { MapRescanTable } from '../rescan';
 
 <Meta title="SEO progress/Channels/Google Maps and profiles" />
 
@@ -34,9 +35,15 @@ import { MapGrids } from '../mapgrid';
 
 <ChannelMetrics id="google-maps" />
 
+## Map re-scan: Nov 23 vs Dec 14
+
+The same five searches on the same grids, two dates apart, so the two can be read side by side. Each search keeps its own tool: these are Local Falcon’s grids, never mixed with Localo’s.
+
+<MapRescanTable />
+
 ## Map grids
 
-Each circle is a spot on the map where someone searched. The number is where the salon showed in Google’s list from that spot: green is top 3, amber is 4 to 10, red is 11 to 20 or not found. Pick a salon, a tool and a search.
+Each circle is a spot on the map where someone searched. The number is where the salon showed in Google’s list from that spot: green is top 3, amber is 4 to 10, red is 11 to 20, and a white circle with a dash means not in the top 20. Pick a salon, a tool and a search. To see who beats us where, pick a business under “Ring the points where #1 is”.
 
 <MapGrids />
 
