@@ -4,12 +4,15 @@
  *   npm run seo:report -- <path to storybook_seo_report.json>
  *
  * The report pages in Storybook (SEO progress) read src/data/seo-report.local.json.
- * Git ignores that file, so the numbers stay on this computer and the public
- * library is built without them. This script checks the shape the pages expect,
- * stops if anything is missing, and writes the file. Nothing is edited by hand.
+ * Git ignores that file, so the full numbers stay on this computer. This script
+ * checks the shape the pages expect, stops if anything is missing, and writes the
+ * file. Then it writes the public copy, src/data/seo-report.public.json
+ * (scripts/seo-report-public.mjs: private counts as an index, private sentences
+ * left out), which is committed for the GitHub Pages library. Nothing is edited by hand.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { leaks, publicPath, toPublic } from './seo-report-public.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const out = path.join(root, 'src/data/seo-report.local.json');
@@ -89,3 +92,14 @@ console.log(
   `Wrote ${path.relative(root, out)}: data as of ${data.asOf}, ${data.weekly.length} weeks, ${data.monthly.length} months, ${data.keywords.length} searches, ${data.channels?.length ?? 0} channels, ${data.mapGrids?.length ?? 0} map grids.`,
 );
 console.log('This file is git-ignored: it stays on this computer. Restart Storybook if it was running without it.');
+
+// The public copy for the GitHub Pages library: private counts as an index, private sentences left out.
+const pub = toPublic(data);
+const { found, warnings } = leaks(pub, data);
+if (found.length) {
+  console.error(`Public copy NOT updated. Private data would still be in it:\n  - ${found.join('\n  - ')}`);
+  process.exit(1);
+}
+writeFileSync(publicPath, JSON.stringify(pub, null, 2) + '\n');
+console.log(`Wrote ${path.relative(root, publicPath)}: the public copy. Commit it to update the online library.`);
+if (warnings.length) console.log(`Check by eye: numbers that match a private count:\n  - ${warnings.join('\n  - ')}`);

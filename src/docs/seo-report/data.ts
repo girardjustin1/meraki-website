@@ -1,9 +1,13 @@
 /**
  * The SEO progress report's data.
  *
- * The numbers are not in the repo. They live in one local file,
- * src/data/seo-report.local.json, which git ignores, so the public library on
- * GitHub Pages is built without them and shows placeholders. To refresh it:
+ * Two copies of the numbers. The full one, src/data/seo-report.local.json, is
+ * git-ignored and stays on this computer. The public one,
+ * src/data/seo-report.public.json, is committed: the same report with private
+ * counts turned into an index and private sentences left out
+ * (scripts/seo-report-public.mjs), so the library on GitHub Pages shows the
+ * real report (Justin, Dec 14, 2026). A copy with the local file reads that;
+ * any other copy reads the public one. To refresh both:
  *
  *   npm run seo:report -- <path to storybook_seo_report.json>
  *
@@ -242,14 +246,18 @@ export interface SeoReport {
   conversions?: Conversions;
 }
 
-/** The local file, if this copy of the library has one. Vite's glob returns nothing when it is missing. */
+/** The local file, if this copy of the library has one, then the public copy. Vite's glob returns nothing for a missing file. */
 const local = import.meta.glob<SeoReport>('../../data/seo-report.local.json', {
   eager: true,
   import: 'default',
 });
+const shared = import.meta.glob<SeoReport>('../../data/seo-report.public.json', {
+  eager: true,
+  import: 'default',
+});
 
-/** The report's data, or null in a build without the local file (the public one). */
-export const report: SeoReport | null = Object.values(local)[0] ?? null;
+/** The report's data: the local file when there is one, else the public copy; null if neither exists. */
+export const report: SeoReport | null = Object.values(local)[0] ?? Object.values(shared)[0] ?? null;
 
 // ——— Formatting, in the site's plain style ———
 

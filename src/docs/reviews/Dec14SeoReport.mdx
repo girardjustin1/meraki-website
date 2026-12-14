@@ -9,7 +9,7 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
   eyebrow="Working round · Dec 14, 2026"
   title={<>How people find the salons, <em>week by week</em></>}
   lead="A report in this library on how people find Meraki Spa online, written for the owner rather than for a marketer. It opens on a scorecard of ten channels, each with its own page: what it is, whether it’s on track, before and now, charts that each say in one sentence what they mean, what’s done and what’s next. It updates from one data file each week."
-  chips={['Dec 14, 2026', 'In review', '10 channels', 'Numbers kept private for now']}
+  chips={['Dec 14, 2026', 'In review', '10 channels', 'Public, private counts as a change']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('SEO progress/Overview')}>Open the report</Cta>
@@ -36,17 +36,19 @@ import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../compo
 | Who we’re up against. | For each salon, a verdict and one sentence, then how often we and the named rivals are in the map’s top 3 on three searches, the full table, what they do that we don’t and how we catch up. The grid data is from Nov 23, before the Dec 11 profile fixes, and the page says so. | [Competitors](?path=/docs/seo-progress-channels-competitors--docs), [Newburyport](?path=/story/seo-progress-channel-blocks--competitors-newburyport) |
 | Book and call clicks. | Rates and shares only: the path from a visit to a booking link, phones vs computers, the 7-in-10 Newburyport share with the reasons, and screenshots of every Book and Call button, numbered, on phone and computer. | [Bookings and calls](?path=/docs/seo-progress-channels-bookings-and-calls--docs), [Book and call](?path=/story/seo-progress-blocks--book-and-call), [The buttons](?path=/story/seo-progress-blocks--book-buttons-map) |
 | Going forward, without editing pages by hand. | The SEO check writes one data file each week; `npm run seo:report` checks its shape and copies it in. Every number, chart and summary sentence comes from it. | [How this page is updated](?path=/docs/seo-progress-overview--docs) |
-| Keep the numbers out of public view until that is decided. | The data file stays on the project computer and is never committed, so the public library shows each block’s placeholder instead. Site visits, clicks to book and phone calls are shown only as a change (“up 32%”) even locally, until it is agreed the counts can be public. | [Without the data](?path=/story/seo-progress-blocks--without-data) |
+| Keep the numbers out of public view until that is decided. | The full data file stays on the project computer and is never committed. Site visits, clicks to book and phone calls are shown only as a change (“up 32%”) even locally, until it is agreed the counts can be public. | [Without the data](?path=/story/seo-progress-blocks--without-data) |
+| Dec 14, Justin: put the report in the online library, so he can see it there. | A public copy of the data is committed beside the local one, and `npm run seo:report` writes both each week. In the public copy, visits, clicks to book, taps and profile calls are an index (the first value is 100), so changes and shares read the same but the counts are gone; sentences that state one are left out; share links and IDs for the map tools are dropped. The script stops if a private count would still be in it. | [Overview](?path=/docs/seo-progress-overview--docs) |
 
 </DocTable>
 
-<Callout tone="client" title="A decision for the project lead">
-  Can the report’s numbers be shown in the public library? Until then the published copy shows only where each number goes, and the counts of visits, clicks to book and calls are shown as a change everywhere.
+<Callout tone="note" title="Decided Dec 14">
+  Justin asked for the report in the online library. It shows there with the real data; the counts of visits, clicks to book and calls stay a change (“up 32%”) everywhere until he says the counts themselves can be public.
 </Callout>
 
 ## Checked
 
-- Built with the Dec 14 data and without it: with it, every block fills in; without it, each shows its placeholder and nothing breaks.
+- Built with the Dec 14 data, with only the public copy (as GitHub Pages builds it) and with neither: with data, every block fills in; with none, each shows its placeholder and nothing breaks.
+- The public copy holds no raw private count, no owner name, no phone number, no analytics ID and no share-link token; the script checks that before writing it.
 - The script refuses a data file with the wrong shape, an analytics property ID or a private phone number in it.
 - Every sentence printed from the data file goes through one filter: the owner is never named, board card numbers and internal tool names are dropped, and bracketed counts are removed while the counts are private.
 - The charts follow the library’s chart rules: one scale per chart, a legend and labels at the line ends where there are two series, a table of the numbers under each chart, and text that never relies on color alone.

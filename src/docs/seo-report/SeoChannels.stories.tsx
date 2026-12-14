@@ -6,8 +6,8 @@ import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } f
 /**
  * The by-channel blocks of the SEO progress report (Dec 14): the scorecard, the
  * shared channel template, the "By tool" cards, and the Where we show up and
- * Competitors views. Like the other blocks, they read the local data file and
- * show a placeholder without it.
+ * Competitors views. Like the other blocks, they read the report data (the local
+ * file, else the public copy; see ./data.ts) and show a placeholder without it.
  */
 const meta = {
   title: 'SEO progress/Channel blocks',

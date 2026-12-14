@@ -2,8 +2,8 @@
  * The blocks of the SEO progress report: before → after cards, week-by-week and
  * month-by-month charts, the searches table and the lists. Every block reads
  * the report data (./data.ts) and writes its own one-line summary from it, so a
- * new data file updates the words as well as the charts. In a build without the
- * data (the public library) each block shows a placeholder instead.
+ * new data file updates the words as well as the charts. In a build with no
+ * data file at all each block shows a placeholder instead.
  */
 import { useState, type ReactNode } from 'react';
 import {

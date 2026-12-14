@@ -5,8 +5,8 @@ import { BookAndCallSection, ButtonMap } from './bookcall';
 
 /**
  * The blocks of the SEO progress report, one per story, so each can be
- * reviewed on its own. They read the local data file (see ./data.ts); in the
- * published library, which is built without it, each shows its placeholder.
+ * reviewed on its own. They read the report data (the local file, else the
+ * public copy; see ./data.ts), and with neither each shows its placeholder.
  * “Without the data” shows that state on purpose.
  */
 const meta = {
