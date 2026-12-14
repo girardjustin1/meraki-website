@@ -402,3 +402,11 @@
     0 0 0 2px #fff,
     0 0 0 4.5px var(--mg-ink);
 }
+
+/* Proposed service-area towns (Dec 14): numbered, with a teal edge. */
+.areaTown {
+  border: 1.5px solid #0f7d6b;
+  background: #ffffff;
+  color: #0b5e50;
+  font-style: normal;
+}

@@ -96,8 +96,7 @@ export function SiteAuditSummary({ data = defaultReport }: Props) {
       )}
       {au.mapContext && (
         <div className={a.note}>
-          <strong>A better website doesn’t win the map on its own.</strong>{' '}
-          {plain(au.mapContext.text).replace(/\bcompetitors and mapRescan\b/, 'the Competitors and Google Maps pages')}
+          <strong>A better website doesn’t win the map on its own.</strong> {plain(au.mapContext.text)}
           {shares && (
             <div className={a.scroll}>
               <table className={s.table}>
@@ -211,6 +210,12 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
             <span className={a.swatchHollow} aria-hidden="true" />
             Hollow: already in flight
           </span>
+          {points.some((p) => p.judgment) && (
+            <span>
+              <span className={a.swatchJudgment} aria-hidden="true" />
+              Dashed ring: placed in its group by judgment, not by its scores
+            </span>
+          )}
           <span>The number is the item’s place in the list below.</span>
         </div>
         <div className={a.chartWrap}>
@@ -259,7 +264,7 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
                 tabIndex={0}
                 role="button"
                 aria-pressed={selected === p.id}
-                aria-label={`${p.item.rank}. ${p.item.title}. ${quadrantName(p.item.quadrant)}, ${AREA[p.area].name}, impact ${p.y} of 5, effort ${p.x} of 5${p.inFlight ? ', already in flight' : ''}.`}
+                aria-label={`${p.item.rank}. ${p.item.title}. ${quadrantName(p.item.quadrant)}, ${AREA[p.area].name}, impact ${p.y} of 5, effort ${p.x} of 5${p.inFlight ? ', already in flight' : ''}${p.judgment ? ', grouped by judgment' : ''}.`}
                 onMouseEnter={() => setHover(p.id)}
                 onMouseLeave={() => setHover((h) => (h === p.id ? null : h))}
                 onFocus={() => setHover(p.id)}
@@ -269,6 +274,7 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
               >
                 <circle className={a.hit} r={DOT + 6} />
                 <circle className={a.ring} r={DOT + 4} />
+                {p.judgment && <circle className={a.judgment} r={DOT + 5} />}
                 <circle className={a.dot} r={DOT} style={p.inFlight ? { stroke: AREA[p.area].color } : { fill: AREA[p.area].color }} />
                 <text textAnchor="middle" dy="0.35em">
                   {p.item.rank}
@@ -305,12 +311,17 @@ export function ImpactEffortChart({ data = defaultReport }: Props) {
             <p>{plain(chosen.whatToChange)}</p>
             {chosen.inFlight && (
               <p>
-                <strong>Already in flight:</strong> {plain(chosen.inFlight.what)}
+                <strong>Already in flight:</strong> {plain(chosen.inFlight.what)} ({plain(chosen.inFlight.where)})
               </p>
             )}
             <p>
               <strong>Who:</strong> {owners(chosen.owner)}
             </p>
+            {chosen.skipReason && (
+              <p>
+                <strong>Why skip, whatever the scores:</strong> {plain(chosen.skipReason)}
+              </p>
+            )}
             {chosen.why && (
               <p>
                 <strong>Why:</strong> {plain(chosen.why)}
@@ -399,9 +410,14 @@ export function AuditPriorityList({ data = defaultReport }: Props) {
                       </span>
                     </p>
                     <p>{plain(o.whatToChange)}</p>
+                    {o.skipReason && (
+                      <p>
+                        <strong>Why skip, whatever the scores:</strong> {plain(o.skipReason)}
+                      </p>
+                    )}
                     {o.inFlight && (
                       <p>
-                        <strong>Already in flight:</strong> {plain(o.inFlight.what)}
+                        <strong>Already in flight:</strong> {plain(o.inFlight.what)} ({plain(o.inFlight.where)})
                       </p>
                     )}
                     <p className={a.meta}>

@@ -40,4 +40,5 @@ export const TaggedLinksAndTestWithoutData = { ...reshow(SeoReportStories, 'Tagg
 export const ImpactAndEffort = { ...reshow(SeoReportStories, 'ImpactAndEffort'), name: 'Blocks · Competitor websites, impact and effort (Dec 14)', tags: ['in-review'] };
 export const CompetitorWebsiteCards = { ...reshow(SeoReportStories, 'CompetitorWebsiteCards'), name: 'Blocks · Competitor websites, does well and badly (Dec 14)', tags: ['in-review'] };
 export const CompetitorWebsitesSideBySide = { ...reshow(SeoReportStories, 'CompetitorWebsitesSideBySide'), name: 'Blocks · Competitor websites, side by side and speed (Dec 14)', tags: ['in-review'] };
+export const MapGridServiceAreas = { ...reshow(SeoReportStories, 'MapGridServiceAreas'), name: 'Blocks · Map grid with the proposed service areas, Newburyport (Dec 14)', tags: ['in-review'] };
 export const WithoutData = { ...reshow(SeoReportStories, 'WithoutData'), name: 'Blocks · Without the data: the published library (Dec 14)', tags: ['in-review'] };

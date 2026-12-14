@@ -124,6 +124,14 @@ export const MapGridRescanLeader: Story = {
     </div>
   ),
 };
+export const MapGridServiceAreas: Story = {
+  name: 'Map grid with the proposed service areas, Newburyport (Dec 14)',
+  render: () => (
+    <div style={mapWide}>
+      <MapGrids salon="newburyport" source="Local Falcon" showServiceAreas />
+    </div>
+  ),
+};
 export const MapRescan: Story = {
   name: 'Map re-scan, Nov 23 vs Dec 14 (Dec 14)',
   render: () => (

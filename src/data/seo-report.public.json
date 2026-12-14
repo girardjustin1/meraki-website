@@ -267,7 +267,7 @@
     },
     {
       "tool": "Manual check",
-      "measures": "Things checked by hand: task cards, listings, live pages, photo and post counts.",
+      "measures": "Things checked by hand: task boards, listings, live pages, photo and post counts.",
       "lastPull": "2026-12-14",
       "cost": "free",
       "feeds": [
@@ -3431,7 +3431,7 @@
         },
         {
           "date": "2026-12-08",
-          "done": "The owner approved the replies (stakeholder)"
+          "done": "The owner approved the replies"
         }
       ],
       "next": [
@@ -26019,8 +26019,8 @@
         "pageToAnswer": "/journal/how-long-should-hair-be-before-waxing/",
         "action": "Add a short \"By area\" table near the top (face and chin, underarms, bikini and Brazilian, legs) plus a first-wax line. Keep the quarter-inch answer the same for every area unless the waxing team gives different lengths.",
         "owner": "copywriter → SEO check → Design",
-        "status": "first-wax line SEO-cleared Dec 14; by-area paragraph on hold for",
-        "needsOwner": "Only if the table gives different lengths per area: do Meraki's waxers use a different length for face, underarms, bikini or legs? Asked on stakeholder (Dec 14); hold any per-area lengths until answered.",
+        "status": "first-wax line SEO-cleared Dec 14; by-area paragraph on hold until the owner answers",
+        "needsOwner": "Only if the table gives different lengths per area: do Meraki's waxers use a different length for face, underarms, bikini or legs? Asked Dec 14; hold any per-area lengths until answered.",
         "note": null,
         "queries": [
           {
@@ -26373,8 +26373,8 @@
         "pageToAnswer": "/before-you-book/ FAQ and both salon pages",
         "action": "Once the owner confirms, add one FAQ answer (\"Walk-ins welcome when a technician is free; booking guarantees your time\", or whatever is true).",
         "owner": "The owner → copywriter → SEO check → Design",
-        "status": "on hold: stakeholder",
-        "needsOwner": "Do both salons take walk-ins, and for which services? Asked on stakeholder (Dec 14); hold any walk-in claim until answered.",
+        "status": "on hold: waiting for the owner's answer",
+        "needsOwner": "Do both salons take walk-ins, and for which services? Asked Dec 14; hold any walk-in claim until answered.",
         "note": null,
         "queries": [
           {
@@ -28951,7 +28951,7 @@
       {
         "path": "/services/",
         "why": "Where the Google profile Menu link sends people: shown 154 times, 1 click. Of the sessions that start here, most (a small sample) left without engaging and none reached the booking page. Google hasn't indexed it yet. Justin chose a 50/50 A/B test of prices + Book near the top (see abTest).",
-        "do": "Justin: request indexing in the Search Console UI. Design builds the A/B test (B = prices and a Book button near the top). The Google profile Menu link stays on /services/ (gbp-menu) for the whole test, so it keeps feeding it; moving it to /services/nails-and-pedicures/ is held for the A/B test (Justin, Dec 14; HOLD on launch).",
+        "do": "Justin: request indexing in the Search Console UI. Design builds the A/B test (B = prices and a Book button near the top). The Google profile Menu link stays on /services/ (gbp-menu) for the whole test, so it keeps feeding it; moving it to /services/nails-and-pedicures/ is held for the A/B test (Justin, Dec 14).",
         "owner": "Justin, Design",
         "measure": "URL Inspection for /services/ on Dec 18; booking-page reach for sessions that start on /services/."
       }
@@ -29479,16 +29479,16 @@
         "share": 4
       },
       {
-        "source": "lp_nails",
-        "target": "st_book",
-        "value": 0.66,
-        "share": 27.8
-      },
-      {
         "source": "ch_gbp",
         "target": "lp_services",
         "value": 0.66,
         "share": 2.8
+      },
+      {
+        "source": "lp_nails",
+        "target": "st_book",
+        "value": 0.66,
+        "share": 27.8
       },
       {
         "source": "ch_direct",
@@ -29498,10 +29498,10 @@
         "salon": "Lynnfield"
       },
       {
-        "source": "ch_other",
-        "target": "lp_home",
+        "source": "ch_google",
+        "target": "lp_services",
         "value": 0.39,
-        "share": 60
+        "share": 1.4
       },
       {
         "source": "ch_direct",
@@ -29516,16 +29516,10 @@
         "share": 100
       },
       {
-        "source": "ch_google",
-        "target": "lp_services",
+        "source": "ch_other",
+        "target": "lp_home",
         "value": 0.39,
-        "share": 1.4
-      },
-      {
-        "source": "ch_othersearch",
-        "target": "lp_services",
-        "value": 0.26,
-        "share": 10
+        "share": 60
       },
       {
         "source": "ch_ref",
@@ -29547,17 +29541,10 @@
         "share": 40
       },
       {
-        "source": "lp_lf",
-        "target": "st_call",
-        "value": 0.13,
-        "share": 2.4,
-        "salon": "Lynnfield"
-      },
-      {
-        "source": "ch_gbp",
-        "target": "lp_nails",
-        "value": 0.13,
-        "share": 0.6
+        "source": "ch_othersearch",
+        "target": "lp_services",
+        "value": 0.26,
+        "share": 10
       },
       {
         "source": "ch_othersearch",
@@ -29567,10 +29554,23 @@
         "salon": "Newburyport"
       },
       {
+        "source": "lp_lf",
+        "target": "st_call",
+        "value": 0.13,
+        "share": 2.4,
+        "salon": "Lynnfield"
+      },
+      {
         "source": "ch_google",
         "target": "lp_nails",
         "value": 0.13,
         "share": 0.5
+      },
+      {
+        "source": "ch_gbp",
+        "target": "lp_nails",
+        "value": 0.13,
+        "share": 0.6
       }
     ],
     "label": "Launch to date",
@@ -29754,17 +29754,17 @@
             "share": 10.5
           },
           {
+            "source": "ch_direct",
+            "target": "lp_other",
+            "value": 4.57,
+            "share": 10
+          },
+          {
             "source": "lp_lf",
             "target": "st_book",
             "value": 4.57,
             "share": 61,
             "salon": "Lynnfield"
-          },
-          {
-            "source": "ch_direct",
-            "target": "lp_other",
-            "value": 4.57,
-            "share": 10
           },
           {
             "source": "lp_other",
@@ -29786,16 +29786,16 @@
             "share": 47.7
           },
           {
-            "source": "ch_direct",
-            "target": "lp_nails",
-            "value": 2.93,
-            "share": 6.4
-          },
-          {
             "source": "lp_services",
             "target": "st_left",
             "value": 2.93,
             "share": 100
+          },
+          {
+            "source": "ch_direct",
+            "target": "lp_nails",
+            "value": 2.93,
+            "share": 6.4
           },
           {
             "source": "lp_lf",
@@ -29817,16 +29817,16 @@
             "share": 72.2
           },
           {
-            "source": "ch_othersearch",
-            "target": "lp_home",
-            "value": 1.83,
-            "share": 90.9
-          },
-          {
             "source": "ch_direct",
             "target": "lp_services",
             "value": 1.83,
             "share": 4
+          },
+          {
+            "source": "ch_othersearch",
+            "target": "lp_home",
+            "value": 1.83,
+            "share": 90.9
           },
           {
             "source": "lp_home",
@@ -29847,10 +29847,10 @@
             "share": 4.3
           },
           {
-            "source": "ch_ref",
-            "target": "lp_home",
+            "source": "ch_gbp",
+            "target": "lp_services",
             "value": 0.91,
-            "share": 71.4
+            "share": 3
           },
           {
             "source": "lp_nails",
@@ -29859,10 +29859,10 @@
             "share": 27.8
           },
           {
-            "source": "ch_gbp",
-            "target": "lp_services",
+            "source": "ch_ref",
+            "target": "lp_home",
             "value": 0.91,
-            "share": 3
+            "share": 71.4
           },
           {
             "source": "ch_direct",
@@ -29898,28 +29898,15 @@
           },
           {
             "source": "ch_other",
-            "target": "lp_home",
-            "value": 0.37,
-            "share": 50
-          },
-          {
-            "source": "ch_other",
             "target": "lp_other",
             "value": 0.37,
             "share": 50
           },
           {
-            "source": "lp_lf",
-            "target": "st_call",
-            "value": 0.18,
-            "share": 2.4,
-            "salon": "Lynnfield"
-          },
-          {
-            "source": "ch_gbp",
-            "target": "lp_nails",
-            "value": 0.18,
-            "share": 0.6
+            "source": "ch_other",
+            "target": "lp_home",
+            "value": 0.37,
+            "share": 50
           },
           {
             "source": "ch_othersearch",
@@ -29929,14 +29916,27 @@
             "salon": "Newburyport"
           },
           {
-            "source": "ch_google",
-            "target": "lp_services",
+            "source": "lp_lf",
+            "target": "st_call",
             "value": 0.18,
-            "share": 0.9
+            "share": 2.4,
+            "salon": "Lynnfield"
           },
           {
             "source": "ch_google",
             "target": "lp_nails",
+            "value": 0.18,
+            "share": 0.9
+          },
+          {
+            "source": "ch_gbp",
+            "target": "lp_nails",
+            "value": 0.18,
+            "share": 0.6
+          },
+          {
+            "source": "ch_google",
+            "target": "lp_services",
             "value": 0.18,
             "share": 0.9
           }
@@ -31005,7 +31005,7 @@
         "registered": false,
         "registeredCheckedOn": "2026-12-14",
         "sourceButtonRegistered": false,
-        "status": "Not registered yet (checked 2026-12-14). Justin registers it on launch; the test can't launch before."
+        "status": "Not registered yet (checked 2026-12-14). Justin registers it in Google Analytics before launch; the test can’t launch before."
       },
       "consentNote": "No cookie and no personal data. Visitors who opted out via the privacy pill send no GA4 events, which affects both versions equally.",
       "seoNote": "Same-URL testing is fine with Google if Googlebot isn't singled out, the canonical stays /services/, and the test is temporary. Remove the losing version when done."
@@ -31084,7 +31084,6 @@
         },
         "linksTo": "/locations/<salon>/",
         "owner": "Justin",
-        "card": "Launch (item 14)",
         "status": "seen",
         "firstSeen": "2026-12-10",
         "lastSeen": "2026-12-13",
@@ -31109,7 +31108,6 @@
         },
         "linksTo": "/services/",
         "owner": "Justin",
-        "card": "Launch (HOLD)",
         "status": "seen",
         "firstSeen": "2026-12-11",
         "lastSeen": "2026-12-13",
@@ -31131,7 +31129,6 @@
         },
         "linksTo": "gift cards",
         "owner": "Justin",
-        "card": "Launch (Posts)",
         "status": "seen",
         "firstSeen": "2026-12-11",
         "lastSeen": "2026-12-11",
@@ -31153,7 +31150,6 @@
         },
         "linksTo": "/book/?location=<salon>",
         "owner": "Justin",
-        "card": "Launch",
         "status": "not seen yet",
         "firstSeen": null,
         "lastSeen": null,
@@ -31174,7 +31170,6 @@
         },
         "linksTo": "/",
         "owner": "The owner",
-        "card": "Stakeholder (item 1)",
         "status": "not seen yet",
         "firstSeen": null,
         "lastSeen": null,
@@ -31194,7 +31189,6 @@
         },
         "linksTo": "/",
         "owner": "The owner",
-        "card": "Stakeholder (item 2)",
         "status": "not seen yet",
         "firstSeen": null,
         "lastSeen": null,
@@ -31211,7 +31205,6 @@
         },
         "linksTo": "/",
         "owner": "The owner (or Meevo support)",
-        "card": "Stakeholder (item 3); template fixes on launch",
         "status": "not seen yet",
         "firstSeen": null,
         "lastSeen": null,
@@ -31228,7 +31221,6 @@
         },
         "linksTo": "/",
         "owner": "The owner (or Meevo support)",
-        "card": "Stakeholder (item 3)",
         "status": "not seen yet",
         "firstSeen": null,
         "lastSeen": null,
@@ -31245,7 +31237,6 @@
         },
         "linksTo": "/",
         "owner": "The owner (or Meevo support)",
-        "card": "Stakeholder (item 4)",
         "status": "not seen yet",
         "firstSeen": null,
         "lastSeen": null,
@@ -31263,7 +31254,6 @@
         },
         "linksTo": "location or service pages",
         "owner": "Justin",
-        "card": "Launch (Later: Ads link before Jan 5)",
         "status": "planned",
         "firstSeen": null,
         "lastSeen": null,
@@ -31894,7 +31884,7 @@
     ],
     "headline": "Our site is already ahead on speed, schema, booking links and local pages. The gaps are content the owner can confirm quickly: hygiene and products, a pedicure/manicure comparison table, groups and parties, and walk-ins.",
     "mapContext": {
-      "text": "On the Lynnfield map, Elysian wins mostly on its Google profile (444 reviews, 4.8 stars), not its website. Website changes help people who find us choose us and book; the map gap is mainly reviews and the Google profile (tracked in competitors and mapRescan).",
+      "text": "On the Lynnfield map, Elysian wins mostly on its Google profile (444 reviews, 4.8 stars), not its website. Website changes help people who find us choose us and book; the map gap is mainly reviews and the Google profile (see the Competitors and Google Maps pages).",
       "lynnfieldTop3SharePct": {
         "meraki": {
           "nov23": {
@@ -32561,7 +32551,7 @@
         "id": "walk-ins",
         "title": "Answer “do you take walk-ins?”",
         "area": "content",
-        "whatToChange": "Once the owner answers (already asked on stakeholder), add one line to each location page and one FAQ answer, and add it to llms.txt.",
+        "whatToChange": "Once the owner answers (already asked), add one line to each location page and one FAQ answer, and add it to llms.txt.",
         "impact": 3,
         "effort": 1,
         "evidence": [
@@ -32580,7 +32570,7 @@
         ],
         "inFlight": {
           "what": "Walk-in question already with the owner",
-          "where": "Stakeholder (realQuestions walk-ins theme)"
+          "where": "waiting for the owner’s answer"
         },
         "why": "A common question before a first visit; unanswered questions push people to call or go elsewhere.",
         "measure": "Search Console queries containing “walk in” for our pages.",
@@ -32617,7 +32607,7 @@
         ],
         "inFlight": {
           "what": "/book/ top pair",
-          "where": "pageHealth.optimizeNext; Design local branch"
+          "where": "being built, reviewed before it ships"
         },
         "why": "See pageHealth.",
         "measure": "/book/ to booking-tool click rate (Dec 21 recheck).",
@@ -32654,7 +32644,7 @@
         ],
         "inFlight": {
           "what": "Booking deep links",
-          "where": "Live 2026-12-14 (PR #22)"
+          "where": "live Dec 14"
         },
         "why": "Fewer taps to a time slot.",
         "measure": "Dec 21 /book/ recheck.",
@@ -32692,7 +32682,7 @@
         ],
         "inFlight": {
           "what": "Service areas",
-          "where": "serviceAreas key; launch"
+          "where": "on the Service areas list, going onto the Google profiles"
         },
         "why": "See serviceAreas.",
         "measure": "Local Falcon and Localo map checks for town-name searches.",
@@ -32769,7 +32759,7 @@
         ],
         "inFlight": {
           "what": "Services-hub A/B test",
-          "where": "abTest key; launch"
+          "where": "on the /services/ test"
         },
         "why": "See the abTest readout.",
         "measure": "The A/B readout (book-tap rate per variant).",
@@ -32808,7 +32798,7 @@
         ],
         "inFlight": {
           "what": "Photo shot list (151 images)",
-          "where": "Photo shot list Google Doc + private our notes board, Dec 10"
+          "where": "in the photo shot list"
         },
         "why": "Real photos build trust before a first visit and are reused on the Google profiles.",
         "measure": "Book-tap rate on pages after photos swap in; Google profile photo views.",
@@ -32845,8 +32835,8 @@
           "Design"
         ],
         "inFlight": {
-          "what": "realQuestions content plan",
-          "where": "realQuestions key; Jan 18 check"
+          "what": "Real-questions content plan",
+          "where": "on the Real questions plan, next check Jan 18"
         },
         "why": "See realQuestions.",
         "measure": "Search Console clicks to /journal/ pages.",
@@ -32951,7 +32941,7 @@
         ],
         "inFlight": {
           "what": "Redirects",
-          "where": "Earlier redirect PRs; pageHealth technical checks"
+          "where": "live, checked in Page health"
         },
         "why": "Duplicates split ranking signals.",
         "measure": "Search Console page indexing report.",
@@ -32973,6 +32963,7 @@
         "impact": 1,
         "effort": 2,
         "quadrant": "skip",
+        "skipReason": "A judgment call, not a score: the effort is small, but Google’s self-serving review rule means it should not be done. Plots in the fill-in area by its scores; filed under Skip.",
         "evidence": [
           {
             "url": "https://miniluxe.com/pages/lynnfield",
@@ -33113,7 +33104,8 @@
           "y": 4,
           "quadrant": "quick win",
           "area": "content",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": false
         },
         {
           "id": "tier-table",
@@ -33122,7 +33114,8 @@
           "y": 3,
           "quadrant": "quick win",
           "area": "content",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": false
         },
         {
           "id": "groups-parties",
@@ -33131,7 +33124,8 @@
           "y": 3,
           "quadrant": "quick win",
           "area": "content",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": false
         },
         {
           "id": "walk-ins",
@@ -33140,7 +33134,8 @@
           "y": 3,
           "quadrant": "quick win",
           "area": "content",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "book-top-pair",
@@ -33149,7 +33144,8 @@
           "y": 3,
           "quadrant": "quick win",
           "area": "site",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "deep-links",
@@ -33158,7 +33154,8 @@
           "y": 3,
           "quadrant": "quick win",
           "area": "site",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "service-areas",
@@ -33167,7 +33164,8 @@
           "y": 3,
           "quadrant": "quick win",
           "area": "seo",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "team-bios",
@@ -33176,7 +33174,8 @@
           "y": 3,
           "quadrant": "big bet",
           "area": "content",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": false
         },
         {
           "id": "services-ab",
@@ -33185,7 +33184,8 @@
           "y": 4,
           "quadrant": "big bet",
           "area": "site",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "real-photos",
@@ -33194,7 +33194,8 @@
           "y": 4,
           "quadrant": "big bet",
           "area": "content",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "journal-growth",
@@ -33203,7 +33204,8 @@
           "y": 3,
           "quadrant": "big bet",
           "area": "content",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "holiday-schema",
@@ -33212,7 +33214,8 @@
           "y": 2,
           "quadrant": "fill-in",
           "area": "seo",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": false
         },
         {
           "id": "llms-extend",
@@ -33221,7 +33224,8 @@
           "y": 2,
           "quadrant": "fill-in",
           "area": "seo",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": false
         },
         {
           "id": "redirects",
@@ -33230,7 +33234,8 @@
           "y": 2,
           "quadrant": "fill-in",
           "area": "seo",
-          "inFlight": true
+          "inFlight": true,
+          "judgment": false
         },
         {
           "id": "review-schema",
@@ -33239,7 +33244,8 @@
           "y": 1,
           "quadrant": "skip",
           "area": "seo",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": true
         },
         {
           "id": "online-shop",
@@ -33248,7 +33254,8 @@
           "y": 1,
           "quadrant": "skip",
           "area": "site",
-          "inFlight": false
+          "inFlight": false,
+          "judgment": false
         }
       ],
       "note": "Points with the same score sit on top of each other; nudge them slightly when drawing. In-flight items can be drawn hollow."

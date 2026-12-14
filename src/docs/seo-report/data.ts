@@ -425,6 +425,8 @@ export interface AuditOpportunity {
   why?: string;
   measure?: string;
   copyRoute?: string;
+  /** Why it is skipped whatever its scores (a judgment call). */
+  skipReason?: string;
 }
 
 export interface AuditSpeedScores {
@@ -468,7 +470,7 @@ export interface CompetitorSiteAudit {
     y: { key: string; label: string; min: number; max: number };
     dividers: { x: number; y: number };
     quadrants: { topLeft: Quadrant; topRight: Quadrant; bottomLeft: Quadrant; bottomRight: Quadrant };
-    points: { id: string; label: string; x: number; y: number; quadrant: Quadrant; area: AuditArea; inFlight: boolean }[];
+    points: { id: string; label: string; x: number; y: number; quadrant: Quadrant; area: AuditArea; inFlight: boolean; judgment?: boolean }[];
     note?: string;
   };
   rules: string[];
@@ -501,6 +503,15 @@ export interface SeoReport {
   campaignWatch?: CampaignWatch;
   abTest?: AbTest;
   competitorSiteAudit?: CompetitorSiteAudit;
+  /** Towns proposed as each Google profile's service area (report only). */
+  serviceAreas?: {
+    what: string;
+    evidence: string;
+    expectation?: string;
+    measure?: string;
+    status?: string;
+    salons: Record<string, { rank: number; town: string; milesFromSalon: number; townSearchesPerMonth: number | null; why: string }[]>;
+  };
 }
 
 /** The local file, if this copy of the library has one, then the public copy. Vite's glob returns nothing for a missing file. */

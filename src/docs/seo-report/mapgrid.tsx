@@ -13,6 +13,8 @@ import s from './mapgrid.module.css';
  */
 
 type Salon = 'lynnfield' | 'newburyport';
+/** A town proposed as a Google profile service area (report only, not on the site). */
+type AreaTown = { rank: number; town: string; milesFromSalon: number; townSearchesPerMonth: number | null; why: string };
 type Source = 'Localo' | 'Local Falcon';
 
 const SOURCES: { key: Source; label: string }[] = [
@@ -147,7 +149,7 @@ function loadMaplibre() {
   return maplibre;
 }
 
-function GridMap({ grid, scan, title, leader }: { grid: MapGrid; scan: GridScan; title: string; leader?: string | null }) {
+function GridMap({ grid, scan, title, leader, areas }: { grid: MapGrid; scan: GridScan; title: string; leader?: string | null; areas?: AreaTown[] }) {
   const el = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -194,18 +196,55 @@ function GridMap({ grid, scan, title, leader }: { grid: MapGrid; scan: GridScan;
         // Town names first, so the rank circles sit above them.
         towns.forEach((t) => {
           if (!inside(t.lng, t.lat, 36)) return;
+          const area = areas?.find((a) => a.town === t.name);
           const label = document.createElement('span');
-          label.className = s.town;
-          label.textContent = t.name;
+          label.className = area ? `${s.town} ${s.areaTown}` : s.town;
+          label.textContent = area ? `${area.rank} · ${t.name}` : t.name;
           label.setAttribute('aria-hidden', 'true');
           new lib.Marker({ element: label, anchor: 'center' }).setLngLat([t.lng, t.lat]).addTo(m);
         });
 
+        // One Tab stop per map; the arrow keys then move to the nearest point in that direction.
+        const dots: HTMLButtonElement[] = [];
+        const step = (from: number, key: string) => {
+          const a = m.project([scan.points[from].lng, scan.points[from].lat]);
+          let best = -1;
+          let bestScore = Infinity;
+          scan.points.forEach((q, j) => {
+            if (j === from) return;
+            const b = m.project([q.lng, q.lat]);
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const [along, across] = key === 'ArrowRight' ? [dx, dy] : key === 'ArrowLeft' ? [-dx, dy] : key === 'ArrowDown' ? [dy, dx] : [-dy, dx];
+            if (along < 4 || Math.abs(across) > along * 1.5) return;
+            const score = along + Math.abs(across) * 2;
+            if (score < bestScore) {
+              bestScore = score;
+              best = j;
+            }
+          });
+          return best;
+        };
+        const moveTo = (from: number, to: number) => {
+          if (to < 0 || to === from) return;
+          dots[from].tabIndex = -1;
+          dots[to].tabIndex = 0;
+          dots[to].focus();
+        };
         scan.points.forEach((p, i) => {
           const dot = document.createElement('button');
           dot.type = 'button';
-          // Out of the Tab order: the "See the points" table lists every point for keyboard and screen reader users.
-          dot.tabIndex = -1;
+          dot.tabIndex = i === 0 ? 0 : -1;
+          dot.addEventListener('keydown', (e) => {
+            if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) moveTo(i, step(i, e.key));
+            else if (e.key === 'Home') moveTo(i, 0);
+            else if (e.key === 'End') moveTo(i, scan.points.length - 1);
+            else return;
+            // Keep the map from panning as well.
+            e.preventDefault();
+            e.stopPropagation();
+          });
+          dots.push(dot);
           dot.className = `${s.point} ${s[band(p.ourRank)]} ${leader && p.top1 === leader ? s.led : ''}`;
           dot.setAttribute('aria-label', `Point ${i + 1}: ${tip(p, grid.center)}`);
           const num = document.createElement('span');
@@ -234,11 +273,11 @@ function GridMap({ grid, scan, title, leader }: { grid: MapGrid; scan: GridScan;
       resize?.disconnect();
       map?.remove();
     };
-  }, [grid, scan, leader]);
+  }, [grid, scan, leader, areas]);
 
   return (
     <div className={s.mapWrap}>
-      <div ref={el} className={s.map} role="group" aria-label={title} />
+      <div ref={el} className={s.map} role="group" aria-label={`${title}. Tab to the points, then use the arrow keys to move between them.`} />
       {failed && <p className={s.mapFailed}>The map could not load. The points are listed below.</p>}
     </div>
   );
@@ -246,7 +285,7 @@ function GridMap({ grid, scan, title, leader }: { grid: MapGrid; scan: GridScan;
 
 /* ——— One side: before or now ——— */
 
-function Side({ grid, scan, which, leader }: { grid: MapGrid; scan: GridScan; which: 'Before' | 'Now'; leader?: string | null }) {
+function Side({ grid, scan, which, leader, areas }: { grid: MapGrid; scan: GridScan; which: 'Before' | 'Now'; leader?: string | null; areas?: AreaTown[] }) {
   const sum = scan.summary;
   const title = `${which}: “${grid.keyword}” near ${salonName(grid.salon)}, ${grid.source}, ${day(scan.scanDate)}`;
   return (
@@ -274,7 +313,7 @@ function Side({ grid, scan, which, leader }: { grid: MapGrid; scan: GridScan; wh
       <p className={s.visuallyHidden}>
         {title}. {gridSentence(scan, grid.salon as Salon)}
       </p>
-      <GridMap grid={grid} scan={scan} title={title} leader={leader} />
+      <GridMap grid={grid} scan={scan} title={title} leader={leader} areas={areas} />
       {leader && (
         <p className={s.ledNote}>
           {leader} is #1 at {scan.points.filter((p) => p.top1 === leader).length} of {scan.points.length} points (ringed).
@@ -345,11 +384,14 @@ export function MapGrids({
   salon: initialSalon = 'lynnfield',
   source: initialSource = 'Localo',
   keyword,
+  showServiceAreas = false,
 }: {
   data?: SeoReport | null;
   salon?: Salon;
   source?: Source;
   keyword?: string;
+  /** Start with the proposed service-area towns marked. */
+  showServiceAreas?: boolean;
 }) {
   const grids = data?.mapGrids ?? [];
   const [salon, setSalon] = useState<Salon>(initialSalon);
@@ -358,6 +400,7 @@ export function MapGrids({
   const [picked, setPicked] = useState<string | undefined>(keyword);
   const grid = options.find((g) => g.keyword === picked) ?? options[0];
   const [leader, setLeader] = useState<string | null>(null);
+  const [showAreas, setShowAreas] = useState(showServiceAreas);
 
   if (!data || !grids.length) return <NoData what="Map grids near each salon" />;
 
@@ -366,6 +409,8 @@ export function MapGrids({
   const leaders = latest ? topLeaders(latest.points) : [];
   const shownLeader = leader && leaders.some((l) => l.name === leader) ? leader : null;
   const meta = data.mapGridsMeta;
+  const areaTowns = (data.serviceAreas?.salons?.[salon] ?? []) as AreaTown[];
+  const areas = showAreas && areaTowns.length ? areaTowns : undefined;
 
   return (
     <section className={s.root} aria-label="Map grids near each salon">
@@ -437,10 +482,18 @@ export function MapGrids({
               ))}
             </div>
           )}
+          {areaTowns.length > 0 && (
+            <div className={s.chips} role="group" aria-label="Service areas">
+              <button type="button" className={s.chip} aria-pressed={showAreas} onClick={() => setShowAreas((v) => !v)}>
+                {showAreas ? '✓ ' : ''}Show the proposed service areas
+              </button>
+              {showAreas && <span className={s.chipsLabel}>Numbered in order. Towns outside the map’s frame are in the list below.</span>}
+            </div>
+          )}
           <div className={s.sides}>
-            <Side grid={grid} scan={grid.before} which="Before" leader={shownLeader} />
+            <Side grid={grid} scan={grid.before} which="Before" leader={shownLeader} areas={areas} />
             {now ? (
-              <Side grid={grid} scan={now} which="Now" leader={shownLeader} />
+              <Side grid={grid} scan={now} which="Now" leader={shownLeader} areas={areas} />
             ) : (
               <div className={s.pending}>
                 <p className={s.pendingTitle}>No re-scan yet</p>
@@ -451,8 +504,50 @@ export function MapGrids({
           </div>
         </>
       )}
+      {areaTowns.length > 0 && <ServiceAreaList data={data} salon={salon} />}
       {meta?.note && <p className={s.footnote}>{plain(meta.note)}</p>}
-      <p className={s.footnote}>A dash (–) means we’re not in the top 20 at that point. Tap or point at a circle to see who is #1 there.</p>
+      <p className={s.footnote}>
+        A dash (–) means we’re not in the top 20 at that point. Tap or point at a circle to see who is #1 there, or tab to a map and move between its points with the arrow keys.
+      </p>
     </section>
+  );
+}
+
+/** The towns proposed as each Google profile's service area, in order (report only: they are not on the site). */
+export function ServiceAreaList({ data = defaultReport, salon }: { data?: SeoReport | null; salon: Salon }) {
+  const sa = data?.serviceAreas;
+  const towns = (sa?.salons?.[salon] ?? []) as AreaTown[];
+  if (!sa || !towns.length) return null;
+  return (
+    <details className={s.points} open>
+      <summary>
+        Service areas proposed for the {salonName(salon)} Google profile ({towns.length} towns{sa.status ? `, ${plain(sa.status)}` : ''})
+      </summary>
+      <p className={s.footnote}>{plain(sa.what)}</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Town</th>
+            <th scope="col">Miles from the salon</th>
+            <th scope="col">Town searches a month</th>
+            <th scope="col">Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          {towns.map((t) => (
+            <tr key={t.town}>
+              <td>{t.rank}</td>
+              <th scope="row">{t.town}</th>
+              <td>{round1(t.milesFromSalon)}</td>
+              <td>{t.townSearchesPerMonth === null ? '–' : t.townSearchesPerMonth.toLocaleString('en-US')}</td>
+              <td>{plain(t.why)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {sa.expectation && <p className={s.footnote}>{plain(sa.expectation)}</p>}
+      <p className={s.footnote}>Data from: {plain(sa.evidence)}</p>
+    </details>
   );
 }

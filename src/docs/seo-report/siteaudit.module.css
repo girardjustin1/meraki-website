@@ -88,6 +88,20 @@
   fill: none;
 }
 
+.point circle.judgment {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.swatchJudgment {
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+}
+
 .point circle.ring {
   fill: none;
   stroke: none;
