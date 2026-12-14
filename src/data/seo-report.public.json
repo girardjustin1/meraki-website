@@ -1970,7 +1970,7 @@
       "verdict": "Use book_click. Both count the same taps on the /book/ page's two salon buttons (Newburyport and Lynnfield links). book_click is the site's own event, sent the moment the button is tapped. GA4's automatic outbound click is sent as the browser leaves the page, and phones drop some of those. So book_click runs 10–15% higher. The outbound count also includes gift-card taps. Use outbound clicks only to compare with the old site, because it's the only measure both sites have."
     },
     "likelyCause": "On the old site, every Book link went straight to Meevo. On the new site, every Book button goes to /book/ first, and the salon is picked there. That's one extra step, and it fits the drop in the share of visits that tap Book, most of all for direct visitors (returning clients). This is the known 'deep-link Book buttons after launch' item from Dec 8.",
-    "nextStep": "Point each location page's Book button straight to that salon's Meevo link (Design, local branch, Justin OKs). Check: the share of visits with a book_click goes back above 50% within two weeks.",
+    "nextStep": "Done Dec 14: each location page’s Book button now goes straight to that salon’s booking page (live Dec 14, 14:52 UTC). Measuring: the share of visits with a book tap before (52%) vs after, rechecked Dec 21; target back above 50%.",
     "caveats": [
       "The new site has 3–4 days of data; mid-December holiday traffic swings.",
       "Key events were switched on partway through Dec 11, so channel and page rates for Dec 11 undercount.",
@@ -2259,7 +2259,7 @@
       "newburyportVsLynnfield": "It's real, and the layout doesn't cause it. Lynnfield is listed first on /book/, and Newburyport still gets about 7 of 10 booking taps. The difference comes from Google: Newburyport's profile sent about twice as many website clicks as Lynnfield's before the new site existed (28 days to Dec 8, Google's own numbers 🔒). This week its tagged profile link brought 3 times as many visitors to /book/. Lynnfield's clients seem to book by phone or walk in more. Its profile is also the one Localo flagged for fewer posts and photos.",
       "phoneTapsLow": "Expected. Most people call straight from the Google profile, not the website. Newburyport's profile logged about 2.7 times Lynnfield's calls. A fresh profile-calls read for Dec 10 onward is due around Jan 8 (free); Google's numbers lag 2–3 days."
     },
-    "nextStep": "Make each location page's Book button go straight to that salon's Meevo link, skipping /book/. Most profile visitors already arrive on the location page with the salon chosen. Check: the share of visits with a book tap goes back above 50%."
+    "nextStep": "Done Dec 14: each location page’s Book button now goes straight to that salon’s booking page, skipping /book/. Measuring: the share of visits with a book tap before vs after, rechecked Dec 21; target back above 50%."
   },
   "competitors": {
     "title": "Who we're up against",
@@ -3785,7 +3785,7 @@
       "id": "bookings-and-calls",
       "name": "Bookings and calls",
       "what": "How many visitors tap Book or Call, by salon, device and channel.",
-      "status": "needs work",
+      "status": "measuring",
       "dataFrom": [
         "GA4",
         "Manual check"
@@ -3830,12 +3830,14 @@
         },
         {
           "name": "Book-button deep link to each salon",
-          "before": null,
-          "now": "not yet",
-          "change": "n/a",
+          "before": "not yet",
+          "now": "live Dec 14; measuring",
+          "change": "live",
           "source": "Manual check",
           "private": false,
-          "note": "Location pages send people to /book/ first instead of straight to that salon's Meevo page."
+          "note": "Each location page’s Book button goes straight to that salon’s booking page since Dec 14 (14:52 UTC). Measure: share of visits that tap Book, before vs after, rechecked Dec 21.",
+          "beforeDate": "2026-12-13",
+          "nowDate": "2026-12-14"
         }
       ],
       "doneSoFar": [
@@ -3846,20 +3848,20 @@
         {
           "date": "2026-12-11",
           "done": "Landing campaign tags carried onto book and call taps"
+        },
+        {
+          "date": "2026-12-14",
+          "done": "Book buttons on each location page go straight to that salon’s booking page (live 14:52 UTC)"
         }
       ],
       "next": [
         {
-          "action": "Deep-link each location page's Book button to that salon's Meevo page",
-          "owner": "Design"
-        },
-        {
-          "action": "Recheck the Book-tap share after the fix",
+          "action": "Recheck the share of visits that tap Book, before vs after the Dec 14 deep link",
           "owner": "SEO"
         }
       ],
-      "nextCheck": "2026-12-28",
-      "needsDecision": "Book-button deep link (Justin's yes)"
+      "nextCheck": "2026-12-21",
+      "needsDecision": "None"
     },
     {
       "id": "listings",
@@ -29210,7 +29212,7 @@
       "On the booking page, about 7 in 10 salon choices are Newburyport.",
       "Call taps are few: about a third on the Newburyport page, the rest spread across home, service pages and the booking page."
     ],
-    "comingSoon": "Once the deep-link fix ships and Justin sets up the source_button custom dimension, this can show the exact button that was tapped. Service-page Book buttons will then fire book_click on the service page itself, which makes the service-page share exact instead of inferred from the referrer.",
+    "comingSoon": "Now that the deep-link fix is live (Dec 14), once Justin sets up the source_button custom dimension, this can show the exact button that was tapped. Service-page Book buttons will then fire book_click on the service page itself, which makes the service-page share exact instead of inferred from the referrer.",
     "caveats": [
       "Page referrer is blank when the browser hides it; those count under 'Direct or no referrer'.",
       "'The booking page itself' is a reload or a salon switch on /book/.",
@@ -29445,16 +29447,16 @@
         "share": 8.5
       },
       {
-        "source": "lp_nails",
-        "target": "st_left",
-        "value": 1.71,
-        "share": 72.2
-      },
-      {
         "source": "ch_google",
         "target": "lp_other",
         "value": 1.71,
         "share": 6.2
+      },
+      {
+        "source": "lp_nails",
+        "target": "st_left",
+        "value": 1.71,
+        "share": 72.2
       },
       {
         "source": "ch_direct",
@@ -29549,18 +29551,18 @@
         "share": 10
       },
       {
-        "source": "ch_othersearch",
-        "target": "lp_nb",
-        "value": 0.13,
-        "share": 5,
-        "salon": "Newburyport"
-      },
-      {
         "source": "lp_lf",
         "target": "st_call",
         "value": 0.13,
         "share": 2.4,
         "salon": "Lynnfield"
+      },
+      {
+        "source": "ch_othersearch",
+        "target": "lp_nb",
+        "value": 0.13,
+        "share": 5,
+        "salon": "Newburyport"
       },
       {
         "source": "ch_google",
@@ -29756,17 +29758,17 @@
             "share": 10.5
           },
           {
-            "source": "ch_direct",
-            "target": "lp_other",
-            "value": 4.57,
-            "share": 10
-          },
-          {
             "source": "lp_lf",
             "target": "st_book",
             "value": 4.57,
             "share": 61,
             "salon": "Lynnfield"
+          },
+          {
+            "source": "ch_direct",
+            "target": "lp_other",
+            "value": 4.57,
+            "share": 10
           },
           {
             "source": "lp_other",
@@ -29819,16 +29821,16 @@
             "share": 72.2
           },
           {
-            "source": "ch_direct",
-            "target": "lp_services",
-            "value": 1.83,
-            "share": 4
-          },
-          {
             "source": "ch_othersearch",
             "target": "lp_home",
             "value": 1.83,
             "share": 90.9
+          },
+          {
+            "source": "ch_direct",
+            "target": "lp_services",
+            "value": 1.83,
+            "share": 4
           },
           {
             "source": "lp_home",
@@ -29855,16 +29857,16 @@
             "share": 3
           },
           {
-            "source": "lp_nails",
-            "target": "st_book",
-            "value": 0.91,
-            "share": 27.8
-          },
-          {
             "source": "ch_ref",
             "target": "lp_home",
             "value": 0.91,
             "share": 71.4
+          },
+          {
+            "source": "lp_nails",
+            "target": "st_book",
+            "value": 0.91,
+            "share": 27.8
           },
           {
             "source": "ch_direct",
@@ -29911,18 +29913,24 @@
             "share": 50
           },
           {
-            "source": "ch_othersearch",
-            "target": "lp_nb",
-            "value": 0.18,
-            "share": 9.1,
-            "salon": "Newburyport"
-          },
-          {
             "source": "lp_lf",
             "target": "st_call",
             "value": 0.18,
             "share": 2.4,
             "salon": "Lynnfield"
+          },
+          {
+            "source": "ch_google",
+            "target": "lp_services",
+            "value": 0.18,
+            "share": 0.9
+          },
+          {
+            "source": "ch_othersearch",
+            "target": "lp_nb",
+            "value": 0.18,
+            "share": 9.1,
+            "salon": "Newburyport"
           },
           {
             "source": "ch_google",
@@ -29935,12 +29943,6 @@
             "target": "lp_nails",
             "value": 0.18,
             "share": 0.6
-          },
-          {
-            "source": "ch_google",
-            "target": "lp_services",
-            "value": 0.18,
-            "share": 0.9
           }
         ],
         "label": "Full new-site days",

@@ -85,7 +85,7 @@ export interface MapRank {
 
 /* ——— Dec 14 layout: channels, tools and map grids ——— */
 
-export type ChannelStatus = 'on track' | 'needs work' | 'not started';
+export type ChannelStatus = 'on track' | 'measuring' | 'needs work' | 'not started';
 
 export interface ChannelMetric {
   name: string;

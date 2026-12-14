@@ -62,7 +62,7 @@ if (!problems.length) {
   data.mapRanks.forEach((m, i) => need(Array.isArray(m.points) && m.points.every((p) => iso.test(p.date ?? '')), `mapRanks[${i}].points`));
   data.milestones.forEach((m, i) => need(iso.test(m.date ?? '') && typeof m.label === 'string', `milestones[${i}]`));
   // The Dec 14 layout (optional, but checked when present).
-  const statuses = ['on track', 'needs work', 'not started'];
+  const statuses = ['on track', 'measuring', 'needs work', 'not started'];
   (data.channels ?? []).forEach((c, i) => {
     need(typeof c.id === 'string' && typeof c.name === 'string' && typeof c.what === 'string', `channels[${i}] id, name, what`);
     need(statuses.includes(c.status), `channels[${i}].status (${statuses.join(' / ')})`);
