@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 11 · Search, AI and tracking settings" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 11, 2026 · written up Dec 14"
+  title={<>Settings <em>nobody sees</em></>}
+  lead="Three decisions from Dec 11 changed what the site tells search engines and AI assistants, and what it loads to measure visits. None of them changes what a visitor sees, so they went live without a page of their own. This page records them, with a story for each, so the record has no gaps."
+  chips={['Dec 11, 2026', 'No change for visitors', 'Live']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 11 · Hero pictures load first')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was decided | Done | Where |
+| --- | --- | --- |
+| AI crawlers are allowed. The owner’s decision on Dec 11 was final: the site should be found and quoted in AI answers. | robots.txt lets every crawler read every page and points to the sitemap. The setting stays in one place, so it can be switched to block the 14 named AI crawlers if that ever changes. | [robots.txt](?path=/story/components-site-components-files-for-search-and-ai--robots-dec-11) |
+| Microsoft Clarity, which records visits as replays, is paused for legal risk. | Nothing is loaded for it. The site measures visits with Google Analytics only. Clarity, or any ad pixel such as Meta or TikTok, would need a consent setup and a fresh go-ahead first. | [What loads to measure visits](?path=/story/components-site-components-files-for-search-and-ai--tracking-dec-11) |
+| Show what an AI assistant reads, for the agent-readable pages of Dec 11. | The start of one page’s plain-text copy, as built, beside the line in the page’s head that points to it. | [A page as an AI assistant reads it](?path=/story/components-site-components-files-for-search-and-ai--agent-copy-dec-11) |
+
+</DocTable>
+
+## Also fixed
+
+The copy of this site and this library on GitHub Pages lives one folder down, under /meraki-website/. The check that compares each page with its plain-text copy did not allow for that folder, so the GitHub Pages copy stopped updating on Dec 11. The check now reads the folder from the build, and the GitHub Pages copy updates again. The live site was not affected.
+
+<Callout title="Nothing to do">
+  These settings are in one file, src/config/launch.mjs. The robots.txt and tracking stories read from it, so they stay true if a setting changes.
+</Callout>
+
+## Checked
+
+- robots.txt on the live site matches the story.
+- No session-replay tool or ad pixel loads on any page.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

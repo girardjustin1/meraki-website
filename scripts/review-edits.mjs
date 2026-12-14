@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec11Settings.mdx', title: 'Project record/Dec 11 · Search, AI and tracking settings', status: 'completed' },
   { file: 'Dec11HeroPictures.mdx', title: 'Project record/Dec 11 · Hero pictures load first', status: 'completed' },
   { file: 'Dec11Tinting.mdx', title: 'Project record/Dec 11 · Newburyport tinting', status: 'completed' },
   { file: 'Dec11Legal.mdx', title: 'Project record/Dec 11 · Privacy and terms', status: 'completed' },
