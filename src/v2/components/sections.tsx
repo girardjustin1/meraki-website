@@ -5,7 +5,7 @@
 import type { ReactNode } from 'react';
 import type { SiteImage } from '../../data/images';
 import { familyCardImage } from '../../data/lookImages';
-import { availabilityLabel, getFamily, servicesInFamily, type ServiceFamily } from '../../data/services';
+import { availabilityLabel, getFamily, getService, servicesInFamily, type ServiceFamily } from '../../data/services';
 import { STAND_INS_IN_PRODUCTION, type PhotoSlot } from '../../data/realPhotos';
 import type { ArticleSummary } from '../../journal/types';
 import { Accent, stripAccent } from '../../lib/Accent';
@@ -132,13 +132,17 @@ export function FamilyTiles({
   heading,
   withPrices,
   fromService = {},
+  serviceLinks = [],
 }: {
   families: ServiceFamily[];
   heading?: string;
   withPrices?: boolean;
   /** Family slug to the service its "from $X" quotes. Families left out quote their lowest price. */
   fromService?: Partial<Record<string, string>>;
+  /** Service slugs linked under the tiles by their menu names, with no heading (Dec 15, link-only batch). */
+  serviceLinks?: string[];
 }) {
+  const links = serviceLinks.map(getService).filter((x) => x !== undefined);
   return (
     <nav className={`container ${s.tilesWrap}`} aria-label="Services">
       {heading && (
@@ -164,6 +168,15 @@ export function FamilyTiles({
           );
         })}
       </ul>
+      {links.length > 0 && (
+        <ul className={s.tileLinks}>
+          {links.map((x) => (
+            <li key={x.slug}>
+              <a href={url(`/services/${x.slug}/`)}>{x.name}</a>
+            </li>
+          ))}
+        </ul>
+      )}
     </nav>
   );
 }

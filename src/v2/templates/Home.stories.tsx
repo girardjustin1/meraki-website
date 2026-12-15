@@ -85,3 +85,11 @@ export const HeroBookAnyTimeMobileDec14: Story = {
   globals: mobile,
   render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} />,
 };
+/** Dec 15, link-only batch: Signature Pedicure, Signature Manicure and Acrylic Nails linked by their menu names under the service tiles. No heading, no new words. */
+export const ServiceLinksUnderTilesDec15: Story = { tags: ['in-review'], name: 'Home · Three services linked under the tiles (Dec 15)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+export const ServiceLinksUnderTilesMobileDec15: Story = {
+  tags: ['in-review'],
+  name: 'Home · Three services linked under the tiles (Dec 15, mobile)',
+  globals: mobile,
+  render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} />,
+};

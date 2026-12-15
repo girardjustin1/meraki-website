@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ReactNode } from 'react';
 import { JournalPlan } from '../components/JournalPlan';
 import { topicForCategory } from '../data/journalPlan';
 import { liveSampleArticles, sampleArticle } from '../data/sampleArticlesV2';
@@ -170,3 +171,81 @@ export const ContentPlan: Story = {
   parameters: { layout: 'padded' },
   render: () => <JournalPlan />,
 };
+
+/* Dec 15, link-only batch: links on words already in five articles, and two links re-pointed. No word changed. Shortened bodies; the full text lives in src/content/journal. */
+const linkArticle = (slug: string, service: string, body: ReactNode) => () => (
+  <ArticleV2 article={sampleArticle(slug)} format={planForSlug(slug)?.format} book={{ service }}>
+    {body}
+  </ArticleV2>
+);
+const gelLinks = linkArticle(
+  'gel-dip-or-structured-gel',
+  'nails-and-pedicures',
+  <p>
+    What’s the difference between structured gel and a <a href="/services/gel-manicure-pedicure/">gel manicure</a>? A gel manicure is gel color brushed onto your natural nails and cured
+    under a lamp. <a href="/services/structured-gel/">Structured gel</a> adds a thicker layer of gel shaped over the nail, for extra strength while your nails grow. Dip powder is the third
+    option: layers of colored powder for a sturdy, lamp-free finish. All three give you a glossy, chip-resistant finish.
+  </p>,
+);
+const aftercareLinks = linkArticle(
+  'gel-manicure-aftercare',
+  'nails-and-pedicures',
+  <>
+    <p>
+      A <a href="/services/gel-manicure-pedicure/">gel manicure</a> asks very little of you once you leave. A few aftercare habits keep it glossy until your next visit.
+    </p>
+    <h2>When to book your next visit</h2>
+    <p>
+      When you can see growth at the cuticle, or sooner if a nail lifts. <a href="/services/gel-manicure-pedicure/">Gel manicures</a> are on the menu at both our{' '}
+      <a href="/locations/lynnfield/">Lynnfield</a> and <a href="/locations/newburyport/">Newburyport</a> salons, with every price listed before you pick a time.
+    </p>
+  </>,
+);
+const lashLinks = linkArticle(
+  'lash-lift-or-extensions',
+  'lashes',
+  <>
+    <p>
+      Both give you more noticeable lashes. A{' '}
+      <a href="/services/elleebana-lash-lift/">
+        <strong>lash lift</strong>
+      </a>{' '}
+      curls and sets your natural lashes. <strong>Extensions</strong> are applied one by one to add length and fullness, and need refills to keep them full.
+    </p>
+    <h2>Want more drama?</h2>
+    <p>
+      <a href="/services/light-volume-lash-extensions/">Light Volume (2D–3D)</a> and <a href="/services/russian-volume-lash-extensions/">Russian Volume (4D+)</a> sets add more fullness than
+      a classic set and take longer to apply. See the <a href="/services/lashes/">lash services</a> for current options.
+    </p>
+  </>,
+);
+const waxLinks = linkArticle(
+  'how-long-should-hair-be-before-waxing',
+  'waxing',
+  <>
+    <h2>When to book</h2>
+    <p>
+      Count back from the day you want to be smooth. For an event or a trip, book a few days ahead rather than the day before. If it’s your first wax, tell us when you arrive and ask
+      whatever you like before we start. <a href="/services/facial-waxing/">Facial waxing</a>, <a href="/services/body-waxing/">body waxing</a> and{' '}
+      <a href="/services/bikini-brazilian-waxing/">bikini and Brazilian waxing</a> are on the menu at both our <a href="/locations/lynnfield/">Lynnfield</a> and{' '}
+      <a href="/locations/newburyport/">Newburyport</a> salons.
+    </p>
+  </>,
+);
+const firstVisitLinks = linkArticle(
+  'your-first-visit-to-meraki-spa',
+  'nails-and-pedicures',
+  <>
+    <h2>Which salon should you book?</h2>
+    <p>
+      We have two salons on the North Shore. Both offer nails, lashes, <a href="/services/brow-tinting/">brow tinting</a> and waxing. <a href="/services/facials/">Facials</a>,{' '}
+      <a href="/services/hydrafacials/">HydraFacials</a> and <a href="/services/brow-lamination/">brow lamination</a> are offered in Lynnfield.
+    </p>
+  </>,
+);
+export const GelArticleLinksDec15: Story = { tags: ['in-review'], name: 'Gel article · Links on gel manicure and structured gel (Dec 15)', render: gelLinks };
+export const AftercareArticleLinksDec15: Story = { tags: ['in-review'], name: 'Gel aftercare article · Gel manicure links to its page (Dec 15)', render: aftercareLinks };
+export const LashArticleLinksDec15: Story = { tags: ['in-review'], name: 'Lash article · Links on lash lift, Light and Russian Volume (Dec 15)', render: lashLinks };
+export const LashArticleLinksMobileDec15: Story = { tags: ['in-review'], name: 'Lash article · Links on lash lift, Light and Russian Volume (Dec 15, mobile)', globals: mobile, render: lashLinks };
+export const WaxArticleLinksDec15: Story = { tags: ['in-review'], name: 'Waxing article · Link on body waxing (Dec 15)', render: waxLinks };
+export const FirstVisitArticleLinksDec15: Story = { tags: ['in-review'], name: 'First-visit article · Links on facials, HydraFacials and brows (Dec 15)', render: firstVisitLinks };

@@ -216,9 +216,10 @@ export const nearbyCopy: Record<LocationSlug, { title: string; paragraphs: strin
  * TODO(client): replace with each salon's most-booked services from Meevo
  * reports. Until then these are core services from each family the salon offers.
  */
+// Dec 15, link-only batch: acrylic nails added to both lists (an interim choice until Meevo's most-booked services replace them).
 const featuredSlugs: Record<LocationSlug, string[]> = {
-  lynnfield: ['signature-manicure', 'gel-manicure-pedicure', 'signature-pedicure', 'dip-powder', 'gel-x-full-set', 'classic-lash-extensions', 'brow-lamination', 'signature-hydrafacial'],
-  newburyport: ['signature-manicure', 'gel-manicure-pedicure', 'signature-pedicure', 'dip-powder', 'gel-x-full-set', 'classic-lash-extensions', 'brow-lamination', 'bikini-brazilian-waxing'],
+  lynnfield: ['signature-manicure', 'gel-manicure-pedicure', 'signature-pedicure', 'dip-powder', 'gel-x-full-set', 'classic-lash-extensions', 'brow-lamination', 'signature-hydrafacial', 'acrylic-nails'],
+  newburyport: ['signature-manicure', 'gel-manicure-pedicure', 'signature-pedicure', 'dip-powder', 'gel-x-full-set', 'classic-lash-extensions', 'brow-lamination', 'bikini-brazilian-waxing', 'acrylic-nails'],
 };
 
 export const featuredServices = (location: LocationV2): Service[] =>
