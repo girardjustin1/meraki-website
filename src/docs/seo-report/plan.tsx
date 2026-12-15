@@ -20,6 +20,8 @@ type Props = { data?: SeoReport | null };
 const usePlan = (data: SeoReport | null | undefined): PriorityPlan | undefined => (data === undefined ? defaultReport : data)?.priorityPlan;
 
 const num = (n: number) => Math.round(n).toLocaleString('en-US');
+/** A factor with at least one decimal, as on the formula list (1.0, 0.8, 1.3). */
+const one = (n: number) => (n % 1 ? String(n) : n.toFixed(1));
 const pct = (n: number) => `${n % 1 ? n.toFixed(1) : n}%`;
 const EFFORT = { S: 'Small', M: 'Medium', L: 'Large' } as const;
 const EFFORT_DIVISOR = { S: 1, M: 1.5, L: 2.5 } as const;
@@ -136,8 +138,9 @@ function Score({ r }: { r: PlanRow }) {
     <details className={p.score}>
       <summary>How this score is worked out</summary>
       <p>
-        {r.demandMA == null ? 'Searches a month: pending' : `${num(r.demandMA)} searches a month`} × {f.room} room to grow × {f.closeness} close to page 1 × {f.value} booking value
-        × {f.reach} salons ÷ {f.effort} effort ({EFFORT[r.effort].toLowerCase()}){r.score != null ? <> = {num(r.score)}</> : <>: no score until the searches a month come in</>}.
+        {r.demandMA == null ? 'Searches a month: pending' : `${num(r.demandMA)} searches a month`} × room to grow {one(f.room)} × close to page 1 {one(f.closeness)} × booking value{' '}
+        {one(f.value)} × salons {one(f.reach)} ÷ effort {f.effort} ({EFFORT[r.effort].toLowerCase()})
+        {r.score != null ? <> = {num(r.score)}</> : <>: no score until the searches a month come in</>}.
       </p>
     </details>
   );
