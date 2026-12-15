@@ -41,8 +41,8 @@ function VisibilityChip({ level }: { level: ServiceVisibility }) {
       <span className={c.statusIcon} aria-hidden="true">
         {x.icon}
       </span>
+      <span className={v.srOnly}>Visibility: </span>
       {x.word}
-      <span className={v.srOnly}> visibility</span>
     </span>
   );
 }
@@ -63,6 +63,18 @@ const PagePath = ({ page }: { page: string }) => (page === '/' ? <>the home page
 function SearchConsoleCell({ r }: { r: ServiceDemandRow }) {
   const sc = r.searchConsole;
   const top = sc.pages[0];
+  // Shown fewer than 10 times: an average position would read as good when it is noise.
+  if (sc.tooFewToRank)
+    return (
+      <>
+        Shown fewer than 10 times so far
+        {top && (
+          <span className={v.cellNote}>
+            Top page: <PagePath page={top.page} /> ({pct(top.shareOfImpressions)} of times shown)
+          </span>
+        )}
+      </>
+    );
   if (sc.averagePosition == null && !top) return <span className={v.cellNote}>Not shown yet</span>;
   return (
     <>
@@ -96,8 +108,18 @@ function ProfileCell({ r }: { r: ServiceDemandRow }) {
   return (
     <ul className={v.perSalon}>
       {SALONS.filter(([k]) => g[k]).map(([k, name]) => (
-        <li key={k} title={g[k]!.terms.map((t) => `“${t}”`).join(', ')}>
-          {name}: <strong>{pct(g[k]!.shareOfTop20)}</strong> of top searches
+        <li key={k}>
+          {/* A toggle, so the words open with a tap or the keyboard, not only on hover. */}
+          <details className={v.terms}>
+            <summary>
+              {name}: <strong>{pct(g[k]!.shareOfTop20)}</strong> of top searches
+            </summary>
+            <ul>
+              {g[k]!.terms.map((t) => (
+                <li key={t}>“{t}”</li>
+              ))}
+            </ul>
+          </details>
         </li>
       ))}
     </ul>

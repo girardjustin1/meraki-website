@@ -41274,6 +41274,7 @@
           "impressions": 944,
           "clicks": 78,
           "averagePosition": 10.4,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/",
@@ -41347,6 +41348,7 @@
           "impressions": 132,
           "clicks": 8,
           "averagePosition": 7.8,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/",
@@ -41408,6 +41410,7 @@
           "impressions": 24,
           "clicks": 0,
           "averagePosition": 33.4,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/services/signature-facial/",
@@ -41457,6 +41460,7 @@
           "impressions": 43,
           "clicks": 0,
           "averagePosition": 20.5,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/journal/how-long-should-hair-be-before-waxing/",
@@ -41487,6 +41491,7 @@
           "impressions": 15,
           "clicks": 0,
           "averagePosition": 30.5,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/journal/how-long-should-hair-be-before-waxing/",
@@ -41520,7 +41525,8 @@
         "searchConsole": {
           "impressions": 1,
           "clicks": 1,
-          "averagePosition": 1,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/",
@@ -41534,7 +41540,7 @@
         "visibility": "none",
         "ownerPage": "/services/facial-waxing/",
         "ownerGoogleProfileEntry": "Eyebrow waxing (both)",
-        "note": "No impressions for eyebrow waxing yet."
+        "note": "Almost no impressions for eyebrow waxing yet, and no waxing page shows for it."
       },
       {
         "key": "manicure",
@@ -41547,6 +41553,7 @@
           "impressions": 43,
           "clicks": 3,
           "averagePosition": 22,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/",
@@ -41580,7 +41587,8 @@
         "searchConsole": {
           "impressions": 7,
           "clicks": 0,
-          "averagePosition": 5.6,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/",
@@ -41611,6 +41619,7 @@
           "impressions": 10,
           "clicks": 0,
           "averagePosition": 45.2,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/beauty-1",
@@ -41645,7 +41654,7 @@
         "visibility": "weak",
         "ownerPage": "/services/hydrafacials/",
         "ownerGoogleProfileEntry": "HydraFacial (Lynnfield only)",
-        "note": "Position about 45. An old address that now points to the lashes page still collects impressions. Lynnfield only."
+        "note": "Position about 45, and only a few impressions so far. Some still show an old address from before the site move. Lynnfield only."
       },
       {
         "key": "lash-ext",
@@ -41658,6 +41667,7 @@
           "impressions": 44,
           "clicks": 0,
           "averagePosition": 7.1,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/services/russian-volume-lash-extensions/",
@@ -41701,6 +41711,7 @@
           "impressions": 0,
           "clicks": 0,
           "averagePosition": null,
+          "tooFewToRank": false,
           "pages": []
         },
         "cannibalization": [],
@@ -41721,7 +41732,8 @@
         "searchConsole": {
           "impressions": 8,
           "clicks": 1,
-          "averagePosition": 12.8,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/",
@@ -41756,6 +41768,7 @@
           "impressions": 30,
           "clicks": 2,
           "averagePosition": 7.6,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/journal/gel-manicure-aftercare/",
@@ -41803,6 +41816,7 @@
           "impressions": 10,
           "clicks": 0,
           "averagePosition": 15.7,
+          "tooFewToRank": false,
           "pages": [
             {
               "page": "/services/brow-lamination/",
@@ -41828,7 +41842,8 @@
         "searchConsole": {
           "impressions": 4,
           "clicks": 0,
-          "averagePosition": 6,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/",
@@ -41858,7 +41873,8 @@
         "searchConsole": {
           "impressions": 5,
           "clicks": 1,
-          "averagePosition": 2.4,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/",
@@ -41876,7 +41892,7 @@
         "visibility": "none",
         "ownerPage": "/services/manicure-pedicure-combinations/",
         "ownerGoogleProfileEntry": "Manicure and pedicure (both)",
-        "note": "Few impressions, but good position when it shows."
+        "note": "Only a handful of impressions so far, mostly on the home page."
       },
       {
         "key": "dip",
@@ -41888,7 +41904,8 @@
         "searchConsole": {
           "impressions": 4,
           "clicks": 0,
-          "averagePosition": 5.5,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/",
@@ -41922,7 +41939,8 @@
         "searchConsole": {
           "impressions": 2,
           "clicks": 0,
-          "averagePosition": 10.5,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/",
@@ -41949,6 +41967,7 @@
           "impressions": 0,
           "clicks": 0,
           "averagePosition": null,
+          "tooFewToRank": false,
           "pages": []
         },
         "cannibalization": [],
@@ -41969,7 +41988,8 @@
         "searchConsole": {
           "impressions": 3,
           "clicks": 0,
-          "averagePosition": 46.3,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/services/brow-tinting/",
@@ -41983,7 +42003,7 @@
         "visibility": "none",
         "ownerPage": "/services/brow-tinting/",
         "ownerGoogleProfileEntry": "Brow tint (both)",
-        "note": "The page shows, but around position 46."
+        "note": "The brow tint page has shown only a few times so far."
       },
       {
         "key": "gel-pedicure",
@@ -41996,6 +42016,7 @@
           "impressions": 0,
           "clicks": 0,
           "averagePosition": null,
+          "tooFewToRank": false,
           "pages": []
         },
         "cannibalization": [],
@@ -42016,7 +42037,8 @@
         "searchConsole": {
           "impressions": 3,
           "clicks": 0,
-          "averagePosition": 14.7,
+          "averagePosition": null,
+          "tooFewToRank": true,
           "pages": [
             {
               "page": "/journal/gel-dip-or-structured-gel/",
@@ -42043,6 +42065,7 @@
           "impressions": 0,
           "clicks": 0,
           "averagePosition": null,
+          "tooFewToRank": false,
           "pages": []
         },
         "cannibalization": [],
@@ -42070,7 +42093,7 @@
       {
         "rank": 2,
         "services": "Waxing (Brazilian, bikini, body and eyebrow)",
-        "why": "About 18,500 searches a month. A waxing article gets 80% of the impressions, waxing searches average position 20–30, and eyebrow waxing gets no impressions at all.",
+        "why": "About 18,500 searches a month. A waxing article gets 80% of the impressions, waxing searches average position 20–30, and eyebrow waxing gets almost no impressions.",
         "fix": "Let the service pages own “brazilian wax”, “eyebrow waxing” and “waxing near me”; link the article to them. Add or check Brazilian wax, body waxing and eyebrow waxing entries on both Google profiles.",
         "owner": "/services/bikini-brazilian-waxing/, /services/body-waxing/ and /services/facial-waxing/",
         "checkIn": "Search Console: waxing queries, landing page and position"
@@ -42078,8 +42101,8 @@
       {
         "rank": 3,
         "services": "Facials and HydraFacial (Lynnfield)",
-        "why": "About 16,500 searches a month. We’re around position 33–45 in search and top 3 at only 2% of Lynnfield map points for HydraFacial. An old address still collects HydraFacial impressions and now points to the lashes page.",
-        "fix": "Point the old address to the HydraFacial page instead of lashes. Make the facials overview the Lynnfield match for “facial” and “facial near me”. Keep facials on the Lynnfield profile only.",
+        "why": "About 16,500 searches a month. We’re around position 33–45 in search and top 3 at only 2% of Lynnfield map points for HydraFacial.",
+        "fix": "Make the facials overview the Lynnfield match for “facial” and “facial near me”, and the HydraFacial page the match for “hydrafacial”. Give each facial page its own wording so they stop competing. Keep facials on the Lynnfield profile only.",
         "owner": "/services/facials/ and /services/hydrafacials/",
         "checkIn": "Search Console: facial and hydrafacial queries; Local Falcon hydrafacial map, Lynnfield"
       },

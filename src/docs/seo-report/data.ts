@@ -755,7 +755,14 @@ export interface ServiceDemandRow {
   demandNote: string | null;
   demandTownSearches?: number | null;
   /** Search Console figures are public. */
-  searchConsole: { impressions: number; clicks: number; averagePosition: number | null; pages: { page: string; shareOfImpressions: number }[] };
+  searchConsole: {
+    impressions: number;
+    clicks: number;
+    averagePosition: number | null;
+    /** Shown fewer than 10 times: no position is given, because it would be noise. */
+    tooFewToRank?: boolean;
+    pages: { page: string; shareOfImpressions: number }[];
+  };
   cannibalization: { query: string; pages: string[] }[];
   localFalconMap: Partial<Record<'lynnfield' | 'newburyport', ServiceMapScan>> | null;
   googleProfileTerms: Partial<Record<'lynnfield' | 'newburyport', { terms: string[]; shareOfTop20: number }>> | null;

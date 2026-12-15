@@ -229,7 +229,7 @@ export function BrandSearchBlock({ data }: Props) {
       {/* 4. The top brand searches. */}
       <Figure
         title="The top searches with our name"
-        takeaway="Most searches with a town in them find us first. “meraki spa” and “meraki nails” don’t yet."
+        takeaway="Most searches with a town in them find us first, but not yet “meraki lynnfield”. “meraki spa” and “meraki nails” aren’t first yet either."
         caption={`${scrub(w.searchConsole)}. Share of brand clicks: out of every 100 clicks from searches with our name. Position under 1.5: we are usually the first result.`}
       >
         <Scroll>
@@ -298,7 +298,7 @@ export function BrandSearchBlock({ data }: Props) {
       {bs.googleProfiles && (
         <Figure
           title="How people find each Google profile"
-          takeaway="Most people find both profiles by our name. Newburyport gets more searches from people looking for a service in town."
+          takeaway="Most of the top searches for both profiles use our name. Newburyport gets more searches from people looking for a service in town."
           caption={
             <>
               {scrub(bs.googleProfiles.source)} {w.googleProfiles ? `${scrub(w.googleProfiles)}.` : ''} {scrub(bs.googleProfiles.mapsNote)}

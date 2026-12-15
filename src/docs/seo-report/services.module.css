@@ -136,3 +136,22 @@
 .root .cellNote code {
   font-size: 0.74rem !important;
 }
+
+/* Google profile search terms: a toggle per salon, open with a tap or the keyboard. */
+.root .terms summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+.root .terms summary:focus-visible {
+  outline: 2px solid var(--series-1, #257de0);
+  outline-offset: 2px;
+}
+.root .terms ul {
+  margin: 0.2rem 0 0.4rem;
+  padding-left: 1rem;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.root .terms ul li {
+  white-space: normal;
+}
