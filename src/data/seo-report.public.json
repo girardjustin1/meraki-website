@@ -42284,14 +42284,6 @@
         "solutions": [
           {
             "type": "On-site",
-            "what": "Lynnfield page links to the facials overview by its name (link only)",
-            "effort": "S",
-            "approval": "Justin’s OK",
-            "timing": "Now",
-            "who": "Site build"
-          },
-          {
-            "type": "On-site",
             "what": "First-visit article: link the existing words “Facials” and “HydraFacials” (link only)",
             "effort": "S",
             "approval": "Justin’s OK",
@@ -42467,7 +42459,7 @@
           },
           {
             "type": "On-site",
-            "what": "Brows overview links to the lash lift page by its name (link only)",
+            "what": "Brow lamination and brow tint pages suggest the lash lift by its name (link only)",
             "effort": "S",
             "approval": "Justin’s OK",
             "timing": "Now",
@@ -42534,14 +42526,6 @@
             "effort": "S",
             "approval": "Justin’s OK",
             "timing": "Now",
-            "who": "Site build"
-          },
-          {
-            "type": "On-site",
-            "what": "Add Gel X to each salon page’s service list (link only)",
-            "effort": "S",
-            "approval": "Justin’s OK",
-            "timing": "Now or Next",
             "who": "Site build"
           },
           {
@@ -42808,7 +42792,7 @@
             "what": "Add acrylic to each salon page’s service list (link only)",
             "effort": "S",
             "approval": "Justin’s OK",
-            "timing": "Now or Next",
+            "timing": "Now",
             "who": "Site build"
           }
         ],
@@ -43328,7 +43312,7 @@
         "solutions": [
           {
             "type": "On-site",
-            "what": "Link the existing words “Structured gel” in the gel article to the page (link only)",
+            "what": "Gel article: the existing words “Structured gel” link to the page (built with the gel manicure links)",
             "effort": "S",
             "approval": "Justin’s OK",
             "timing": "Now",
@@ -43453,7 +43437,7 @@
       {
         "rank": 2,
         "theme": "Facials (Lynnfield)",
-        "firstStep": "Lynnfield page links to the facials overview by its name (link only)"
+        "firstStep": "First-visit article: link the existing words “Facials” and “HydraFacials” (link only)"
       },
       {
         "rank": 3,
