@@ -1,0 +1,101 @@
+/**
+ * Adds one extra section from the SEO check to the report's data, next to the weekly file.
+ *
+ *   npm run seo:section -- brandSearch <path to brand_public.json>
+ *
+ * Some sections arrive in their own file (Dec 15: brand search for “Meraki”). This script checks the
+ * section's shape, adds it to the local file under its key, and writes the public copy the same way
+ * `npm run seo:report` does (scripts/seo-report-public.mjs). A later `npm run seo:report` keeps the
+ * section unless the weekly file brings its own copy. Nothing is edited by hand.
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { INTERNAL_NAME, leaks, localPath, publicPath, scrubNamesDeep, toPublic } from './seo-report-public.mjs';
+
+const root = path.resolve(import.meta.dirname, '..');
+const [key, source] = process.argv.slice(2);
+
+/** Each section: the checks its file must pass. Shares, rates and positions only, never counts. */
+const SECTIONS = {
+  brandSearch(b, need) {
+    const n = (v) => typeof v === 'number';
+    const nOrNull = (v) => v === null || n(v);
+    need(typeof b.title === 'string' && typeof b.question === 'string' && typeof b.headline === 'string', 'title, question, headline');
+    need(/^\d{4}-\d{2}-\d{2}$/.test(b.asOf ?? ''), 'asOf (YYYY-MM-DD)');
+    need(b.window && typeof b.window.searchConsole === 'string', 'window.searchConsole');
+    need(n(b.brandVsNonBrand?.brandShareOfClicks) && n(b.brandVsNonBrand?.nonBrandShareOfClicks), 'brandVsNonBrand shares');
+    (b.groups ?? []).forEach((g, i) =>
+      need(
+        typeof g.label === 'string' &&
+          [
+            'shareOfAllSearchClicks',
+            'clickThroughRate',
+            'averagePosition',
+            'mobileShareOfImpressions',
+            'positionBefore',
+            'positionAfter',
+            'clickThroughRateBefore',
+            'clickThroughRateAfter',
+          ].every((k) => nOrNull(g[k])),
+        `groups[${i}]`,
+      ),
+    );
+    (b.topQueries ?? []).forEach((q, i) => need(typeof q.query === 'string' && n(q.clickThroughRate) && n(q.averagePosition) && n(q.shareOfBrandClicks), `topQueries[${i}]`));
+    (b.salonOwnsItsName ?? []).forEach((s, i) =>
+      need(
+        typeof s.salon === 'string' &&
+          ['on track', 'needs work', 'measuring', 'not started'].includes(s.verdict) &&
+          Array.isArray(s.landingBefore) &&
+          Array.isArray(s.landingAfter),
+        `salonOwnsItsName[${i}]`,
+      ),
+    );
+    (b.googleProfiles?.salons ?? []).forEach((s, i) => need(n(s.brandShare) && n(s.discoveryShare) && n(s.otherSalonNamesShare), `googleProfiles.salons[${i}]`));
+    for (const k of ['findings', 'next', 'caveats']) need(Array.isArray(b[k]), `${k} (a list)`);
+    // Counts have no place in this section: any key that names one stops the import.
+    const countKey =
+      /^(clicks|impressions|sessions|visits|calls|taps|searches)$|Count$|(?<!share|Share|Rate|rate)Of(Clicks|Impressions)$|^(daily|total)?(Clicks|Impressions|Sessions|Visits|Calls|Taps)$/i;
+    const isShare = (k) => /share|rate|position|pct|percent/i.test(k);
+    const walk = (x, p) => {
+      if (Array.isArray(x)) x.forEach((v, i) => walk(v, `${p}[${i}]`));
+      else if (x && typeof x === 'object')
+        Object.entries(x).forEach(([k, v]) => (need(!(countKey.test(k) && !isShare(k) && typeof v === 'number'), `${p}.${k} looks like a count`), walk(v, `${p}.${k}`)));
+    };
+    walk(b, key);
+  },
+};
+
+if (!SECTIONS[key] || !source) {
+  console.error(`Usage: npm run seo:section -- <${Object.keys(SECTIONS).join(' | ')}> <path to the section's JSON>`);
+  process.exit(1);
+}
+if (!existsSync(localPath)) {
+  console.error(`No ${path.relative(root, localPath)} yet. Run npm run seo:report first.`);
+  process.exit(1);
+}
+
+const section = scrubNamesDeep(JSON.parse(readFileSync(source, 'utf8')));
+const problems = [];
+SECTIONS[key](section, (cond, what) => cond || problems.push(what));
+const text = JSON.stringify(section);
+if (/\b781[-. )]*502[-. ]*6250\b/.test(text)) problems.push('no private phone number');
+if (/\bG-[A-Z0-9]{8,}\b|property\s*\d{6,}/i.test(text)) problems.push('no analytics property ID');
+if (INTERNAL_NAME.test(text)) problems.push('no internal names (owner, task cards, note tools, session names)');
+if (/(?<=\w)'(?=\w)/.test(text)) problems.push('curly apostrophes only (found a straight one)');
+if (problems.length) {
+  console.error(`Not written. The ${key} file is missing or has the wrong shape for:\n  - ${problems.join('\n  - ')}`);
+  process.exit(1);
+}
+
+const local = JSON.parse(readFileSync(localPath, 'utf8'));
+local[key] = section;
+const pub = toPublic(local);
+const { found, warnings } = leaks(pub, local);
+if (found.length) {
+  console.error(`Nothing written. Private data would be in the public copy:\n  - ${found.join('\n  - ')}`);
+  process.exit(1);
+}
+writeFileSync(localPath, JSON.stringify(local, null, 2) + '\n');
+writeFileSync(publicPath, JSON.stringify(pub, null, 2) + '\n');
+console.log(`Added ${key} (as of ${section.asOf}) to ${path.relative(root, localPath)} and ${path.relative(root, publicPath)}.`);
+if (warnings.length) console.log(`Check by eye: numbers that match a private count:\n  - ${warnings.join('\n  - ')}`);

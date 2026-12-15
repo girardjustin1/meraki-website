@@ -10,6 +10,7 @@ import { BookAndCallSection, ButtonMap } from './bookcall';
 import { FocusOnThese, SearchPriorityTable } from './searchpriority';
 import { ClickSourcesBlock, PageHealthBlock, RealQuestionsBlock, ServicePagesBlock, VisitFlow } from './depth';
 import { MapDemand, MapPriority } from './mapdemand';
+import { BrandSearchBlock } from './brand';
 import { publicReport } from './data';
 
 /**
@@ -481,6 +482,32 @@ export const DepthWithoutData: Story = {
       <ClickSourcesBlock data={null} />
       <PageHealthBlock data={null} />
       <RealQuestionsBlock data={null} />
+    </div>
+  ),
+};
+
+/* Brand search for “Meraki” (Dec 15): the section at desktop, tablet and phone widths, and without the data. */
+const brandSearch = () => (
+  <div style={bookWide}>
+    <BrandSearchBlock />
+  </div>
+);
+export const BrandSearch: Story = { name: 'Brand search: “Meraki” (Dec 15)', render: brandSearch };
+export const BrandSearchTablet: Story = {
+  name: 'Brand search: “Meraki”, tablet (Dec 15)',
+  globals: { viewport: { value: 'tablet768', isRotated: false } },
+  render: brandSearch,
+};
+export const BrandSearchMobile: Story = {
+  name: 'Brand search: “Meraki”, phone (Dec 15)',
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: brandSearch,
+};
+export const BrandSearchWithoutData: Story = {
+  name: 'Brand search: “Meraki” without the data (Dec 15)',
+  render: () => (
+    <div style={bookWide}>
+      <BrandSearchBlock data={null} />
     </div>
   ),
 };

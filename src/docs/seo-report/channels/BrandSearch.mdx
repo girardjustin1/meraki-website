@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { BrandSearchBlock } from '../brand';
+import { WordsOnThisPage } from '../words';
+
+<Meta title="SEO progress/Channels/Brand search" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · Dec 15"
+  title={
+    <>
+      Brand search: <em>“Meraki”</em>
+    </>
+  }
+  lead="How many of our clicks from Google come from people who already know our name, whether each salon is the first result for its own name, and how people find the two Google profiles."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/Channels/Google Search')}>Google Search</Cta>
+    </CtaRow>
+  }
+/>
+
+<BrandSearchBlock />
+
+<WordsOnThisPage />
+
+</Page>

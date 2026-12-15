@@ -40959,5 +40959,288 @@
       "note": "Many other businesses are called Meraki (Cisco Meraki, Meraki Nail Studio, Meraki spas in other states and countries). Brand averages mix in people looking for them; Search Console can't split by state.",
       "meraki lynnfield": "The 4.1 / 7.6 averages come from two odd days and a few out-of-country impressions; for real local searchers the site is #1."
     }
+  },
+  "brandSearch": {
+    "title": "Brand search: “Meraki”",
+    "asOf": "2026-12-15",
+    "window": {
+      "searchConsole": "Nov 11 – Dec 13, 2026 (settled days)",
+      "beforeMove": "Nov 11 – Dec 9",
+      "afterMove": "Dec 10 – Dec 13 (4 days: an early read)",
+      "googleProfiles": "Google’s latest monthly search terms, read Dec 15",
+      "bookAndCall": "Dec 11 – Dec 14 (Book and Call tracking started Dec 11)"
+    },
+    "sources": [
+      "Google Search Console",
+      "Google Analytics",
+      "Localo (Google profile search terms)"
+    ],
+    "question": "When people search “Meraki”, how much of it is about us, and do we win our own brand searches?",
+    "headline": "About 71% of our clicks from Google search come from people who already know our name. We are first for “meraki newburyport” and “meraki spa lynnfield”, but not yet for “meraki lynnfield”, “meraki spa” or “meraki nails”.",
+    "brandVsNonBrand": {
+      "brandShareOfClicks": 71,
+      "nonBrandShareOfClicks": 29,
+      "explain": "Brand searches include our name, “meraki” on its own and misspellings. Non-brand searches are everything else, such as “nail salon near me”. Google hides some searches for privacy; they are counted as non-brand because they are almost always long, non-brand searches."
+    },
+    "groups": [
+      {
+        "label": "Ours (Meraki + spa, nails, salon or a town)",
+        "shareOfAllSearchClicks": 57.9,
+        "clickThroughRate": 49,
+        "averagePosition": 3.6,
+        "mobileShareOfImpressions": 77.2,
+        "clickThroughRateMobile": 48.7,
+        "clickThroughRateDesktop": 49.1,
+        "positionBefore": 3.8,
+        "positionAfter": 3,
+        "clickThroughRateBefore": 48.4,
+        "clickThroughRateAfter": 52.3,
+        "dailyClicksChangeAfterMovePct": 13
+      },
+      {
+        "label": "“meraki” on its own",
+        "shareOfAllSearchClicks": 11.6,
+        "clickThroughRate": 36.6,
+        "averagePosition": 1.9,
+        "mobileShareOfImpressions": 48.3,
+        "clickThroughRateMobile": 64.5,
+        "clickThroughRateDesktop": 10.1,
+        "positionBefore": 2,
+        "positionAfter": 1.8,
+        "clickThroughRateBefore": 33,
+        "clickThroughRateAfter": 60.3,
+        "dailyClicksChangeAfterMovePct": 56
+      },
+      {
+        "label": "Misspellings",
+        "shareOfAllSearchClicks": 1.2,
+        "clickThroughRate": 36.2,
+        "averagePosition": 4,
+        "mobileShareOfImpressions": 84.1,
+        "clickThroughRateMobile": 32.8,
+        "clickThroughRateDesktop": 44.4,
+        "positionBefore": 4.2,
+        "positionAfter": 3,
+        "clickThroughRateBefore": 36.7,
+        "clickThroughRateAfter": 37.5,
+        "dailyClicksChangeAfterMovePct": -1
+      },
+      {
+        "label": "Other businesses named Meraki",
+        "shareOfAllSearchClicks": 0,
+        "clickThroughRate": 0,
+        "averagePosition": 26.6,
+        "mobileShareOfImpressions": 29.9,
+        "clickThroughRateMobile": 0,
+        "clickThroughRateDesktop": 0,
+        "positionBefore": 26.9,
+        "positionAfter": 26.8,
+        "clickThroughRateBefore": 0,
+        "clickThroughRateAfter": 0,
+        "dailyClicksChangeAfterMovePct": null
+      }
+    ],
+    "topQueries": [
+      {
+        "query": "meraki",
+        "clickThroughRate": 36.3,
+        "averagePosition": 1.9,
+        "shareOfBrandClicks": 16.1
+      },
+      {
+        "query": "meraki newburyport",
+        "clickThroughRate": 69.5,
+        "averagePosition": 1,
+        "shareOfBrandClicks": 29.1
+      },
+      {
+        "query": "meraki nails",
+        "clickThroughRate": 42,
+        "averagePosition": 4.3,
+        "shareOfBrandClicks": 15.6
+      },
+      {
+        "query": "meraki spa",
+        "clickThroughRate": 33.8,
+        "averagePosition": 5.7,
+        "shareOfBrandClicks": 9.3
+      },
+      {
+        "query": "meraki lynnfield",
+        "clickThroughRate": 58,
+        "averagePosition": 3.7,
+        "shareOfBrandClicks": 8.6
+      },
+      {
+        "query": "meraki spa newburyport",
+        "clickThroughRate": 54.6,
+        "averagePosition": 1.1,
+        "shareOfBrandClicks": 5
+      },
+      {
+        "query": "meraki newburyport ma",
+        "clickThroughRate": 53.1,
+        "averagePosition": 1,
+        "shareOfBrandClicks": 2.4
+      },
+      {
+        "query": "meraki spa lynnfield",
+        "clickThroughRate": 58.7,
+        "averagePosition": 1.2,
+        "shareOfBrandClicks": 2.6
+      },
+      {
+        "query": "meraki nail salon",
+        "clickThroughRate": 23.5,
+        "averagePosition": 4.6,
+        "shareOfBrandClicks": 0.8
+      },
+      {
+        "query": "meraki saugus",
+        "clickThroughRate": 74.5,
+        "averagePosition": 1,
+        "shareOfBrandClicks": 2.5
+      },
+      {
+        "query": "meraki salon",
+        "clickThroughRate": 27.7,
+        "averagePosition": 2.1,
+        "shareOfBrandClicks": 0.9
+      },
+      {
+        "query": "meraki nails newburyport",
+        "clickThroughRate": 63.9,
+        "averagePosition": 2.2,
+        "shareOfBrandClicks": 1.6
+      },
+      {
+        "query": "meraki lynnfield ma",
+        "clickThroughRate": 76.9,
+        "averagePosition": 1.1,
+        "shareOfBrandClicks": 1.4
+      }
+    ],
+    "salonOwnsItsName": [
+      {
+        "salon": "Lynnfield",
+        "searches": "“meraki lynnfield”, “meraki spa lynnfield”, “meraki saugus”",
+        "averagePosition": 3.6,
+        "landingBefore": [
+          {
+            "page": "/",
+            "share": 99.5
+          },
+          {
+            "page": "/services",
+            "share": 0.5
+          }
+        ],
+        "landingAfter": [
+          {
+            "page": "/locations/lynnfield/",
+            "share": 63.6
+          },
+          {
+            "page": "/",
+            "share": 31.8
+          }
+        ],
+        "verdict": "needs work",
+        "note": "Since Dec 10 most clicks land on the Lynnfield page instead of the home page. “meraki lynnfield” on its own still averages position 3.7, so another result often sits above us."
+      },
+      {
+        "salon": "Newburyport",
+        "searches": "“meraki newburyport”, “meraki spa newburyport”, “meraki nails newburyport”",
+        "averagePosition": 1.1,
+        "landingBefore": [
+          {
+            "page": "/",
+            "share": 94.7
+          },
+          {
+            "page": "/nails",
+            "share": 2.8
+          }
+        ],
+        "landingAfter": [
+          {
+            "page": "/locations/newburyport/",
+            "share": 59.5
+          },
+          {
+            "page": "/",
+            "share": 40.5
+          }
+        ],
+        "verdict": "on track",
+        "note": "We are the first result. Since Dec 10 most clicks land on the Newburyport page instead of the home page."
+      }
+    ],
+    "googleProfiles": {
+      "source": "Localo, Google profile search terms (top 20 per salon). Shares of those top 20 only.",
+      "salons": [
+        {
+          "salon": "Lynnfield",
+          "brandShare": 75.5,
+          "discoveryShare": 14.8,
+          "otherSalonNamesShare": 9.5,
+          "note": "Most people find the Lynnfield profile by our name. About 1 in 10 of its top searches are other salons’ names. A small share is another Meraki Spa’s address elsewhere in Massachusetts."
+        },
+        {
+          "salon": "Newburyport",
+          "brandShare": 67.5,
+          "discoveryShare": 32.5,
+          "otherSalonNamesShare": 0,
+          "note": "Newburyport gets twice the share of discovery searches, such as “nail salon newburyport”. Its top searches still include the old suite number (#6), and “massage near me”, which Newburyport doesn’t offer."
+        }
+      ],
+      "mapsNote": "Local Falcon maps are shown in their own section and are not mixed with these figures."
+    },
+    "bookAndCall": {
+      "shareFromGoogleProfileLinks": 63,
+      "estimatedBrandShare": 79,
+      "explain": "Of search visits that clicked Book or Call, about 63% came through the Google profile links. Allowing for how people find those profiles, we estimate about 79% started with a search for our name. This is an estimate: Google Analytics can’t see search words.",
+      "lynnfieldShareOfProfileWebsiteVisits": 23,
+      "lynnfieldNote": "The Lynnfield profile sent only about 23% of profile website visits, though it is seen by our name more often than Newburyport. Worth checking its website link and button."
+    },
+    "findings": [
+      {
+        "finding": "Brand searches bring most of our search clicks.",
+        "why": "Growth from new customers has to come from non-brand searches such as “nail salon near me”.",
+        "checkIn": "Search Console, brand vs non-brand share, monthly"
+      },
+      {
+        "finding": "On a phone, people who search just “meraki” usually pick us; on a computer, about 9 in 10 don’t.",
+        "why": "“Meraki” on its own is shared with other brands. Phones show nearby businesses first.",
+        "checkIn": "Search Console, query “meraki”, mobile vs desktop"
+      },
+      {
+        "finding": "We are not yet first for “meraki spa” (about position 6) or “meraki nails” (about position 4).",
+        "why": "Other businesses named Meraki share these searches. A live results check will show who sits above us before we change any page.",
+        "checkIn": "Search Console, those two queries, average position"
+      },
+      {
+        "finding": "Each salon now gets its own brand clicks.",
+        "why": "Since Dec 10 the Google profile links point to each salon’s page, not the home page.",
+        "checkIn": "Search Console, salon-named queries, landing page"
+      },
+      {
+        "finding": "“meraki massage” brings no clicks (about position 16).",
+        "why": "Massage is paused and returns in January 2027 at Lynnfield only.",
+        "checkIn": "Search Console, “meraki massage”, after the January relaunch"
+      }
+    ],
+    "next": [
+      "Live results check for “meraki” and “meraki spa” from both towns, plus brand search volumes, to show how much of “meraki” is about us (needs a yes before it runs).",
+      "Map scan for “meraki” around each salon (needs a yes before it runs).",
+      "Check the Lynnfield Google profile’s website link and button.",
+      "Remove the old suite number (#6) wherever Google still shows it, and keep massage off the Newburyport profile."
+    ],
+    "caveats": [
+      "Search Console data starts Nov 11, 2026. The site move on Dec 10 kept the same address, so before and after are one series; “after” is only 4 days.",
+      "Search Console only lists searches where our site appeared. Searches for other brands named Meraki where we never appear aren’t counted, so it can’t tell us how much of all “meraki” searching is about us. Brand search volumes will.",
+      "Google profile search terms are Google’s top 20 per profile, with no dates we can choose.",
+      "Book and Call tracking started Dec 11, so there is no “before” for those."
+    ]
   }
 }

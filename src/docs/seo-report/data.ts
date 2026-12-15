@@ -675,6 +675,67 @@ export interface CompetitorSiteAudit {
   nextCheck: string;
 }
 
+/** One group of searches in the brand search section: shares, rates and positions only. */
+export interface BrandSearchGroup {
+  label: string;
+  shareOfAllSearchClicks: number;
+  clickThroughRate: number;
+  averagePosition: number;
+  mobileShareOfImpressions: number;
+  clickThroughRateMobile?: number | null;
+  clickThroughRateDesktop?: number | null;
+  positionBefore: number | null;
+  positionAfter: number | null;
+  clickThroughRateBefore: number | null;
+  clickThroughRateAfter: number | null;
+  dailyClicksChangeAfterMovePct?: number | null;
+}
+
+export interface BrandLanding {
+  page: string;
+  share: number;
+}
+
+/**
+ * Brand search for “Meraki” (Dec 15, 2026): how much of our search is people who already know the name, and
+ * whether each salon wins its own name. From the SEO check's own file (npm run seo:section -- brandSearch <file>).
+ */
+export interface BrandSearch {
+  title: string;
+  asOf: string;
+  window: { searchConsole: string; beforeMove?: string; afterMove?: string; googleProfiles?: string; bookAndCall?: string };
+  sources: string[];
+  question: string;
+  headline: string;
+  brandVsNonBrand: { brandShareOfClicks: number; nonBrandShareOfClicks: number; explain: string };
+  groups: BrandSearchGroup[];
+  topQueries: { query: string; clickThroughRate: number; averagePosition: number; shareOfBrandClicks: number }[];
+  salonOwnsItsName: {
+    salon: string;
+    searches: string;
+    averagePosition: number;
+    landingBefore: BrandLanding[];
+    landingAfter: BrandLanding[];
+    verdict: ChannelStatus;
+    note: string;
+  }[];
+  googleProfiles?: {
+    source: string;
+    salons: { salon: string; brandShare: number; discoveryShare: number; otherSalonNamesShare: number; note: string }[];
+    mapsNote?: string;
+  };
+  bookAndCall?: {
+    shareFromGoogleProfileLinks: number;
+    estimatedBrandShare: number;
+    explain: string;
+    lynnfieldShareOfProfileWebsiteVisits?: number;
+    lynnfieldNote?: string;
+  };
+  findings: { finding: string; why: string; checkIn: string }[];
+  next: string[];
+  caveats: string[];
+}
+
 export interface SeoReport {
   asOf: string;
   /** A list of tools since Dec 14 (a sentence before). */
@@ -708,6 +769,7 @@ export interface SeoReport {
   sankey?: VisitFlow;
   pageHealth?: PageHealth;
   realQuestions?: RealQuestions;
+  brandSearch?: BrandSearch;
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
     what: string;

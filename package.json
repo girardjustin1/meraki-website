@@ -19,6 +19,7 @@
     "check:redirects": "node scripts/check-redirects-live.mjs",
     "review:edits": "node scripts/review-edits.mjs",
     "seo:report": "node scripts/seo-report-data.mjs",
+    "seo:section": "node scripts/seo-report-section.mjs",
     "images": "node scripts/image-variants.mjs",
     "check:images": "node scripts/image-variants.mjs --check",
     "brand:svg": "node scripts/brand-svg.mjs"
