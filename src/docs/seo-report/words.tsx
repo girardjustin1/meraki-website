@@ -57,6 +57,8 @@ const WORDS: { word: string; match: RegExp; means: string }[] = [
     match: /\bbrand search(es)?\b|\bnon-brand\b/i,
     means: 'A search that includes our name, such as “meraki nails”. Non-brand searches don’t, such as “nail salon near me”.',
   },
+  { word: 'Link only', match: /\blink only\b/i, means: 'A new link whose words are the page’s existing name. No other word on the page is added or changed.' },
+  { word: 'Angle', match: /\bangle\b/i, means: 'The one thing we lead with for a service: what makes ours worth booking, in a line.' },
   { word: 'Discovery search', match: /\bdiscovery\b/i, means: 'A search for a service or a place, such as “nail salon newburyport”, by someone who may not know us yet.' },
   { word: 'Average position', match: /\b(?:average|search) position\b/i, means: 'Where the page sits in Google’s results on average. 1 is the top; 1 to 10 is the first page.' },
 ];

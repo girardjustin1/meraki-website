@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { PriorityPlanBlock } from '../plan';
+import { WordsOnThisPage } from '../words';
+
+<Meta title="SEO progress/Channels/Priority plan" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · Dec 15"
+  title={
+    <>
+      Priority <em>and positioning plan</em>
+    </>
+  }
+  lead="Which services to work on first, the angle for each one, and every piece of work with whose yes it needs and when. A plan only: nothing changes until it is approved, item by item."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/Channels/Service demand')}>Service demand</Cta>
+    </CtaRow>
+  }
+/>
+
+<PriorityPlanBlock />
+
+<WordsOnThisPage />
+
+</Page>

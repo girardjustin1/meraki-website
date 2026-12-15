@@ -7,6 +7,7 @@
  * counts in the file. Local Falcon and Localo stay in separate columns and are never merged. Every sentence goes through scrub().
  */
 import { Fragment, useState } from 'react';
+import { docs } from '../components';
 import { Figure, NoData } from './charts';
 import { DataFrom } from './channel';
 import { scrub } from './bookcall';
@@ -34,7 +35,7 @@ const VIS: Record<ServiceVisibility, { icon: string; word: string; cls: string }
   some: { icon: '◐', word: 'Some', cls: c.measuring },
   strong: { icon: '✓', word: 'Strong', cls: c.onTrack },
 };
-function VisibilityChip({ level }: { level: ServiceVisibility }) {
+export function VisibilityChip({ level }: { level: ServiceVisibility }) {
   const x = VIS[level] ?? VIS.none;
   return (
     <span className={`${c.status} ${x.cls}`}>
@@ -58,7 +59,7 @@ function Demand({ r }: { r: ServiceDemandRow }) {
 }
 
 /** A site path in code type; the home page in words. */
-const PagePath = ({ page }: { page: string }) => (page === '/' ? <>the home page</> : <code>{page}</code>);
+export const PagePath = ({ page }: { page: string }) => (page === '/' ? <>the home page</> : <code>{page}</code>);
 
 function SearchConsoleCell({ r }: { r: ServiceDemandRow }) {
   const sc = r.searchConsole;
@@ -187,8 +188,15 @@ export function ServiceDemandBlock({ data }: Props) {
         <DataFrom sources={sd.sources} />
       </div>
 
-      {/* 2. Do these first. */}
-      <Figure title="Do these first" takeaway="Five pieces of work, in order: the most searched services where we show up least.">
+      {/* 2. The biggest gaps; the work order lives in the priority plan. */}
+      <Figure
+        title="Biggest gaps by search demand"
+        takeaway={
+          <>
+            The most searched services where we show up least. The work order is in the <a href={docs('SEO progress/Channels/Priority plan')}>priority plan</a>.
+          </>
+        }
+      >
         <ol className={v.cards}>
           {[...sd.doTheseFirst]
             .sort((x, y) => x.rank - y.rank)

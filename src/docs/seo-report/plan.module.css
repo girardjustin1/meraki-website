@@ -1,0 +1,245 @@
+/* Priority and positioning plan (Dec 15). Builds on brand.module.css and services.module.css. Approval tags are neutral outlines, never green. */
+.root .status {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--ink-2, #555);
+  background: rgba(11, 11, 11, 0.03);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+/* Factors, approvals and timing: a term beside its meaning, stacked on a phone. */
+.root .factors {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.root .factors > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: 0.75rem;
+}
+.root .factors dt,
+.root .factors dd {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-style: normal;
+  line-height: 1.45;
+}
+.root .factors dt {
+  font-weight: 600;
+}
+.root .legend {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.tag {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid rgba(11, 11, 11, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink, #191919);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Filters: three rows of buttons, each with its name. */
+.filterBox {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0 0 0.5rem;
+}
+.filterLabel {
+  align-self: center;
+  min-width: 6.5rem;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.root .count {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+/* Rows: a compact summary that opens into the detail. */
+.root .rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.root .row {
+  margin: 0 0 0.5rem;
+  border: 1px solid rgba(11, 11, 11, 0.12);
+  border-radius: 12px;
+}
+.root .rowHead {
+  display: grid;
+  grid-template-columns: 2rem minmax(10rem, 2fr) repeat(5, minmax(5rem, 1fr));
+  row-gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.root .rowHead::-webkit-details-marker {
+  display: none;
+}
+.root .rowHead:focus-visible {
+  outline: 2px solid var(--series-1, #257de0);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.rank {
+  font-size: 0.85rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.rank::after {
+  content: '▸';
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+details[open] > summary .rank::after {
+  content: '▾';
+}
+.theme {
+  display: grid;
+}
+.salons {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.fact {
+  display: grid;
+  gap: 0.1rem;
+  justify-items: start;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.label {
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+/* Needs: its own line under the facts, tags side by side. */
+.root .needs {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.tag {
+  white-space: normal;
+}
+
+.body {
+  padding: 0 1rem 1rem 3.25rem;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.root .body dd {
+  margin: 0;
+  padding: 0;
+}
+.root .typeHead {
+  margin: 0.75rem 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.root .solutions {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.root .solutions li {
+  margin: 0 0 0.5rem;
+}
+.root .solutions li > span {
+  display: block;
+}
+.root .solutions .tags {
+  display: flex;
+  margin-top: 0.2rem;
+}
+.root .solMeta {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.root .filtered {
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-2);
+}
+.root .score {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+}
+.root .score summary {
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.root .score p {
+  margin: 0.35rem 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  /* On a tablet or phone the facts wrap in a row under the name instead of sitting in columns. */
+  .root .rowHead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+  }
+  .rank {
+    flex: 0 0 1.5rem;
+  }
+  .theme {
+    flex: 1 1 calc(100% - 3rem);
+  }
+  .fact {
+    flex: 0 0 auto;
+  }
+  .root .needs {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 640px) {
+  .root .rowHead {
+    padding: 0.75rem;
+  }
+  .body {
+    padding: 0 0.75rem 0.75rem;
+  }
+  .cols,
+  .root .factors > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .filterLabel {
+    flex-basis: 100%;
+  }
+}

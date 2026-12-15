@@ -12,6 +12,7 @@ import { ClickSourcesBlock, PageHealthBlock, RealQuestionsBlock, ServicePagesBlo
 import { MapDemand, MapPriority } from './mapdemand';
 import { BrandSearchBlock } from './brand';
 import { ServiceDemandBlock } from './services';
+import { PriorityPlanBlock } from './plan';
 import { publicReport } from './data';
 
 /**
@@ -535,6 +536,32 @@ export const ServiceDemandWithoutData: Story = {
   render: () => (
     <div style={bookWide}>
       <ServiceDemandBlock data={null} />
+    </div>
+  ),
+};
+
+/* Priority and positioning plan (Dec 15): desktop, tablet and phone, and without the data. */
+const priorityPlan = () => (
+  <div style={bookWide}>
+    <PriorityPlanBlock />
+  </div>
+);
+export const PriorityPlan: Story = { name: 'Priority and positioning plan (Dec 15)', render: priorityPlan };
+export const PriorityPlanTablet: Story = {
+  name: 'Priority and positioning plan, tablet (Dec 15)',
+  globals: { viewport: { value: 'tablet768', isRotated: false } },
+  render: priorityPlan,
+};
+export const PriorityPlanMobile: Story = {
+  name: 'Priority and positioning plan, phone (Dec 15)',
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: priorityPlan,
+};
+export const PriorityPlanWithoutData: Story = {
+  name: 'Priority and positioning plan without the data (Dec 15)',
+  render: () => (
+    <div style={bookWide}>
+      <PriorityPlanBlock data={null} />
     </div>
   ),
 };

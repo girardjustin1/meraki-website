@@ -790,6 +790,66 @@ export interface ServiceDemand {
   caveats: string[];
 }
 
+export type PlanSolutionType = 'Content' | 'On-site' | 'Google profile' | 'Reviews and photos';
+
+/** One piece of work in the priority plan, with who does it and whose yes it needs. */
+export interface PlanSolution {
+  type: PlanSolutionType;
+  what: string;
+  effort: 'S' | 'M' | 'L';
+  /** “Justin’s OK”, “The owner’s OK”, “Justin’s yes (profile change)”, “Real photos”…; several are joined with “; ”. */
+  approval: string;
+  /** “Now”, “Next”, “Later”, or a mix such as “Now or Next”. */
+  timing: string;
+  who: string;
+}
+
+export interface PlanRow {
+  key: string;
+  /** null for the services whose search volume is still pending. */
+  rank: number | null;
+  theme: string;
+  salons: string;
+  demandMA: number | null;
+  demandPending: boolean;
+  whereWeStand: {
+    visibility: ServiceVisibility;
+    position: number | null;
+    tooFewToRank: boolean;
+    topPage: { page: string; shareOfImpressions: number } | null;
+    mapTop3: Partial<Record<'lynnfield' | 'newburyport', number>> | null;
+  };
+  gap: string;
+  ownerPage: string;
+  angle: string;
+  solutions: PlanSolution[];
+  effort: 'S' | 'M' | 'L';
+  season: string;
+  dependsOn: string[];
+  timing: string;
+  /** A ranking aid, not a forecast: searches × room × closeness × value × reach ÷ effort. */
+  score: number | null;
+  factors: { room: number; closeness: number; value: number; reach: number; effort: number };
+}
+
+/**
+ * The priority and positioning plan (Dec 15, 2026): which services to work on first, each one's angle, and what
+ * has to happen, with whose yes. From the SEO check's own file (npm run seo:section -- priorityPlan <file>).
+ */
+export interface PriorityPlan {
+  title: string;
+  asOf: string;
+  question: string;
+  status: string;
+  howScored: { plain: string; factors: { name: string; detail: string }[] };
+  approvals: { justinOk: string; ownerOk: string; profile: string };
+  timing: Record<'Now' | 'Next' | 'Later', string>;
+  rows: PlanRow[];
+  siteWide: PlanSolution[];
+  top5: { rank: number; theme: string; firstStep: string }[];
+  caveats: string[];
+}
+
 export interface SeoReport {
   asOf: string;
   /** A list of tools since Dec 14 (a sentence before). */
@@ -825,6 +885,7 @@ export interface SeoReport {
   realQuestions?: RealQuestions;
   brandSearch?: BrandSearch;
   serviceDemand?: ServiceDemand;
+  priorityPlan?: PriorityPlan;
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
     what: string;

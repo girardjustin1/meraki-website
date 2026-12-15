@@ -3,6 +3,7 @@
  *
  *   npm run seo:section -- brandSearch <path to brand_public.json>
  *   npm run seo:section -- serviceDemand <path to services_public.json>
+ *   npm run seo:section -- priorityPlan <path to plan_public.json>
  *
  * Some sections arrive in their own file (Dec 15: brand search for “Meraki”). This script checks the
  * section's shape, adds it to the local file under its key, and writes the public copy the same way
@@ -71,6 +72,32 @@ const SECTIONS = {
     for (const k of ['next', 'caveats']) need(Array.isArray(b[k]), `${k} (a list)`);
     // Search Console impressions and clicks are public, and search volumes are too; any other count stops the import.
     noCounts(b, key, need, /\.searchConsole\.(impressions|clicks)$/);
+  },
+  priorityPlan(b, need) {
+    const n = (v) => typeof v === 'number';
+    const nOrNull = (v) => v === null || n(v);
+    const solution = (x, at) =>
+      need(
+        ['Content', 'On-site', 'Google profile', 'Reviews and photos'].includes(x.type) && ['what', 'effort', 'approval', 'timing', 'who'].every((k) => typeof x[k] === 'string'),
+        at,
+      );
+    need(typeof b.title === 'string' && typeof b.question === 'string' && typeof b.status === 'string', 'title, question, status');
+    need(/^\d{4}-\d{2}-\d{2}$/.test(b.asOf ?? ''), 'asOf (YYYY-MM-DD)');
+    need(typeof b.howScored?.plain === 'string' && Array.isArray(b.howScored?.factors), 'howScored.plain, howScored.factors');
+    need(b.approvals && b.timing, 'approvals, timing');
+    need(Array.isArray(b.rows) && b.rows.length > 0, 'rows (a list)');
+    (b.rows ?? []).forEach((r, i) => {
+      need(
+        typeof r.theme === 'string' && nOrNull(r.rank) && nOrNull(r.demandMA) && nOrNull(r.score) && ['S', 'M', 'L'].includes(r.effort),
+        `rows[${i}] theme, rank, demandMA, score, effort`,
+      );
+      need(r.whereWeStand && ['none', 'weak', 'some', 'strong'].includes(r.whereWeStand.visibility), `rows[${i}].whereWeStand.visibility`);
+      (r.solutions ?? []).forEach((x, j) => solution(x, `rows[${i}].solutions[${j}]`));
+    });
+    (b.siteWide ?? []).forEach((x, j) => solution(x, `siteWide[${j}]`));
+    for (const k of ['top5', 'caveats']) need(Array.isArray(b[k]), `${k} (a list)`);
+    // Scores and search volumes rank the work; they are not counts of visits, taps or calls.
+    noCounts(b, key, need);
   },
 };
 
