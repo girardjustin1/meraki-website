@@ -44,8 +44,8 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 15 Links on words already on the site',
     status: 'in-review',
-    detail: 'The first link-only work from the priority plan: words already in five articles link to their service pages, two links point at a closer page, the home page links Signature Pedicure, Signature Manicure and Acrylic Nails by their menu names, both salon pages list Acrylic Nails, and the Brow Lamination page suggests the lash lift. No word was added or changed. Waiting for Justin’s OK before it goes live.',
-    where: 'Built on this computer (branch seo-link-only-dec15); not pushed.',
+    detail: 'The first link-only work from the priority plan: words already in five articles link to their service pages, two links point at a closer page, the home page links Signature Pedicure, Signature Manicure and Acrylic Nails by their menu names, both salon pages list Acrylic Nails, and the Brow Lamination page suggests the lash lift. No word was added or changed. Justin OK’d it on Dec 15.',
+    where: 'Live on the site since Dec 15, 2026 (home page, both salon pages, the Brow Lamination page and five articles).',
     links: [
       ['Home', './?path=/story/prototypes-nov-15-2026-·-new-site-home--service-links-under-tiles-dec-15'],
       ['Lash article', './?path=/story/prototypes-nov-15-2026-·-new-site-journal--lash-article-links-dec-15'],
