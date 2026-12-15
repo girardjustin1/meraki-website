@@ -143,3 +143,11 @@ export const NewburyportTintingMobileDec11: Story = { tags: ['completed'], name:
 /** Dec 11: the Newburyport card's summary names brow tinting, and leaves only facials, HydraFacials and brow lamination to Lynnfield. */
 export const IndexNewburyportTintingDec11: Story = { tags: ['completed'], name: 'Index · Newburyport card, brow tinting (Dec 11)', render: () => <LocationsIndexV2 /> };
 export const IndexHoursFaqDec9: Story = { tags: ['completed'], name: 'Index · Hours answer with holidays (Dec 9)', render: () => <LocationsIndexV2 /> };
+/** Dec 15, link-only batch: Acrylic Nails joins “Book a service in …” at both salons, by its menu name and price. Nothing was swapped out. */
+export const LynnfieldAcrylicDec15: Story = { tags: ['in-review'], name: 'Lynnfield · Acrylic Nails in Book a service (Dec 15)', render: () => <LocationPageV2 location={lynnfield} /> };
+export const NewburyportAcrylicMobileDec15: Story = {
+  tags: ['in-review'],
+  name: 'Newburyport · Acrylic Nails in Book a service (Dec 15, mobile)',
+  globals: mobile,
+  render: () => <LocationPageV2 location={newburyport} />,
+};

@@ -1178,6 +1178,8 @@ export const serviceFaqs = (service: Service): FaqItem[] => {
 const relatedFirst: Record<string, string[]> = {
   'light-volume-lash-extensions': ['classic-lash-extensions', 'russian-volume-lash-extensions'],
   'russian-volume-lash-extensions': ['classic-lash-extensions'],
+  // Dec 15, link-only batch: brow lamination points at the lash lift by its menu name (brow tinting keeps its waxing pairing).
+  'brow-lamination': ['elleebana-lash-lift'],
 };
 
 export const relatedServices = (service: Service, limit = 3): Service[] => {
