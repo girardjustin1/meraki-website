@@ -28,4 +28,3 @@ export const FirstVisitArticleLinksDec15 = { ...reshow(JournalStories, 'FirstVis
 export const LynnfieldAcrylicDec15 = { ...reshow(LocationsStories, 'LynnfieldAcrylicDec15'), name: 'Lynnfield · Acrylic Nails in Book a service (Dec 15)', tags: ['in-review'] };
 export const NewburyportAcrylicMobileDec15 = { ...reshow(LocationsStories, 'NewburyportAcrylicMobileDec15'), name: 'Newburyport · Acrylic Nails in Book a service (Dec 15, mobile)', tags: ['in-review'] };
 export const ServiceDetailBrowLaminationLashLiftDec15 = { ...reshow(ServicesStories, 'ServiceDetailBrowLaminationLashLiftDec15'), name: 'Service detail · Brow lamination suggests the lash lift (Dec 15)', tags: ['in-review'] };
-export const ServiceDetailBrowTintingLashLiftDec15 = { ...reshow(ServicesStories, 'ServiceDetailBrowTintingLashLiftDec15'), name: 'Service detail · Brow tinting suggests the lash lift (Dec 15)', tags: ['in-review'] };
