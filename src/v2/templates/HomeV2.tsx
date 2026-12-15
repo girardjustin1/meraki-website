@@ -108,7 +108,8 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
           </div>
         }
       />
-      <FamilyTiles families={tiles} heading="A full menu of services, *head to toe*" withPrices fromService={tileFrom} />
+      {/* Dec 15, link-only batch: the most searched single services, linked by their menu names under the tiles. */}
+      <FamilyTiles families={tiles} heading="A full menu of services, *head to toe*" withPrices fromService={tileFrom} serviceLinks={['signature-pedicure', 'signature-manicure', 'acrylic-nails']} />
       {!tileFrom['nails-and-pedicures'] && (
         <div className="container">
           <ClientTodo>

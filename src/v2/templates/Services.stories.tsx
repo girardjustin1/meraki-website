@@ -164,3 +164,6 @@ export const FamilyHubLashesTintingDec11: Story = { tags: ['completed'], name: '
 export const FamilyHubBrowsTintingDec11: Story = { tags: ['completed'], name: 'Family hub · Brows, tinting at both salons (Dec 11)', render: hub('brows') };
 /** Dec 11: the brow wax pairing names brow tinting at either salon and brow lamination in Lynnfield. */
 export const FamilyHubWaxingTintingDec11: Story = { tags: ['completed'], name: 'Family hub · Waxing, brow pairing at either salon (Dec 11)', render: hub('waxing') };
+/** Dec 15, link-only batch: the brow pages suggest the ElleeBana Lash Lift first, by its menu name. */
+export const ServiceDetailBrowLaminationLashLiftDec15: Story = { tags: ['in-review'], name: 'Service detail · Brow lamination suggests the lash lift (Dec 15)', render: detail('brow-lamination') };
+export const ServiceDetailBrowTintingLashLiftDec15: Story = { tags: ['in-review'], name: 'Service detail · Brow tinting suggests the lash lift (Dec 15)', render: detail('brow-tinting') };

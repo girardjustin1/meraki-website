@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 15 Links on words already on the site',
+    status: 'in-review',
+    detail: 'The first link-only work from the priority plan: words already in five articles link to their service pages, two links point at a closer page, the home page links Signature Pedicure, Signature Manicure and Acrylic Nails by their menu names, both salon pages list Acrylic Nails, and the brow pages suggest the lash lift. No word was added or changed. Waiting for Justin’s OK before it goes live.',
+    where: 'Built on this computer (branch seo-link-only-dec15); not pushed.',
+    links: [
+      ['Home', './?path=/story/prototypes-nov-15-2026-·-new-site-home--service-links-under-tiles-dec-15'],
+      ['Lash article', './?path=/story/prototypes-nov-15-2026-·-new-site-journal--lash-article-links-dec-15'],
+      ['What changed', docs('Project record/Dec 15 · Links on words already on the site')],
+    ],
+  },
+  {
     title: 'Dec 14 Answers to questions people search',
     status: 'in-review',
     detail: 'Five small changes, from questions people search: “Book online any time” under the Book buttons, the Sunday hours under the home page buttons, links on the service names in both salon intros, a first-wax line in the waxing article, and a clearer search description for the gel article.',
