@@ -11,6 +11,7 @@ import { FocusOnThese, SearchPriorityTable } from './searchpriority';
 import { ClickSourcesBlock, PageHealthBlock, RealQuestionsBlock, ServicePagesBlock, VisitFlow } from './depth';
 import { MapDemand, MapPriority } from './mapdemand';
 import { BrandSearchBlock } from './brand';
+import { ServiceDemandBlock } from './services';
 import { publicReport } from './data';
 
 /**
@@ -508,6 +509,32 @@ export const BrandSearchWithoutData: Story = {
   render: () => (
     <div style={bookWide}>
       <BrandSearchBlock data={null} />
+    </div>
+  ),
+};
+
+/* Service demand vs visibility (Dec 15): desktop, tablet and phone (each service becomes a card), and without the data. */
+const serviceDemand = () => (
+  <div style={bookWide}>
+    <ServiceDemandBlock />
+  </div>
+);
+export const ServiceDemand: Story = { name: 'Service demand vs visibility (Dec 15)', render: serviceDemand };
+export const ServiceDemandTablet: Story = {
+  name: 'Service demand vs visibility, tablet (Dec 15)',
+  globals: { viewport: { value: 'tablet768', isRotated: false } },
+  render: serviceDemand,
+};
+export const ServiceDemandMobile: Story = {
+  name: 'Service demand vs visibility, phone (Dec 15)',
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: serviceDemand,
+};
+export const ServiceDemandWithoutData: Story = {
+  name: 'Service demand vs visibility without the data (Dec 15)',
+  render: () => (
+    <div style={bookWide}>
+      <ServiceDemandBlock data={null} />
     </div>
   ),
 };

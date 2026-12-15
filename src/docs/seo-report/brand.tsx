@@ -37,10 +37,10 @@ function Change({ before, after, lowerIsBetter, unit = '' }: { before: number | 
   );
 }
 
-type Segment = { label: string; value: number; tone: 'ours' | 'other' | 'rest' | 'home' };
+export type Segment = { label: string; value: number; tone: 'ours' | 'other' | 'rest' | 'home' };
 
 /** A 100% bar with a 2px gap between parts, a value inside each wide part and a legend underneath. */
-function StackBar({ parts, label }: { parts: Segment[]; label: string }) {
+export function StackBar({ parts, label }: { parts: Segment[]; label: string }) {
   const shown = parts.filter((p) => p.value > 0);
   return (
     <div className={b.stackWrap}>
@@ -55,7 +55,7 @@ function StackBar({ parts, label }: { parts: Segment[]; label: string }) {
 
 const share = (n: number) => pct(n, n % 1 ? 1 : 0);
 
-function Legend({ parts, keysOnly }: { parts: Segment[]; keysOnly?: boolean }) {
+export function Legend({ parts, keysOnly }: { parts: Segment[]; keysOnly?: boolean }) {
   return (
     <ul className={b.legend}>
       {parts.map((p) => (
@@ -91,7 +91,7 @@ function landingParts(rows: BrandLanding[], salon: string): Segment[] {
 }
 
 /** A table that scrolls sideways on a phone, with a hint that it does. */
-function Scroll({ children }: { children: ReactNode }) {
+export function Scroll({ children }: { children: ReactNode }) {
   return (
     <>
       <p className={b.swipeHint}>Swipe sideways to see the whole table.</p>

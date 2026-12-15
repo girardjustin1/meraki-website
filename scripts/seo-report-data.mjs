@@ -92,7 +92,7 @@ if (problems.length) {
 }
 
 // Sections that arrive in their own file (npm run seo:section) stay unless this file brings its own copy.
-const SECTION_KEYS = ['brandSearch'];
+const SECTION_KEYS = ['brandSearch', 'serviceDemand'];
 if (existsSync(out)) {
   const before = JSON.parse(readFileSync(out, 'utf8'));
   for (const k of SECTION_KEYS)

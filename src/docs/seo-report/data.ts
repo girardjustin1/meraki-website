@@ -736,6 +736,53 @@ export interface BrandSearch {
   caveats: string[];
 }
 
+/** One salon's Local Falcon map scan for a service keyword. */
+export interface ServiceMapScan {
+  scanDate: string;
+  shownAtPct: number;
+  top3Pct: number;
+  averageRank: number;
+}
+
+export type ServiceVisibility = 'none' | 'weak' | 'some' | 'strong';
+
+export interface ServiceDemandRow {
+  key: string;
+  service: string;
+  area: string;
+  /** Monthly Google searches in Massachusetts (main keyword and its “near me” version); null when not pulled. */
+  demandMA: number | null;
+  demandNote: string | null;
+  demandTownSearches?: number | null;
+  /** Search Console figures are public. */
+  searchConsole: { impressions: number; clicks: number; averagePosition: number | null; pages: { page: string; shareOfImpressions: number }[] };
+  cannibalization: { query: string; pages: string[] }[];
+  localFalconMap: Partial<Record<'lynnfield' | 'newburyport', ServiceMapScan>> | null;
+  googleProfileTerms: Partial<Record<'lynnfield' | 'newburyport', { terms: string[]; shareOfTop20: number }>> | null;
+  visibility: ServiceVisibility;
+  ownerPage: string;
+  ownerGoogleProfileEntry: string;
+  note: string;
+}
+
+/**
+ * Service demand vs visibility (Dec 15, 2026): for each service offered today, how many people search for it and
+ * how well we show up. From the SEO check's own file (npm run seo:section -- serviceDemand <file>).
+ */
+export interface ServiceDemand {
+  title: string;
+  asOf: string;
+  question: string;
+  window: { demand?: string; searchConsole: string; maps?: string; googleProfiles?: string; bookAndCall?: string };
+  sources: string[];
+  howToRead: string;
+  services: ServiceDemandRow[];
+  bookAndCallByPage: { explain: string; hubSharePct: number };
+  doTheseFirst: { rank: number; services: string; why: string; fix: string; owner: string; checkIn: string }[];
+  next: string[];
+  caveats: string[];
+}
+
 export interface SeoReport {
   asOf: string;
   /** A list of tools since Dec 14 (a sentence before). */
@@ -770,6 +817,7 @@ export interface SeoReport {
   pageHealth?: PageHealth;
   realQuestions?: RealQuestions;
   brandSearch?: BrandSearch;
+  serviceDemand?: ServiceDemand;
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
     what: string;

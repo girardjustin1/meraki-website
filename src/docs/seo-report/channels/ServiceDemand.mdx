@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { ServiceDemandBlock } from '../services';
+import { WordsOnThisPage } from '../words';
+
+<Meta title="SEO progress/Channels/Service demand" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · Dec 15"
+  title={
+    <>
+      Service demand <em>vs visibility</em>
+    </>
+  }
+  lead="For each service the salons offer today: how many people in Massachusetts search for it each month, and how well we show up in Google search, on the map and on the Google profiles."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+      <Cta href={docs('SEO progress/Channels/Google Search')}>Google Search</Cta>
+    </CtaRow>
+  }
+/>
+
+<ServiceDemandBlock />
+
+<WordsOnThisPage />
+
+</Page>

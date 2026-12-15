@@ -2,6 +2,7 @@
  * Adds one extra section from the SEO check to the report's data, next to the weekly file.
  *
  *   npm run seo:section -- brandSearch <path to brand_public.json>
+ *   npm run seo:section -- serviceDemand <path to services_public.json>
  *
  * Some sections arrive in their own file (Dec 15: brand search for “Meraki”). This script checks the
  * section's shape, adds it to the local file under its key, and writes the public copy the same way
@@ -52,18 +53,43 @@ const SECTIONS = {
     );
     (b.googleProfiles?.salons ?? []).forEach((s, i) => need(n(s.brandShare) && n(s.discoveryShare) && n(s.otherSalonNamesShare), `googleProfiles.salons[${i}]`));
     for (const k of ['findings', 'next', 'caveats']) need(Array.isArray(b[k]), `${k} (a list)`);
-    // Counts have no place in this section: any key that names one stops the import.
-    const countKey =
-      /^(clicks|impressions|sessions|visits|calls|taps|searches)$|Count$|(?<!share|Share|Rate|rate)Of(Clicks|Impressions)$|^(daily|total)?(Clicks|Impressions|Sessions|Visits|Calls|Taps)$/i;
-    const isShare = (k) => /share|rate|position|pct|percent/i.test(k);
-    const walk = (x, p) => {
-      if (Array.isArray(x)) x.forEach((v, i) => walk(v, `${p}[${i}]`));
-      else if (x && typeof x === 'object')
-        Object.entries(x).forEach(([k, v]) => (need(!(countKey.test(k) && !isShare(k) && typeof v === 'number'), `${p}.${k} looks like a count`), walk(v, `${p}.${k}`)));
-    };
-    walk(b, key);
+    noCounts(b, key, need);
+  },
+  serviceDemand(b, need) {
+    const n = (v) => typeof v === 'number';
+    const nOrNull = (v) => v === null || n(v);
+    need(typeof b.title === 'string' && typeof b.question === 'string' && typeof b.howToRead === 'string', 'title, question, howToRead');
+    need(/^\d{4}-\d{2}-\d{2}$/.test(b.asOf ?? ''), 'asOf (YYYY-MM-DD)');
+    need(b.window && typeof b.window.searchConsole === 'string', 'window.searchConsole');
+    need(Array.isArray(b.services) && b.services.length > 0, 'services (a list)');
+    (b.services ?? []).forEach((s, i) => {
+      need(typeof s.service === 'string' && nOrNull(s.demandMA) && ['none', 'weak', 'some', 'strong'].includes(s.visibility), `services[${i}] service, demandMA, visibility`);
+      need(s.searchConsole && nOrNull(s.searchConsole.averagePosition) && Array.isArray(s.searchConsole.pages), `services[${i}].searchConsole`);
+    });
+    (b.doTheseFirst ?? []).forEach((d, i) => need(n(d.rank) && ['services', 'why', 'fix', 'owner', 'checkIn'].every((k) => typeof d[k] === 'string'), `doTheseFirst[${i}]`));
+    need(n(b.bookAndCallByPage?.hubSharePct), 'bookAndCallByPage.hubSharePct');
+    for (const k of ['next', 'caveats']) need(Array.isArray(b[k]), `${k} (a list)`);
+    // Search Console impressions and clicks are public, and search volumes are too; any other count stops the import.
+    noCounts(b, key, need, /\.searchConsole\.(impressions|clicks)$/);
   },
 };
+
+/** Any key that names a count (visits, taps, calls, clicks…) stops the import, unless its path is allowed. */
+function noCounts(section, root, need, allowed = /$^/) {
+  const countKey =
+    /^(clicks|impressions|sessions|visits|calls|taps|searches|users)$|Count$|(?<!share|Share|Rate|rate)Of(Clicks|Impressions)$|^(daily|total)?(Clicks|Impressions|Sessions|Visits|Calls|Taps|Users)$/i;
+  const isShare = (k) => /share|rate|position|pct|percent/i.test(k);
+  const walk = (x, p) => {
+    if (Array.isArray(x)) x.forEach((v, i) => walk(v, `${p}[${i}]`));
+    else if (x && typeof x === 'object')
+      Object.entries(x).forEach(([k, v]) => {
+        const at = `${p}.${k}`;
+        need(!(countKey.test(k) && !isShare(k) && !allowed.test(at) && typeof v === 'number'), `${at} looks like a count`);
+        walk(v, at);
+      });
+  };
+  walk(section, root);
+}
 
 if (!SECTIONS[key] || !source) {
   console.error(`Usage: npm run seo:section -- <${Object.keys(SECTIONS).join(' | ')}> <path to the section's JSON>`);

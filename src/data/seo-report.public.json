@@ -41242,5 +41242,873 @@
       "Google profile search terms are Google’s top 20 per profile, with no dates we can choose.",
       "Book and Call tracking started Dec 11, so there is no “before” for those."
     ]
+  },
+  "serviceDemand": {
+    "title": "Service demand vs visibility",
+    "asOf": "2026-12-15",
+    "question": "For each service we offer today, how many people search for it, and how well do we show up?",
+    "window": {
+      "demand": "Google Ads monthly averages for Massachusetts, bought Nov 23, 2026 (12-month average, so still current)",
+      "searchConsole": "Nov 11 – Dec 15, 2026",
+      "maps": "Local Falcon 7×7 map scans, Dec 14",
+      "googleProfiles": "Localo, Google profile top 20 search terms, read Dec 15",
+      "bookAndCall": "Dec 11 – Dec 14"
+    },
+    "sources": [
+      "Google Ads search volumes (via DataForSEO, Nov 23)",
+      "Google Search Console",
+      "Local Falcon",
+      "Localo",
+      "Google Analytics"
+    ],
+    "howToRead": "Demand is the average number of monthly Google searches in Massachusetts for the main keyword and its “near me” version. Visibility combines our Search Console position with the Local Falcon map where we have a scan. Massage is left out because it’s paused until January 2027 (Lynnfield only), and Russian manicure isn’t offered.",
+    "services": [
+      {
+        "key": "nail-salon",
+        "service": "Nail salon (all nail services)",
+        "area": "nails",
+        "demandMA": 118400,
+        "demandNote": null,
+        "demandTownSearches": 10580,
+        "searchConsole": {
+          "impressions": 944,
+          "clicks": 78,
+          "averagePosition": 10.4,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 55
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 9
+            },
+            {
+              "page": "/massage",
+              "shareOfImpressions": 7
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": {
+          "lynnfield": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 84,
+            "top3Pct": 14.3,
+            "averageRank": 10.1
+          },
+          "newburyport": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 100,
+            "top3Pct": 26.5,
+            "averageRank": 6.7
+          }
+        },
+        "googleProfileTerms": {
+          "lynnfield": {
+            "terms": [
+              "nail salon near me",
+              "nail salon lynnfield",
+              "nail salons near me",
+              "nails near me",
+              "nail salon",
+              "lynnfield nail salon"
+            ],
+            "shareOfTop20": 12.3
+          },
+          "newburyport": {
+            "terms": [
+              "nail salon newburyport",
+              "nail salon near me",
+              "nails newburyport",
+              "newburyport nail salon",
+              "nail salons near me",
+              "nail salon newburyport ma",
+              "nail salon",
+              "nail salons newburyport",
+              "nails near me"
+            ],
+            "shareOfTop20": 25.9
+          }
+        },
+        "visibility": "weak",
+        "ownerPage": "/locations/ (each salon page)",
+        "ownerGoogleProfileEntry": "Primary category Nail salon (both)",
+        "note": "The general category. Covered in more detail in the map sections."
+      },
+      {
+        "key": "pedicure",
+        "service": "Pedicure",
+        "area": "nails",
+        "demandMA": 16500,
+        "demandNote": null,
+        "demandTownSearches": 230,
+        "searchConsole": {
+          "impressions": 132,
+          "clicks": 8,
+          "averagePosition": 7.8,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 81
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 9
+            },
+            {
+              "page": "/locations/newburyport/",
+              "shareOfImpressions": 5
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": {
+          "lynnfield": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 94,
+            "top3Pct": 28.6,
+            "averageRank": 8.3
+          },
+          "newburyport": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 100,
+            "top3Pct": 20.4,
+            "averageRank": 7.3
+          }
+        },
+        "googleProfileTerms": {
+          "lynnfield": {
+            "terms": [
+              "pedicure near me"
+            ],
+            "shareOfTop20": 2.2
+          },
+          "newburyport": {
+            "terms": [
+              "pedicure newburyport",
+              "pedicure near me"
+            ],
+            "shareOfTop20": 3.2
+          }
+        },
+        "visibility": "some",
+        "ownerPage": "/services/signature-pedicure/",
+        "ownerGoogleProfileEntry": "Pedicure (both)",
+        "note": "Biggest single-service demand. Most impressions land on the home page, not the pedicure page."
+      },
+      {
+        "key": "facials",
+        "service": "Facials (Lynnfield)",
+        "area": "facials",
+        "demandMA": 12800,
+        "demandNote": null,
+        "demandTownSearches": 150,
+        "searchConsole": {
+          "impressions": 24,
+          "clicks": 0,
+          "averagePosition": 33.4,
+          "pages": [
+            {
+              "page": "/services/signature-facial/",
+              "shareOfImpressions": 30
+            },
+            {
+              "page": "/services/facials/",
+              "shareOfImpressions": 19
+            },
+            {
+              "page": "/",
+              "shareOfImpressions": 15
+            }
+          ]
+        },
+        "cannibalization": [
+          {
+            "query": "facial spa lynnfield ma",
+            "pages": [
+              "/services/hydrafacials/",
+              "/services/meraki-purifying-facial/"
+            ]
+          }
+        ],
+        "localFalconMap": null,
+        "googleProfileTerms": {
+          "lynnfield": {
+            "terms": [
+              "facials near me"
+            ],
+            "shareOfTop20": 0.3
+          }
+        },
+        "visibility": "weak",
+        "ownerPage": "/services/facials/",
+        "ownerGoogleProfileEntry": "Facials (Lynnfield only)",
+        "note": "Position about 33, split across several facial pages. Lynnfield only."
+      },
+      {
+        "key": "body-wax",
+        "service": "Body waxing",
+        "area": "waxing",
+        "demandMA": 7550,
+        "demandNote": null,
+        "demandTownSearches": 100,
+        "searchConsole": {
+          "impressions": 43,
+          "clicks": 0,
+          "averagePosition": 20.5,
+          "pages": [
+            {
+              "page": "/journal/how-long-should-hair-be-before-waxing/",
+              "shareOfImpressions": 81
+            },
+            {
+              "page": "/",
+              "shareOfImpressions": 19
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "weak",
+        "ownerPage": "/services/body-waxing/",
+        "ownerGoogleProfileEntry": "Body waxing (both)",
+        "note": "The same waxing article gets most impressions; no service page shows."
+      },
+      {
+        "key": "brazilian",
+        "service": "Brazilian and bikini wax",
+        "area": "waxing",
+        "demandMA": 6500,
+        "demandNote": null,
+        "demandTownSearches": 60,
+        "searchConsole": {
+          "impressions": 15,
+          "clicks": 0,
+          "averagePosition": 30.5,
+          "pages": [
+            {
+              "page": "/journal/how-long-should-hair-be-before-waxing/",
+              "shareOfImpressions": 80
+            },
+            {
+              "page": "/services/bikini-brazilian-waxing/",
+              "shareOfImpressions": 13
+            },
+            {
+              "page": "/",
+              "shareOfImpressions": 7
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "weak",
+        "ownerPage": "/services/bikini-brazilian-waxing/",
+        "ownerGoogleProfileEntry": "Brazilian and bikini wax (both)",
+        "note": "A waxing article gets most impressions; the bikini and Brazilian page sits around position 30."
+      },
+      {
+        "key": "brow-wax",
+        "service": "Eyebrow waxing",
+        "area": "brows",
+        "demandMA": 4480,
+        "demandNote": null,
+        "demandTownSearches": 40,
+        "searchConsole": {
+          "impressions": 1,
+          "clicks": 1,
+          "averagePosition": 1,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 100
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/facial-waxing/",
+        "ownerGoogleProfileEntry": "Eyebrow waxing (both)",
+        "note": "No impressions for eyebrow waxing yet."
+      },
+      {
+        "key": "manicure",
+        "service": "Manicure",
+        "area": "nails",
+        "demandMA": 4300,
+        "demandNote": null,
+        "demandTownSearches": 80,
+        "searchConsole": {
+          "impressions": 43,
+          "clicks": 3,
+          "averagePosition": 22,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 81
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 15
+            },
+            {
+              "page": "/locations/lynnfield/",
+              "shareOfImpressions": 4
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "weak",
+        "ownerPage": "/services/signature-manicure/",
+        "ownerGoogleProfileEntry": "Manicure (both)",
+        "note": "Average position about 22; the home page carries most impressions."
+      },
+      {
+        "key": "gel-x",
+        "service": "Gel X",
+        "area": "nails",
+        "demandMA": 3780,
+        "demandNote": null,
+        "demandTownSearches": 0,
+        "searchConsole": {
+          "impressions": 7,
+          "clicks": 0,
+          "averagePosition": 5.6,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 50
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 50
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/gel-x-full-set/",
+        "ownerGoogleProfileEntry": "Gel X full set (both)",
+        "note": "Hardly any Search Console impressions yet, and the Gel X page isn’t one of the pages showing."
+      },
+      {
+        "key": "hydrafacial",
+        "service": "HydraFacial (Lynnfield)",
+        "area": "facials",
+        "demandMA": 3700,
+        "demandNote": null,
+        "demandTownSearches": 40,
+        "searchConsole": {
+          "impressions": 10,
+          "clicks": 0,
+          "averagePosition": 45.2,
+          "pages": [
+            {
+              "page": "/beauty-1",
+              "shareOfImpressions": 27
+            },
+            {
+              "page": "/services/signature-hydrafacial/",
+              "shareOfImpressions": 18
+            },
+            {
+              "page": "/",
+              "shareOfImpressions": 9
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": {
+          "lynnfield": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 14,
+            "top3Pct": 2,
+            "averageRank": 19.7
+          },
+          "newburyport": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 0,
+            "top3Pct": 0,
+            "averageRank": 21
+          }
+        },
+        "googleProfileTerms": null,
+        "visibility": "weak",
+        "ownerPage": "/services/hydrafacials/",
+        "ownerGoogleProfileEntry": "HydraFacial (Lynnfield only)",
+        "note": "Position about 45. An old address that now points to the lashes page still collects impressions. Lynnfield only."
+      },
+      {
+        "key": "lash-ext",
+        "service": "Lash extensions",
+        "area": "lashes",
+        "demandMA": 3500,
+        "demandNote": null,
+        "demandTownSearches": 250,
+        "searchConsole": {
+          "impressions": 44,
+          "clicks": 0,
+          "averagePosition": 7.1,
+          "pages": [
+            {
+              "page": "/services/russian-volume-lash-extensions/",
+              "shareOfImpressions": 91
+            },
+            {
+              "page": "/journal/lash-extension-aftercare/",
+              "shareOfImpressions": 9
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": {
+          "lynnfield": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 2,
+            "top3Pct": 2,
+            "averageRank": 20.6
+          },
+          "newburyport": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 86,
+            "top3Pct": 2,
+            "averageRank": 14.2
+          }
+        },
+        "googleProfileTerms": null,
+        "visibility": "weak",
+        "ownerPage": "/services/lashes/",
+        "ownerGoogleProfileEntry": "Eyelash extensions (both)",
+        "note": "The Russian volume page gets most impressions instead of the lashes overview. On the Lynnfield map we show at only 2% of points."
+      },
+      {
+        "key": "lash-lift",
+        "service": "Lash lift",
+        "area": "lashes",
+        "demandMA": 3500,
+        "demandNote": null,
+        "demandTownSearches": 40,
+        "searchConsole": {
+          "impressions": 0,
+          "clicks": 0,
+          "averagePosition": null,
+          "pages": []
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/elleebana-lash-lift/",
+        "ownerGoogleProfileEntry": "Lash lift (both)",
+        "note": "No impressions at all yet."
+      },
+      {
+        "key": "builder-gel",
+        "service": "Builder gel",
+        "area": "nails",
+        "demandMA": 3280,
+        "demandNote": null,
+        "demandTownSearches": null,
+        "searchConsole": {
+          "impressions": 8,
+          "clicks": 1,
+          "averagePosition": 12.8,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 47
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 13
+            },
+            {
+              "page": "/locations/lynnfield/",
+              "shareOfImpressions": 7
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "none yet",
+        "ownerGoogleProfileEntry": "Builder gel (both)",
+        "note": "A separate service from structured gel, at both salons, but there is no page for it yet."
+      },
+      {
+        "key": "gel-manicure",
+        "service": "Gel manicure / gel nails",
+        "area": "nails",
+        "demandMA": 3140,
+        "demandNote": null,
+        "demandTownSearches": 300,
+        "searchConsole": {
+          "impressions": 30,
+          "clicks": 2,
+          "averagePosition": 7.6,
+          "pages": [
+            {
+              "page": "/journal/gel-manicure-aftercare/",
+              "shareOfImpressions": 69
+            },
+            {
+              "page": "/",
+              "shareOfImpressions": 22
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 9
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": {
+          "lynnfield": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 69,
+            "top3Pct": 6.1,
+            "averageRank": 13.8
+          },
+          "newburyport": {
+            "scanDate": "2026-12-14",
+            "shownAtPct": 78,
+            "top3Pct": 10.2,
+            "averageRank": 11.4
+          }
+        },
+        "googleProfileTerms": null,
+        "visibility": "some",
+        "ownerPage": "/services/gel-manicure-pedicure/",
+        "ownerGoogleProfileEntry": "Gel manicure (both)",
+        "note": "An aftercare article gets most impressions, not the service page."
+      },
+      {
+        "key": "brow-lam",
+        "service": "Brow lamination",
+        "area": "brows",
+        "demandMA": 2900,
+        "demandNote": null,
+        "demandTownSearches": 10,
+        "searchConsole": {
+          "impressions": 10,
+          "clicks": 0,
+          "averagePosition": 15.7,
+          "pages": [
+            {
+              "page": "/services/brow-lamination/",
+              "shareOfImpressions": 100
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "weak",
+        "ownerPage": "/services/brow-lamination/",
+        "ownerGoogleProfileEntry": "Brow lamination (both)",
+        "note": "The page shows, but around position 16."
+      },
+      {
+        "key": "acrylic",
+        "service": "Acrylic nails",
+        "area": "nails",
+        "demandMA": 2790,
+        "demandNote": null,
+        "demandTownSearches": 40,
+        "searchConsole": {
+          "impressions": 4,
+          "clicks": 0,
+          "averagePosition": 6,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 80
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 20
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/acrylic-nails/",
+        "ownerGoogleProfileEntry": "Acrylic nails (both)",
+        "note": "Shows only through the home page and an old address."
+      },
+      {
+        "key": "mani-pedi",
+        "service": "Mani-pedi",
+        "area": "nails",
+        "demandMA": 1180,
+        "demandNote": null,
+        "demandTownSearches": 0,
+        "searchConsole": {
+          "impressions": 5,
+          "clicks": 1,
+          "averagePosition": 2.4,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 86
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 14
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/manicure-pedicure-combinations/",
+        "ownerGoogleProfileEntry": "Manicure and pedicure (both)",
+        "note": "Few impressions, but good position when it shows."
+      },
+      {
+        "key": "dip",
+        "service": "Dip powder",
+        "area": "nails",
+        "demandMA": 1140,
+        "demandNote": null,
+        "demandTownSearches": 0,
+        "searchConsole": {
+          "impressions": 4,
+          "clicks": 0,
+          "averagePosition": 5.5,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 25
+            },
+            {
+              "page": "/nails",
+              "shareOfImpressions": 25
+            },
+            {
+              "page": "/services/dip-powder/",
+              "shareOfImpressions": 12
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/dip-powder/",
+        "ownerGoogleProfileEntry": "Dip powder (both)",
+        "note": "Shows only through the home page and an old address."
+      },
+      {
+        "key": "nail-art",
+        "service": "Nail art, French and repair",
+        "area": "nails",
+        "demandMA": 1020,
+        "demandNote": null,
+        "demandTownSearches": 10,
+        "searchConsole": {
+          "impressions": 2,
+          "clicks": 0,
+          "averagePosition": 10.5,
+          "pages": [
+            {
+              "page": "/",
+              "shareOfImpressions": 100
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/nail-design-or-repair/",
+        "ownerGoogleProfileEntry": "Nail art and design (both)",
+        "note": "Shows only through the home page."
+      },
+      {
+        "key": "lash-tint",
+        "service": "Lash tint",
+        "area": "lashes",
+        "demandMA": 650,
+        "demandNote": null,
+        "demandTownSearches": null,
+        "searchConsole": {
+          "impressions": 0,
+          "clicks": 0,
+          "averagePosition": null,
+          "pages": []
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/lash-tinting/",
+        "ownerGoogleProfileEntry": "Lash tint (both)",
+        "note": "No impressions yet."
+      },
+      {
+        "key": "brow-tint",
+        "service": "Brow tint",
+        "area": "brows",
+        "demandMA": 650,
+        "demandNote": null,
+        "demandTownSearches": null,
+        "searchConsole": {
+          "impressions": 3,
+          "clicks": 0,
+          "averagePosition": 46.3,
+          "pages": [
+            {
+              "page": "/services/brow-tinting/",
+              "shareOfImpressions": 100
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/brow-tinting/",
+        "ownerGoogleProfileEntry": "Brow tint (both)",
+        "note": "The page shows, but around position 46."
+      },
+      {
+        "key": "gel-pedicure",
+        "service": "Gel pedicure",
+        "area": "nails",
+        "demandMA": 470,
+        "demandNote": null,
+        "demandTownSearches": null,
+        "searchConsole": {
+          "impressions": 0,
+          "clicks": 0,
+          "averagePosition": null,
+          "pages": []
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/gel-manicure-pedicure/",
+        "ownerGoogleProfileEntry": "Gel pedicure (both)",
+        "note": "No impressions yet."
+      },
+      {
+        "key": "structured-gel",
+        "service": "Structured gel",
+        "area": "nails",
+        "demandMA": null,
+        "demandNote": "Not in the November volume pull",
+        "demandTownSearches": null,
+        "searchConsole": {
+          "impressions": 3,
+          "clicks": 0,
+          "averagePosition": 14.7,
+          "pages": [
+            {
+              "page": "/journal/gel-dip-or-structured-gel/",
+              "shareOfImpressions": 100
+            }
+          ]
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/structured-gel/",
+        "ownerGoogleProfileEntry": "Structured gel (both)",
+        "note": "Only an article shows for it. Volume wasn’t in the November pull."
+      },
+      {
+        "key": "kids",
+        "service": "Kids’ nail care",
+        "area": "nails",
+        "demandMA": null,
+        "demandNote": "Not in the November volume pull",
+        "demandTownSearches": null,
+        "searchConsole": {
+          "impressions": 0,
+          "clicks": 0,
+          "averagePosition": null,
+          "pages": []
+        },
+        "cannibalization": [],
+        "localFalconMap": null,
+        "googleProfileTerms": null,
+        "visibility": "none",
+        "ownerPage": "/services/junior-mini-nail-care/",
+        "ownerGoogleProfileEntry": "Kids’ manicure and pedicure (both)",
+        "note": "No impressions. Volume wasn’t in the November pull."
+      }
+    ],
+    "bookAndCallByPage": {
+      "explain": "So far, every Book or Call click on a service page happened on the two overview pages (all services, and nails and pedicures). No single-service page has one yet. Only four days of tracking, so this will change.",
+      "hubSharePct": 100
+    },
+    "doTheseFirst": [
+      {
+        "rank": 1,
+        "services": "Pedicure and manicure",
+        "why": "The biggest single-service demand (about 20,800 searches a month in Massachusetts). We show on the maps (top 3 at 20–29% of points), but in search the home page carries over 80% of impressions and the pedicure and manicure pages barely show.",
+        "fix": "Make the pedicure and manicure pages the clear match for “pedicure” and “manicure” in Lynnfield and Newburyport (title, first heading, internal links from the home page and each salon page). Keep both entries on each Google profile.",
+        "owner": "/services/signature-pedicure/ and /services/signature-manicure/",
+        "checkIn": "Search Console: pedicure and manicure queries, landing page and position; Local Falcon pedicure map"
+      },
+      {
+        "rank": 2,
+        "services": "Waxing (Brazilian, bikini, body and eyebrow)",
+        "why": "About 18,500 searches a month. A waxing article gets 80% of the impressions, waxing searches average position 20–30, and eyebrow waxing gets no impressions at all.",
+        "fix": "Let the service pages own “brazilian wax”, “eyebrow waxing” and “waxing near me”; link the article to them. Add or check Brazilian wax, body waxing and eyebrow waxing entries on both Google profiles.",
+        "owner": "/services/bikini-brazilian-waxing/, /services/body-waxing/ and /services/facial-waxing/",
+        "checkIn": "Search Console: waxing queries, landing page and position"
+      },
+      {
+        "rank": 3,
+        "services": "Facials and HydraFacial (Lynnfield)",
+        "why": "About 16,500 searches a month. We’re around position 33–45 in search and top 3 at only 2% of Lynnfield map points for HydraFacial. An old address still collects HydraFacial impressions and now points to the lashes page.",
+        "fix": "Point the old address to the HydraFacial page instead of lashes. Make the facials overview the Lynnfield match for “facial” and “facial near me”. Keep facials on the Lynnfield profile only.",
+        "owner": "/services/facials/ and /services/hydrafacials/",
+        "checkIn": "Search Console: facial and hydrafacial queries; Local Falcon hydrafacial map, Lynnfield"
+      },
+      {
+        "rank": 4,
+        "services": "Lash extensions and lash lift",
+        "why": "About 7,000 searches a month. The Russian volume page gets 91% of lash impressions instead of the lashes overview. We show at only 2% of Lynnfield map points, and lash lift has no impressions.",
+        "fix": "Make the lashes overview the match for “lash extensions”, linking out to classic, light volume and Russian volume. Check the lash entries on both Google profiles.",
+        "owner": "/services/lashes/ and /services/elleebana-lash-lift/",
+        "checkIn": "Search Console: lash queries, landing page; Local Falcon lash extensions map"
+      },
+      {
+        "rank": 5,
+        "services": "Gel X, builder gel and gel manicure",
+        "why": "About 10,200 searches a month together, with almost no visibility. Builder gel has no page.",
+        "fix": "Add a builder gel page (new copy goes through the usual copy and SEO check). Make sure the Gel X and gel manicure pages, not articles, show for those searches.",
+        "owner": "/services/gel-x-full-set/, a new builder gel page, /services/gel-manicure-pedicure/",
+        "checkIn": "Search Console: gel queries; Local Falcon gel nails map"
+      }
+    ],
+    "next": [
+      "Volumes for the services not in the November pull (structured gel, kids’ nails, lash styles, French and nail design), folded into the same volume check as the brand search (needs a yes before it runs)."
+    ],
+    "caveats": [
+      "Town-level search volumes have a floor of 10, so Massachusetts and “near me” numbers carry most of the weight.",
+      "Search Console starts Nov 11, and the Dec 10 site move means some impressions still show old addresses.",
+      "Google profile search terms are only the top 20 per profile, so most services don’t appear there.",
+      "Local Falcon maps cover only nail salon, pedicure, gel nails, lash extensions and HydraFacial; Localo maps are reported separately.",
+      "Book and Call tracking started Dec 11."
+    ]
   }
 }
