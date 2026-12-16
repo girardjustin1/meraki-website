@@ -41,7 +41,7 @@ if (!problems.length) {
     need(typeof b.metric === 'string' && numOrNull(b.before) && numOrNull(b.after), `beforeAfter[${i}] metric, before, after`);
     need(['higher', 'lower'].includes(b.betterWhen), `beforeAfter[${i}].betterWhen`);
     need(isoRange.test(b.beforeDate ?? '') && isoRange.test(b.afterDate ?? ''), `beforeAfter[${i}] dates`);
-    need(typeof b.private === 'boolean', `beforeAfter[${i}].private`);
+    need(b.private === undefined || typeof b.private === 'boolean', `beforeAfter[${i}].private`);
   });
   data.weekly.forEach((w, i) => {
     need(iso.test(w.weekStart ?? '') && iso.test(w.weekEnd ?? ''), `weekly[${i}] weekStart, weekEnd`);
@@ -49,7 +49,7 @@ if (!problems.length) {
       ['clicks', 'impressions', 'sessions', 'bookClicks'].every((k) => numOrNull(w[k])),
       `weekly[${i}] numbers`,
     );
-    need(Array.isArray(w.private_fields), `weekly[${i}].private_fields`);
+    need(w.private_fields === undefined || Array.isArray(w.private_fields), `weekly[${i}].private_fields`);
   });
   data.monthly.forEach((m, i) => {
     need(/^\d{4}-\d{2}$/.test(m.month ?? '') && typeof m.days === 'number', `monthly[${i}] month, days`);
@@ -57,7 +57,7 @@ if (!problems.length) {
       ['clicksPerDay', 'sessionsPerDay', 'bookClicksPerDay'].every((k) => numOrNull(m[k])),
       `monthly[${i}] per-day numbers`,
     );
-    need(Array.isArray(m.private_fields), `monthly[${i}].private_fields`);
+    need(m.private_fields === undefined || Array.isArray(m.private_fields), `monthly[${i}].private_fields`);
   });
   data.keywords.forEach((k, i) => need(typeof k.keyword === 'string' && numOrNull(k.positionBefore) && numOrNull(k.positionNow), `keywords[${i}]`));
   data.mapRanks.forEach((m, i) => need(Array.isArray(m.points) && m.points.every((p) => iso.test(p.date ?? '')), `mapRanks[${i}].points`));

@@ -542,6 +542,8 @@ export interface PageStat {
   good: boolean | null;
   source: string;
   period: string;
+  /** Words after the value, e.g. “per day”. */
+  unit?: string;
   privateValueHidden?: boolean;
 }
 

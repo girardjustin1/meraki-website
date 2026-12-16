@@ -92,6 +92,12 @@
   overflow-wrap: anywhere;
 }
 
+.tileUnit {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
 .tileNote {
   color: var(--ink-2);
   font-size: 0.8rem;

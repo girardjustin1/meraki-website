@@ -445,7 +445,7 @@
       "beforeDate": "2026-11-16/2026-11-22",
       "afterDate": "2026-12-07/2026-12-13",
       "note": "+32%",
-      "private": true
+      "private": false
     },
     {
       "metric": "Clicks out to Meevo booking per day",
@@ -456,7 +456,7 @@
       "beforeDate": "2026-11-14/2026-12-09",
       "afterDate": "2026-12-11/2026-12-13",
       "note": "Only 3 days on the new site; recheck around Dec 28.",
-      "private": true
+      "private": false
     },
     {
       "metric": "Google profile health score, Lynnfield (Localo)",
@@ -579,12 +579,7 @@
       "bookClicks": 179,
       "phoneClicks": null,
       "sessions": 361,
-      "note": "Partial: Search Console starts Nov 11, Google Analytics Nov 13.",
-      "private_fields": [
-        "bookClicks",
-        "phoneClicks",
-        "sessions"
-      ]
+      "note": "Partial: Search Console starts Nov 11, Google Analytics Nov 13."
     },
     {
       "weekStart": "2026-11-16",
@@ -595,12 +590,7 @@
       "bookClicks": 645,
       "phoneClicks": null,
       "sessions": 1059,
-      "note": null,
-      "private_fields": [
-        "bookClicks",
-        "phoneClicks",
-        "sessions"
-      ]
+      "note": null
     },
     {
       "weekStart": "2026-11-23",
@@ -611,12 +601,7 @@
       "bookClicks": 571,
       "phoneClicks": null,
       "sessions": 1093,
-      "note": "Thanksgiving week (Nov 26 is low).",
-      "private_fields": [
-        "bookClicks",
-        "phoneClicks",
-        "sessions"
-      ]
+      "note": "Thanksgiving week (Nov 26 is low)."
     },
     {
       "weekStart": "2026-11-30",
@@ -627,12 +612,7 @@
       "bookClicks": 601,
       "phoneClicks": null,
       "sessions": 1069,
-      "note": null,
-      "private_fields": [
-        "bookClicks",
-        "phoneClicks",
-        "sessions"
-      ]
+      "note": null
     },
     {
       "weekStart": "2026-12-07",
@@ -643,12 +623,7 @@
       "bookClicks": 713,
       "phoneClicks": 13,
       "sessions": 1399,
-      "note": "New site live from Dec 10; Google profile fixes live Dec 11. Dec 13 Search Console data not final.",
-      "private_fields": [
-        "bookClicks",
-        "phoneClicks",
-        "sessions"
-      ]
+      "note": "New site live from Dec 10; Google profile fixes live Dec 11. Dec 13 Search Console data not final."
     }
   ],
   "monthly": [
@@ -665,13 +640,7 @@
       "bookClicksPerDay": 82.5,
       "phoneClicks": null,
       "sessionsPerDay": 147.3,
-      "note": "Partial month: data starts Nov 11 (Search Console) and Nov 13 (Google Analytics). Compare per-day figures.",
-      "private_fields": [
-        "bookClicks",
-        "bookClicksPerDay",
-        "phoneClicks",
-        "sessionsPerDay"
-      ]
+      "note": "Partial month: data starts Nov 11 (Search Console) and Nov 13 (Google Analytics). Compare per-day figures."
     },
     {
       "month": "2026-12",
@@ -686,13 +655,7 @@
       "bookClicksPerDay": 94.2,
       "phoneClicks": 13,
       "sessionsPerDay": 179.2,
-      "note": "Month to date, 13 days. Compare per-day figures.",
-      "private_fields": [
-        "bookClicks",
-        "bookClicksPerDay",
-        "phoneClicks",
-        "sessionsPerDay"
-      ]
+      "note": "Month to date, 13 days. Compare per-day figures."
     }
   ],
   "keywords": [
@@ -1903,7 +1866,7 @@
   },
   "conversions": {
     "title": "Conversions (booking and phone taps)",
-    "private": true,
+    "private": false,
     "windows": {
       "prevWeek": "2026-11-30/2026-12-06 (old site)",
       "thisWeek": "2026-12-07/2026-12-14 (mixed: new site from Dec 10)",
@@ -1971,7 +1934,108 @@
       "The internal-traffic filter went Active this week, so Justin's own visits are now excluded. Launch-week testing (Dec 8–10) may still be in this week's totals.",
       "purchase, close_convert_lead and qualify_lead didn't fire in either week. They're left over from Wix. Gift cards and bookings complete inside Meevo, which Google Analytics can't see.",
       "A tap isn't a completed booking. Completed bookings need a Meevo report."
-    ]
+    ],
+    "rawCounts": {
+      "prev": {
+        "sessions": 1069,
+        "bookingClicksOutbound": 601,
+        "sessionsWithAClick": 552,
+        "phoneTaps": null
+      },
+      "thisWeekDec7to13": {
+        "sessions": 1399,
+        "bookingClicksOutboundApprox": 713
+      },
+      "newSiteDec11to13": {
+        "sessions": 544,
+        "book_click": 272,
+        "outboundNa1": 237,
+        "sessionsWithBookClickDec11to14": 246,
+        "sessionsDec11to14": 548,
+        "phoneTapsDec11to14": 11
+      },
+      "bookClickBySalonDec11to14": {
+        "newburyport": 193,
+        "lynnfield": 80
+      },
+      "giftCardLinkTapsDec10to14": 16,
+      "keyEventsByChannelDec11to14": [
+        [
+          "Google profile website link, Newburyport",
+          112,
+          67
+        ],
+        [
+          "Google profile website link, Lynnfield",
+          42,
+          22
+        ],
+        [
+          "Google profile menu/post links",
+          10,
+          0
+        ],
+        [
+          "Google organic (not from a profile)",
+          123,
+          46
+        ],
+        [
+          "Direct",
+          252,
+          74
+        ],
+        [
+          "Other (AI, social, referral)",
+          11,
+          2
+        ]
+      ],
+      "keyEventsByLandingPageDec11to14": [
+        [
+          "/ (home)",
+          324,
+          117
+        ],
+        [
+          "/locations/newburyport",
+          102,
+          65
+        ],
+        [
+          "/locations/lynnfield",
+          41,
+          21
+        ],
+        [
+          "/services/nails-and-pedicures",
+          18,
+          2
+        ],
+        [
+          "/book",
+          17,
+          5
+        ],
+        [
+          "/services",
+          10,
+          0
+        ]
+      ],
+      "prevWeekBookingClicksByChannel": [
+        [
+          "Organic Search",
+          536,
+          323
+        ],
+        [
+          "Direct",
+          518,
+          272
+        ]
+      ]
+    }
   },
   "bookAndCall": {
     "title": "Book and call taps",
@@ -1990,20 +2054,7 @@
         "sessionsTablet": 1,
         "bookPageSessionsMobile": 25,
         "bookPageSessionsDesktop": 1,
-        "note": "switch-over day; partial",
-        "private_fields": [
-          "bookMobile",
-          "bookDesktop",
-          "bookNewburyport",
-          "bookLynnfield",
-          "callMobile",
-          "callDesktop",
-          "sessionsMobile",
-          "sessionsDesktop",
-          "sessionsTablet",
-          "bookPageSessionsMobile",
-          "bookPageSessionsDesktop"
-        ]
+        "note": "switch-over day; partial"
       },
       {
         "date": "2026-12-11",
@@ -2018,20 +2069,7 @@
         "sessionsTablet": 1,
         "bookPageSessionsMobile": 72,
         "bookPageSessionsDesktop": 26,
-        "note": null,
-        "private_fields": [
-          "bookMobile",
-          "bookDesktop",
-          "bookNewburyport",
-          "bookLynnfield",
-          "callMobile",
-          "callDesktop",
-          "sessionsMobile",
-          "sessionsDesktop",
-          "sessionsTablet",
-          "bookPageSessionsMobile",
-          "bookPageSessionsDesktop"
-        ]
+        "note": null
       },
       {
         "date": "2026-12-12",
@@ -2046,20 +2084,7 @@
         "sessionsTablet": 1,
         "bookPageSessionsMobile": 66,
         "bookPageSessionsDesktop": 20,
-        "note": null,
-        "private_fields": [
-          "bookMobile",
-          "bookDesktop",
-          "bookNewburyport",
-          "bookLynnfield",
-          "callMobile",
-          "callDesktop",
-          "sessionsMobile",
-          "sessionsDesktop",
-          "sessionsTablet",
-          "bookPageSessionsMobile",
-          "bookPageSessionsDesktop"
-        ]
+        "note": null
       },
       {
         "date": "2026-12-13",
@@ -2074,20 +2099,7 @@
         "sessionsTablet": 1,
         "bookPageSessionsMobile": 77,
         "bookPageSessionsDesktop": 15,
-        "note": null,
-        "private_fields": [
-          "bookMobile",
-          "bookDesktop",
-          "bookNewburyport",
-          "bookLynnfield",
-          "callMobile",
-          "callDesktop",
-          "sessionsMobile",
-          "sessionsDesktop",
-          "sessionsTablet",
-          "bookPageSessionsMobile",
-          "bookPageSessionsDesktop"
-        ]
+        "note": null
       },
       {
         "date": "2026-12-14",
@@ -2102,20 +2114,7 @@
         "sessionsTablet": 0,
         "bookPageSessionsMobile": 1,
         "bookPageSessionsDesktop": 0,
-        "note": "partial day at pull time",
-        "private_fields": [
-          "bookMobile",
-          "bookDesktop",
-          "bookNewburyport",
-          "bookLynnfield",
-          "callMobile",
-          "callDesktop",
-          "sessionsMobile",
-          "sessionsDesktop",
-          "sessionsTablet",
-          "bookPageSessionsMobile",
-          "bookPageSessionsDesktop"
-        ]
+        "note": "partial day at pull time"
       }
     ],
     "weekly": [
@@ -2124,22 +2123,14 @@
         "weekEnd": "2026-12-13",
         "daysTracked": "Dec 10–13",
         "book": 301,
-        "call": 13,
-        "private_fields": [
-          "book",
-          "call"
-        ]
+        "call": 13
       },
       {
         "weekStart": "2026-12-14",
         "weekEnd": "2026-12-20",
         "daysTracked": "Dec 14 (partial)",
         "book": 1,
-        "call": 0,
-        "private_fields": [
-          "book",
-          "call"
-        ]
+        "call": 0
       }
     ],
     "ratesPer100Sessions": {
@@ -3111,13 +3102,12 @@
             },
             {
               "name": "Profile views, calls, website clicks, directions (28 days)",
-              "before": null,
+              "before": "2,603 / 103 / 407 / 86",
               "now": "pending (Jan 8)",
               "change": null,
               "source": "Google Business Profile",
-              "private": true,
-              "beforeDate": "2026-11-11/2026-12-08",
-              "rawCountsHidden": true
+              "private": false,
+              "beforeDate": "2026-11-11/2026-12-08"
             },
             {
               "name": "Photos",
@@ -3213,13 +3203,12 @@
             },
             {
               "name": "Profile views, calls, website clicks, directions (28 days)",
-              "before": null,
+              "before": "2,041 / 275 / 842 / 68",
               "now": "pending (Jan 8)",
               "change": null,
               "source": "Google Business Profile",
-              "private": true,
-              "beforeDate": "2026-11-11/2026-12-08",
-              "rawCountsHidden": true
+              "private": false,
+              "beforeDate": "2026-11-11/2026-12-08"
             },
             {
               "name": "Photos",
@@ -3784,15 +3773,14 @@
       "metrics": [
         {
           "name": "Book taps per day",
-          "before": null,
-          "now": null,
+          "before": 88.9,
+          "now": 90.7,
           "change": "+2%",
           "source": "Google Analytics",
-          "private": true,
+          "private": false,
           "beforeDate": "2026-11-14/2026-12-09",
           "nowDate": "2026-12-11/2026-12-13",
-          "note": "New site uses the Book-tap event; old site counted outbound clicks.",
-          "rawCountsHidden": true
+          "note": "New site uses the Book-tap event; old site counted outbound clicks."
         },
         {
           "name": "Share of visits that tap Book",
@@ -3807,12 +3795,11 @@
         {
           "name": "Phone taps (Dec 11–14)",
           "before": null,
-          "now": null,
+          "now": 11,
           "change": "n/a",
           "source": "Google Analytics",
-          "private": true,
-          "nowDate": "2026-12-11/2026-12-14",
-          "rawCountsHidden": true
+          "private": false,
+          "nowDate": "2026-12-11/2026-12-14"
         },
         {
           "name": "Book-button deep link to each salon",
@@ -3985,14 +3972,13 @@
         },
         {
           "name": "Visits from ChatGPT per day",
-          "before": null,
-          "now": null,
+          "before": 0.7,
+          "now": 1.5,
           "change": "about 2×",
           "source": "Google Analytics",
-          "private": true,
+          "private": false,
           "beforeDate": "2026-11-13/2026-12-09",
-          "nowDate": "2026-12-10/2026-12-13",
-          "rawCountsHidden": true
+          "nowDate": "2026-12-10/2026-12-13"
         },
         {
           "name": "llms.txt and .md page copies",
@@ -31111,20 +31097,39 @@
       },
       {
         "id": "gbp-post-lynnfield",
-        "label": "Lynnfield holiday gift card post (redeem link)",
+        "label": "Lynnfield Google posts (gift card offer, then weekly posts)",
         "utm": {
           "source": "google",
           "medium": "organic",
           "campaign": "gbp-post-lynnfield"
         },
-        "linksTo": "gift cards",
+        "linksTo": "gift cards, then /book/ for Lynnfield",
         "owner": "Justin",
         "status": "seen",
         "firstSeen": "2026-12-11",
         "lastSeen": "2026-12-11",
         "daysSeen": 1,
         "contentSeen": [],
-        "setUp": "2026-12-11"
+        "setUp": "2026-12-11",
+        "note": "One link per post, told apart by utm_content (holiday-gift-bonus, then holiday-gel-nails, review-go-to-salon, new-year-pedicure, facials-hydrafacials, acrylic-prices). Each post goes up only after the owner OKs its wording."
+      },
+      {
+        "id": "gbp-post-newburyport",
+        "label": "Newburyport Google posts (weekly from Dec 15)",
+        "utm": {
+          "source": "google",
+          "medium": "organic",
+          "campaign": "gbp-post-newburyport"
+        },
+        "linksTo": "/book/ for Newburyport, or gift cards",
+        "owner": "Justin",
+        "status": "planned",
+        "firstSeen": null,
+        "lastSeen": null,
+        "daysSeen": 0,
+        "contentSeen": [],
+        "expectedFrom": "2026-12-15",
+        "note": "First Newburyport posts. utm_content per post: christmas-nails, last-minute-gift-cards, classic-lash-extensions, pedicure-review, what-to-expect. Each post goes up only after the owner OKs its wording."
       },
       {
         "id": "gbp-appointment",
@@ -31264,8 +31269,8 @@
     "summary": {
       "seen": 3,
       "notSeenYet": 6,
-      "planned": 1,
-      "total": 10
+      "planned": 2,
+      "total": 11
     }
   },
   "mapRescan": {
@@ -36580,13 +36585,13 @@
         },
         {
           "label": "Visits from ChatGPT",
-          "value": null,
+          "value": 1.5,
           "change": "about 2×",
           "changePct": 100,
           "good": true,
           "source": "Google Analytics",
           "period": "2026-11-13/2026-12-09 → 2026-12-10/2026-12-13",
-          "privateValueHidden": true
+          "unit": "per day"
         }
       ],
       "opportunities": [
@@ -37893,13 +37898,12 @@
         },
         {
           "label": "Book taps per day",
-          "value": null,
+          "value": 90.7,
           "change": "+2%",
           "changePct": 2,
           "good": true,
           "source": "Google Analytics",
-          "period": "2026-11-14/2026-12-09 → 2026-12-11/2026-12-13",
-          "privateValueHidden": true
+          "period": "2026-11-14/2026-12-09 → 2026-12-11/2026-12-13"
         },
         {
           "label": "Book buttons go straight to each salon",
@@ -38734,8 +38738,7 @@
       "areaNote": "“ads” is new (Google Ads items).",
       "rules": [
         "Each item has one home page (homePage); the overview shows top picks as top-<id> copies with refId.",
-        "alsoIn names the page whose full list the item came from (competitor-websites or what-people-ask).",
-        "Stat tiles: value is hidden (null) for private counts; changePct is shown instead."
+        "alsoIn names the page whose full list the item came from (competitor-websites or what-people-ask)."
       ],
       "builtFrom": "channels, the page health check, the Competitor websites page, questionThemes, the service areas check, mapRescan, the /services/ test (no new data pulls)"
     }

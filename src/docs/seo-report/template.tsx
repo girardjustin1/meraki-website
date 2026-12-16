@@ -165,7 +165,10 @@ export function StatTiles({ data = defaultReport, page }: Props) {
             <span className={t.tileLabel}>
               <WithTerms text={plainLabel(st.label)} />
             </span>
-            <span className={t.tileValue}>{hidden ? (st.changePct != null ? signed(st.changePct) : st.change) : fmt(st.value as string | number)}</span>
+            <span className={t.tileValue}>
+              {hidden ? (st.changePct != null ? signed(st.changePct) : st.change) : fmt(st.value as string | number)}
+              {!hidden && st.unit && <span className={t.tileUnit}> {st.unit}</span>}
+            </span>
             {hidden ? <span className={t.tileNote}>The data file gives only the change.</span> : <Trend st={st} />}
             <span className={t.tileFoot}>
               {periodWords(st.period)} · {st.source}
