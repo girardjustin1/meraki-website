@@ -72,4 +72,4 @@ export const PriorityPlan = { ...reshow(SeoReportStories, 'PriorityPlan'), name:
 export const PriorityPlanTablet = { ...reshow(SeoReportStories, 'PriorityPlanTablet'), name: 'Blocks · Priority and positioning plan, tablet (Dec 15)', tags: ['in-review'] };
 export const PriorityPlanMobile = { ...reshow(SeoReportStories, 'PriorityPlanMobile'), name: 'Blocks · Priority and positioning plan, phone (Dec 15)', tags: ['in-review'] };
 export const PriorityPlanWithoutData = { ...reshow(SeoReportStories, 'PriorityPlanWithoutData'), name: 'Blocks · Priority and positioning plan without the data (Dec 15)', tags: ['in-review'] };
-export const WithoutData = { ...reshow(SeoReportStories, 'WithoutData'), name: 'Blocks · Without the data: the published library (Dec 14)', tags: ['in-review'] };
+export const WithoutData = { ...reshow(SeoReportStories, 'WithoutData'), name: 'Blocks · Without the data (Dec 14)', tags: ['in-review'] };

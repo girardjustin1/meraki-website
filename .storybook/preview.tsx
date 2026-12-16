@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 16 · All SEO numbers and prices in the library',
+            ['Docs', 'Edits'],
             'Dec 16 · Competitor prices page',
             ['Docs', 'Edits'],
             'Dec 16 · New wording from the owner’s answers',

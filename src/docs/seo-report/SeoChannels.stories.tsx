@@ -92,7 +92,7 @@ export const CompetitorsNewburyport: Story = {
   ),
 };
 
-/** Internal only: reads the private, git-ignored prices file, so the published library shows the note instead. */
+/** Reads src/data/competitor-prices.json, the SEO check's file. */
 export const CompetitorPricesStory: Story = {
   name: 'Competitor prices (Dec 16)',
   render: () => (
@@ -103,7 +103,7 @@ export const CompetitorPricesStory: Story = {
 };
 
 export const CompetitorPricesWithoutData: Story = {
-  name: 'Competitor prices: without the data (Dec 16)',
+  name: 'Competitor prices: no data file (Dec 16)',
   render: () => (
     <div style={wide}>
       <CompetitorPricesReport data={null} />

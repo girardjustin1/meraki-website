@@ -1,0 +1,575 @@
+{
+  "title": "Competitor prices",
+  "stamp": "Competitor prices: published prices, checked Nov 23, 2026. Meraki prices: menu of Oct 28, 2026, as on the website (main, Dec 16, 2026).",
+  "internalOnly": false,
+  "sources": [
+    "Each salon’s own website, read on Nov 23, 2026 (published menus only; no booking logins).",
+    "Meraki’s menu prices as shown on merakispainc.com (menu of Oct 28, 2026)."
+  ],
+  "caveats": [
+    "Prices are as published on each salon website on Nov 23, 2026; in-store or booking prices may differ.",
+    "\"not shown\" means the website does not publish it, not that the salon lacks it.",
+    "\"Derived\" prices add a published base price and a published add-on.",
+    "The Nov 23 \"Lynnfield\" set is actually Reading and Peabody salons. The salons Google shows next to the Lynnfield salon were not priced; that needs a separate paid pull.",
+    "No new paid data was used."
+  ],
+  "markets": [
+    "Newburyport area",
+    "Lynnfield-area set (actually Reading and Peabody salons)"
+  ],
+  "salons": [
+    {
+      "id": "paradise",
+      "name": "Paradise Spa",
+      "town": "Salisbury",
+      "market": "Newburyport area",
+      "site": "paradisespasalisbury.com",
+      "note": "Full menu published."
+    },
+    {
+      "id": "polished",
+      "name": "Polished on Pleasant",
+      "town": "Newburyport",
+      "market": "Newburyport area",
+      "site": "polishednewburyport.com",
+      "note": "Wax and skin prices are tiered by provider level (\"level two pricing\"). Nail page layout splits labels from prices."
+    },
+    {
+      "id": "soul",
+      "name": "Soul Serenity Beauty & Wellness",
+      "town": "Newburyport",
+      "market": "Newburyport area",
+      "site": "soulserenitywellness.com",
+      "note": "Med spa: no nails, no lash extensions."
+    },
+    {
+      "id": "golden",
+      "name": "Golden Nails II & Spa",
+      "town": "Salisbury",
+      "market": "Newburyport area",
+      "site": "goldennailsspa2.com",
+      "note": "Publishes no prices anywhere."
+    },
+    {
+      "id": "bling",
+      "name": "Bling Nails Spa",
+      "town": "Reading",
+      "market": "Lynnfield-area set (actually Reading and Peabody salons)",
+      "site": "blingnailsspa.com (redirects to Instagram)",
+      "note": "No website, so no published prices."
+    },
+    {
+      "id": "elysian",
+      "name": "Elysian Nail Bar",
+      "town": "Peabody",
+      "market": "Lynnfield-area set (actually Reading and Peabody salons)",
+      "site": "elysiannailbar.com",
+      "note": "Prices shown without $ signs; gel is a +$15 add-on."
+    },
+    {
+      "id": "gelnails",
+      "name": "Gel Nails",
+      "town": "Reading",
+      "market": "Lynnfield-area set (actually Reading and Peabody salons)",
+      "site": "gelnailsma.com",
+      "note": "Nails only, no waxing, lashes or facials."
+    },
+    {
+      "id": "tips",
+      "name": "Tips & Toes Spa",
+      "town": "Reading",
+      "market": "Lynnfield-area set (actually Reading and Peabody salons)",
+      "site": "tipsntoespa.com",
+      "note": "No lashes or Gel X listed."
+    }
+  ],
+  "rows": [
+    {
+      "id": "gel-manicure",
+      "service": "Gel manicure",
+      "meraki": {
+        "price": 45,
+        "label": "Gel Manicure",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$35–$41",
+      "sits": "Highest: $4 above the top published price ($41).",
+      "competitors": {
+        "paradise": {
+          "price": 35,
+          "label": "Gel Manicure",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": {
+          "price": 40,
+          "label": "Gel manicure (about $40; the page layout makes it hard to read)",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": "not offered",
+        "golden": "not shown",
+        "bling": "no website",
+        "elysian": {
+          "price": 35,
+          "label": "Classic manicure $20 + gel $15",
+          "derived": true,
+          "andUp": false
+        },
+        "gelnails": {
+          "price": 38,
+          "label": "Gel Manicure",
+          "derived": false,
+          "andUp": false
+        },
+        "tips": {
+          "price": 41,
+          "label": "Gel Manicure",
+          "derived": false,
+          "andUp": false
+        }
+      }
+    },
+    {
+      "id": "basic-pedicure",
+      "service": "Basic pedicure",
+      "meraki": {
+        "price": 50,
+        "label": "Signature Pedicure (Express Pedicure $35)",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$35–$47 (express tiers $28–$39)",
+      "sits": "Signature $50 is above the range; Express $35 sits at the bottom of the regular range.",
+      "competitors": {
+        "paradise": {
+          "price": 40,
+          "label": "Regular Pedicure (express $30)",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": {
+          "price": null,
+          "label": "No basic tier; lowest is Signature Herbal Spa $68",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": "not offered",
+        "golden": "not shown",
+        "bling": "no website",
+        "elysian": {
+          "price": 35,
+          "label": "Pedicure (express $28)",
+          "derived": false,
+          "andUp": false
+        },
+        "gelnails": {
+          "price": 35,
+          "label": "Classic Pedicure",
+          "derived": false,
+          "andUp": false
+        },
+        "tips": {
+          "price": 47,
+          "label": "Classic Pedicure (express $39)",
+          "derived": false,
+          "andUp": false
+        }
+      }
+    },
+    {
+      "id": "spa-pedicure",
+      "service": "Spa pedicure",
+      "meraki": {
+        "price": 70,
+        "label": "Seasonal Spa Pedicure",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$50–$70 for the first spa tier (premium tiers to $125)",
+      "sits": "Top of the first-tier range, level with Gel Nails; well below the premium tiers ($80–$125).",
+      "note": "Spa tiers differ by salon; matched on the first named spa or deluxe tier.",
+      "competitors": {
+        "paradise": {
+          "price": 50,
+          "label": "Spa Pedicure (deluxe $60)",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": {
+          "price": 68,
+          "label": "Signature Herbal Spa Pedicure (up to $125)",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": "not offered",
+        "golden": "not shown",
+        "bling": "no website",
+        "elysian": {
+          "price": 50,
+          "label": "Spa Pedicure (deluxe $60)",
+          "derived": false,
+          "andUp": false
+        },
+        "gelnails": {
+          "price": 70,
+          "label": "Glow Spa Pedicure (mini $55, deluxe $80)",
+          "derived": false,
+          "andUp": false
+        },
+        "tips": {
+          "price": 58,
+          "label": "Deluxe Pedicure (signature jelly $68)",
+          "derived": false,
+          "andUp": false
+        }
+      }
+    },
+    {
+      "id": "gel-pedicure",
+      "service": "Gel pedicure",
+      "meraki": {
+        "price": 65,
+        "label": "Gel Pedicure",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$50–$58",
+      "sits": "Highest: $7 above the top published price ($58).",
+      "note": "Polished says it no longer offers gel pedicures.",
+      "competitors": {
+        "paradise": {
+          "price": null,
+          "label": "No gel pedicure price; gel on feet $32 alone",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": "not offered",
+        "soul": "not offered",
+        "golden": "not shown",
+        "bling": "no website",
+        "elysian": {
+          "price": 50,
+          "label": "Pedicure $35 + gel $15",
+          "derived": true,
+          "andUp": false
+        },
+        "gelnails": {
+          "price": 58,
+          "label": "Gel Pedicure",
+          "derived": false,
+          "andUp": false
+        },
+        "tips": {
+          "price": null,
+          "label": "No gel pedicure price; toe gel polish change $34",
+          "derived": false,
+          "andUp": false
+        }
+      }
+    },
+    {
+      "id": "gel-x",
+      "service": "Gel X full set",
+      "meraki": {
+        "price": 90,
+        "label": "Gel X full set",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$60–$90",
+      "sits": "Top of the range, level with Polished.",
+      "competitors": {
+        "paradise": {
+          "price": 75,
+          "label": "Gel-X Full Set",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": {
+          "price": 90,
+          "label": "Gel-X new application (fill $75)",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": "not offered",
+        "golden": "not shown",
+        "bling": "no website",
+        "elysian": {
+          "price": 60,
+          "label": "Gel X Extensions Full Set",
+          "derived": false,
+          "andUp": false
+        },
+        "gelnails": {
+          "price": 70,
+          "label": "Gel X Set",
+          "derived": false,
+          "andUp": false
+        },
+        "tips": "not shown"
+      }
+    },
+    {
+      "id": "dip",
+      "service": "Dip powder",
+      "meraki": {
+        "price": 65,
+        "label": "Dip Powder full set (dip on natural nails $55)",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$45–$70 (labels differ: some \"full set\" prices may not include tips)",
+      "sits": "Upper end: $65 full set is below Gel Nails ($70) and above the rest; $55 on natural nails matches the top natural-nail price.",
+      "note": "Salons word dip sets differently; matched full set with tips where shown.",
+      "competitors": {
+        "paradise": {
+          "price": 45,
+          "label": "Dipping Full Set",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": "not shown",
+        "soul": "not offered",
+        "golden": "not shown",
+        "bling": "no website",
+        "elysian": {
+          "price": 50,
+          "label": "Full Set Dip Nails (regular dip $45)",
+          "derived": false,
+          "andUp": true
+        },
+        "gelnails": {
+          "price": 70,
+          "label": "Dip Powder Set (dip powder $55)",
+          "derived": false,
+          "andUp": false
+        },
+        "tips": {
+          "price": 55,
+          "label": "Dipping Powder Set & Tips (full set $45 & up)",
+          "derived": false,
+          "andUp": true
+        }
+      }
+    },
+    {
+      "id": "classic-lash",
+      "service": "Classic lash extensions, full set",
+      "meraki": {
+        "price": 175,
+        "label": "Classic Lash Set, full set",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$130 (only one salon publishes a price)",
+      "sits": "$45 above the only published price. Few nearby salons offer lash extensions at all.",
+      "competitors": {
+        "paradise": {
+          "price": 130,
+          "label": "Classic Full Set (dramatic $160)",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": "not offered",
+        "soul": "not offered",
+        "golden": "not offered",
+        "bling": "no website",
+        "elysian": "not offered",
+        "gelnails": "not offered",
+        "tips": "not offered"
+      }
+    },
+    {
+      "id": "lash-lift",
+      "service": "Lash lift",
+      "meraki": {
+        "price": 85,
+        "label": "ElleeBana Lash Lift (lift + tint $115: lash tint is $30)",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$80–$150 (both include a tint)",
+      "sits": "Middle: lift with tint ($115) is between Polished ($80) and Soul ($150).",
+      "note": "Competitor prices include a tint; Meraki prices the tint separately.",
+      "competitors": {
+        "paradise": {
+          "price": null,
+          "label": "No lash lift; brow/lash tint $30",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": {
+          "price": 80,
+          "label": "Lash Lift & Tint",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": {
+          "price": 150,
+          "label": "Lash Lift & Tint",
+          "derived": false,
+          "andUp": false
+        },
+        "golden": "not offered",
+        "bling": "no website",
+        "elysian": "not offered",
+        "gelnails": "not offered",
+        "tips": "not offered"
+      }
+    },
+    {
+      "id": "brow-lamination",
+      "service": "Brow lamination",
+      "meraki": {
+        "price": 85,
+        "label": "Brow Lamination (Lynnfield only)",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$80–$105",
+      "sits": "Middle, $5 above Polished (which includes a tint).",
+      "note": "Both competitors are in Newburyport; Meraki offers brow lamination in Lynnfield only.",
+      "competitors": {
+        "paradise": "not offered",
+        "polished": {
+          "price": 80,
+          "label": "Brow Lamination & Tint",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": {
+          "price": 105,
+          "label": "Brow Lamination",
+          "derived": false,
+          "andUp": false
+        },
+        "golden": "not offered",
+        "bling": "no website",
+        "elysian": "not offered",
+        "gelnails": "not offered",
+        "tips": "not offered"
+      }
+    },
+    {
+      "id": "basic-facial",
+      "service": "Basic facial",
+      "meraki": {
+        "price": 100,
+        "label": "Signature Facial (Express Facial $60; Lynnfield only)",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$50–$180",
+      "sits": "Middle: above the nail-salon facials ($50–$65), just below Polished ($110).",
+      "note": "Meraki facials are Lynnfield only; Paradise, Polished and Soul are in the Newburyport area.",
+      "competitors": {
+        "paradise": {
+          "price": 65,
+          "label": "Classic Facial",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": {
+          "price": 110,
+          "label": "Signature or Discovery Facial (up to $190)",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": {
+          "price": 180,
+          "label": "Soul Serenity Facial (the FAQ says $175)",
+          "derived": false,
+          "andUp": true
+        },
+        "golden": "not offered",
+        "bling": "no website",
+        "elysian": "not offered",
+        "gelnails": "not offered",
+        "tips": {
+          "price": 50,
+          "label": "Basic Facial (deluxe $65)",
+          "derived": false,
+          "andUp": false
+        }
+      }
+    },
+    {
+      "id": "hydrafacial",
+      "service": "HydraFacial or nearest",
+      "meraki": {
+        "price": 185,
+        "label": "Meraki Signature HydraFacial (Clarifying $210, Platinum $250; PDF menu shows Signature at $180)",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "None of the 8 offers HydraFacial; nearest is $165–$190+",
+      "sits": "Only salon in either set with HydraFacial. Signature ($185) is close to the nearest equivalents.",
+      "competitors": {
+        "paradise": "not offered",
+        "polished": {
+          "price": null,
+          "label": "No HydraFacial; premium facials $165–$190",
+          "derived": false,
+          "andUp": false
+        },
+        "soul": {
+          "price": 190,
+          "label": "Glo2Facial (nearest equivalent)",
+          "derived": false,
+          "andUp": true
+        },
+        "golden": "not offered",
+        "bling": "no website",
+        "elysian": "not offered",
+        "gelnails": "not offered",
+        "tips": "not offered"
+      }
+    },
+    {
+      "id": "brazilian",
+      "service": "Brazilian wax",
+      "meraki": {
+        "price": 70,
+        "label": "Brazilian (basic bikini $35, deep bikini $45)",
+        "derived": false,
+        "andUp": false
+      },
+      "range": "$36–$60+",
+      "sits": "Highest: $10 above the top published starting price ($60 & up).",
+      "competitors": {
+        "paradise": {
+          "price": 45,
+          "label": "Brazilian",
+          "derived": false,
+          "andUp": false
+        },
+        "polished": "not shown",
+        "soul": "not shown",
+        "golden": "not shown",
+        "bling": "no website",
+        "elysian": {
+          "price": 60,
+          "label": "Brazilian",
+          "derived": false,
+          "andUp": true
+        },
+        "gelnails": "not offered",
+        "tips": {
+          "price": 36,
+          "label": "Brazilian ($36/$46 & up)",
+          "derived": false,
+          "andUp": true
+        }
+      }
+    }
+  ],
+  "summary": [
+    "Meraki is at or near the top of the published range on most nail services: gel manicure, gel pedicure, Gel X (level with Polished) and dip.",
+    "Meraki’s Signature Pedicure ($50) is above the regular pedicure range ($35–$47); the Express Pedicure ($35) is at its bottom.",
+    "Lash lift and brow lamination sit in the middle of the few published prices.",
+    "Classic lash extensions and HydraFacial are rare nearby: only one salon publishes a lash set price, and none of the 8 offers HydraFacial.",
+    "Brazilian ($70) is above every published price."
+  ]
+}

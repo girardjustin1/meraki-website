@@ -7,8 +7,8 @@
  * Git ignores that file, so the full numbers stay on this computer. This script
  * checks the shape the pages expect, stops if anything is missing, and writes the
  * file. Then it writes the public copy, src/data/seo-report.public.json
- * (scripts/seo-report-public.mjs: private counts as an index, private sentences
- * left out), which is committed for the GitHub Pages library. Nothing is edited by hand.
+ * (scripts/seo-report-public.mjs: all the numbers, without names, IDs or internal
+ * paths; Justin, Dec 16, 2026), which is committed for the GitHub Pages library. Nothing is edited by hand.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -68,11 +68,6 @@ if (!problems.length) {
     need(typeof c.id === 'string' && typeof c.name === 'string' && typeof c.what === 'string', `channels[${i}] id, name, what`);
     need(statuses.includes(c.status), `channels[${i}].status (${statuses.join(' / ')})`);
     need(Array.isArray(c.metrics) && Array.isArray(c.doneSoFar) && Array.isArray(c.next), `channels[${i}] metrics, doneSoFar, next`);
-    // A private figure must arrive without its count: empty, or a word such as "pending (Jan 8)".
-    const noCount = (v) => v === null || (typeof v === 'string' && /^[a-z ]+( \([A-Z][a-z]{2} \d{1,2}\))?$/i.test(v));
-    [...c.metrics, ...(c.perSalon ?? []).flatMap((p) => p.metrics)].forEach((m) =>
-      need(!m.private || (noCount(m.before) && noCount(m.now)), `channels[${i}] "${m.name}": private, so before and now must be empty or a word`),
-    );
   });
   (data.mapGrids ?? []).forEach((g, i) => {
     need(typeof g.keyword === 'string' && g.center && typeof g.center.lat === 'number', `mapGrids[${i}] keyword, center`);
@@ -108,13 +103,12 @@ console.log(
 );
 console.log('This file is git-ignored: it stays on this computer. Restart Storybook if it was running without it.');
 
-// The public copy for the GitHub Pages library: private counts as an index, private sentences left out.
+// The public copy for the GitHub Pages library: all the numbers, without names, IDs or internal paths.
 const pub = toPublic(data);
-const { found, warnings } = leaks(pub, data);
+const { found } = leaks(pub, data);
 if (found.length) {
-  console.error(`Public copy NOT updated. Private data would still be in it:\n  - ${found.join('\n  - ')}`);
+  console.error(`Public copy NOT updated. It would still contain:\n  - ${found.join('\n  - ')}`);
   process.exit(1);
 }
 writeFileSync(publicPath, JSON.stringify(pub, null, 2) + '\n');
 console.log(`Wrote ${path.relative(root, publicPath)}: the public copy. Commit it to update the online library.`);
-if (warnings.length) console.log(`Check by eye: numbers that match a private count:\n  - ${warnings.join('\n  - ')}`);

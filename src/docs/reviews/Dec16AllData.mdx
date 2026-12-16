@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 16 · All SEO numbers and prices in the library" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 16, 2026"
+  title={
+    <>
+      All SEO numbers and prices, <em>in the online library</em>
+    </>
+  }
+  lead="The owner reads the online library, so it now shows everything the SEO report and the competitor prices page show on the project computer: the real counts, the competitor price tables and the full comparison with the two competitor websites. Nothing on the website changed."
+  chips={['Dec 16, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Start here/Overview')}>
+        The report
+      </Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+- **Counts, not only changes.** Site visits, clicks to book, phone taps and profile calls show as numbers, next to how much they changed. The 🔒 marks and “shown as a change only” notes are gone. The week-by-week chart still draws both lines as a change, so they share one scale; its summary and each week’s tip give the counts.
+- **Competitor prices.** The page shows its tables in the online library too: our menu price first, then each salon’s published price, the range and where we sit.
+- **Competitor websites.** The online library shows the same full comparison as the project computer, including page speed and the side-by-side scores.
+- **Still left out:** internal names and links, share links and IDs for the map tools, file paths, private phone numbers and email addresses. The website itself still makes no comparison with other salons.
+- Two tiles and three channel measures still show a change only, because the data file gives no count for them yet.
+
+See it: [before and after](?path=/story/seo-progress-blocks--before-and-after), [week by week](?path=/story/seo-progress-blocks--weekly-visits-and-booking), [book and call clicks](?path=/story/seo-progress-blocks--book-and-call) and [competitor prices](?path=/story/seo-progress-channel-blocks--competitor-prices-story).
+
+## Checked
+
+- The data copied in for the online library was checked for internal names, IDs, file paths, phone numbers and email addresses. None are there.
+- A clean copy of the library, built the way it is published, shows the counts and the price tables.
+
+</Page>

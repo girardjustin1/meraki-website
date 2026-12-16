@@ -2,10 +2,10 @@
  * "Book and call clicks": where every Book and Call button sits, and how visits
  * turn into taps, from the bookAndCall and conversions keys of the local data file.
  *
- * Rates and shares only. The counts behind them (taps, visits) are private until
- * PRIVATE_COUNTS_CLEARED, so nothing here prints a count from the daily or weekly
- * rows, and every sentence from the file goes through scrub() (plain() plus the
- * removal of any sentence that still carries a count of taps, calls or visits).
+ * Rates and shares, with the counts in the file's sentences since Justin cleared
+ * them on Dec 16, 2026 (PRIVATE_COUNTS_CLEARED). Every sentence from the file goes
+ * through scrub(): plain(), curly quotes, no internal hand-offs or lock marks, and,
+ * only while counts are not cleared, no sentence that carries a count.
  *
  * The button screenshots in ./shots hold no numbers. They are made from a local
  * build of the site by a screenshot script, with the buttons' positions in
@@ -13,7 +13,7 @@
  */
 import { useState, type ReactNode } from 'react';
 import { NoData } from './charts';
-import { plain, report as defaultReport, type BookAndCall, type Conversions, type SeoReport } from './data';
+import { PRIVATE_COUNTS_CLEARED, plain, report as defaultReport, type BookAndCall, type Conversions, type SeoReport } from './data';
 import s from './report.module.css';
 import b from './bookcall.module.css';
 import shotList from './shots/buttons.json';
@@ -34,20 +34,23 @@ const curly = (text: string) =>
     .replace(/(^|[\s(\[])'/g, '$1‘')
     .replace(/'/g, '’');
 
-/** plain(), then without any sentence that still gives a private count, internal hand-offs or lock marks. */
-export const scrub = (text: string | null | undefined) =>
-  curly(
-    plain(text)
-      .replace(/\s*\([^)]*\b\d[\d,]*\s*vs\.?\s*\d[^)]*\)/g, '')
-      .replace(/;?\s*about \d+(\s*[–-]\s*\d+)? a day( now)?/gi, '')
-      .replace(/\s*\([^)]*\bJustin\b[^)]*\)/g, '')
-      .replace(/\bJustin['’]s own\b/g, 'our own')
-      .replace(/\s*🔒/gu, '')
-      .split(/(?<=[.!?])\s+(?=[A-Z“"])/)
-      .filter((sentence) => !PRIVATE_COUNT.test(sentence))
-      .join(' ')
-      .trim(),
-  );
+/** Counts in brackets and sentences that give a count: taken out only while counts are not cleared. */
+const withoutCounts = (text: string) =>
+  text
+    .replace(/\s*\([^)]*\b\d[\d,]*\s*vs\.?\s*\d[^)]*\)/g, '')
+    .replace(/;?\s*about \d+(\s*[–-]\s*\d+)? a day( now)?/gi, '')
+    .split(/(?<=[.!?])\s+(?=[A-Z“"])/)
+    .filter((sentence) => !PRIVATE_COUNT.test(sentence))
+    .join(' ');
+
+/** plain(), without internal hand-offs or lock marks (and, before counts were cleared, without counts). */
+export const scrub = (text: string | null | undefined) => {
+  const t = plain(text)
+    .replace(/\s*\([^)]*\bJustin\b[^)]*\)/g, '')
+    .replace(/\bJustin['’]s own\b/g, 'our own')
+    .replace(/\s*🔒/gu, '');
+  return curly(PRIVATE_COUNTS_CLEARED ? t : withoutCounts(t)).trim();
+};
 
 /* ——— Shared pieces ——— */
 
@@ -438,7 +441,7 @@ const arrow = { up: '▲', down: '▼', other: '●' } as const;
 
 export function ConversionChanges({ data }: { data: Conversions }) {
   return (
-    <Figure title="Changes since the new site" takeaway={scrub(data.likelyCause)} caption="Shown as a change only: the counts stay private until it is agreed they can be public.">
+    <Figure title="Changes since the new site" takeaway={scrub(data.likelyCause)} caption="Shown as a change since the new site.">
       <div className={s.cards}>
         {data.pctChange.map((c) => {
           const kind = /^\+/.test(c.change) ? 'up' : /^[-−]/.test(c.change) ? 'down' : 'other';

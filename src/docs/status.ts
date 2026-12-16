@@ -42,10 +42,21 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 16 All SEO numbers and prices in the library',
+    status: 'in-review',
+    detail:
+      'The owner reads the online library, so it now shows everything: site visits, clicks to book, phone taps and profile calls as counts, the competitor price tables, and the full comparison with the two competitor websites. Internal names, IDs, file paths, private phone numbers and email addresses stay out, and the website itself still makes no comparison with other salons.',
+    where: 'On the project computer for the SEO check. Not in the online library yet.',
+    links: [
+      ['The report', docs('SEO progress/Start here/Overview')],
+      ['What changed', docs('Project record/Dec 16 · All SEO numbers and prices in the library')],
+    ],
+  },
+  {
     title: 'Dec 16 Competitor prices page',
     status: 'in-review',
     detail:
-      'A new internal page in the SEO progress report: our menu prices beside the prices nearby salons publish on their own websites, for planning only. The prices stay on the project computer, so the published library shows only a note that they are kept private.',
+      'A new page in the SEO progress report: our menu prices beside the prices nearby salons publish on their own websites, for planning our prices. At first the prices stayed on the project computer; later on Dec 16 Justin asked for them in the online library too (see All SEO numbers and prices).',
     where: 'In the online library since Dec 16, 2026, without the data: there the page shows only a note that the prices are kept private. The full page is on the project computer. SEO checked the numbers, and Justin OK’d it on Dec 16.',
     links: [
       ['The page', docs('SEO progress/Market/Competitor prices')],

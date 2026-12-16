@@ -3,10 +3,9 @@
  *
  * Two copies of the numbers. The full one, src/data/seo-report.local.json, is
  * git-ignored and stays on this computer. The public one,
- * src/data/seo-report.public.json, is committed: the same report with private
- * counts turned into an index and private sentences left out
- * (scripts/seo-report-public.mjs), so the library on GitHub Pages shows the
- * real report (Justin, Dec 14, 2026). A copy with the local file reads that;
+ * src/data/seo-report.public.json, is committed: the same report without names,
+ * IDs or internal paths (scripts/seo-report-public.mjs; all counts since Justin's
+ * Dec 16, 2026 decision), so the library on GitHub Pages shows the real report. A copy with the local file reads that;
  * any other copy reads the public one. To refresh both:
  *
  *   npm run seo:report -- <path to storybook_seo_report.json>
@@ -14,12 +13,12 @@
  * The SEO check writes that file each week; the script checks its shape and
  * copies it in. Nothing on the report pages is typed by hand.
  *
- * Figures marked private (site visits, clicks to book, phone taps) are shown
- * only as a change (“up 32%”) until it is agreed they can be
- * public. Flip PRIVATE_COUNTS_CLEARED to show the counts themselves.
+ * Figures marked private (site visits, clicks to book, phone taps) were shown
+ * only as a change until Dec 16, 2026, when Justin cleared them: the owner reads
+ * the published library, so it shows the counts too.
  */
 
-export const PRIVATE_COUNTS_CLEARED = false;
+export const PRIVATE_COUNTS_CLEARED = true;
 
 export interface BeforeAfter {
   metric: string;
@@ -980,8 +979,8 @@ const SALONS: Record<string, string> = { lynnfield: 'Lynnfield', newburyport: 'N
 export const salonName = (slug: string) => SALONS[slug] ?? slug;
 
 /**
- * Text from the data file, made fit for these pages: no raw counts in brackets (visits, taps), which stay private
- * until PRIVATE_COUNTS_CLEARED. Names (the owner, task cards, note tools, session names) are scrubbed when the
+ * Text from the data file, made fit for these pages. Before PRIVATE_COUNTS_CLEARED (Dec 16, 2026) it also took
+ * raw counts in brackets (visits, taps) out. Names (the owner, task cards, note tools, session names) are scrubbed when the
  * file is imported (scripts/seo-report-public.mjs, scrubNames), so the pages never carry them.
  */
 export const plain = (text: string | null | undefined) => {
