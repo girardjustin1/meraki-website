@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The 25 pieces of wording the owner OK’d on Dec 15, word for word: six answers on the nails page, hybrid lashes, the waxing article’s section by area, four FAQ answers, “About this treatment” on fourteen service pages, three headings, four search titles, the lash comparison table and new facials copy.',
-    where: 'A local branch, owner-wording-dec16, waiting for SEO’s check and Justin’s OK before it goes live.',
+    where: 'Live on the site since Dec 16, 2026 (twenty-three pages: fourteen service pages, the nails, lashes, facials and waxing pages, the FAQs and the waxing article). SEO checked it, and Justin OK’d it on Dec 16.',
     links: [
       ['Lashes table', './?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes-table-dec-16'],
       ['Signature Pedicure', './?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-pedicure-about-dec-16'],
