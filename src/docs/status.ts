@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The kickoff checklist in the Archive showed Justin’s personal email address. Its steps now say “Justin’s email” and the page ends with “Questions? Email Justin.” A new check reads every file of a built library or website before publishing and stops if the address or the private phone number is there.',
-    where: 'On the project computer. Not in the online library yet.',
+    where: 'In the online library since Dec 16, 2026. Justin OK’d it on Dec 16.',
     links: [
       ['The checklist', './?path=/story/archive-kickoff-checklist--landing-page'],
       ['What changed', docs('Project record/Dec 16 · No personal email in the library')],
