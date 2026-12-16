@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 16 Competitor prices page',
+    status: 'in-review',
+    detail:
+      'A new internal page in the SEO progress report: our menu prices beside the prices nearby salons publish on their own websites, for planning only. The prices stay on the project computer, so the published library shows only a note that they are kept private.',
+    where: 'On the project computer for SEO to check the numbers. Not in the published library yet.',
+    links: [
+      ['The page', docs('SEO progress/Channels/Competitor prices')],
+      ['What changed', docs('Project record/Dec 16 · Competitor prices page')],
+    ],
+  },
+  {
     title: 'Dec 16 New wording from the owner’s answers',
     status: 'in-review',
     detail:

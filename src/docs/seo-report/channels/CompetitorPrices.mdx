@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { PricesByMarket, PricesPrivate, PricesRange, PricesSources, PricesStamp, PricesSummary, competitorPrices } from '../competitorprices';
+
+<Meta title="SEO progress/Channels/Competitor prices" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · channel · internal"
+  title={
+    <>
+      Competitor <em>prices</em>
+    </>
+  }
+  lead="Our menu prices beside the prices nearby salons publish on their own websites. For our own planning only: this page is never published with its data."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Overview')}>
+        All channels
+      </Cta>
+    </CtaRow>
+  }
+/>
+
+{competitorPrices ? (
+
+  <>
+    <h2>In short</h2>
+    <PricesSummary />
+    <PricesStamp />
+    {competitorPrices.markets.map((market, i) => (
+      <div key={market}>
+        <h2>{market}</h2>
+        <PricesByMarket market={i} />
+      </div>
+    ))}
+    <h2>All {competitorPrices.salons.length} salons: the range, and where we sit</h2>
+    <PricesRange />
+    <h2>Where the numbers come from</h2>
+    <PricesSources />
+  </>
+) : (
+  <PricesPrivate />
+)}
+
+</Page>

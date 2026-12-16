@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ByTool, ChannelIntro, ChannelMetrics, ChannelProgress, DecisionsWaiting, Scorecard } from './channel';
+import { CompetitorPricesReport } from './competitorprices';
 import { CompetitorNotes, SalonCompetitors } from './competitors';
 import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } from './geo';
 
@@ -85,6 +86,25 @@ export const CompetitorsNewburyport: Story = {
     <div style={wide}>
       <SalonCompetitors salon="newburyport" />
       <CompetitorNotes />
+    </div>
+  ),
+};
+
+/** Internal only: reads the private, git-ignored prices file, so the published library shows the note instead. */
+export const CompetitorPricesStory: Story = {
+  name: 'Competitor prices (Dec 16)',
+  render: () => (
+    <div style={wide}>
+      <CompetitorPricesReport />
+    </div>
+  ),
+};
+
+export const CompetitorPricesWithoutData: Story = {
+  name: 'Competitor prices: without the data (Dec 16)',
+  render: () => (
+    <div style={wide}>
+      <CompetitorPricesReport data={null} />
     </div>
   ),
 };
