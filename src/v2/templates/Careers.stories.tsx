@@ -23,8 +23,10 @@ const mobile = { viewport: { value: 'mobile', isRotated: false } };
 const tablet = { viewport: { value: 'tablet768', isRotated: false } };
 const role = () => <CareerRoleV2 job={frontDeskReceptionist} />;
 
-/** The job post with placeholders. The apply button opens an email with the cc and subject filled in. */
+/** The job post with placeholders. The apply button opens an email with the subject filled in. */
 export const FrontDeskReceptionistDec9: Story = { name: 'Front Desk Receptionist (Dec 9)', render: role };
+/** Since Dec 16 the one apply address is info@merakispainc.com: no cc, and the email box lists only the address and the subject line. */
+export const FrontDeskReceptionistApplyDec16: Story = { name: 'Front Desk Receptionist · Apply to info@ (Dec 16)', render: role };
 export const FrontDeskReceptionistTabletDec9: Story = { name: 'Front Desk Receptionist · Tablet 768 (Dec 9)', globals: tablet, render: role };
 /** On a phone the fixed bar at the bottom carries "Email your application" in place of Book now and Call. */
 export const FrontDeskReceptionistMobileDec9: Story = { name: 'Front Desk Receptionist · Mobile (Dec 9)', globals: mobile, render: role };

@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 16 · One apply address on the careers page" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 16, 2026"
+  title={
+    <>
+      One apply address, <em>info@merakispainc.com</em>
+    </>
+  }
+  lead="The Front Desk Receptionist post now asks for applications at info@merakispainc.com only. The two staff addresses and the cc are gone from the page, its email button and the job details Google reads. The careers pages are still hidden on the live site."
+  chips={['Dec 16, 2026', 'Careers pages still hidden']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+      <Cta href={docs('Project record/Dec 9 · Careers page')}>The careers round</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+- **The apply line** now reads, word for word, as below. It appears in the How to apply section, in the answer to “Can I call about the job?” and in the job details for Google.
+
+  > Email your resume and a cover letter to info@merakispainc.com with the subject line “Front Desk Receptionist”.
+
+- **The email button** opens a new message to info@merakispainc.com with the subject already filled in. There is no cc.
+- **The email box** for anyone without a mail app lists the address and the subject line. The cc row is gone, and it only comes back if a cc is set again.
+- **Job details for Google** now say the application is not finished on the page itself, because applying means sending an email.
+- **The check before publishing** now flags the two staff addresses if they ever turn up in a built library or website again.
+
+See it: [the job post](?path=/story/site-pages-states-options-careers--front-desk-receptionist-apply-dec-16).
+
+</Page>
