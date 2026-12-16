@@ -31,7 +31,7 @@ const preview: Preview = {
           'Start Here',
           ['Overview', 'What’s inside'],
           'SEO progress',
-          ['Overview', 'Channels', ['Google Search', 'Brand search', 'Service demand', 'Priority plan', 'Google Maps and profiles', 'Reviews', 'Where we show up', 'Competitors', 'Competitor websites', 'What people ask', 'Website health', 'Bookings and calls', 'Listings', 'AI search', 'Google Ads'], 'By tool', 'Blocks', 'Channel blocks'],
+          ['Overview', 'Channels', ['Google Search', 'Brand search', 'Service demand', 'Priority plan', 'Google Maps and profiles', 'Reviews', 'Where we show up', 'Competitors', 'Competitor websites', 'Competitor prices', 'What people ask', 'Website health', 'Bookings and calls', 'Listings', 'AI search', 'Google Ads'], 'By tool', 'Blocks', 'Channel blocks'],
           'Site pages',
           [
             'About this site',
@@ -67,6 +67,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 16 · Competitor prices page',
+            ['Docs', 'Edits'],
             'Dec 16 · New wording from the owner’s answers',
             ['Docs', 'Edits'],
             'Dec 16 · Three fixes from the site audit',

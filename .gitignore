@@ -32,3 +32,6 @@ reference/illustration-directions/
 # The SEO progress report's full numbers (npm run seo:report). Kept on this computer. The public copy,
 # src/data/seo-report.public.json, is committed and shows the private counts only as a change.
 src/data/seo-report.local.json
+# Competitor prices (SEO progress/Channels/Competitor prices): internal only. A link to SEO's private file on
+# this computer; never copied into the repo. Without it the page shows only a "kept private" note.
+src/data/competitor-prices.local.json
