@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 16 Three fixes from the site audit',
+    status: 'in-review',
+    detail: 'Three fixes found in an outside audit and checked by SEO. The lash aftercare article shows its do/avoid table again, word for word as first published. Five service search descriptions no longer put one option’s time next to another option’s price. Seventeen service pages no longer show the family’s steps, where those steps describe a different treatment. Words were only put back or taken out, none written.',
+    where: 'Live on the site since Dec 16, 2026 (the lash aftercare article, seventeen service pages and five search descriptions). Justin OK’d it on Dec 16.',
+    links: [
+      ['Lash article', './?path=/story/prototypes-nov-15-2026-·-new-site-journal--lash-aftercare-table-dec-16'],
+      ['Lash tinting', './?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-lash-tinting-no-steps-dec-16'],
+      ['What changed', docs('Project record/Dec 16 · Three fixes from the site audit')],
+    ],
+  },
+  {
     title: 'Dec 15 Links on words already on the site',
     status: 'in-review',
     detail: 'The first link-only work from the priority plan: words already in five articles link to their service pages, two links point at a closer page, the home page links Signature Pedicure, Signature Manicure and Acrylic Nails by their menu names, both salon pages list Acrylic Nails, and the Brow Lamination page suggests the lash lift. No word was added or changed. Justin OK’d it on Dec 15.',

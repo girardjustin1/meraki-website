@@ -249,3 +249,41 @@ export const LashArticleLinksDec15: Story = { tags: ['in-review'], name: 'Lash a
 export const LashArticleLinksMobileDec15: Story = { tags: ['in-review'], name: 'Lash article · Links on lash lift, Light and Russian Volume (Dec 15, mobile)', globals: mobile, render: lashLinks };
 export const WaxArticleLinksDec15: Story = { tags: ['in-review'], name: 'Waxing article · Link on body waxing (Dec 15)', render: waxLinks };
 export const FirstVisitArticleLinksDec15: Story = { tags: ['in-review'], name: 'First-visit article · Links on facials, HydraFacials and brows (Dec 15)', render: firstVisitLinks };
+
+/** Dec 16: the lash aftercare article shows its do/avoid table again, word for word as first published. An editing note stood in its place from Dec 8. */
+const lashAftercareTable = linkArticle(
+  'lash-extension-aftercare',
+  'lashes',
+  <>
+    <h2>The first 48 hours at a glance</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Do</th>
+          <th>Avoid</th>
+        </tr>
+      </thead>
+      <tbody>
+        {[
+          ['Keep your lashes dry', 'Showers on your face, swimming and saunas'],
+          ['Sleep on your back or side', 'Sleeping face down'],
+          ['Leave your lashes alone', 'Rubbing, pulling or twisting'],
+          ['Wash your face with a damp cloth, around the eyes', 'Oil-based cleansers and eye creams near the lash line'],
+          ['Brush gently if lashes cross', 'Mascara, lash curlers and strip lashes'],
+        ].map(([doIt, avoid]) => (
+          <tr key={doIt}>
+            <td>{doIt}</td>
+            <td>{avoid}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </>,
+);
+export const LashAftercareTableDec16: Story = { tags: ['in-review'], name: 'Lash aftercare article · The do/avoid table is back (Dec 16)', render: lashAftercareTable };
+export const LashAftercareTableMobileDec16: Story = {
+  tags: ['in-review'],
+  name: 'Lash aftercare article · The do/avoid table is back (Dec 16, mobile)',
+  globals: mobile,
+  render: lashAftercareTable,
+};

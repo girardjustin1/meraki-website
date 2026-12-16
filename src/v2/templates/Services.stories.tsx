@@ -166,3 +166,13 @@ export const FamilyHubBrowsTintingDec11: Story = { tags: ['completed'], name: 'F
 export const FamilyHubWaxingTintingDec11: Story = { tags: ['completed'], name: 'Family hub · Waxing, brow pairing at either salon (Dec 11)', render: hub('waxing') };
 /** Dec 15, link-only batch: Brow Lamination suggests the ElleeBana Lash Lift first, by its menu name. Brow Tinting keeps Facial Waxing. */
 export const ServiceDetailBrowLaminationLashLiftDec15: Story = { tags: ['in-review'], name: 'Service detail · Brow lamination suggests the lash lift (Dec 15)', render: detail('brow-lamination') };
+/** Dec 16: the family's steps no longer show on services they don't describe (STEPS_HIDDEN_ON). The steps stay on the signature services. */
+export const ServiceDetailLashTintingNoStepsDec16: Story = { tags: ['in-review'], name: 'Service detail · Lash tinting without the lash-extension steps (Dec 16)', render: detail('lash-tinting') };
+export const ServiceDetailGelXNoStepsDec16: Story = { tags: ['in-review'], name: 'Service detail · Gel X without the manicure steps (Dec 16)', render: detail('gel-x-full-set') };
+export const ServiceDetailExpressFacialNoStepsMobileDec16: Story = {
+  tags: ['in-review'],
+  name: 'Service detail · Express Facial without the Signature Facial steps (Dec 16, mobile)',
+  globals: mobile,
+  render: detail('express-facial'),
+};
+export const ServiceDetailSignatureManicureStepsDec16: Story = { tags: ['in-review'], name: 'Service detail · Signature Manicure keeps its steps (Dec 16)', render: detail('signature-manicure') };

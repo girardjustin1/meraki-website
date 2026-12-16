@@ -67,6 +67,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 16 · Three fixes from the site audit',
+            ['Docs', 'Edits'],
             'Dec 15 · Links on words already on the site',
             ['Docs', 'Edits'],
             'Dec 14 · Answers to questions people search',
