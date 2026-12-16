@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'A new internal page in the SEO progress report: our menu prices beside the prices nearby salons publish on their own websites, for planning only. The prices stay on the project computer, so the published library shows only a note that they are kept private.',
-    where: 'On the project computer for SEO to check the numbers. Not in the published library yet.',
+    where: 'In the online library since Dec 16, 2026, without the data: there the page shows only a note that the prices are kept private. The full page is on the project computer. SEO checked the numbers, and Justin OK’d it on Dec 16.',
     links: [
       ['The page', docs('SEO progress/Channels/Competitor prices')],
       ['What changed', docs('Project record/Dec 16 · Competitor prices page')],
