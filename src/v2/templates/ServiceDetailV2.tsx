@@ -15,7 +15,7 @@ import { BookButton, ClientTodo, Crumbs, Label, MaskedImage, Pill, SectionIntro,
 import { SERVICE_COPY_FIRST, SERVICE_PAGES_WITHOUT_COPY, servicePageCopy, servicePageCopyChecks, servicePageCopyDraft } from '../../data/servicePageCopy.mjs';
 import { fitDescription, getFamilyContent, localTitle, relatedServices, searchName, serviceFaqs, serviceLocations, serviceTitle, townList } from '../data/familyContent';
 import { mixedReviews, reviewsMentioning } from '../data/reviews';
-import { familySteps } from '../data/steps';
+import { familySteps, STEPS_HIDDEN_ON } from '../data/steps';
 import { hubSectionFor } from '../data/hubs';
 import { GiftLine, LocationChoice, OtherFamilies } from './FamilyPageV2';
 import t from './services.module.css';
@@ -44,14 +44,19 @@ export const serviceMeta = (service: Service) => {
   }
   const price = service.fromPrice !== null ? `${priceSummary(service).toLowerCase()}` : 'price on request';
   const minutes = service.minutes ? `, ${timeSummary(service)}` : '';
+  // About 150 characters: the facts that make it unique first, then a reason to book.
+  const description = fitDescription(
+    [`${name} at Meraki Spa in ${townList(where)}, MA: ${price}${minutes}.`, 'Book online in minutes.'],
+    [service.description ?? '', 'Sterilized tools, prices up front.'],
+  );
+  // When only some options have a time, timeSummary names one option's time. It stays only when that
+  // option is the one at the "from" price; otherwise it is cut out, so nothing else in the line moves (Dec 16, 2026).
+  const timed = service.options.filter((o) => o.minutes);
+  const timeFitsPrice = timed.length === service.options.length || timed[0]?.price === service.fromPrice;
   return {
     // "[Service] in [Town], MA | Meraki Spa" in about 60 characters; see localTitle.
     ...localTitle(searchName(service), where),
-    // About 150 characters: the facts that make it unique first, then a reason to book.
-    description: fitDescription(
-      [`${name} at Meraki Spa in ${townList(where)}, MA: ${price}${minutes}.`, 'Book online in minutes.'],
-      [service.description ?? '', 'Sterilized tools, prices up front.'],
-    ),
+    description: minutes && !timeFitsPrice ? description.replace(`${price}${minutes}.`, `${price}.`) : description,
     crumbs,
     faq,
   };
@@ -90,7 +95,8 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
   const menuLabel = inHub ? `${inHub.section.title} on the ${inHub.hub.name.toLowerCase()} page` : `${family.name} menu`;
   // The treatment itself, with a team member and the person receiving it; the still life when there is no scene.
   const hero = serviceHero(service);
-  const steps = paused ? undefined : familySteps(family.slug);
+  // Family steps only where they describe this service; see STEPS_HIDDEN_ON.
+  const steps = paused || STEPS_HIDDEN_ON.has(service.slug) ? undefined : familySteps(family.slug);
   // A draft waiting for Meraki's approval shows on staging and in Storybook only, never on the live site.
   const draft = !copyOverride && !servicePageCopy[service.slug] && !live ? servicePageCopyDraft[service.slug] : undefined;
   const copy = copyOverride ?? servicePageCopy[service.slug] ?? draft ?? [];
