@@ -22,7 +22,9 @@ import { publicReport } from './data';
  * “Without the data” shows that state on purpose.
  */
 const meta = {
-  title: 'SEO progress/Blocks',
+  title: 'SEO progress/Report parts (for Design)/Blocks',
+  // Pinned to the old sidebar path, so every link to these stories still works.
+  id: 'seo-progress-blocks',
   parameters: { layout: 'padded' },
   tags: ['in-review'],
 } satisfies Meta;

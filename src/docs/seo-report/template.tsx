@@ -33,10 +33,10 @@ type Props = { data?: SeoReport | null; page: PageId };
 
 const SITE = 'https://www.merakispainc.com';
 const PAGE_NAMES: Record<string, string> = { overview: 'Overview', ...CHANNEL_PAGES };
-const pageHref = (id: string) => (id === 'overview' ? docs('SEO progress/Overview') : channelHref(id));
+const pageHref = (id: string) => (id === 'overview' ? docs('SEO progress/Start here/Overview') : channelHref(id));
 const ALSO_IN: Record<string, { name: string; href: string }> = {
-  'competitor-websites': { name: 'Competitor websites', href: docs('SEO progress/Channels/Competitor websites') },
-  'what-people-ask': { name: 'What people ask', href: docs('SEO progress/Channels/What people ask') },
+  'competitor-websites': { name: 'Competitor websites', href: docs('SEO progress/Market/Competitor websites') },
+  'what-people-ask': { name: 'What people ask', href: docs('SEO progress/Google Search (website)/What people ask') },
 };
 
 const solution = (data: SeoReport | null | undefined, page: PageId): PageSolution | null => data?.pageSolutions?.[page] ?? null;

@@ -28,7 +28,7 @@ import s from './channel.module.css';
 type Props = { data?: SeoReport | null };
 const useData = (data: SeoReport | null | undefined) => (data === undefined ? defaultReport : data);
 
-/** Page titles under "SEO progress/Channels/", in the order of the data file. */
+/** Channel page titles, in the order of the data file. */
 export const CHANNEL_PAGES: Record<string, string> = {
   'google-search': 'Google Search',
   'google-maps': 'Google Maps and profiles',
@@ -42,7 +42,32 @@ export const CHANNEL_PAGES: Record<string, string> = {
   'google-ads': 'Google Ads',
 };
 
-export const channelHref = (id: string) => docs(`SEO progress/Channels/${CHANNEL_PAGES[id] ?? id}`);
+/** The sidebar group each SEO progress page sits in (Dec 16: grouped by channel). */
+export const SEO_PAGE_GROUPS: Record<string, string> = {
+  Overview: 'Start here',
+  'Priority plan': 'Start here',
+  'By tool': 'Start here',
+  'Google Search': 'Google Search (website)',
+  'Brand search': 'Google Search (website)',
+  'What people ask': 'Google Search (website)',
+  'Website health': 'Google Search (website)',
+  'AI search': 'Google Search (website)',
+  'Google Maps and profiles': 'Google Maps (local)',
+  'Where we show up': 'Google Maps (local)',
+  Listings: 'Google Maps (local)',
+  Reviews: 'Google Maps (local)',
+  'Google Ads': 'Paid',
+  'Service demand': 'Market',
+  Competitors: 'Market',
+  'Competitor websites': 'Market',
+  'Competitor prices': 'Market',
+  'Bookings and calls': 'Results',
+};
+
+/** Link to an SEO progress page by its title, wherever its group puts it. */
+export const seoPageHref = (page: string) => docs(`SEO progress/${SEO_PAGE_GROUPS[page] ?? 'Start here'}/${page}`);
+
+export const channelHref = (id: string) => seoPageHref(CHANNEL_PAGES[id] ?? id);
 
 const STATUS: Record<ChannelStatus, { icon: string; words: string; cls: string }> = {
   'on track': { icon: '✓', words: 'On track', cls: s.onTrack },

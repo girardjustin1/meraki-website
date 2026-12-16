@@ -11,7 +11,9 @@ import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } f
  * file, else the public copy; see ./data.ts) and show a placeholder without it.
  */
 const meta = {
-  title: 'SEO progress/Channel blocks',
+  title: 'SEO progress/Report parts (for Design)/Channel blocks',
+  // Pinned to the old sidebar path, so every link to these stories still works.
+  id: 'seo-progress-channel-blocks',
   parameters: { layout: 'padded' },
   tags: ['in-review'],
 } satisfies Meta;
