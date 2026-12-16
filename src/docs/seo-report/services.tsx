@@ -193,7 +193,7 @@ export function ServiceDemandBlock({ data }: Props) {
         title="Biggest gaps by search demand"
         takeaway={
           <>
-            The most searched services where we show up least. The work order is in the <a href={docs('SEO progress/Channels/Priority plan')}>priority plan</a>.
+            The most searched services where we show up least. The work order is in the <a href={docs('SEO progress/Start here/Priority plan')}>priority plan</a>.
           </>
         }
       >
