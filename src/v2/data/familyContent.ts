@@ -54,6 +54,17 @@ export interface FamilyContent {
   noun: string;
   /** Page heading, with an *accent*. */
   h1: string;
+  /** A whole search title the owner approved, used in place of "[Family] in [Town], MA" (see fixedTitle). */
+  searchTitle?: string;
+  /** A comparison table placed above the menu (lashes, the owner, Dec 15, 2026). Prices and times come from the menu. */
+  compare?: {
+    title: string;
+    lead: string;
+    columns: { label: string; href?: string }[];
+    rows: { label: string; values: string[] }[];
+    /** A line under the table. May contain [links](/path/). */
+    after?: string;
+  };
   intro: string;
   /** Hero check bullets. May contain [links](/path/). */
   bullets: string[];
@@ -306,9 +317,18 @@ const nails: FamilyContent = {
       question: 'How long does a gel manicure last?',
       answer: 'Gel polish typically stays glossy for around two weeks, depending on your nails and how you use your hands. Gloves for cleaning and daily cuticle oil help. If a gel nail chips or lifts within 3 days of your visit, send us a photo and we will touch it up at no charge.',
     },
+    // The owner's Dec 14 answers, wording approved Dec 15, 2026. Prices are read from the menu.
+    {
+      question: 'How long do dip powder, Gel X, structured gel and acrylic last?',
+      answer: 'We do not promise a set wear time, because it varies from guest to guest. We recommend a refill or a fresh set every two to three weeks. Your technician can tell you which your nails need.',
+    },
     {
       question: 'What’s the difference between gel, dip powder and structured gel?',
       answer: `Gel polish is a color coat cured under a lamp. Dip powder builds color with layers of fine powder for a harder finish. Structured gel is a thicker gel overlay that adds strength to natural nails. At Meraki Spa a Gel Manicure is ${optionPrice('gel-manicure-pedicure', 'Gel Manicure')}, Dip Powder starts at ${price('dip-powder')} and Structured Gel starts at ${price('structured-gel')}.`,
+    },
+    {
+      question: 'Is structured gel the same as builder gel?',
+      answer: `No. At Meraki Spa they are separate services made with different gels. Structured Gel starts at ${price('structured-gel')} and a Builder Gel overlay is ${optionPrice('additional-nail-enhancements', 'Builder Gel overlay')}, and both are offered at our Lynnfield and Newburyport salons. Your technician can help you choose at your visit.`,
     },
     {
       question: 'Can you remove gel, dip or acrylic that was applied somewhere else?',
@@ -320,7 +340,19 @@ const nails: FamilyContent = {
     },
     {
       question: 'Do you offer manicures and pedicures for children?',
-      answer: `Yes. Our junior and mini menu includes a Junior Manicure at ${optionPrice('junior-mini-nail-care', 'Junior Manicure')} and a Sweet Mini Manicure at ${optionPrice('junior-mini-nail-care', 'Sweet Mini Manicure')}, with pedicure and polish options listed above. Ask the salon which option suits your child’s age.`,
+      answer: `Yes. Our junior and mini menu includes a Junior Manicure at ${optionPrice('junior-mini-nail-care', 'Junior Manicure')} and a Sweet Mini Manicure at ${optionPrice('junior-mini-nail-care', 'Sweet Mini Manicure')}, with pedicure and polish options listed above. There is no minimum age, and we recommend that a parent or guardian stays during the service.`,
+    },
+    {
+      question: 'Do you offer men’s manicures and pedicures?',
+      answer: `Yes. Our manicures and pedicures are for everyone. For men, we suggest the Signature Manicure (${price('signature-manicure')}): shaping, cuticle care, a relaxing hand massage and polish. Or try the Signature Pedicure (${price('signature-pedicure')}): a warm soak, nail and cuticle care, a callus buff, massage and polish.`,
+    },
+    {
+      question: 'Can I get a manicure or pedicure while pregnant?',
+      answer: 'Check with your doctor first. We do not have a separate nail service for pregnancy, so you book the same manicures and pedicures as any other guest. Please tell us you are pregnant when you book.',
+    },
+    {
+      question: 'Do you offer medical, waterless or diabetic pedicures?',
+      answer: 'No. We do not offer medical or waterless pedicures, or specialized pedicures for diabetes or problem nails. If you have diabetes or another health condition, please tell us when you book.',
     },
     {
       question: 'Can I book nail appointments for two people or a group?',
@@ -343,7 +375,9 @@ const lashes: FamilyContent = {
   // classic, light volume and Russian volume sets (with 2 to 4 week refills), the Elleebana lash lift and lash tinting.
   metaDescription: 'Classic, light volume and Russian volume lash extensions, refills, lash lifts and tinting at Meraki Spa in Lynnfield and Newburyport, MA. From $30.',
   noun: 'lashes',
-  h1: 'Lashes at *Meraki Spa*',
+  // Approved Dec 15, 2026: title, heading and the comparison table below.
+  h1: 'Lash extensions in *Lynnfield & Newburyport*',
+  searchTitle: 'Lash Extensions in Lynnfield & Newburyport, MA',
   intro: 'Extensions that are done when you wake up, or a lift and tint for the lashes you have. Choose a classic, light volume or Russian volume set and keep it full with refills. Every option shows its price before you book.',
   bullets: [
     'Classic, light volume and Russian volume sets',
@@ -360,6 +394,38 @@ const lashes: FamilyContent = {
       'Not ready for extensions? A lash lift curls your own lashes from the root, and a lash tint darkens them so they show without mascara. Both are short appointments, and an easy way to try lashes before booking a full set.',
       'Before anything goes on, your lash artist talks through length, curl and shape with you. Bring photos if you have them. You can add a [brow wax](/services/waxing/) in the same visit, or a [brow service](/services/brows/) in Lynnfield.',
     ],
+  },
+  compare: {
+    title: 'Which lash set is *right for you?*',
+    lead: 'All three sets are offered at both our salons, and any of them is a good place to start if you’re new to extensions.',
+    columns: [
+      { label: 'Classic', href: '/services/classic-lash-extensions/' },
+      // "(hybrid)": the owner said yes to hybrid lashes on Dec 15, 2026.
+      { label: 'Light volume (hybrid)', href: '/services/light-volume-lash-extensions/' },
+      { label: 'Russian volume', href: '/services/russian-volume-lash-extensions/' },
+    ],
+    rows: [
+      { label: 'On each natural lash', values: ['One extension', 'A fan of two to three fine extensions', 'A fan of four or more ultra-fine extensions'] },
+      { label: 'The look', values: ['Longer lashes, natural-looking', 'Softer and fuller than a classic set', 'The fullest of our three sets'] },
+      {
+        label: 'Full set',
+        values: [
+          optionPrice('classic-lash-extensions', 'Classic Lash Set — full set'),
+          optionPrice('light-volume-lash-extensions', 'Light Volume Set (2D–3D) — full set'),
+          optionPrice('russian-volume-lash-extensions', 'Russian Volume Set (4D+) — full set'),
+        ],
+      },
+      { label: 'Time booked', values: [time('classic-lash-extensions'), time('light-volume-lash-extensions'), time('russian-volume-lash-extensions')] },
+      {
+        label: 'Refills',
+        values: [
+          `At two, three or four weeks, from ${optionPrice('classic-lash-extensions', '2-week refill')}`,
+          `At two, three or four weeks, from ${optionPrice('light-volume-lash-extensions', '2-week refill')}`,
+          `At two, three or four weeks, from ${optionPrice('russian-volume-lash-extensions', '2-week refill')}`,
+        ],
+      },
+    ],
+    after: 'Not ready for extensions? A [lash lift](/services/elleebana-lash-lift/) curls your own lashes from the root, with nothing added.',
   },
   menu: {
     title: 'Lash menu and *prices*',
@@ -437,7 +503,12 @@ const lashes: FamilyContent = {
     },
     {
       question: 'What’s the difference between classic, light volume and Russian volume lashes?',
-      answer: 'A classic set places one extension on each natural lash for a clean, natural look. Light volume (2D to 3D) places two to three fine lashes on each natural lash for soft fullness. Russian volume (4D and up) uses fans of four or more ultra-fine lashes for the fullest look.',
+      answer: 'A classic set places one extension on each natural lash for a clean, natural look. Light volume (2D to 3D), also called hybrid lashes, places two to three fine lashes on each natural lash for soft fullness. Russian volume (4D and up) uses fans of four or more ultra-fine lashes for the fullest look.',
+    },
+    // The owner's Dec 14 answer, approved Dec 15, 2026.
+    {
+      question: 'Are hybrid lashes the same as light volume?',
+      answer: `Yes. At Meraki Spa, hybrid lashes and our Light Volume Set (2D–3D) are the same service. A full set is ${optionPrice('light-volume-lash-extensions', 'Light Volume Set (2D–3D) — full set')}.`,
     },
     {
       question: 'What’s the difference between a lash lift and lash extensions?',
@@ -580,12 +651,16 @@ const facials: FamilyContent = {
   slug: 'facials',
   noun: 'facials',
   h1: 'Facials at *Meraki Spa*',
-  intro: `Six facials, from a ${mins('express-facial')}-minute express refresh to ${familyFacts('facials').longest}-minute treatments for hydration, glow, firmness or congested skin. Your esthetician tailors each one to your skin on the day. Facials are offered at our Lynnfield salon.`,
+  // Approved Dec 15, 2026: the title, intro, two added points and two questions. "Facial spa" approved.
+  searchTitle: 'Facials in Lynnfield, MA | Facial Spa on Route 1',
+  intro: `Six facials at our Lynnfield salon on Route 1 South, from a ${mins('express-facial')}-minute express refresh to ${familyFacts('facials').longest}-minute treatments for hydration, glow, firmness or congested skin. Your esthetician tailors each one to your skin on the day, using Real Image and Dermalogica skincare.`,
   bullets: [
     `Six facials, from ${mins('express-facial')} to ${familyFacts('facials').longest} minutes`,
     'Tailored to your skin on the day',
     'Masks, ampoules and eye treatments to [add on](/services/add-ons/)',
     'Offered at our [Lynnfield salon](/locations/lynnfield/)',
+    'Real Image and Dermalogica skincare',
+    'Limited appointments each week, so book ahead',
   ],
   hero: [portraits.glow, portraits.silver],
   why: {
@@ -656,6 +731,10 @@ const facials: FamilyContent = {
       answer: 'The Signature Facial suits most skin and is a good place to start. Choose the Ultimate Hydrating Facial for dry or dull skin, the Meraki Purifying Facial for congestion and breakouts, and the Ageless Glow or Meraki Luminous facial for firmness and brightness. Your esthetician can also help you decide at your appointment.',
     },
     {
+      question: 'What skincare products do you use?',
+      answer: 'Our facials use Real Image and Dermalogica skincare. Your esthetician chooses the products for your skin on the day, and you can ask about anything they use.',
+    },
+    {
       question: 'How often should I get a facial?',
       answer: `There is no fixed rule. Your esthetician can suggest a schedule that suits your skin and budget. Booking your next visit before you leave is the easiest way to keep the time you want.`,
     },
@@ -674,6 +753,10 @@ const facials: FamilyContent = {
     {
       question: 'Are facials available at both Lynnfield and Newburyport?',
       answer: lynnfieldOnly('Facials are'),
+    },
+    {
+      question: 'Where is your facial spa in Lynnfield?',
+      answer: 'Our Lynnfield salon is on Route 1 South, next to Starbucks, with free parking for guests. Facials and HydraFacials are offered there, not in Newburyport. Our esthetician’s appointments are limited each week, so book ahead for the day you want.',
     },
     cancellation('What is your cancellation policy for facials?', 'Your treatment room and esthetician are reserved for you, so please call, text or email as early as you can if you need to cancel or reschedule.'),
   ],
@@ -897,6 +980,11 @@ const waxing: FamilyContent = {
       question: 'Is waxing available at both Lynnfield and Newburyport?',
       answer: bothSalons('Facial, body, bikini and Brazilian waxing are'),
     },
+    // The owner's Dec 14 answer, approved Dec 15, 2026: also on /faqs/.
+    {
+      question: 'Do you double-dip wax?',
+      answer: 'No. Our waxing is no-double-dip: an applicator that has touched your skin never goes back into the wax.',
+    },
     cancellation('What is your cancellation policy for waxing?', 'Plans change, and so does hair growth. If you need to move a waxing appointment, call, text or email us as early as you can.'),
   ],
   reviewKeywords: ['wax'],
@@ -1043,6 +1131,32 @@ const titleOverrides: Record<string, string> = {
 
 /** Guest-facing service name. */
 export const serviceTitle = (service: Service) => titleOverrides[service.slug] ?? service.name;
+
+/**
+ * A service page's H1 in the words people search with, where the owner approved one (Dec 15,
+ * 2026). The menu name stays everywhere else on the page: the crumbs, "About …", the price table and booking.
+ */
+const serviceHeadings: Record<string, string> = {
+  'gel-manicure-pedicure': 'Gel manicures and gel pedicures',
+  'bikini-brazilian-waxing': 'Brazilian and bikini waxing',
+  'russian-volume-lash-extensions': 'Russian volume lash extensions',
+};
+
+export const serviceHeading = (service: Service) => serviceHeadings[service.slug] ?? serviceTitle(service);
+
+/**
+ * Whole search titles the owner approved (Dec 15, 2026), used as written. Both are 61 characters:
+ * SEO chose the full forms over trimmed ones, so they are shown without the brand suffix.
+ */
+const serviceSearchTitles: Record<string, string> = {
+  'signature-pedicure': 'Pedicures in Lynnfield & Newburyport, MA | Signature Pedicure',
+  'signature-manicure': 'Manicures in Lynnfield & Newburyport, MA | Signature Manicure',
+};
+
+/** An approved title as written: with the brand when it fits in TITLE_MAX, otherwise on its own. */
+export const fixedTitle = (title: string): { title: string; fullTitle?: string } => ((title + BRAND).length <= TITLE_MAX ? { title } : { title, fullTitle: title });
+
+export const serviceSearchTitle = (service: Service) => (serviceSearchTitles[service.slug] ? fixedTitle(serviceSearchTitles[service.slug]) : undefined);
 
 /**
  * Shorter names for the <title> only, in the words people search with, so

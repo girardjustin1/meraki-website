@@ -143,6 +143,16 @@ export const faqCategories: FaqCategory[] = [
         question: 'How far ahead should I book?',
         answer: 'As early as you can. Spots fill quickly, so we recommend booking ahead.',
       },
+      // Walk-ins and groups: the owner's Dec 14 answers, approved Dec 15, 2026, word for word.
+      {
+        question: 'Do you take walk-ins?',
+        answer: 'Yes, walk-ins are welcome. Spots fill quickly, so if you have a day and time in mind, we recommend [booking online](/book/) ahead.',
+      },
+      {
+        question: 'Do you take group bookings?',
+        answer:
+          'Yes. There is no deposit for a group booking. If plans change, please give us at least 12 hours’ notice to cancel. Otherwise we charge 50% of the price of the canceled services, or of the whole party’s services if everyone cancels.',
+      },
       {
         question: 'How do I change or cancel my appointment?',
         answer: `Call, text or email ${email} as early as you can. Late changes mean a guest on our waiting list misses that time, so the more notice the better.`,
@@ -178,6 +188,14 @@ export const faqCategories: FaqCategory[] = [
         question: 'How do you keep tools clean?',
         answer:
           'Tools are individually packaged, sealed and sterilized in a medical-grade autoclave. Files, buffers, pumice bars and wooden sticks are single-use, and every pedicure uses a disposable liner.',
+      },
+      {
+        question: 'How do you clean the pedicure basins?',
+        answer: 'Every pedicure uses a fresh, single-use liner in the basin, and we spray disinfectant between guests.',
+      },
+      {
+        question: 'Do you double-dip wax?',
+        answer: 'No. Our waxing is no-double-dip: an applicator that has touched your skin never goes back into the wax.',
       },
       {
         question: 'Can I use my phone in the salon?',

@@ -116,6 +116,10 @@ export const TermsMobileDec11: Story = { tags: ['completed'], name: 'Terms of Us
 export const SitemapLegalDec11: Story = { tags: ['completed'], name: 'Sitemap · Legal group, Privacy Policy and Terms of Use (Dec 11)', render: () => <SitemapV2 articles={sampleArticles} /> };
 /** Dec 11: both answers about which services are at each salon add brow and lash tinting to the both-salons list. */
 export const FaqsTintingDec11: Story = { tags: ['completed'], name: 'FAQs · Brow and lash tinting at both salons (Dec 11)', render: () => <FaqsV2 /> };
+
+// Dec 16: walk-ins and group bookings under Booking; pedicure basins and double-dipping under Your visit (the owner's Dec 15 approval).
+export const FaqsWalkInsGroupsDec16: Story = { tags: ['in-review'], name: 'FAQs · Walk-ins, groups, pedicure basins and wax (Dec 16)', render: () => <FaqsV2 /> };
+export const FaqsWalkInsGroupsMobileDec16: Story = { tags: ['in-review'], name: 'FAQs · Walk-ins, groups, pedicure basins and wax (Dec 16, mobile)', globals: mobile, render: () => <FaqsV2 /> };
 /**
  * Dec 14: three price answers under Pricing & payment, right after “Where can I see your prices?”: a pedicure, a gel manicure and a
  * lash set. Every price is read from the service data the menu pages use, so the answers can’t drift from the menu.

@@ -176,3 +176,36 @@ export const ServiceDetailExpressFacialNoStepsMobileDec16: Story = {
   render: detail('express-facial'),
 };
 export const ServiceDetailSignatureManicureStepsDec16: Story = { tags: ['in-review'], name: 'Service detail · Signature Manicure keeps its steps (Dec 16)', render: detail('signature-manicure') };
+
+/* Dec 16: the owner's approved wording (Dec 15): "About this treatment" on 14 service pages, three headings, two search titles, the lashes table and the facials page. */
+export const ServiceDetailSignaturePedicureAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Signature Pedicure, about this treatment (Dec 16)', render: detail('signature-pedicure') };
+export const ServiceDetailSignaturePedicureAboutMobileDec16: Story = {
+  tags: ['in-review'],
+  name: 'Service detail · Signature Pedicure, about this treatment (Dec 16, mobile)',
+  globals: mobile,
+  render: detail('signature-pedicure'),
+};
+export const ServiceDetailGelManicureHeadingDec16: Story = { tags: ['in-review'], name: 'Service detail · Gel manicures and gel pedicures, heading and about (Dec 16)', render: detail('gel-manicure-pedicure') };
+export const ServiceDetailBrazilianHeadingDec16: Story = { tags: ['in-review'], name: 'Service detail · Brazilian and bikini waxing, heading and about (Dec 16)', render: detail('bikini-brazilian-waxing') };
+export const ServiceDetailRussianVolumeHeadingDec16: Story = { tags: ['in-review'], name: 'Service detail · Russian volume lash extensions, heading, about and lash link (Dec 16)', render: detail('russian-volume-lash-extensions') };
+export const ServiceDetailLightVolumeHybridDec16: Story = { tags: ['in-review'], name: 'Service detail · Light volume, hybrid lashes and lash link (Dec 16)', render: detail('light-volume-lash-extensions') };
+export const ServiceDetailClassicLashAboutMobileDec16: Story = {
+  tags: ['in-review'],
+  name: 'Service detail · Classic lash set, about and lash link (Dec 16, mobile)',
+  globals: mobile,
+  render: detail('classic-lash-extensions'),
+};
+export const ServiceDetailAcrylicAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Acrylic nails, about this treatment (Dec 16)', render: detail('acrylic-nails') };
+export const ServiceDetailGelXAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Gel X, about this treatment (Dec 16)', render: detail('gel-x-full-set') };
+export const ServiceDetailDipAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Dip powder, about this treatment (Dec 16)', render: detail('dip-powder') };
+export const ServiceDetailLashLiftAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Lash lift, about this treatment (Dec 16)', render: detail('elleebana-lash-lift') };
+export const ServiceDetailBrowLaminationAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Brow lamination, about this treatment (Dec 16)', render: detail('brow-lamination') };
+export const ServiceDetailSignatureHydraFacialAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Signature HydraFacial, about this treatment (Dec 16)', render: detail('signature-hydrafacial') };
+export const ServiceDetailClarifyingHydraFacialAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Clarifying HydraFacial, about this treatment (Dec 16)', render: detail('clarifying-hydrafacial') };
+export const ServiceDetailPlatinumHydraFacialAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Platinum HydraFacial, about this treatment (Dec 16)', render: detail('platinum-hydrafacial') };
+export const FamilyHubLashesTableDec16: Story = { tags: ['in-review'], name: 'Family hub · Lash extensions, heading, comparison table and hybrid (Dec 16)', render: hub('lashes') };
+export const FamilyHubLashesTableMobileDec16: Story = { tags: ['in-review'], name: 'Family hub · Lash extensions, comparison table (Dec 16, mobile)', globals: mobile, render: hub('lashes') };
+export const FamilyHubFacialsRoute1Dec16: Story = { tags: ['in-review'], name: 'Family hub · Facials, Route 1, skincare brands and two questions (Dec 16)', render: hub('facials') };
+export const FamilyHubWaxingDoubleDipDec16: Story = { tags: ['in-review'], name: 'Family hub · Waxing, no double-dipping (Dec 16)', render: hub('waxing') };
+export const ServiceHubNailsQuestionsDec16: Story = { tags: ['in-review'], name: 'Service hub · Nails, six new questions and answers (Dec 16)', render: nails(false) };
+export const ServiceHubNailsQuestionsMobileDec16: Story = { tags: ['in-review'], name: 'Service hub · Nails, six new questions and answers (Dec 16, mobile)', globals: mobile, render: nails(false) };

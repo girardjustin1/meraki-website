@@ -36,6 +36,9 @@ const htmlFiles = (d) =>
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const text = (s) => decode(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 
+// Titles over 60 characters that SEO chose and the owner approved as written (Dec 15, 2026). Exact matches only.
+const APPROVED_LONG_TITLES = new Set(['Pedicures in Lynnfield & Newburyport, MA | Signature Pedicure', 'Manicures in Lynnfield & Newburyport, MA | Signature Manicure']);
+
 const problems = [];
 const warn = (page, msg) => problems.push(`${page}: ${msg}`);
 const titles = new Map();
@@ -52,7 +55,7 @@ for (const file of htmlFiles(dir)) {
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
   const description = decode(html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/)?.[1] ?? '');
   if (!title) warn(page, 'no <title>');
-  else if (title.length > 60) warn(page, `title is ${title.length} chars: "${title}"`);
+  else if (title.length > 60 && !APPROVED_LONG_TITLES.has(title)) warn(page, `title is ${title.length} chars: "${title}"`);
   if (!description) warn(page, 'no meta description');
   else if (description.length >= 160) warn(page, `description is ${description.length} chars`);
   titles.set(title, [...(titles.get(title) ?? []), page]);

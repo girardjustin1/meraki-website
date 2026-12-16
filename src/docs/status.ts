@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 16 New wording from the owner’s answers',
+    status: 'in-review',
+    detail:
+      'The 25 pieces of wording the owner OK’d on Dec 15, word for word: six answers on the nails page, hybrid lashes, the waxing article’s section by area, four FAQ answers, “About this treatment” on fourteen service pages, three headings, four search titles, the lash comparison table and new facials copy.',
+    where: 'A local branch, owner-wording-dec16, waiting for SEO’s check and Justin’s OK before it goes live.',
+    links: [
+      ['Lashes table', './?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-lashes-table-dec-16'],
+      ['Signature Pedicure', './?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-pedicure-about-dec-16'],
+      ['What changed', docs('Project record/Dec 16 · New wording from the owner’s answers')],
+    ],
+  },
+  {
     title: 'Dec 16 Three fixes from the site audit',
     status: 'in-review',
     detail: 'Three fixes found in an outside audit and checked by SEO. The lash aftercare article shows its do/avoid table again, word for word as first published. Five service search descriptions no longer put one option’s time next to another option’s price. Seventeen service pages no longer show the family’s steps, where those steps describe a different treatment. Words were only put back or taken out, none written.',

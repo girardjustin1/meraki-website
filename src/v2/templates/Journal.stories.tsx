@@ -287,3 +287,22 @@ export const LashAftercareTableMobileDec16: Story = {
   globals: mobile,
   render: lashAftercareTable,
 };
+
+/* Dec 16: a new section after “The short answer”, the owner's Dec 14 answer, approved Dec 15. Shortened body; the full text lives in src/content/journal. */
+const waxLengthByArea = linkArticle(
+  'how-long-should-hair-be-before-waxing',
+  'waxing',
+  <>
+    <h2>The short answer</h2>
+    <p>
+      <strong>A quarter of an inch</strong>, or about the length of a grain of rice. At that length the wax can grip each hair and lift it out cleanly.
+    </p>
+    <h2>Face, underarms, bikini and legs</h2>
+    <p>
+      Aim for about a quarter of an inch, the same guide we give for any area: your face (brows, upper lip and chin), underarms, arms, legs, bikini line and Brazilian. Facial and underarm
+      hair can be finer or grow at a different pace, so check the length on the day rather than counting weeks. If you are not sure, call the salon before your appointment.
+    </p>
+  </>,
+);
+export const WaxLengthByAreaDec16: Story = { tags: ['in-review'], name: 'Waxing article · Face, underarms, bikini and legs (Dec 16)', render: waxLengthByArea };
+export const WaxLengthByAreaMobileDec16: Story = { tags: ['in-review'], name: 'Waxing article · Face, underarms, bikini and legs (Dec 16, mobile)', globals: mobile, render: waxLengthByArea };
