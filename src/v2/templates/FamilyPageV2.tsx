@@ -22,7 +22,8 @@ import { photoSlots, type PhotoSlotId } from '../../data/realPhotos';
 import { DarkBand, ExpandPills, FamilyCardV2, FaqSection, HeroV2, IllustratedSteps, JournalRow, OfferBand, RatingLine, RealPhotoBand, ReviewCarousel, SceneStrip, Split, type SceneLink } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
 import { BookButton, CheckList, Crumbs, Pill, Rich, SectionIntro, TextLink } from '../components/ui';
-import { familyFacts, familyLocations, fitDescription, getFamilyContent, localTitle, serviceTitle, townList, type FamilyContent } from '../data/familyContent';
+import { ComparisonTable } from '../../journal/ComparisonTable/ComparisonTable';
+import { familyFacts, familyLocations, fitDescription, fixedTitle, getFamilyContent, localTitle, serviceTitle, townList, type FamilyContent } from '../data/familyContent';
 import { mixedReviews, reviewsMentioning } from '../data/reviews';
 import { locationsV2, mainFamilies, type LocationV2 } from '../data/site';
 import { familySteps } from '../data/steps';
@@ -156,8 +157,9 @@ export const familyMeta = (family: ServiceFamily) => {
     };
   }
   return {
-    // "[Family] in [Town], MA | Meraki Spa" in about 60 characters; see localTitle.
-    ...localTitle(family.name, where),
+    // "[Family] in [Town], MA | Meraki Spa" in about 60 characters; see localTitle. Lashes and facials use the
+    // titles the owner approved on Dec 15, 2026.
+    ...(content.searchTitle ? fixedTitle(content.searchTitle) : localTitle(family.name, where)),
     // About 150 characters: what it is and where, then a reason to book.
     description:
       content.metaDescription ??
@@ -335,6 +337,18 @@ export function FamilyPageV2({ family, articles = [], offerPreview }: FamilyPage
             </p>
           ))}
         </Split>
+      )}
+
+      {content.compare && (
+        <section className={cx('container', t.section, t.anchor)} id="compare" aria-labelledby="compare-title">
+          <SectionIntro id="compare-title" title={content.compare.title} lead={content.compare.lead} />
+          <ComparisonTable caption={content.compare.title.replace(/\*/g, '')} captionHidden columns={content.compare.columns} rows={content.compare.rows} />
+          {content.compare.after && (
+            <p className={cx(t.menuNote, t.menuNoteCenter)}>
+              <Rich text={content.compare.after} />
+            </p>
+          )}
+        </section>
       )}
 
       <section className={cx('container', t.section, t.anchor)} id="menu" aria-labelledby="menu-title">

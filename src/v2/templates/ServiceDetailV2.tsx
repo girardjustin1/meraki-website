@@ -12,8 +12,8 @@ import { OptionsTable, priceSummary, ServiceCardV2, serviceBookTarget, timeSumma
 import { FaqSection, IllustratedSteps, JournalRow, ReviewCarousel } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
 import { BookButton, ClientTodo, Crumbs, Label, MaskedImage, Pill, SectionIntro, TextLink } from '../components/ui';
-import { SERVICE_COPY_FIRST, SERVICE_PAGES_WITHOUT_COPY, servicePageCopy, servicePageCopyChecks, servicePageCopyDraft } from '../../data/servicePageCopy.mjs';
-import { fitDescription, getFamilyContent, localTitle, relatedServices, searchName, serviceFaqs, serviceLocations, serviceTitle, townList } from '../data/familyContent';
+import { SERVICE_COPY_FIRST, SERVICE_PAGES_WITHOUT_COPY, servicePageCopy, servicePageCopyChecks, servicePageCopyDraft, servicePageCopyLinks } from '../../data/servicePageCopy.mjs';
+import { fitDescription, getFamilyContent, localTitle, relatedServices, searchName, serviceFaqs, serviceHeading, serviceLocations, serviceSearchTitle, serviceTitle, townList } from '../data/familyContent';
 import { mixedReviews, reviewsMentioning } from '../data/reviews';
 import { familySteps, STEPS_HIDDEN_ON } from '../data/steps';
 import { hubSectionFor } from '../data/hubs';
@@ -54,8 +54,9 @@ export const serviceMeta = (service: Service) => {
   const timed = service.options.filter((o) => o.minutes);
   const timeFitsPrice = timed.length === service.options.length || timed[0]?.price === service.fromPrice;
   return {
-    // "[Service] in [Town], MA | Meraki Spa" in about 60 characters; see localTitle.
-    ...localTitle(searchName(service), where),
+    // "[Service] in [Town], MA | Meraki Spa" in about 60 characters; see localTitle. The pedicure and manicure
+    // pages use the titles the owner approved on Dec 15, 2026.
+    ...(serviceSearchTitle(service) ?? localTitle(searchName(service), where)),
     description: minutes && !timeFitsPrice ? description.replace(`${price}${minutes}.`, `${price}.`) : description,
     crumbs,
     faq,
@@ -115,7 +116,7 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
           <MaskedImage image={hero} shape="xl" ratio="4 / 3" priority sizes={SERVICE_HERO_SIZES} />
           <div className={t.detailCopy}>
             <Label>{family.name}</Label>
-            <h1 className={t.detailTitle}>{name}</h1>
+            <h1 className={t.detailTitle}>{serviceHeading(service)}</h1>
             {service.description && <p className={t.detailLead}>{service.description}</p>}
             <dl className={t.detailFacts}>
               {paused ? (
@@ -172,6 +173,11 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
           </div>
+          {servicePageCopyLinks[service.slug] && (
+            <p className={cx(t.menuNote, t.menuNoteCenter)}>
+              <TextLink href={servicePageCopyLinks[service.slug].href}>{servicePageCopyLinks[service.slug].label}</TextLink>
+            </p>
+          )}
           {draft && (
             <ClientTodo>
               this is draft copy waiting for the owner&rsquo;s approval, so it is not on the live site yet.

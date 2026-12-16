@@ -127,7 +127,8 @@ export const nailsHub: ServiceHub = {
         {
           id: 'kids',
           title: 'Junior and mini nail care',
-          summary: 'Gentle manicures, pedicures and polish sized for younger guests. Ask the salon which option suits your child’s age.',
+          // Last sentence: the owner's Dec 14 answer (approved Dec 15, 2026), as in the children question below.
+          summary: 'Gentle manicures, pedicures and polish sized for younger guests. There is no minimum age, and we recommend that a parent or guardian stays during the service.',
           services: ['junior-mini-nail-care'],
         },
       ],
@@ -195,12 +196,20 @@ export const nailsHub: ServiceHub = {
       ],
     },
   ],
+  // The owner's Dec 14 answers (approved Dec 15, 2026) add six questions, grouped as SEO asked on Dec 14: wear time after the
+  // appointment length, builder gel after the gel comparison, then children, men, pregnancy and medical pedicures.
   faqs: [
     faq('How much does a manicure or pedicure cost'),
     faq('How long does a nail appointment take'),
+    faq('How long do dip powder, Gel X, structured gel and acrylic last'),
     faq('What’s the difference between gel, dip powder and structured gel'),
+    faq('Is structured gel the same as builder gel'),
     faq('Can you remove gel, dip or acrylic'),
     faq('Are your nail tools sterilized'),
+    faq('Do you offer manicures and pedicures for children'),
+    faq('Do you offer men’s manicures and pedicures'),
+    faq('Can I get a manicure or pedicure while pregnant'),
+    faq('Do you offer medical, waterless or diabetic pedicures'),
     faq('Are nail services available at both'),
   ],
   pairs: ['waxing', 'brows', 'lashes'],

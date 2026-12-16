@@ -5,7 +5,8 @@
  */
 export const serviceDescriptions: Record<string, string> = {
   'classic-lash-extensions': 'One extension on each natural lash for a clean, natural-looking set.',
-  'light-volume-lash-extensions': 'Two to three fine lashes per natural lash for soft, fluffy fullness.',
+  // "also called hybrid lashes": the owner's Dec 14 answer, approved Dec 15, 2026.
+  'light-volume-lash-extensions': 'Two to three fine lashes per natural lash for soft, fluffy fullness, also called hybrid lashes.',
   'russian-volume-lash-extensions': 'Fans of four or more ultra-fine lashes for a full, dramatic look.',
   'lash-tinting': 'Darkens your natural lashes so they stand out without mascara.',
   'elleebana-lash-lift': 'Lifts and curls your natural lashes from the root for a wide-eyed look.',
