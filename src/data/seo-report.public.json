@@ -267,7 +267,7 @@
     },
     {
       "tool": "Manual check",
-      "measures": "Things checked by hand: task boards, listings, live pages, photo and post counts.",
+      "measures": "Things checked by hand: listings, live pages, photo and post counts.",
       "lastPull": "2026-12-14",
       "cost": "free",
       "feeds": [
