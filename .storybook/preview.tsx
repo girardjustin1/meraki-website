@@ -31,7 +31,7 @@ const preview: Preview = {
           'Start Here',
           ['Overview', 'What’s inside'],
           'SEO progress',
-          ['Overview', 'Channels', ['Google Search', 'Google Maps and profiles', 'Reviews', 'Where we show up', 'Competitors', 'Competitor websites', 'What people ask', 'Website health', 'Bookings and calls', 'Listings', 'AI search', 'Google Ads'], 'By tool', 'Blocks', 'Channel blocks'],
+          ['Overview', 'Channels', ['Google Search', 'Brand search', 'Service demand', 'Priority plan', 'Google Maps and profiles', 'Reviews', 'Where we show up', 'Competitors', 'Competitor websites', 'What people ask', 'Website health', 'Bookings and calls', 'Listings', 'AI search', 'Google Ads'], 'By tool', 'Blocks', 'Channel blocks'],
           'Site pages',
           [
             'About this site',

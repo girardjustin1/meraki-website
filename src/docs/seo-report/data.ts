@@ -675,6 +675,181 @@ export interface CompetitorSiteAudit {
   nextCheck: string;
 }
 
+/** One group of searches in the brand search section: shares, rates and positions only. */
+export interface BrandSearchGroup {
+  label: string;
+  shareOfAllSearchClicks: number;
+  clickThroughRate: number;
+  averagePosition: number;
+  mobileShareOfImpressions: number;
+  clickThroughRateMobile?: number | null;
+  clickThroughRateDesktop?: number | null;
+  positionBefore: number | null;
+  positionAfter: number | null;
+  clickThroughRateBefore: number | null;
+  clickThroughRateAfter: number | null;
+  dailyClicksChangeAfterMovePct?: number | null;
+}
+
+export interface BrandLanding {
+  page: string;
+  share: number;
+}
+
+/**
+ * Brand search for “Meraki” (Dec 15, 2026): how much of our search is people who already know the name, and
+ * whether each salon wins its own name. From the SEO check's own file (npm run seo:section -- brandSearch <file>).
+ */
+export interface BrandSearch {
+  title: string;
+  asOf: string;
+  window: { searchConsole: string; beforeMove?: string; afterMove?: string; googleProfiles?: string; bookAndCall?: string };
+  sources: string[];
+  question: string;
+  headline: string;
+  brandVsNonBrand: { brandShareOfClicks: number; nonBrandShareOfClicks: number; explain: string };
+  groups: BrandSearchGroup[];
+  topQueries: { query: string; clickThroughRate: number; averagePosition: number; shareOfBrandClicks: number }[];
+  salonOwnsItsName: {
+    salon: string;
+    searches: string;
+    averagePosition: number;
+    landingBefore: BrandLanding[];
+    landingAfter: BrandLanding[];
+    verdict: ChannelStatus;
+    note: string;
+  }[];
+  googleProfiles?: {
+    source: string;
+    salons: { salon: string; brandShare: number; discoveryShare: number; otherSalonNamesShare: number; note: string }[];
+    mapsNote?: string;
+  };
+  bookAndCall?: {
+    shareFromGoogleProfileLinks: number;
+    estimatedBrandShare: number;
+    explain: string;
+    lynnfieldShareOfProfileWebsiteVisits?: number;
+    lynnfieldNote?: string;
+  };
+  findings: { finding: string; why: string; checkIn: string }[];
+  next: string[];
+  caveats: string[];
+}
+
+/** One salon's Local Falcon map scan for a service keyword. */
+export interface ServiceMapScan {
+  scanDate: string;
+  shownAtPct: number;
+  top3Pct: number;
+  averageRank: number;
+}
+
+export type ServiceVisibility = 'none' | 'weak' | 'some' | 'strong';
+
+export interface ServiceDemandRow {
+  key: string;
+  service: string;
+  area: string;
+  /** Monthly Google searches in Massachusetts (main keyword and its “near me” version); null when not pulled. */
+  demandMA: number | null;
+  demandNote: string | null;
+  demandTownSearches?: number | null;
+  /** Search Console figures are public. */
+  searchConsole: {
+    impressions: number;
+    clicks: number;
+    averagePosition: number | null;
+    /** Shown fewer than 10 times: no position is given, because it would be noise. */
+    tooFewToRank?: boolean;
+    pages: { page: string; shareOfImpressions: number }[];
+  };
+  cannibalization: { query: string; pages: string[] }[];
+  localFalconMap: Partial<Record<'lynnfield' | 'newburyport', ServiceMapScan>> | null;
+  googleProfileTerms: Partial<Record<'lynnfield' | 'newburyport', { terms: string[]; shareOfTop20: number }>> | null;
+  visibility: ServiceVisibility;
+  ownerPage: string;
+  ownerGoogleProfileEntry: string;
+  note: string;
+}
+
+/**
+ * Service demand vs visibility (Dec 15, 2026): for each service offered today, how many people search for it and
+ * how well we show up. From the SEO check's own file (npm run seo:section -- serviceDemand <file>).
+ */
+export interface ServiceDemand {
+  title: string;
+  asOf: string;
+  question: string;
+  window: { demand?: string; searchConsole: string; maps?: string; googleProfiles?: string; bookAndCall?: string };
+  sources: string[];
+  howToRead: string;
+  services: ServiceDemandRow[];
+  bookAndCallByPage: { explain: string; hubSharePct: number };
+  doTheseFirst: { rank: number; services: string; why: string; fix: string; owner: string; checkIn: string }[];
+  next: string[];
+  caveats: string[];
+}
+
+export type PlanSolutionType = 'Content' | 'On-site' | 'Google profile' | 'Reviews and photos';
+
+/** One piece of work in the priority plan, with who does it and whose yes it needs. */
+export interface PlanSolution {
+  type: PlanSolutionType;
+  what: string;
+  effort: 'S' | 'M' | 'L';
+  /** “Justin’s OK”, “The owner’s OK”, “Justin’s yes (profile change)”, “Real photos”…; several are joined with “; ”. */
+  approval: string;
+  /** “Now”, “Next”, “Later”, or a mix such as “Now or Next”. */
+  timing: string;
+  who: string;
+}
+
+export interface PlanRow {
+  key: string;
+  /** null for the services whose search volume is still pending. */
+  rank: number | null;
+  theme: string;
+  salons: string;
+  demandMA: number | null;
+  demandPending: boolean;
+  whereWeStand: {
+    visibility: ServiceVisibility;
+    position: number | null;
+    tooFewToRank: boolean;
+    topPage: { page: string; shareOfImpressions: number } | null;
+    mapTop3: Partial<Record<'lynnfield' | 'newburyport', number>> | null;
+  };
+  gap: string;
+  ownerPage: string;
+  angle: string;
+  solutions: PlanSolution[];
+  effort: 'S' | 'M' | 'L';
+  season: string;
+  dependsOn: string[];
+  timing: string;
+  /** A ranking aid, not a forecast: searches × room × closeness × value × reach ÷ effort. */
+  score: number | null;
+  factors: { room: number; closeness: number; value: number; reach: number; effort: number };
+}
+
+/**
+ * The priority and positioning plan (Dec 15, 2026): which services to work on first, each one's angle, and what
+ * has to happen, with whose yes. From the SEO check's own file (npm run seo:section -- priorityPlan <file>).
+ */
+export interface PriorityPlan {
+  title: string;
+  asOf: string;
+  question: string;
+  status: string;
+  howScored: { plain: string; factors: { name: string; detail: string }[] };
+  approvals: { justinOk: string; ownerOk: string; profile: string };
+  timing: Record<'Now' | 'Next' | 'Later', string>;
+  rows: PlanRow[];
+  siteWide: PlanSolution[];
+  top5: { rank: number; theme: string; firstStep: string }[];
+  caveats: string[];
+}
+
 export interface SeoReport {
   asOf: string;
   /** A list of tools since Dec 14 (a sentence before). */
@@ -708,6 +883,9 @@ export interface SeoReport {
   sankey?: VisitFlow;
   pageHealth?: PageHealth;
   realQuestions?: RealQuestions;
+  brandSearch?: BrandSearch;
+  serviceDemand?: ServiceDemand;
+  priorityPlan?: PriorityPlan;
   /** Towns proposed as each Google profile's service area (report only). */
   serviceAreas?: {
     what: string;

@@ -10,7 +10,7 @@
  * (scripts/seo-report-public.mjs: private counts as an index, private sentences
  * left out), which is committed for the GitHub Pages library. Nothing is edited by hand.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { INTERNAL_NAME, leaks, publicPath, scrubNamesDeep, toPublic } from './seo-report-public.mjs';
 
@@ -89,6 +89,17 @@ need(!INTERNAL_NAME.test(text), 'no internal names (owner, task cards, note tool
 if (problems.length) {
   console.error(`Not written. The data file is missing or has the wrong shape for:\n  - ${problems.join('\n  - ')}`);
   process.exit(1);
+}
+
+// Sections that arrive in their own file (npm run seo:section) stay unless this file brings its own copy.
+const SECTION_KEYS = ['brandSearch', 'serviceDemand', 'priorityPlan'];
+if (existsSync(out)) {
+  const before = JSON.parse(readFileSync(out, 'utf8'));
+  for (const k of SECTION_KEYS)
+    if (data[k] === undefined && before[k] !== undefined) {
+      data[k] = before[k];
+      console.log(`Kept ${k} from the last npm run seo:section (as of ${before[k].asOf ?? 'unknown'}).`);
+    }
 }
 
 writeFileSync(out, JSON.stringify(data, null, 2) + '\n');

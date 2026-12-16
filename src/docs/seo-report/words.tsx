@@ -52,6 +52,14 @@ const WORDS: { word: string; match: RegExp; means: string }[] = [
     means: 'The page a visit starts on, whether it came from Google, the Google profile, a link or a bookmark.',
   },
   { word: 'Sitelink', match: /\bsitelinks?\b/i, means: 'The smaller links Google shows under the main result when someone searches the salon’s name.' },
+  {
+    word: 'Brand search',
+    match: /\bbrand search(es)?\b|\bnon-brand\b/i,
+    means: 'A search that includes our name, such as “meraki nails”. Non-brand searches don’t, such as “nail salon near me”.',
+  },
+  { word: 'Link only', match: /\blink only\b/i, means: 'A link whose words are already on the page and name the page it goes to. No word on the page is added or changed.' },
+  { word: 'Angle', match: /\bangle\b/i, means: 'The one line we lead with for a service, built only from facts the owner has confirmed.' },
+  { word: 'Discovery search', match: /\bdiscovery\b/i, means: 'A search for a service or a place, such as “nail salon newburyport”, by someone who may not know us yet.' },
   { word: 'Average position', match: /\b(?:average|search) position\b/i, means: 'Where the page sits in Google’s results on average. 1 is the top; 1 to 10 is the first page.' },
 ];
 

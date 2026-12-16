@@ -10,6 +10,9 @@ import { BookAndCallSection, ButtonMap } from './bookcall';
 import { FocusOnThese, SearchPriorityTable } from './searchpriority';
 import { ClickSourcesBlock, PageHealthBlock, RealQuestionsBlock, ServicePagesBlock, VisitFlow } from './depth';
 import { MapDemand, MapPriority } from './mapdemand';
+import { BrandSearchBlock } from './brand';
+import { ServiceDemandBlock } from './services';
+import { PriorityPlanBlock } from './plan';
 import { publicReport } from './data';
 
 /**
@@ -481,6 +484,84 @@ export const DepthWithoutData: Story = {
       <ClickSourcesBlock data={null} />
       <PageHealthBlock data={null} />
       <RealQuestionsBlock data={null} />
+    </div>
+  ),
+};
+
+/* Brand search for “Meraki” (Dec 15): the section at desktop, tablet and phone widths, and without the data. */
+const brandSearch = () => (
+  <div style={bookWide}>
+    <BrandSearchBlock />
+  </div>
+);
+export const BrandSearch: Story = { name: 'Brand search: “Meraki” (Dec 15)', render: brandSearch };
+export const BrandSearchTablet: Story = {
+  name: 'Brand search: “Meraki”, tablet (Dec 15)',
+  globals: { viewport: { value: 'tablet768', isRotated: false } },
+  render: brandSearch,
+};
+export const BrandSearchMobile: Story = {
+  name: 'Brand search: “Meraki”, phone (Dec 15)',
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: brandSearch,
+};
+export const BrandSearchWithoutData: Story = {
+  name: 'Brand search: “Meraki” without the data (Dec 15)',
+  render: () => (
+    <div style={bookWide}>
+      <BrandSearchBlock data={null} />
+    </div>
+  ),
+};
+
+/* Service demand vs visibility (Dec 15): desktop, tablet and phone (each service becomes a card), and without the data. */
+const serviceDemand = () => (
+  <div style={bookWide}>
+    <ServiceDemandBlock />
+  </div>
+);
+export const ServiceDemand: Story = { name: 'Service demand vs visibility (Dec 15)', render: serviceDemand };
+export const ServiceDemandTablet: Story = {
+  name: 'Service demand vs visibility, tablet (Dec 15)',
+  globals: { viewport: { value: 'tablet768', isRotated: false } },
+  render: serviceDemand,
+};
+export const ServiceDemandMobile: Story = {
+  name: 'Service demand vs visibility, phone (Dec 15)',
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: serviceDemand,
+};
+export const ServiceDemandWithoutData: Story = {
+  name: 'Service demand vs visibility without the data (Dec 15)',
+  render: () => (
+    <div style={bookWide}>
+      <ServiceDemandBlock data={null} />
+    </div>
+  ),
+};
+
+/* Priority and positioning plan (Dec 15): desktop, tablet and phone, and without the data. */
+const priorityPlan = () => (
+  <div style={bookWide}>
+    <PriorityPlanBlock />
+  </div>
+);
+export const PriorityPlan: Story = { name: 'Priority and positioning plan (Dec 15)', render: priorityPlan };
+export const PriorityPlanTablet: Story = {
+  name: 'Priority and positioning plan, tablet (Dec 15)',
+  globals: { viewport: { value: 'tablet768', isRotated: false } },
+  render: priorityPlan,
+};
+export const PriorityPlanMobile: Story = {
+  name: 'Priority and positioning plan, phone (Dec 15)',
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: priorityPlan,
+};
+export const PriorityPlanWithoutData: Story = {
+  name: 'Priority and positioning plan without the data (Dec 15)',
+  render: () => (
+    <div style={bookWide}>
+      <PriorityPlanBlock data={null} />
     </div>
   ),
 };
