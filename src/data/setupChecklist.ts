@@ -3,7 +3,7 @@
  * website and social channels. Ordered: each phase unblocks the next.
  * Edit statuses here as items are completed.
  *
- * Access rule: invite hello@girardjustin.com with a role wherever the platform
+ * Access rule: invite Justin’s email with a role wherever the platform
  * allows it, so Meraki keeps ownership and can remove access at any time.
  * Shared passwords are a last resort and go in a shared password vault.
  */
@@ -28,7 +28,7 @@ export interface ChecklistSection {
   items: ChecklistItem[];
 }
 
-const INVITE = 'hello@girardjustin.com';
+const INVITE = 'Justin’s email';
 
 export const setupChecklist: ChecklistSection[] = [
   {

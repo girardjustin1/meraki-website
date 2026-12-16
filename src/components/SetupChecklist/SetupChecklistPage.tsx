@@ -62,7 +62,7 @@ export function SetupChecklistPage({ clientName, sections, initialOwner, storage
         <SetupChecklist sections={sections} initialOwner={initialOwner} storageKey={storageKey} />
         <footer className={styles.footer}>
           <p>
-            Questions? Email <a href="mailto:hello@girardjustin.com">hello@girardjustin.com</a>.
+            Questions? Email Justin.
           </p>
         </footer>
       </main>
