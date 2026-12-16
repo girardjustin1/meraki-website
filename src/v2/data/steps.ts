@@ -42,6 +42,8 @@ export const STEPS_HIDDEN_ON = new Set([
   'junior-mini-nail-care',
   'polish-trims-removals',
   'gel-application-on-nails',
+  'dip-powder',
+  'additional-nail-enhancements',
   'express-manicure',
   'express-pedicure',
   // Facials: the steps are a Signature Facial's.

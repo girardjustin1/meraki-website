@@ -44,7 +44,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 16 Three fixes from the site audit',
     status: 'in-review',
-    detail: 'Three fixes found in an outside audit and checked by SEO. The lash aftercare article shows its do/avoid table again, word for word as first published. Five service search descriptions no longer put one option’s time next to another option’s price. Fifteen service pages no longer show the family’s steps, where those steps describe a different treatment. Words were only put back or taken out, none written.',
+    detail: 'Three fixes found in an outside audit and checked by SEO. The lash aftercare article shows its do/avoid table again, word for word as first published. Five service search descriptions no longer put one option’s time next to another option’s price. Seventeen service pages no longer show the family’s steps, where those steps describe a different treatment. Words were only put back or taken out, none written.',
     where: 'Built locally on Dec 16, 2026. Not on the site yet: it goes live only on Justin’s OK.',
     links: [
       ['Lash article', './?path=/story/prototypes-nov-15-2026-·-new-site-journal--lash-aftercare-table-dec-16'],
