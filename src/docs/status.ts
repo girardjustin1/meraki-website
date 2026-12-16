@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 16 No personal email in the library',
+    status: 'in-review',
+    detail:
+      'The kickoff checklist in the Archive showed Justin’s personal email address. Its steps now say “Justin’s email” and the page ends with “Questions? Email Justin.” A new check reads every file of a built library or website before publishing and stops if the address or the private phone number is there.',
+    where: 'On the project computer. Not in the online library yet.',
+    links: [
+      ['The checklist', './?path=/story/archive-kickoff-checklist--landing-page'],
+      ['What changed', docs('Project record/Dec 16 · No personal email in the library')],
+    ],
+  },
+  {
     title: 'Dec 16 All SEO numbers and prices in the library',
     status: 'in-review',
     detail:

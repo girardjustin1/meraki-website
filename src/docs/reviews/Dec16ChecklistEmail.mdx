@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 16 · No personal email in the library" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 16, 2026"
+  title={
+    <>
+      No personal email <em>in the online library</em>
+    </>
+  }
+  lead="The kickoff checklist in the Archive showed Justin’s personal email address in its steps and at the bottom of the page. It now says “Justin’s email” instead, and the page ends with “Questions? Email Justin.” Nothing on the website changed."
+  chips={['Dec 16, 2026']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+- **Kickoff checklist.** Every step that said to invite or share with the personal address now says “Justin’s email”. No other address takes its place.
+- **Footer.** “Questions? Email Justin.” with no email link.
+- **The salons’ own addresses stay** where the website already shows them, such as info@merakispainc.com and the careers page.
+- **A check before publishing.** A new command, `npm run check:leaks -- storybook-static`, reads every file of a built library or website, the code included. It stops if it finds Justin’s own email address or the private phone number, and lists any other address that isn’t already known, for a person to look at.
+
+See it: [the kickoff checklist](?path=/story/archive-kickoff-checklist--landing-page).
+
+## Checked
+
+- A clean copy of the library, built the way it is published, has no copy of the personal address anywhere in its files.
+
+</Page>
