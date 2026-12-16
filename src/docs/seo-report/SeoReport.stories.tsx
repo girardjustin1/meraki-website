@@ -91,7 +91,7 @@ export const Maps: Story = {
   ),
 };
 export const WithoutData: Story = {
-  name: 'Without the data: the published library (Dec 14)',
+  name: 'Without the data (Dec 14)',
   render: () => (
     <div style={wide}>
       <BeforeAfterCards data={null} />

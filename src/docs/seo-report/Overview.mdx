@@ -105,7 +105,6 @@ The Google map around each salon, search by search, Nov 23 and Dec 14. Switch sa
 | Map grid                            | A check of where the salon ranks on Google Maps from many points around it, drawn as numbered circles on a map.                                    |
 | Top 3 share                         | Out of all the points on a map grid, the share where a salon shows in Google’s top 3. Higher is better.                                            |
 | Clicks to book                      | Clicks on a Book button that take a guest to the booking system.                                                                                   |
-| 🔒                                  | A count kept private for now. The page shows only how much it changed (“up 32%”).                                                                  |
 
 </DocTable>
 
@@ -117,7 +116,7 @@ Every week the SEO check writes a new data file. Running one command copies it i
 npm run seo:report -- <path to storybook_seo_report.json>
 ```
 
-The full file stays on the project computer. The same command writes a public copy for this online library, in which site visits, clicks to book and phone calls are an index rather than counts; everywhere, they are shown only as a change (“up 32%”) until it is agreed the counts can be public.
+The same command writes the copy this online library reads. It has every number, including site visits, clicks to book and phone calls, and leaves out only internal names, links and IDs.
 
 <PageFooter page="overview" />
 

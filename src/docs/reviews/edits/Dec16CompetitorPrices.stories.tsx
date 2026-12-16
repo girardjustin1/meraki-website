@@ -15,4 +15,4 @@ export default {
 } satisfies Meta;
 
 export const CompetitorPricesStory = { ...reshow(SeoChannelsStories, 'CompetitorPricesStory'), name: 'Channel blocks · Competitor prices (Dec 16)', tags: ['in-review'] };
-export const CompetitorPricesWithoutData = { ...reshow(SeoChannelsStories, 'CompetitorPricesWithoutData'), name: 'Channel blocks · Competitor prices: without the data (Dec 16)', tags: ['in-review'] };
+export const CompetitorPricesWithoutData = { ...reshow(SeoChannelsStories, 'CompetitorPricesWithoutData'), name: 'Channel blocks · Competitor prices: no data file (Dec 16)', tags: ['in-review'] };

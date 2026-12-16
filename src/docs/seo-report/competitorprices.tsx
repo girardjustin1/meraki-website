@@ -1,14 +1,14 @@
 import { DocTable } from '../components';
+import prices from '../../data/competitor-prices.json';
 import { NoData } from './charts';
 import s from './competitorprices.module.css';
 
 /**
  * "Competitor prices" (Justin, Dec 16, 2026): Meraki's menu prices beside the prices nearby salons publish.
  *
- * INTERNAL ONLY. The data lives in a private file kept by SEO, outside this public repo. A copy of the library
- * reads it through src/data/competitor-prices.local.json, which is git-ignored (a link to that file on the
- * project computer). Vite's glob returns nothing when the file is missing, so the published library shows only
- * the page title and a note that the data is kept private: no salon names, prices or sites.
+ * The data is src/data/competitor-prices.json, the SEO check's file, committed as it arrives. Until Dec 16 it was
+ * kept off the published library; Justin then asked for all pricing and SEO data to be there, for the owner.
+ * Each block still takes a `data` prop, so a story can show the empty state.
  */
 
 /** price is null when the salon lists nothing comparable; the label then says what it does list. */
@@ -47,10 +47,7 @@ export interface CompetitorPrices {
   summary: string[];
 }
 
-const local = import.meta.glob<CompetitorPrices>('../../data/competitor-prices.local.json', { eager: true, import: 'default' });
-
-/** The private data when this copy of the library has it; null in the published library. */
-export const competitorPrices: CompetitorPrices | null = Object.values(local)[0] ?? null;
+export const competitorPrices = prices as CompetitorPrices;
 
 type Props = { data?: CompetitorPrices | null };
 const use = (data: CompetitorPrices | null | undefined) => (data === undefined ? competitorPrices : data);
@@ -75,14 +72,14 @@ function PriceCell({ cell }: { cell: Cell | undefined }) {
 
 const siteHref = (site: string) => `https://${site.split(' ')[0]}`;
 
-/** What the published library shows in place of the data. */
-export function PricesPrivate() {
-  return <NoData what="Competitor prices are kept private." />;
+/** The empty state, for a copy without the data file. */
+export function PricesEmpty() {
+  return <NoData what="Competitor prices" />;
 }
 
 export function PricesSummary({ data }: Props) {
   const d = use(data);
-  if (!d) return <PricesPrivate />;
+  if (!d) return <PricesEmpty />;
   return (
     <ul className={s.summary}>
       {d.summary.map((line) => (
@@ -223,7 +220,7 @@ export function PricesSources({ data }: Props) {
 /** The whole page body, for the story. */
 export function CompetitorPricesReport({ data }: Props) {
   const d = use(data);
-  if (!d) return <PricesPrivate />;
+  if (!d) return <PricesEmpty />;
   return (
     <div className={s.root}>
       <PricesSummary data={d} />

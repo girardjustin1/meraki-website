@@ -143,12 +143,11 @@ if (problems.length) {
 const local = JSON.parse(readFileSync(localPath, 'utf8'));
 local[key] = section;
 const pub = toPublic(local);
-const { found, warnings } = leaks(pub, local);
+const { found } = leaks(pub, local);
 if (found.length) {
-  console.error(`Nothing written. Private data would be in the public copy:\n  - ${found.join('\n  - ')}`);
+  console.error(`Nothing written. The public copy would still contain:\n  - ${found.join('\n  - ')}`);
   process.exit(1);
 }
 writeFileSync(localPath, JSON.stringify(local, null, 2) + '\n');
 writeFileSync(publicPath, JSON.stringify(pub, null, 2) + '\n');
 console.log(`Added ${key} (as of ${section.asOf}) to ${path.relative(root, localPath)} and ${path.relative(root, publicPath)}.`);
-if (warnings.length) console.log(`Check by eye: numbers that match a private count:\n  - ${warnings.join('\n  - ')}`);

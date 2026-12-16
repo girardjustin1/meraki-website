@@ -37,7 +37,7 @@ export function NoData({ what }: { what: string }) {
       <div>
         <strong>{what}</strong>
         <br />
-        The numbers are kept out of the published library for now. They appear when the library is run on the project computer with the latest data file.
+        No data for this yet. It appears when the next data file is loaded.
       </div>
     </div>
   );
@@ -301,7 +301,8 @@ export function WeeklyVisits({ data }: Props) {
   const y = (v: number) => m.t + ph - ((v - lo) / (hi - lo)) * ph;
   const ticks = [lo, 100, hi].filter((t, i, a) => a.indexOf(t) === i);
   const lastW = weeks[weeks.length - 1];
-  const say = (k: 'sessions' | 'bookClicks') => changeWords(base[k] as number, lastW[k] as number);
+  const say = (k: 'sessions' | 'bookClicks') =>
+    changeWords(base[k] as number, lastW[k] as number) + (PRIVATE_COUNTS_CLEARED ? ` (${num(base[k] as number)} → ${num(lastW[k] as number)} a week)` : '');
   const baseName = span(base.weekStart, base.weekEnd);
   return (
     <Figure
@@ -313,8 +314,9 @@ export function WeeklyVisits({ data }: Props) {
       }
       caption={
         <>
-          Shown as a change, not as counts: 100 is the week of {baseName}, so 130 means 30% more. Clicks to book count every click that leaves the site for the booking system.
-          {PRIVATE_COUNTS_CLEARED ? '' : ' The counts themselves stay private until it is agreed they can be public.'}
+          Shown as a change, so the two lines share one scale: 100 is the week of {baseName}, so 130 means 30% more.
+          {PRIVATE_COUNTS_CLEARED ? ' Point at a week for its counts.' : ' The counts themselves stay private until it is agreed they can be public.'} Clicks to book count every
+          click that leaves the site for the booking system.
         </>
       }
     >

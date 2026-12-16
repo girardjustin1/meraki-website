@@ -165,14 +165,11 @@ export function StatTiles({ data = defaultReport, page }: Props) {
             <span className={t.tileLabel}>
               <WithTerms text={plainLabel(st.label)} />
             </span>
-            <span className={t.tileValue}>{hidden ? (st.changePct != null ? signed(st.changePct) : st.change) : fmt(st.value as string | number)}</span>
-            {hidden ? (
-              <span className={t.tileNote}>
-                <span aria-hidden="true">🔒</span> Count kept private; this is the change.
-              </span>
-            ) : (
-              <Trend st={st} />
-            )}
+            <span className={t.tileValue}>
+              {hidden ? (st.changePct != null ? signed(st.changePct) : st.change) : fmt(st.value as string | number)}
+              {!hidden && st.unit && <span className={t.tileUnit}> {st.unit}</span>}
+            </span>
+            {hidden ? <span className={t.tileNote}>The data file gives only the change.</span> : <Trend st={st} />}
             <span className={t.tileFoot}>
               {periodWords(st.period)} · {st.source}
             </span>
@@ -407,8 +404,8 @@ export function PageFooter({ data = defaultReport, page }: Props) {
       {page !== 'overview' && <WordsOnThisPage />}
       <div className={`${s.root} ${t.root}`}>
         <p className={t.footer}>
-          Numbers from {sources.join(', ')}, checked {day(ps.checkedOn)}. Counts marked 🔒 are kept private and shown only as a change. Proposed changes are scored by the SEO
-          check; new wording goes from the copywriter to the SEO check to Design, and you confirm the facts first.
+          Numbers from {sources.join(', ')}, checked {day(ps.checkedOn)}. Proposed changes are scored by the SEO check; new wording goes from the copywriter to the SEO check to
+          Design, and you confirm the facts first.
         </p>
       </div>
     </>

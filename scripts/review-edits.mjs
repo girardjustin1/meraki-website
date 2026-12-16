@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec16AllData.mdx', title: 'Project record/Dec 16 · All SEO numbers and prices in the library', status: 'in-review' },
   { file: 'Dec16CompetitorPrices.mdx', title: 'Project record/Dec 16 · Competitor prices page', status: 'in-review' },
   { file: 'Dec16OwnerWording.mdx', title: 'Project record/Dec 16 · New wording from the owner’s answers', status: 'in-review' },
   { file: 'Dec16SiteFixes.mdx', title: 'Project record/Dec 16 · Three fixes from the site audit', status: 'in-review' },
