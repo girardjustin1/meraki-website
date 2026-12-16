@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The Front Desk Receptionist post asks for applications at info@merakispainc.com only: no staff addresses and no cc on the page, its email button or the job details for Google. The careers pages are still hidden on the live site.',
-    where: 'On the project computer for the SEO check. Not in the online library yet.',
+    where: 'In the online library since Dec 16, 2026. The careers pages stay hidden on the live site. SEO checked it, and Justin OK’d it on Dec 16.',
     links: [
       ['The job post', './?path=/story/site-pages-states-options-careers--front-desk-receptionist-apply-dec-16'],
       ['What changed', docs('Project record/Dec 16 · One apply address on the careers page')],
