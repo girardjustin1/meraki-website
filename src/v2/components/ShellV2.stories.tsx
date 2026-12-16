@@ -128,7 +128,7 @@ export const MobileBarOwnActionDec9: Story = {
   tags: ['completed'],
   globals: mobile,
   render: () => (
-    <ShellV2 currentPath="/careers/front-desk-receptionist/" mobileAction={{ href: 'mailto:dixi@merakispainc.com?cc=justin@merakispainc.com&subject=Front%20Desk%20Receptionist', label: 'Email your application' }}>
+    <ShellV2 currentPath="/careers/front-desk-receptionist/" mobileAction={{ href: 'mailto:info@merakispainc.com?subject=Front%20Desk%20Receptionist', label: 'Email your application' }}>
       {body()}
     </ShellV2>
   ),

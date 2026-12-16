@@ -146,7 +146,8 @@ export function jobPostingSchema(job: Job, salons: Location[], origin: string): 
     // date in daylight saving time (March to November) needs -04:00.
     ...(job.validThrough && { validThrough: `${job.validThrough}T23:59:59-05:00` }),
     ...(job.employmentType && { employmentType: job.employmentType.length === 1 ? job.employmentType[0] : job.employmentType }),
-    directApply: true,
+    // false: applying means sending an email, not finishing a form on the job page itself.
+    directApply: false,
     hiringOrganization: {
       '@type': 'Organization',
       '@id': abs(origin, '/#organization'),

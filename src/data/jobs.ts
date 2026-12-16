@@ -34,12 +34,13 @@ export type EmploymentType = 'FULL_TIME' | 'PART_TIME';
 
 export interface ApplyByEmail {
   to: string;
-  cc: string;
+  /** Optional: a second address to copy in. Leave it out and the mail link and the page show no cc. */
+  cc?: string;
   subject: string;
 }
 
-/** The mail link opens a new message with the cc and subject already filled in. */
-export const mailtoHref = ({ to, cc, subject }: ApplyByEmail) => `mailto:${to}?cc=${cc}&subject=${encodeURIComponent(subject)}`;
+/** The mail link opens a new message with the subject (and the cc, when there is one) already filled in. */
+export const mailtoHref = ({ to, cc, subject }: ApplyByEmail) => `mailto:${to}?${cc ? `cc=${cc}&` : ''}subject=${encodeURIComponent(subject)}`;
 
 export interface KeyFact {
   label: string;
@@ -89,7 +90,7 @@ export interface Job {
 
 const newburyportAddress = `${newburyportStreet}, Newburyport, MA 01950`;
 const applyLine =
-  'Email your resume and a cover letter to dixi@merakispainc.com and cc justin@merakispainc.com, with the subject line “Front Desk Receptionist”.';
+  'Email your resume and a cover letter to info@merakispainc.com with the subject line “Front Desk Receptionist”.';
 
 export const frontDeskReceptionist: Job = {
   slug: 'front-desk-receptionist',
@@ -98,8 +99,7 @@ export const frontDeskReceptionist: Job = {
   title: 'Front Desk Receptionist',
   locations: ['newburyport'],
   apply: {
-    to: 'dixi@merakispainc.com',
-    cc: 'justin@merakispainc.com',
+    to: 'info@merakispainc.com',
     subject: 'Front Desk Receptionist',
   },
   copy: {

@@ -17,8 +17,8 @@ const BLOCK = [
   ['private phone number', /781[\s.\-)]*502[\s.\-]*6250/g],
 ];
 
-// Addresses that may appear: the business’s published addresses, and one inside a bundled library’s package details.
-const KNOWN = new Set(['info@merakispainc.com', 'dixi@merakispainc.com', 'justin@merakispainc.com', 'utatane.tea@gmail.com']);
+// Addresses that may appear: the business’s published address, and one inside a bundled library’s package details.
+const KNOWN = new Set(['info@merakispainc.com', 'utatane.tea@gmail.com']);
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
 
 function* files(d) {

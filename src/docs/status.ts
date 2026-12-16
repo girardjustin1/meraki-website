@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 16 One apply address on the careers page',
+    status: 'in-review',
+    detail:
+      'The Front Desk Receptionist post asks for applications at info@merakispainc.com only: no staff addresses and no cc on the page, its email button or the job details for Google. The careers pages are still hidden on the live site.',
+    where: 'In the online library since Dec 16, 2026. The careers pages stay hidden on the live site. SEO checked it, and Justin OK’d it on Dec 16.',
+    links: [
+      ['The job post', './?path=/story/site-pages-states-options-careers--front-desk-receptionist-apply-dec-16'],
+      ['What changed', docs('Project record/Dec 16 · One apply address on the careers page')],
+    ],
+  },
+  {
     title: 'Dec 16 No personal email in the library',
     status: 'in-review',
     detail:
@@ -243,7 +254,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 9 careers page',
     status: 'waiting-on-client',
-    detail: 'The Front Desk Receptionist post and a careers hub: apply by email, with the address, cc and subject written out; the apply button in the phone bar; the copywriter’s draft copy (Dec 10), with the facts the owner has not confirmed marked as placeholders. Kept off the live site until she approves the post.',
+    detail: 'The Front Desk Receptionist post and a careers hub: apply by email, with the address and subject written out (one address, info@, since Dec 16); the apply button in the phone bar; the copywriter’s draft copy (Dec 10), with the facts the owner has not confirmed marked as placeholders. Kept off the live site until she approves the post.',
     where: 'Merged Dec 10, 2026. Built only for the preview until the owner approves the post and fills in the placeholders.',
     links: [['What changed', docs('Project record/Dec 9 · Careers page')]],
   },

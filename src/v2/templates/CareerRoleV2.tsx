@@ -57,11 +57,11 @@ function Facts({ facts, onDark, className }: { facts: KeyFact[]; onDark?: boolea
   );
 }
 
-/** The address, the cc and the subject line as plain text, for anyone without a mail app. Copy buttons appear once the page script runs (enhance.ts). */
+/** The address, the cc (if any) and the subject line as plain text, for anyone without a mail app. Copy buttons appear once the page script runs (enhance.ts). */
 function EmailDetails({ job }: { job: Job }) {
   const rows = [
     { label: 'Email', value: job.apply.to, copy: 'Copy the email address' },
-    { label: 'Cc', value: job.apply.cc, copy: 'Copy the cc address' },
+    ...(job.apply.cc ? [{ label: 'Cc', value: job.apply.cc, copy: 'Copy the cc address' }] : []),
     { label: 'Subject', value: job.apply.subject, copy: 'Copy the subject line' },
   ];
   return (
