@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 16 Two aftercare lines off the HydraFacials page',
+    status: 'in-review',
+    detail:
+      'Two HydraFacials aftercare lines removed whole (“a few days” for retinol, acids and scrubs; “a day or two” for saunas, hot workouts and facial waxing), because they gave shorter waits than the salon’s consent form. No new words. The right wording goes to the owner first.',
+    where: 'On a local branch, not pushed yet. Waiting for SEO’s check and Justin’s OK.',
+    links: [
+      ['The HydraFacials page', './?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-hydra-facials-aftercare-dec-16'],
+      ['What changed', docs('Project record/Dec 16 · Two aftercare lines off the HydraFacials page')],
+    ],
+  },
+  {
     title: 'Dec 16 One apply address on the careers page',
     status: 'in-review',
     detail:
