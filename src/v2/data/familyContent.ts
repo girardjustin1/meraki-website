@@ -832,8 +832,6 @@ const hydrafacials: FamilyContent = {
   aftercare: [
     'Keep your skincare gentle, and skip makeup for the rest of the day if you can.',
     'Wear sunscreen every day.',
-    'Hold off on retinol, acids and scrubs for a few days.',
-    'Avoid saunas, hot workouts and facial waxing for a day or two.',
   ],
   faqs: [
     {

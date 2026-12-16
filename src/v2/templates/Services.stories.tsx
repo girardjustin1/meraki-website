@@ -209,3 +209,5 @@ export const FamilyHubFacialsRoute1Dec16: Story = { tags: ['in-review'], name: '
 export const FamilyHubWaxingDoubleDipDec16: Story = { tags: ['in-review'], name: 'Family hub · Waxing, no double-dipping (Dec 16)', render: hub('waxing') };
 export const ServiceHubNailsQuestionsDec16: Story = { tags: ['in-review'], name: 'Service hub · Nails, six new questions and answers (Dec 16)', render: nails(false) };
 export const ServiceHubNailsQuestionsMobileDec16: Story = { tags: ['in-review'], name: 'Service hub · Nails, six new questions and answers (Dec 16, mobile)', globals: mobile, render: nails(false) };
+/** Dec 16: two aftercare lines removed from the HydraFacials page, because their timings disagreed with the salon’s consent form. */
+export const FamilyHubHydraFacialsAftercareDec16: Story = { tags: ['in-review'], name: 'Family hub · HydraFacials, two aftercare lines removed (Dec 16)', render: hub('hydrafacials') };
