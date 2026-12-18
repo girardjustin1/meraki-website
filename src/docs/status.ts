@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'A dated reminder in the SEO progress report: the Localo score for each Google profile (Lynnfield 65%, Newburyport 61%), what raises it most (review replies, posts, photos, new reviews, small fixes), what not to chase and why, and the rules for any profile change. Nothing changes on the website or the Google profiles.',
-    where: 'Local branch, not in the online library yet.',
+    where: 'In the online library since Dec 18, 2026. Justin OK’d it on Dec 18.',
     links: [
       ['The checklist', docs('SEO progress/Google Maps (local)/Google profile checklist')],
       ['What changed', docs('Project record/Dec 18 · Google profile checklist')],
