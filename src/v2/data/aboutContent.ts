@@ -107,6 +107,8 @@ export interface OwnerNote {
   name: string;
   role: string;
   portrait?: SiteImage;
+  /** How the portrait is framed. Defaults to a 2:3 capsule centered on the picture. */
+  portraitFrame?: PortraitFrame;
   /**
    * True while the words are a draft written to show the direction, not the
    * owner's own. A draft shows on staging and in Storybook with a "Draft" tag
@@ -115,20 +117,40 @@ export interface OwnerNote {
   draft?: boolean;
 }
 
+export interface PortraitFrame {
+  shape: 'capsule' | 'circle';
+  /** CSS aspect-ratio of the frame, e.g. '4 / 5'. A circle is always 1 / 1. */
+  ratio?: string;
+  /** object-position: which part of the picture stays in view when the frame crops it. */
+  focus?: string;
+}
+
 /**
- * The owner's portrait, supplied by the agency on Nov 24, 2026 (a 512 × 512
- * selfie, outdoors). Save the file at public/images/about/owner.jpg, then set
- * OWNER_PORTRAIT_READY to true. Until then the block shows her initials: a
- * missing file would show as a broken image.
+ * The owner's portrait (Dec 14, 2026): her whole 512 × 512 headshot, outdoors,
+ * with all metadata removed. The frame decides how much of it shows. Justin
+ * asked for it zoomed out a little more than the first 2:3 capsule, and the
+ * original is a close selfie that fills its square, so the only real zoom-out
+ * is a wider frame. Justin chose the 3:4 capsule (Dec 14): it shows 75% of the
+ * width (the 2:3 one showed 67%) and draws her face about 11% smaller. Never
+ * scaled up and never filled in. Set OWNER_PORTRAIT_READY to false to go back
+ * to her initials.
  */
-const OWNER_PORTRAIT_READY = false;
+const OWNER_PORTRAIT_READY = true;
 
 const ownerPortrait: SiteImage = {
   src: asset('/images/about/owner.jpg'),
-  alt: 'Krysteen Ng, founder and CEO of Meraki Spa, smiling outdoors on a sunny autumn day.',
+  alt: 'Krysteen Ng, Founder and CEO',
   width: 512,
   height: 512,
 };
+
+/** The frames compared in Storybook on Dec 14 (About & visit → Owner portrait zoom options). */
+export const ownerPortraitFrames = {
+  twoByThree: { shape: 'capsule', ratio: '2 / 3', focus: '67% 50%' },
+  threeByFour: { shape: 'capsule', ratio: '3 / 4', focus: '60% 50%' },
+  fourByFive: { shape: 'capsule', ratio: '4 / 5', focus: '62% 50%' },
+  circle: { shape: 'circle' },
+} satisfies Record<string, PortraitFrame>;
 
 /** Chosen by the owner, Dec 2, 2026. Her own words: change them only on her say. Her title as she asked, Dec 9, 2026. */
 export const ownerNote: OwnerNote = {
@@ -137,6 +159,7 @@ export const ownerNote: OwnerNote = {
   name: 'Krysteen Ng',
   role: 'Founder and CEO',
   portrait: OWNER_PORTRAIT_READY ? ownerPortrait : undefined,
+  portraitFrame: ownerPortraitFrames.threeByFour,
   draft: false,
 };
 

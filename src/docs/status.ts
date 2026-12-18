@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 18 Owner portrait on the About page',
+    status: 'in-review',
+    detail: 'Dec 18: Justin decided to show her photo. Her own headshot in “A word from our owner” on the About page, in place of her initials, all metadata removed and loaded only as it nears the screen. Zoomed out the same day at Justin’s ask: five framings compared side by side, and he chose the 3:4 capsule, which shows more of the photo than the first 2:3 one.',
+    where: 'Live on the site (About page) and in the online library since Dec 18, 2026. Justin OK’d it on Dec 18.',
+    links: [
+      ['What changed', docs('Project record/Dec 14 · Owner portrait')],
+      ['The About page', story(`${NOV15}/About & visit`, 'About Owner Portrait Dec 18')],
+      ['Before and after', story(`${NOV15}/About & visit`, 'Owner Portrait Sizes Dec 14')],
+      ['Zoom-out options', story(`${NOV15}/About & visit`, 'Owner Portrait Zoom Options Dec 14')],
+    ],
+  },
+  {
     title: 'Dec 16 Two aftercare lines off the HydraFacials page',
     status: 'in-review',
     detail:
@@ -370,9 +382,9 @@ export const statusItems: StatusItem[] = [
     links: [['Image inventory', docs('Brand/Image inventory')]],
   },
   {
-    title: 'Founding story and the owner’s portrait',
+    title: 'Founding story',
     status: 'waiting-on-client',
-    detail: 'The founding story is written and waits for the owner’s approval; until then the About page keeps its paragraph on what the name means. Her quote is placed. Her initials stand in for a portrait until there is a photo she is happy to use.',
+    detail: 'The founding story is written and waits for the owner’s approval; until then the About page keeps its paragraph on what the name means. Her quote is placed, and her portrait goes on the About page (Dec 18).',
     links: [['About, the owner’s quote', story(`${NOV15}/About & visit`, 'Owner Note Chosen Dec 8')]],
   },
   {

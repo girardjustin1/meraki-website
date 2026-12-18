@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 14 · Owner portrait',
+            ['Docs', 'Edits'],
             'Dec 16 · Two aftercare lines off the HydraFacials page',
             ['Docs', 'Edits'],
             'Dec 16 · One apply address on the careers page',
