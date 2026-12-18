@@ -9,8 +9,9 @@ import type { ReactNode } from 'react';
 import { Callout, DocTable } from '../components';
 import s from './gbpchecklist.module.css';
 
-type Status = 'on hold' | 'to do' | 'check first' | 'done';
+type Status = 'owner posting' | 'on hold' | 'to do' | 'check first' | 'done';
 const STATUS: Record<Status, { icon: string; words: string }> = {
+  'owner posting': { icon: '◷', words: 'Owner posting' },
   'on hold': { icon: '⏸', words: 'On hold' },
   'to do': { icon: '☐', words: 'To do' },
   'check first': { icon: '?', words: 'Check first' },
@@ -84,8 +85,8 @@ const ROWS: Row[] = [
     title: 'Review replies',
     lynnfield: '57% of reviews answered',
     newburyport: '31% of reviews answered',
-    plan: 'Target 80%. The owner OK’d the replies on Dec 8; posting them is on hold, Justin’s call. The biggest single gain.',
-    status: ['on hold', 'on hold'],
+    plan: 'Target 80%. The biggest single gain. The owner OK’d the replies on Dec 8 and posts them herself, from her own Google account, so they show as the owner’s reply. The most recent 7 go first (slides 9–16 of the replies deck), then a few a day. After that, every new review gets a reply within 48 hours. Re-check the Localo reply rate 2 weeks after posting starts.',
+    status: ['owner posting', 'owner posting'],
   },
   {
     key: 'b',
@@ -196,8 +197,8 @@ export function GbpNotToChase() {
 export function GbpRules() {
   return (
     <Callout tone="caution" title="Before any profile change">
-      Every Google profile change needs Justin’s direct yes. New wording also needs the owner’s OK. Posts and review replies stay on hold until Justin lifts the hold. Next Localo
-      re-check: about Dec 21, and after any batch of changes.
+      Every Google profile change needs Justin’s direct yes. New wording also needs the owner’s OK. Google posts stay on hold until Justin lifts the hold. The owner posts review
+      replies from her own account. Next Localo re-check: about Dec 21, and after any batch of changes.
     </Callout>
   );
 }
