@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { GbpAlreadyOk, GbpNotToChase, GbpPending, GbpPriorities, GbpRules, GbpScores } from '../gbpchecklist';
+
+<Meta title="SEO progress/Google Maps (local)/Google profile checklist" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · reminder · Dec 18, 2026"
+  title={
+    <>
+      Google profile <em>checklist</em>
+    </>
+  }
+  lead="How both Google Business Profiles score on the Localo audit, what raises the score, most first, and what not to chase."
+  chips={['Dec 18, 2026', 'Lynnfield', 'Newburyport']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Google Maps (local)/Google Maps and profiles')}>
+        Google Maps and profiles
+      </Cta>
+      <Cta href={docs('SEO progress/Start here/Overview')}>All channels</Cta>
+    </CtaRow>
+  }
+/>
+
+<GbpRules />
+
+## How we’re doing
+
+<GbpScores />
+
+<GbpPending />
+
+<GbpAlreadyOk />
+
+## What raises the score
+
+<GbpPriorities />
+
+## What not to chase
+
+<GbpNotToChase />
+
+</Page>

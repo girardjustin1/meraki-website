@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 18 Google profile checklist',
+    status: 'in-review',
+    detail:
+      'A dated reminder in the SEO progress report: the Localo score for each Google profile (Lynnfield 65%, Newburyport 61%), what raises it most (review replies, posts, photos, new reviews, small fixes), what not to chase and why, and the rules for any profile change. Nothing changes on the website or the Google profiles.',
+    where: 'Local branch, not in the online library yet.',
+    links: [
+      ['The checklist', docs('SEO progress/Google Maps (local)/Google profile checklist')],
+      ['What changed', docs('Project record/Dec 18 · Google profile checklist')],
+    ],
+  },
+  {
     title: 'Dec 18 Owner portrait on the About page',
     status: 'in-review',
     detail: 'Dec 18: Justin decided to show her photo. Her own headshot in “A word from our owner” on the About page, in place of her initials, all metadata removed and loaded only as it nears the screen. Zoomed out the same day at Justin’s ask: five framings compared side by side, and he chose the 3:4 capsule, which shows more of the photo than the first 2:3 one.',

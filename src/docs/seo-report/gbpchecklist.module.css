@@ -1,0 +1,38 @@
+/* Google profile checklist (Dec 18). Status tags are neutral outlines, never green. */
+.root {
+  color: #191919;
+}
+.tag {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid rgba(11, 11, 11, 0.35);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.cell {
+  display: block;
+}
+.note {
+  color: #5c5c5c;
+  font-size: 0.85em;
+}
+.stamp {
+  margin: 0.5rem 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #5c5c5c;
+  background: rgba(11, 11, 11, 0.03);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.ok {
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+.check {
+  font-weight: 700;
+}

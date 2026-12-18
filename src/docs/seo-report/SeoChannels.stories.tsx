@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ByTool, ChannelIntro, ChannelMetrics, ChannelProgress, DecisionsWaiting, Scorecard } from './channel';
 import { CompetitorPricesReport } from './competitorprices';
 import { CompetitorNotes, SalonCompetitors } from './competitors';
+import { GbpChecklist } from './gbpchecklist';
 import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } from './geo';
 
 /**
@@ -88,6 +89,16 @@ export const CompetitorsNewburyport: Story = {
     <div style={wide}>
       <SalonCompetitors salon="newburyport" />
       <CompetitorNotes />
+    </div>
+  ),
+};
+
+/** Dec 18: a dated reminder of the Google profile scores, what raises them and what not to chase. Figures as given on Dec 18; not read from the data file. */
+export const GbpChecklistDec18: Story = {
+  name: 'Google profile checklist (Dec 18)',
+  render: () => (
+    <div style={wide}>
+      <GbpChecklist />
     </div>
   ),
 };
