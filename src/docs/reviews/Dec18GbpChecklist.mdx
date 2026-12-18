@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 18 · Google profile checklist" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 18, 2026"
+  title={
+    <>
+      Google profile <em>checklist</em>
+    </>
+  }
+  lead="A dated reminder in the SEO progress report: how both Google Business Profiles score on the Localo audit, what raises the score, most first, and what not to chase. Nothing changes on the website or on the Google profiles."
+  chips={['Dec 18, 2026', 'SEO progress', 'Library only']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Google Maps (local)/Google profile checklist')}>
+        The checklist
+      </Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+- **New page:** Google profile checklist, under SEO progress → Google Maps (local), right after Google Maps and profiles, which now links to it.
+- **How we’re doing:** the Localo score for each salon, before and after round 1 of the profile fixes, what is already in place at both, and the Dec 18 edits still waiting for Google’s review.
+- **What raises the score:** review replies, posts, photos, new reviews and small fixes, most first, with a status for each salon.
+- **What not to chase,** and why, plus the rules for any profile change.
+
+See it: [the checklist block](?path=/story/seo-progress-channel-blocks--gbp-checklist-dec-18).
+
+</Page>

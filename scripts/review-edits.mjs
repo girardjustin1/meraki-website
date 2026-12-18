@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec18GbpChecklist.mdx', title: 'Project record/Dec 18 · Google profile checklist', status: 'in-review' },
   { file: 'Dec14OwnerPortrait.mdx', title: 'Project record/Dec 14 · Owner portrait', status: 'in-review' },
   { file: 'Dec16HydraAftercare.mdx', title: 'Project record/Dec 16 · Two aftercare lines off the HydraFacials page', status: 'in-review' },
   { file: 'Dec16CareersEmail.mdx', title: 'Project record/Dec 16 · One apply address on the careers page', status: 'in-review' },

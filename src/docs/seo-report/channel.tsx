@@ -56,6 +56,7 @@ export const SEO_PAGE_GROUPS: Record<string, string> = {
   'Where we show up': 'Google Maps (local)',
   Listings: 'Google Maps (local)',
   Reviews: 'Google Maps (local)',
+  'Google profile checklist': 'Google Maps (local)',
   'Google Ads': 'Paid',
   'Service demand': 'Market',
   Competitors: 'Market',
