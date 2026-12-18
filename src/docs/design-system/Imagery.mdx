@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { Callout, Cta, CtaRow, DocTable, More, Page, PageHeader, Points, SITE_KIT, docs, story } from '../components';
-import { GiftCards, HomeAndFamilies, ImageFacts, Pitch, Portraits, Salons, Services, Team, counts } from './imagery-sections';
+import { GiftCards, HomeAndFamilies, ImageFacts, OwnerPortrait, Pitch, Portraits, Salons, Services, Team, counts } from './imagery-sections';
 import { CutPaperInUse, CutPaperShots, IlloFacts, PaintedInUse, PaintedShots, RuledOut, SwanStrokeInUse, SwanStrokeShots, VectorProof } from './illustration-sections';
 import { FrameTypes as CombinedTeaser } from './compare-sections';
 
@@ -252,6 +252,10 @@ Bright, clean, slightly warm, medium contrast. No filters, no film grain, no dar
 </Callout>
 
 ## Meraki's own
+
+The owner’s portrait, added Dec 14, 2026, for “A word from our owner” on the About page: her own headshot, cut to the block’s 2:3 capsule around her face, with the background trimmed and all metadata removed. Data: `src/v2/data/aboutContent.ts`. File: `public/images/about/owner.jpg`.
+
+<OwnerPortrait />
 
 The gift card image is Meraki's, taken from merakispainc.com. Data: `src/data/images.ts`. File: `public/images/meraki/`. Five "hand holding the gift card" options are kept for comparison under [Design System › Components › Gift card section](?path=/story/design-system-components-gift-card-section--compare-all).
 

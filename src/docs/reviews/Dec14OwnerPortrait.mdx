@@ -1,0 +1,73 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 14 · Owner portrait" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 14 and Dec 18, 2026"
+  title={
+    <>
+      The owner’s portrait, <em>in place of her initials</em>
+    </>
+  }
+  lead="“A word from our owner” on the About page has shown her initials since Dec 8, waiting for a photo she is happy to use. Her headshot is in now. It is the only place on the site with the owner’s note: the home page, Plan your visit, the careers pages and the Journal don’t carry it."
+  chips={['Dec 14, 2026', 'Dec 18, 2026', 'About page', 'Not live yet']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href="?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-owner-portrait-dec-18">
+        See it on the About page
+      </Cta>
+      <Cta href={docs('Project record/Dec 8 · Owner quote')}>The quote, Dec 8</Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was asked                                                     | Done                                                                                                                                                                                           | Where                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Her portrait in “A word from our owner”, in place of the initials. | Her own headshot, in the block’s rounded capsule, beside her quote on a wide screen and above it on a phone.                                                                                   | [Before](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-initials-before-dec-14) · [After](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-portrait-dec-14) · [Phone](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-portrait-mobile-dec-14) · [Three widths](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-portrait-sizes-dec-14) |
+| Crop to match the block, face centered, the background mostly out. | First cut to a 2:3 capsule around her face; zoomed out to a 3:4 capsule later the same day, Justin’s pick (below).                                                                             | [About page](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about) · [About on a phone](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-mobile)                                                                                                                                                                                                                                |
+| Sized for how it shows, never scaled up; no camera data.           | First 341 × 512 (29 KB); now the whole 512 × 512 square (49 KB), cropped by the frame, about 2.3× the desktop width and 3.6× the phone width. Location, camera and color-profile data removed. | [Image inventory](?path=/docs/design-system-imagery--docs)                                                                                                                                                                                                                                                                                                                                                    |
+| Alt text: her name and title.                                      | “Krysteen Ng, Founder and CEO”.                                                                                                                                                                |                                                                                                                                                                                                                                                                                                                                                                                                               |
+| No layout shift.                                                   | The picture carries its width and height inside a fixed frame, and loads only as it nears the screen, since the block sits below the first screen.                                             |                                                                                                                                                                                                                                                                                                                                                                                                               |
+| The same picture wherever the owner’s note is shown.               | Every owner-note story reads the same data, so the draft, the Dec 8 quote and the Dec 9 title stories all show the portrait too.                                                               | [Dec 8 quote](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-note-chosen-dec-8) · [Dec 9 title](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-title-dec-9)                                                                                                                                                                                                             |
+
+</DocTable>
+
+## Zoomed out, later on Dec 14
+
+Justin asked for the photo zoomed out a little more. Her original is a close selfie that her face already fills, so there is no more picture above or below her face. The only real zoom-out is a wider frame, which shows more of the photo’s width. The file is now the whole 512 × 512 square (49 KB, still no camera data), and the frame decides how much of it shows.
+
+<DocTable>
+
+| Option                                | What it shows                                                                                    | Verdict                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| 2:3 capsule (the first version)       | 67% of the width. Her face fills most of the frame.                                              | Too close, Justin said.                                             |
+| 3:4 capsule                           | 75% of the width. Face drawn about 11% smaller.                                                  | Chosen by Justin, now on the About page.                            |
+| 4:5 capsule                           | 80% of the width. Face drawn about 17% smaller. A sliver of a parked car shows at the left edge. | The front-runner until Justin chose 3:4.                            |
+| Circle                                | The whole photo. Face drawn about 33% smaller, with the sun flare and the parking lot in view.   | The most zoomed out, and the busiest background.                    |
+| The photo shrunk inside the 2:3 frame | Empty bands above and below. A flat color can’t blend into sky and parking lot.                  | Ruled out. Filling the bands with made-up picture is not an option. |
+
+</DocTable>
+
+[All five side by side](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-portrait-zoom-options-dec-14) · [On a phone](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-portrait-zoom-options-mobile-dec-14) · [The whole block, 2:3 vs 3:4](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--owner-portrait-first-vs-chosen-dec-14)
+
+For more room than this, the owner would need to send a wider or larger original. The frame is set in `ownerNote.portraitFrame` in `src/v2/data/aboutContent.ts`.
+
+## Dec 18: her photo goes on the About page
+
+On Dec 18 Justin decided to show her photo, framed as the 3:4 capsule he chose on Dec 14. Nothing else in the block changes: her quote, name and title are the words she chose, and the alt text is her name and title.
+
+[The About page with her photo](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-owner-portrait-dec-18) · [On a phone](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--about-owner-portrait-mobile-dec-18)
+
+<Callout tone="note" title="To go back to her initials">
+  Set `OWNER_PORTRAIT_READY` to false in `src/v2/data/aboutContent.ts`.
+</Callout>
+
+</Page>

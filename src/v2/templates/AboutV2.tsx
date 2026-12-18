@@ -41,7 +41,13 @@ export function OwnerNoteBlock({ note, production: asProduction }: { note: Owner
       <div className={`${c.owner} ${filled && !note.draft ? '' : c.ownerEmpty}`}>
         <div className={c.ownerMedia}>
           {note.portrait ? (
-            <MaskedImage image={note.portrait} shape="capsule" focus="50% 40%" />
+            <MaskedImage
+              image={note.portrait}
+              shape={note.portraitFrame?.shape ?? 'capsule'}
+              ratio={note.portraitFrame?.shape === 'circle' ? undefined : note.portraitFrame?.ratio}
+              focus={note.portraitFrame?.focus ?? '50% 40%'}
+              sizes="(max-width: 44rem) 9rem, 14rem"
+            />
           ) : (
             <div className={`${c.ownerBlank} ${note.name ? c.ownerInitials : ''}`} aria-hidden="true">
               {/* Initials stand in until there is a photo; with no name yet, the slot says what goes here. */}

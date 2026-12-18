@@ -5,6 +5,7 @@
 import { photoLookImages as lookImages } from '../../data/lookImages';
 import { photoImages as images, type SiteImage } from '../../data/images';
 import { locations } from '../../data/locations';
+import { ownerNote } from '../../v2/data/aboutContent';
 import { photoPortraits as portraits, photoTeamPhotos as teamPhotos } from '../../v2/data/images';
 import { Facts, ImageGrid, ImageTile, type Mask } from '../components';
 
@@ -16,14 +17,14 @@ const salonPhotos = locations.flatMap((l) => l.photos.map((photo): [string, Site
 /** The pitch set: everything in `images` that lives in public/images/concepts. */
 const pitch = entries(images).filter(([, image]) => image.src.includes('/images/concepts/'));
 
-const all: SiteImage[] = [...lookSet.map(([, i]) => i), ...pitch.map(([, i]) => i), ...Object.values(portraits), ...Object.values(teamPhotos), ...salonPhotos.map(([, i]) => i), images.giftCards];
+const all: SiteImage[] = [...lookSet.map(([, i]) => i), ...pitch.map(([, i]) => i), ...Object.values(portraits), ...Object.values(teamPhotos), ...salonPhotos.map(([, i]) => i), images.giftCards, ...(ownerNote.portrait ? [ownerNote.portrait] : [])];
 const real = all.filter((i) => !i.concept).length;
 
 export const ImageFacts = () => (
   <Facts
     items={[
       [String(all.length), 'Images in the data files'],
-      [String(real), 'Real: salon photos and Meraki’s gift card image'],
+      [String(real), 'Real: salon photos, the owner’s portrait and Meraki’s gift card image'],
       [String(all.length - real), 'Placeholders to replace before launch'],
       ['3', 'Kinds of photo, never mixed in one frame'],
     ]}
@@ -46,6 +47,10 @@ export const Team = () => <Tiles list={entries(teamPhotos).map(([k, i]) => [`tea
 
 /** Mode C: the real rooms. */
 export const Salons = () => <Tiles list={salonPhotos.map(([name, i]) => [`${name} · ${i.src.split('/').slice(-1)[0]}`, i])} mask="card" ratio="4 / 3" min={230} />;
+
+/** The owner's portrait (Dec 14, 2026), in the About page's capsule. */
+export const OwnerPortrait = () =>
+  ownerNote.portrait ? <Tiles list={[['ownerNote.portrait', ownerNote.portrait]]} mask="capsule" ratio={ownerNote.portraitFrame?.ratio} min={200} /> : null;
 
 export const GiftCards = () => <Tiles list={[['images.giftCards', images.giftCards]]} mask="card" ratio="3 / 2" min={300} />;
 

@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SideBySide } from './sizes/SideBySide';
 import { sampleArticles } from '../../journal/sample-articles';
-import { ownerNote, type OwnerNote } from '../data/aboutContent';
+import { ownerNote, ownerPortraitFrames, type OwnerNote, type PortraitFrame } from '../data/aboutContent';
+import { MaskedImage } from '../components/ui';
 import { AboutV2, OwnerNoteBlock, StepInside } from './AboutV2';
 import { BeforeYouBookV2 } from './BeforeYouBookV2';
 import { FaqsV2 } from './FaqsV2';
@@ -54,7 +56,7 @@ export const OwnerNoteProduction: Story = {
     </>
   ),
 };
-/** The quote the owner chose on Dec 2, 2026, as the live site shows it. Her initials stand in until there is a photo. */
+/** The quote the owner chose on Dec 2, 2026, as the live site shows it. Her initials stood in until her portrait arrived on Dec 14. */
 export const OwnerNoteChosenDec8: Story = { tags: ['completed'], name: 'About · Owner note, the owner’s own quote (Dec 8)', render: () => <OwnerNoteBlock note={ownerNote} production /> };
 export const OwnerNoteChosenMobileDec8: Story = {
   tags: ['completed'],
@@ -65,6 +67,93 @@ export const OwnerNoteChosenMobileDec8: Story = {
 
 /** Her title under the quote, as she asked on Dec 9, 2026. */
 export const OwnerTitleDec9: Story = { tags: ['completed'], name: 'About · Owner note, Founder and CEO (Dec 9)', render: () => <OwnerNoteBlock note={ownerNote} production /> };
+/**
+ * Dec 14, 2026. Her portrait replaces the initials: before and after, at desktop,
+ * on a phone and at the three review widths. The other owner-note stories above
+ * show the portrait too, as they read the same data.
+ */
+export const OwnerInitialsBeforeDec14: Story = {
+  tags: ['in-review'],
+  name: 'About · Owner note, before: initials (Dec 14)',
+  render: () => <OwnerNoteBlock note={{ ...ownerNote, portrait: undefined }} production />,
+};
+export const OwnerPortraitDec14: Story = { tags: ['in-review'], name: 'About · Owner note, her portrait (Dec 14)', render: () => <OwnerNoteBlock note={ownerNote} production /> };
+export const OwnerPortraitMobileDec14: Story = {
+  tags: ['in-review'],
+  name: 'About · Owner note, her portrait (Dec 14, mobile)',
+  globals: mobile,
+  render: () => <OwnerNoteBlock note={ownerNote} production />,
+};
+/** Dec 18, 2026: Justin decided to show her photo on the About page, in the 3:4 capsule he chose on Dec 14. The whole page, as it goes live. */
+export const AboutOwnerPortraitDec18: Story = { tags: ['in-review'], name: 'About · Her photo on the About page (Dec 18)', render: () => <AboutV2 /> };
+export const AboutOwnerPortraitMobileDec18: Story = { tags: ['in-review'], name: 'About · Her photo on the About page (Dec 18, mobile)', globals: mobile, render: () => <AboutV2 /> };
+export const OwnerPortraitSizesDec14: Story = {
+  tags: ['in-review'],
+  name: 'About · Owner note, her portrait (Dec 14, three widths)',
+  render: (_args, context) => <SideBySide storyId={`${context.componentId}--owner-portrait-dec-14`} />,
+};
+/**
+ * Dec 14, 2026, later: Justin asked for her photo "zoomed out a little bit more".
+ * Her original is a 512 × 512 selfie that her face already fills, so there is no
+ * more picture above or below. The frames below show more of its width instead;
+ * each is drawn at the block's real column width (14rem), so the face sizes can
+ * be compared. (c), shrinking the photo inside the 2:3 frame, is shown for
+ * completeness: it leaves bands a flat color cannot blend into the sky and
+ * parking lot, and filling them with made-up picture is ruled out for a real
+ * person's portrait.
+ */
+const zoomOptions: { key: string; label: string; note: string; frame?: PortraitFrame }[] = [
+  { key: 'today', label: 'Today: 2:3 capsule', note: 'Shows 67% of the photo’s width. Her face fills most of the frame.', frame: ownerPortraitFrames.twoByThree },
+  { key: 'b34', label: '(b) 3:4 capsule, chosen', note: 'Shows 75% of the width. Face drawn about 11% smaller. Justin’s pick, now on the About page.', frame: ownerPortraitFrames.threeByFour },
+  { key: 'b45', label: '(b) 4:5 capsule', note: 'Shows 80% of the width. Face drawn about 17% smaller.', frame: ownerPortraitFrames.fourByFive },
+  { key: 'a', label: '(a) Circle, the whole photo', note: 'Shows all of it. Face drawn about 33% smaller, with the sun flare and a parked car in view.', frame: ownerPortraitFrames.circle },
+  { key: 'c', label: '(c) Shrunk inside 2:3, ruled out', note: 'Leaves empty bands above and below that a flat color cannot blend into.' },
+];
+
+function ZoomOptions() {
+  const portrait = ownerNote.portrait;
+  if (!portrait) return <p>No portrait set.</p>;
+  return (
+    <div className="v2" style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'flex-start', padding: '2rem', background: 'var(--v2-soft)' }}>
+      {zoomOptions.map((o) => (
+        <div key={o.key} style={{ width: '14rem' }}>
+          {o.frame ? (
+            <MaskedImage image={portrait} shape={o.frame.shape} ratio={o.frame.shape === 'circle' ? undefined : o.frame.ratio} focus={o.frame.focus} sizes="14rem" />
+          ) : (
+            <div style={{ aspectRatio: '2 / 3', borderRadius: '999px', overflow: 'hidden', background: 'var(--v2-soft)', outline: '1px dashed var(--color-line-200)', display: 'grid', placeItems: 'center' }}>
+              <img src={portrait.src} alt="" width={portrait.width} height={portrait.height} style={{ width: '87%', height: 'auto' }} />
+            </div>
+          )}
+          <p style={{ margin: '0.75rem 0 0.25rem', fontWeight: 700 }}>{o.label}</p>
+          <p style={{ margin: 0, fontSize: '0.875rem' }}>{o.note}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const OwnerPortraitZoomOptionsDec14: Story = {
+  tags: ['in-review'],
+  name: 'About · Owner portrait, zoom-out options (Dec 14)',
+  render: () => <ZoomOptions />,
+};
+export const OwnerPortraitZoomOptionsMobileDec14: Story = {
+  tags: ['in-review'],
+  name: 'About · Owner portrait, zoom-out options (Dec 14, mobile)',
+  globals: mobile,
+  render: () => <ZoomOptions />,
+};
+/** The whole block with the first 2:3 frame and Justin’s pick, the 3:4 capsule, one above the other. */
+export const OwnerPortraitFirstVsChosenDec14: Story = {
+  tags: ['in-review'],
+  name: 'About · Owner note, 2:3 first vs 3:4 chosen (Dec 14)',
+  render: () => (
+    <>
+      <OwnerNoteBlock note={{ ...ownerNote, portraitFrame: ownerPortraitFrames.twoByThree }} production />
+      <OwnerNoteBlock note={ownerNote} production />
+    </>
+  ),
+};
 /** The founding story, approved by the owner Dec 9, 2026, at the top of "What Meraki means". Scroll to the section under the hero. */
 export const AboutFoundingStoryDec9: Story = { tags: ['completed'], name: 'About · The founding story (Dec 9)', render: () => <AboutV2 /> };
 /** The general hours answer ("What are your opening hours?") ends with the holiday sentence, from the same field as the location pages. */
