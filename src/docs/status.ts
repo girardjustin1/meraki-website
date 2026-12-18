@@ -45,7 +45,7 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 18 Owner portrait on the About page',
     status: 'in-review',
     detail: 'Dec 18: Justin decided to show her photo. Her own headshot in “A word from our owner” on the About page, in place of her initials, all metadata removed and loaded only as it nears the screen. Zoomed out the same day at Justin’s ask: five framings compared side by side, and he chose the 3:4 capsule, which shows more of the photo than the first 2:3 one.',
-    where: 'Local branch, not live yet. Justin decided on Dec 18 to show her photo.',
+    where: 'Live on the site (About page) and in the online library since Dec 18, 2026. Justin OK’d it on Dec 18.',
     links: [
       ['What changed', docs('Project record/Dec 14 · Owner portrait')],
       ['The About page', story(`${NOV15}/About & visit`, 'About Owner Portrait Dec 18')],

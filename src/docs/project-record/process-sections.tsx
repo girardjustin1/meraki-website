@@ -212,7 +212,7 @@ export const Rounds = () => (
       {
         date: 'Dec 18, 2026',
         title: 'Round 22 · Owner portrait',
-        status: 'now',
+        status: 'done',
         body: 'Her own headshot in “A word from our owner” on the About page, in place of her initials.',
         links: [['Review page', docs('Project record/Dec 14 · Owner portrait')]],
       },
