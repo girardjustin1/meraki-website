@@ -3,6 +3,8 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { AI_CRAWLER_POLICY, AI_CRAWLERS, CLARITY_ID, GA4_ID, PRODUCTION_ORIGIN } from '../../config/launch.mjs';
 import { GET as robotsTxt } from '../../pages/robots.txt';
 import lynnfieldCopy from './samples/lynnfield-copy.dec11.md?raw';
+import legacySitemap from '../../../public/sitemap-legacy.xml?raw';
+import vercel from '../../../vercel.json';
 
 /**
  * What the site tells search engines and AI assistants, and what it loads to
@@ -15,6 +17,10 @@ import lynnfieldCopy from './samples/lynnfield-copy.dec11.md?raw';
  *   made after each build from the page itself (src/integrations/agent-pages.mjs).
  *   The story shows the start of one copy as it was built on Dec 11, 2026.
  * - Measurement: GA4 only. Microsoft Clarity was paused on Dec 11, 2026.
+ * - Old addresses (Dec 19, 2026): the Wix-era addresses Google still showed now
+ *   reach their new page in one redirect, and public/sitemap-legacy.xml (temporary,
+ *   until about Jan 30, 2027) asks Google to recrawl them. Read from vercel.json
+ *   and that file, so the story stays true if either changes.
  */
 const meta = {
   title: 'Components/Site components/Files for search and AI',
@@ -119,6 +125,57 @@ function Tracking() {
   );
 }
 
+/** The old addresses in the temporary sitemap, each with the page it now lands on, from vercel.json. */
+function OldAddresses() {
+  const redirects = (vercel as { redirects: { source: string; destination: string; statusCode?: number }[] }).redirects;
+  const landing = (path: string) => {
+    const exact = redirects.find((r) => r.source === path);
+    if (exact) return exact.destination;
+    const wild = redirects.find((r) => !('has' in r) && r.source !== '/:path*' && r.source.endsWith('/:path*') && path.startsWith(r.source.slice(0, -'/:path*'.length) + '/'));
+    return wild ? wild.destination : `${path}/`;
+  };
+  const paths = [...legacySitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  const reviews = redirects.filter((r) => r.source.startsWith('/review/') && r.source.endsWith('/'));
+  return (
+    <Frame title="Old addresses: one redirect each (Dec 19)">
+      <p>
+        After the switch from Wix, Google still showed {paths.length} old addresses in its results; the two we checked (/nails and /contact) it last visited before the switch.
+        Most took two redirects to reach their new page: first Vercel added a slash, then the redirect ran. Now Vercel reads the redirects first, so each old address lands in one step. A temporary list of them, linked
+        from robots.txt, asks Google to visit them again and see where they go. The list comes out around Jan 30, 2027.
+      </p>
+      <table style={table}>
+        <thead>
+          <tr>
+            <th style={cell}>Old address</th>
+            <th style={cell}>Lands on</th>
+            <th style={cell}>Redirects</th>
+          </tr>
+        </thead>
+        <tbody>
+          {paths.map((path) => (
+            <tr key={path}>
+              <td style={cell}>
+                <code>{path}</code>
+              </td>
+              <td style={cell}>
+                <code>{landing(path)}</code>
+              </td>
+              <td style={cell}>1</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        The review shortcuts take one step too, with or without the slash: {reviews.map((r) => r.source).join(' and ')} go straight to that salon’s Google review form. They have
+        been live since launch.
+      </p>
+      <div style={label}>{PRODUCTION_ORIGIN}/sitemap-legacy.xml</div>
+      <pre style={file}>{legacySitemap.trim()}</pre>
+    </Frame>
+  );
+}
+
+export const OldAddressesDec19: Story = { name: 'Old addresses: one redirect each (Dec 19)', tags: ['in-review'], render: () => <OldAddresses /> };
 export const RobotsDec11: Story = { name: 'robots.txt · AI crawlers allowed (Dec 11)', tags: ['completed'], render: () => <Robots /> };
 export const AgentCopyDec11: Story = { name: 'A page as an AI assistant reads it (Dec 11)', tags: ['completed'], render: () => <AgentCopy /> };
 export const TrackingDec11: Story = { name: 'What loads to measure visits: Clarity paused (Dec 11)', tags: ['completed'], render: () => <Tracking /> };

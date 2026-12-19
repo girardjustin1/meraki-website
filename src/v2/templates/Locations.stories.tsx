@@ -3,6 +3,8 @@ import { getLocationV2 } from '../data/site';
 import { LocationPageV2 } from './LocationPageV2';
 import { LocationsIndexV2 } from './LocationsIndexV2';
 import { salonSchema, specialHours } from '../data/salonSchema';
+import { salonGuides } from '../data/locationContent';
+import { sampleArticlesV2 } from '../data/sampleArticlesV2';
 
 /**
  * Locations index (two salon cards, map, availability matrix) and the
@@ -150,4 +152,19 @@ export const NewburyportAcrylicMobileDec15: Story = {
   name: 'Newburyport · Acrylic Nails in Book a service (Dec 15, mobile)',
   globals: mobile,
   render: () => <LocationPageV2 location={newburyport} />,
+};
+
+// Dec 19, 2026: journal guides on each salon page (waxing, gel aftercare, lash aftercare), each only
+// where its service is offered. Same selection as the built page (salonGuides); the article cards
+// come from the Storybook copies of the real articles.
+export const LynnfieldGuidesDec19: Story = {
+  tags: ['in-review'],
+  name: 'Lynnfield · Guides from the journal (Dec 19)',
+  render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
+};
+export const NewburyportGuidesMobileDec19: Story = {
+  tags: ['in-review'],
+  name: 'Newburyport · Guides from the journal (Dec 19, mobile)',
+  globals: mobile,
+  render: () => <LocationPageV2 location={newburyport} articles={salonGuides(newburyport, sampleArticlesV2)} />,
 };

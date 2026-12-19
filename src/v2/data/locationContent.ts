@@ -7,6 +7,7 @@
 import { NEWBURYPORT_STREET, newburyportStreet } from '../../data/locations';
 import { policies } from '../../data/policies';
 import { getService, isPublishedService, type Service, type ServiceFamily } from '../../data/services';
+import type { ArticleSummary } from '../../journal/types';
 import type { Faq } from '../components/sections';
 import { benefits, locationsV2, mainFamilies, offersFamily, serviceAtSalon, type LocationSlug, type LocationV2 } from './site';
 
@@ -89,6 +90,24 @@ export const familyStatus = (location: LocationV2, familySlug: string): FamilySt
 };
 
 export const familiesAt = (location: LocationV2): ServiceFamily[] => mainFamilies.filter((f) => familyStatus(location, f.slug).state === 'offered');
+
+/**
+ * Journal guides linked from each salon page (Dec 19, 2026): the three that Google shows but few
+ * click, so more of the site points at them. Each shows only where its service is offered.
+ */
+export const SALON_GUIDES: [articleSlug: string, familySlug: string][] = [
+  ['how-long-should-hair-be-before-waxing', 'waxing'],
+  ['gel-manicure-aftercare', 'nails-and-pedicures'],
+  ['lash-extension-aftercare', 'lashes'],
+];
+
+/** The salon guides, in that order, from the articles given (the live ones on the site, samples in Storybook). */
+export const salonGuides = (location: LocationV2, articles: ArticleSummary[]): ArticleSummary[] => {
+  const offered = new Set(familiesAt(location).map((f) => f.slug));
+  return SALON_GUIDES.filter(([, family]) => offered.has(family))
+    .map(([slug]) => articles.find((a) => a.slug === slug))
+    .filter((a): a is ArticleSummary => Boolean(a));
+};
 
 export interface Elsewhere {
   family: ServiceFamily;

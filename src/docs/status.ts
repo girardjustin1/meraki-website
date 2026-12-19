@@ -42,6 +42,29 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 19 Salon pages link to three guides',
+    status: 'in-review',
+    detail:
+      'Both salon pages now end their questions section with the “From the journal” row the service pages already use: how long hair should be before waxing, gel manicure aftercare and lash extension aftercare, each only where its service is offered. Links only. New titles, descriptions and a booking line for the guides come later, after the copywriter and the SEO check.',
+    where: 'Live on the site (old addresses, robots.txt) and in the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
+    links: [
+      ['Lynnfield', story(`${NOV15}/Locations`, 'Lynnfield Guides Dec 19')],
+      ['Newburyport, mobile', story(`${NOV15}/Locations`, 'Newburyport Guides Mobile Dec 19')],
+      ['What changed', docs('Project record/Dec 19 · Salon pages link to three guides')],
+    ],
+  },
+  {
+    title: 'Dec 19 Old addresses in one redirect',
+    status: 'in-review',
+    detail:
+      'The old Wix addresses Google still shows (/nails, /contact, /services, /massage and others) now reach their new page in one redirect instead of two, and a temporary list linked from robots.txt asks Google to visit them again (it comes out around Jan 30, 2027). The review shortcuts also take one step without the slash. Nothing changes for visitors.',
+    where: 'Live on the site (both salon pages) and in the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
+    links: [
+      ['Old addresses', story('Components/Site components/Files for search and AI', 'Old Addresses Dec 19')],
+      ['What changed', docs('Project record/Dec 19 · Old addresses in one redirect')],
+    ],
+  },
+  {
     title: 'Dec 18 Google profile checklist',
     status: 'in-review',
     detail:

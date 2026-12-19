@@ -1,16 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { LocationPageV2, locationHeroSizes } from '../../v2/templates/LocationPageV2';
-import { locationDescription, locationFaqs } from '../../v2/data/locationContent';
+import { locationDescription, locationFaqs, salonGuides } from '../../v2/data/locationContent';
 import { locationsV2, type LocationV2 } from '../../v2/data/site';
 import { breadcrumbSchema, faqSchema } from '../../lib/seo';
 import { salonSchema } from '../../v2/data/salonSchema';
+import { getLiveArticles } from '../../lib/journal';
+import type { ArticleSummary } from '../../journal/types';
 
-export function getStaticPaths() {
-  return locationsV2.map((location) => ({ params: { slug: location.slug }, props: { location } }));
+export async function getStaticPaths() {
+  const live = await getLiveArticles();
+  // Journal guides for this salon's services (Dec 19, 2026): see salonGuides in locationContent.ts.
+  return locationsV2.map((location) => ({ params: { slug: location.slug }, props: { location, articles: salonGuides(location, live) } }));
 }
 
-const { location } = Astro.props as { location: LocationV2 };
+const { location, articles } = Astro.props as { location: LocationV2; articles: ArticleSummary[] };
 const origin = Astro.site!.origin;
 
 // Name, address, phone, sameAs, booking, geo and hours: see src/v2/data/salonSchema.ts.
@@ -35,5 +39,5 @@ const business = salonSchema(location, origin);
     ),
   ]}
 >
-  <LocationPageV2 location={location} />
+  <LocationPageV2 location={location} articles={articles} />
 </BaseLayout>

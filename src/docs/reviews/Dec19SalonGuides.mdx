@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 19 · Salon pages link to three guides" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 19, 2026"
+  title={<>Three guides, <em>more ways in</em></>}
+  lead="Three journal guides show up in Google but are hardly ever clicked. Their service pages already link to them; now both salon pages do too, with the same “From the journal” row the service pages use. Links only, no new wording."
+  chips={['Dec 19, 2026', 'Links only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 19 · Old addresses in one redirect')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was found | Done | Where |
+| --- | --- | --- |
+| In the week after the switch, the waxing guide showed up 562 times in Google (average position 10.7), gel manicure aftercare 159 times (6.8) and lash extension aftercare 128 times (7.6). None was clicked. The waxing, nails and lashes service pages already link to them; the salon pages did not. | Both salon pages now end their questions section with a “From the journal” row of the three guides, each shown only where its service is offered (all three are offered at both salons today). The row, its heading and its “View all guides” button are the ones the service pages already use. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-guides-dec-19) · [Newburyport, mobile](?path=/story/prototypes-nov-15-2026-·-new-site-locations--newburyport-guides-mobile-dec-19) |
+
+</DocTable>
+
+<Callout title="Still to come">
+  New titles and descriptions for the three guides, and a “book this at your salon” ending for each, are being written now. They go through the copywriter and the SEO check before they are built.
+</Callout>
+
+<Callout title="How we’ll know it worked">
+  In Search Console, clicks and position for the three guides over the next 28 days.
+</Callout>
+
+## Checked
+
+- Each salon page links once to each of the three guides; the site’s link check finds no broken links.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

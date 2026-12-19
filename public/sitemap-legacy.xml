@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TEMPORARY. Old Wix addresses that Google still shows in results. Each one now
+  redirects (vercel.json) to its new page. Listing them here asks Google to
+  recrawl them and see the redirects. Remove this file and its line in
+  src/pages/robots.txt.ts around Jan 30, 2027.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.merakispainc.com/nails</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/contact</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/about</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/services</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/massage</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/beauty-1</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/blog</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/terms</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/faq</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.merakispainc.com/post/reopening-guest-guidelines</loc><lastmod>2026-12-19</lastmod></url>
+</urlset>
