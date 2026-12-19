@@ -20,6 +20,7 @@
     "review:edits": "node scripts/review-edits.mjs",
     "seo:report": "node scripts/seo-report-data.mjs",
     "seo:funnel": "node scripts/booking-funnel-data.mjs",
+    "seo:meevo": "node scripts/meevo-bookings-data.mjs",
     "seo:section": "node scripts/seo-report-section.mjs",
     "check:leaks": "node scripts/leak-check.mjs",
     "images": "node scripts/image-variants.mjs",

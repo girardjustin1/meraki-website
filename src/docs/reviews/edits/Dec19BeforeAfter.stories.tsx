@@ -15,3 +15,4 @@ export default {
 } satisfies Meta;
 
 export const BookingBeforeAfterDec19 = { ...reshow(SeoChannelsStories, 'BookingBeforeAfterDec19'), name: 'Channel blocks · Bookings and calls, before vs after (Dec 19)', tags: ['in-review'] };
+export const MeevoBookingsDec19 = { ...reshow(SeoChannelsStories, 'MeevoBookingsDec19'), name: 'Channel blocks · Appointments booked online, from Meevo (Dec 19)', tags: ['in-review'] };

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ByTool, ChannelIntro, ChannelMetrics, ChannelProgress, DecisionsWaiting, Scorecard } from './channel';
 import { CompetitorPricesReport } from './competitorprices';
 import { CompetitorNotes, SalonCompetitors } from './competitors';
-import { BookingBeforeAfter } from './beforeafter';
+import { BookingBeforeAfter, MeevoBookings } from './beforeafter';
 import { GbpChecklist } from './gbpchecklist';
 import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } from './geo';
 
@@ -100,6 +100,16 @@ export const BookingBeforeAfterDec19: Story = {
   render: () => (
     <div style={wide}>
       <BookingBeforeAfter />
+    </div>
+  ),
+};
+
+/** Dec 19: appointments booked online, from Meevo's own report, with the same dates in 2025. Reads src/data/meevo-bookings.public.json (npm run seo:meevo). Revenue only as a change. */
+export const MeevoBookingsDec19: Story = {
+  name: 'Appointments booked online, from Meevo (Dec 19)',
+  render: () => (
+    <div style={wide}>
+      <MeevoBookings />
     </div>
   ),
 };

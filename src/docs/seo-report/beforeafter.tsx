@@ -10,10 +10,12 @@
 import type { ReactNode } from 'react';
 import { Callout } from '../components';
 import data from '../../data/booking-funnel.public.json';
+import meevo from '../../data/meevo-bookings.public.json';
 import s from './report.module.css';
 import b from './beforeafter.module.css';
 
 type Funnel = typeof data;
+type Meevo = typeof meevo;
 type Salon = Funnel['afterBySalon']['newburyport'] & { bookClickTapsByPage: Record<string, number> };
 
 /* ——— Words and numbers ——— */
@@ -196,6 +198,34 @@ export function BeforeAfterWindows({ d = data }: { d?: Funnel }) {
 
 type Tile = { label: string; before: ReactNode; after: ReactNode; change?: string; bars?: [number, number]; note?: ReactNode };
 
+/** Before → after tiles, each with its change, two short bars and a note. */
+function Tiles({ tiles }: { tiles: Tile[] }) {
+  return (
+    <ul className={b.tiles}>
+      {tiles.map((t) => (
+        <li key={t.label} className={b.tile}>
+          <span className={b.tileLabel}>{t.label}, per day</span>
+          <span className={b.tileValues}>
+            <span className={b.tileBefore}>{t.before}</span>
+            <span className={b.arrow} aria-label="to">
+              →
+            </span>
+            <strong className={b.tileAfter}>{t.after}</strong>
+            {t.change && <span className={b.change}>{t.change}</span>}
+          </span>
+          {t.bars && (
+            <span className={b.mini} aria-hidden="true">
+              <span className={`${b.miniBar} ${b.before}`} style={{ width: `${(t.bars[0] / Math.max(...t.bars)) * 100}%` }} />
+              <span className={`${b.miniBar} ${b.after}`} style={{ width: `${(t.bars[1] / Math.max(...t.bars)) * 100}%` }} />
+            </span>
+          )}
+          {t.note && <span className={b.tileNote}>{t.note}</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function BeforeAfterScorecard({ d = data }: { d?: Funnel }) {
   const v = d.siteTraffic.sessions;
   const c = d.googleSearch.clicks;
@@ -225,15 +255,17 @@ export function BeforeAfterScorecard({ d = data }: { d?: Funnel }) {
       bars: [i.perDayBefore, i.perDayAfter],
     },
     {
+      // Dec 19, 2026: the like-for-like count is the headline (the old site only counted clicks out to Meevo).
       label: 'Visits that tapped Book',
       before: perDay(bk.before.perDay),
-      after: perDay(bk.after.perDay),
-      change: change(bk.before.perDay, bk.after.perDay),
-      bars: [bk.before.perDay, bk.after.perDay],
+      after: perDay(bk.afterSameMethodAsBefore.perDay),
+      change: change(bk.before.perDay, bk.afterSameMethodAsBefore.perDay),
+      bars: [bk.before.perDay, bk.afterSameMethodAsBefore.perDay],
       note: (
         <>
-          {share(bk.before.shareOfSessions)} of visits before, {share(bk.after.shareOfSessions)} now. Counted the old way (clicks out to Meevo), it is{' '}
-          {perDay(bk.afterSameMethodAsBefore.perDay)} a day, {share(bk.afterSameMethodAsBefore.shareOfSessions)} of visits, so part of the rise is the better count.
+          Counted the same way as the old site (clicks out to Meevo): {share(bk.before.shareOfSessions)} of visits before, {share(bk.afterSameMethodAsBefore.shareOfSessions)} now.
+          The new site also counts Book taps that stay on the page, which makes {perDay(bk.after.perDay)} a day ({change(bk.before.perDay, bk.after.perDay)}); the difference comes
+          from the fuller count.
         </>
       ),
     },
@@ -251,32 +283,92 @@ export function BeforeAfterScorecard({ d = data }: { d?: Funnel }) {
   return (
     <div className={s.root}>
       <BeforeAfterKey d={d} />
-      <ul className={b.tiles}>
-        {tiles.map((t) => (
-          <li key={t.label} className={b.tile}>
-            <span className={b.tileLabel}>{t.label}, per day</span>
-            <span className={b.tileValues}>
-              <span className={b.tileBefore}>{t.before}</span>
-              <span className={b.arrow} aria-label="to">
-                →
-              </span>
-              <strong className={b.tileAfter}>{t.after}</strong>
-              {t.change && <span className={b.change}>{t.change}</span>}
-            </span>
-            {t.bars && (
-              <span className={b.mini} aria-hidden="true">
-                <span className={`${b.miniBar} ${b.before}`} style={{ width: `${(t.bars[0] / Math.max(...t.bars)) * 100}%` }} />
-                <span className={`${b.miniBar} ${b.after}`} style={{ width: `${(t.bars[1] / Math.max(...t.bars)) * 100}%` }} />
-              </span>
-            )}
-            {t.note && <span className={b.tileNote}>{t.note}</span>}
-          </li>
-        ))}
-      </ul>
+      <Tiles tiles={tiles} />
       <p className={s.caption}>
         Data from Google Analytics (visits, Book and Call taps) and Search Console (clicks, times shown). {d.googleSearch.note ? `${d.googleSearch.note}.` : ''}
       </p>
     </div>
+  );
+}
+
+/* ——— 2b. Online bookings in Meevo (Dec 19, 2026) ——— */
+
+const MEEVO_ROWS = [
+  { key: 'lynnfield', name: 'Lynnfield' },
+  { key: 'newburyport', name: 'Newburyport' },
+  { key: 'both', name: 'Both salons' },
+] as const;
+const pct = (n: number) => {
+  const c = Math.round(n * 100);
+  return c === 0 ? 'about the same' : `${c > 0 ? '+' : '−'}${Math.abs(c)}%`;
+};
+/** A change as a verb: "rose 14%", "fell 2%". */
+const moved = (n: number) => {
+  const c = Math.round(n * 100);
+  return c === 0 ? 'held steady' : `${c > 0 ? 'rose' : 'fell'} ${Math.abs(c)}%`;
+};
+/** Two changes side by side in words: within 3 points reads as "about the same as". */
+const against = (now: number, then: number) => {
+  const gap = Math.round(now * 100) - Math.round(then * 100);
+  return Math.abs(gap) <= 3 ? 'about the same as' : gap > 0 ? 'more than' : 'less than';
+};
+
+/**
+ * Appointments booked online, from Meevo’s own report: the bookings themselves, not taps on the site.
+ * Counts and per-day change, with the same dates in 2025 beside them; revenue only as a change.
+ */
+export function MeevoBookings({ m = meevo }: { m?: Meevo }) {
+  const w = m.windows;
+  const both = m.salons.both;
+  const lyn = m.salons.lynnfield;
+  const tiles: Tile[] = MEEVO_ROWS.map(({ key, name }) => {
+    const { thisYear: t, lastYear: l } = m.salons[key];
+    const before = t.before.appointments / w.before.days;
+    const after = t.after.appointments / w.after.days;
+    return {
+      label: `${name}: appointments booked online`,
+      before: perDay(before),
+      after: perDay(after),
+      change: pct(t.appointmentsChange),
+      bars: [before, after],
+      note: (
+        <>
+          Same dates in 2025: {pct(l.appointmentsChange)}. New clients: {whole(t.before.newClients)} in {w.before.days} days, then {whole(t.after.newClients)} in {w.after.days}{' '}
+          days. Revenue from online bookings: {pct(t.revenueChange)} a day ({pct(l.revenueChange)} in 2025).
+        </>
+      ),
+    };
+  });
+  return (
+    <Figure
+      title="Appointments booked online, from Meevo"
+      takeaway={
+        <>
+          Across both salons, online bookings {moved(both.thisYear.appointmentsChange)} a day, {against(both.thisYear.appointmentsChange, both.lastYear.appointmentsChange)} over
+          the same dates last year ({pct(both.lastYear.appointmentsChange)}), so most of the rise is the holiday season. Lynnfield {moved(lyn.thisYear.appointmentsChange)},{' '}
+          {against(lyn.thisYear.appointmentsChange, lyn.lastYear.appointmentsChange)} its {pct(lyn.lastYear.appointmentsChange)} last year.
+        </>
+      }
+      caption={
+        <>
+          From Meevo’s online booking report, pulled {day(m.pulled)}. Same windows as the rest of this page; launch day, {day(w.launchDay)}, is left out. {m.notes.join(' ')}
+        </>
+      }
+    >
+      <BeforeAfterKey />
+      <Tiles tiles={tiles} />
+      <Numbers
+        head={['', 'Before (26 days)', 'After (8 days)', 'Change a day', 'Same dates 2025']}
+        rows={MEEVO_ROWS.flatMap(({ key, name }) => {
+          const { thisYear: t, lastYear: l } = m.salons[key];
+          return [
+            [`${name}: online appointments`, whole(t.before.appointments), whole(t.after.appointments), pct(t.appointmentsChange), pct(l.appointmentsChange)],
+            [`${name}: new clients`, whole(t.before.newClients), whole(t.after.newClients), pct(t.newClientsChange), pct(l.newClientsChange)],
+            [`${name}: revenue from online bookings`, '—', '—', pct(t.revenueChange), pct(l.revenueChange)],
+          ];
+        })}
+      />
+    </Figure>
   );
 }
 
@@ -539,6 +631,7 @@ export function BookingBeforeAfter({ d = data }: { d?: Funnel }) {
     <div>
       <BeforeAfterWindows d={d} />
       <BeforeAfterScorecard d={d} />
+      <MeevoBookings />
       <SalonFunnels d={d} />
       <EntryToBook d={d} />
       <LandingBeforeAfter d={d} />

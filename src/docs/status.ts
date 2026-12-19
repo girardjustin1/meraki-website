@@ -45,10 +45,11 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 19 Bookings and calls, before vs after',
     status: 'in-review',
     detail:
-      'A new SEO progress page for the owners: visits, Google clicks, Book taps and Call taps per day on the old site (Nov 14 – Dec 9) and the new site (Dec 11 – 18), each salon’s steps to booking, which first page leads to a booking, where visits land and come from, and what the numbers can’t tell us yet. Nothing changes on the website.',
+      'A new SEO progress page for the owners: visits, Google clicks, Book taps and Call taps per day on the old site (Nov 14 – Dec 9) and the new site (Dec 11 – 18), each salon’s steps to booking, which first page leads to a booking, where visits land and come from, and what the numbers can’t tell us yet. Added the same day: appointments booked online from Meevo’s own report, with the same dates in 2025 (revenue as a percent change only), and the Book-tap headline counted the same way as the old site (+20%). Nothing changes on the website.',
     where: 'On a local branch, waiting for Justin’s OK. Not in the online library yet.',
     links: [
       ['The page', docs('SEO progress/Results/Before vs after the redesign')],
+      ['Meevo bookings', story('SEO progress/Channel blocks', 'Meevo Bookings Dec 19')],
       ['What changed', docs('Project record/Dec 19 · Bookings and calls, before vs after')],
     ],
   },
