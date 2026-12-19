@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 19 Salon pages link to three guides',
+    status: 'in-review',
+    detail:
+      'Both salon pages now end their questions section with the “From the journal” row the service pages already use: how long hair should be before waxing, gel manicure aftercare and lash extension aftercare, each only where its service is offered. Links only. New titles, descriptions and a booking line for the guides come later, after the copywriter and the SEO check.',
+    where: 'Branch old-urls-review-links-dec19, on Justin’s computer only. Waiting for Justin’s OK to publish.',
+    links: [
+      ['Lynnfield', story(`${NOV15}/Locations`, 'Lynnfield Guides Dec 19')],
+      ['Newburyport, mobile', story(`${NOV15}/Locations`, 'Newburyport Guides Mobile Dec 19')],
+      ['What changed', docs('Project record/Dec 19 · Salon pages link to three guides')],
+    ],
+  },
+  {
     title: 'Dec 19 Old addresses in one redirect',
     status: 'in-review',
     detail:

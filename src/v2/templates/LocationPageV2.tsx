@@ -6,7 +6,8 @@ import { Accent } from '../../lib/Accent';
 import { url } from '../../lib/asset';
 import { formatPrice } from '../../lib/format';
 import { photoSlots } from '../../data/realPhotos';
-import { ChipGrid, DarkBand, FaqSection, LocationMap, RatingLine, RealPhotoBand, ReviewCarousel, familyFromPrice } from '../components/sections';
+import type { ArticleSummary } from '../../journal/types';
+import { ChipGrid, DarkBand, FaqSection, JournalRow, LocationMap, RatingLine, RealPhotoBand, ReviewCarousel, familyFromPrice } from '../components/sections';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { ShellV2 } from '../components/ShellV2';
 import { BookButton, CheckList, Chevron, ClientTodo, Crumbs, MaskedImage, PhoneIcon, Pill, PinIcon, Rich, SectionIntro, Stars, TextLink, responsive } from '../components/ui';
@@ -106,7 +107,8 @@ const fullAddress = (l: LocationV2) => `${l.street}, ${l.city}, ${l.region} ${l.
 export const locationHeroSizes = (count: number) =>
   count === 1 ? '(max-width: 56rem) min(24rem, 92vw), min(32rem, 44vw)' : count === 2 ? '(max-width: 56rem) 46vw, min(19.5rem, 22vw)' : '(max-width: 56rem) 92vw, min(39rem, 46vw)';
 
-export function LocationPageV2({ location }: { location: LocationV2 }) {
+/** `articles`: journal guides for this salon's services (picked in src/pages/locations/[slug].astro). */
+export function LocationPageV2({ location, articles = [] }: { location: LocationV2; articles?: ArticleSummary[] }) {
   const { slug, name } = location;
   const content = locationContent[slug];
   const other = locationsV2.find((l) => l.slug !== slug)!;
@@ -396,6 +398,9 @@ export function LocationPageV2({ location }: { location: LocationV2 }) {
           <TextLink href="/policies/">Read our spa policies</TextLink>
         </p>
       </FaqSection>
+
+      {/* 8b. Guides from the journal (Dec 19, 2026) */}
+      <JournalRow articles={articles} title="From the *journal*" id="journal" />
 
       {/* 9. The other salon */}
       <section className={`container ${t.section}`} aria-labelledby="other" data-salon={other.slug}>
