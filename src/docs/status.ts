@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 19 Old addresses in one redirect',
+    status: 'in-review',
+    detail:
+      'The old Wix addresses Google still shows (/nails, /contact, /services, /massage and others) now reach their new page in one redirect instead of two, and a temporary list linked from robots.txt asks Google to visit them again (it comes out around Jan 30, 2027). The review shortcuts also take one step without the slash. Nothing changes for visitors.',
+    where: 'Branch old-urls-review-links-dec19, on Justin’s computer only. Waiting for Justin’s OK to publish.',
+    links: [
+      ['Old addresses', story('Components/Site components/Files for search and AI', 'Old Addresses Dec 19')],
+      ['What changed', docs('Project record/Dec 19 · Old addresses in one redirect')],
+    ],
+  },
+  {
     title: 'Dec 18 Google profile checklist',
     status: 'in-review',
     detail:

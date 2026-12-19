@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 19 · Old addresses in one redirect',
+            ['Docs', 'Edits'],
             'Dec 18 · Google profile checklist',
             ['Docs', 'Edits'],
             'Dec 14 · Owner portrait',

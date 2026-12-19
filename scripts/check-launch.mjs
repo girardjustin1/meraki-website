@@ -81,7 +81,8 @@ for (const [target, dir] of Object.entries(dirs)) {
   if (target === 'production' && indexable === 0) fail('production: no page is indexable');
 
   if (target === 'production') {
-    const sitemaps = readdirSync(dir).filter((f) => f.startsWith('sitemap') && f.endsWith('.xml'));
+    // sitemap-legacy.xml (temporary, until about Jan 30, 2027) lists old addresses on purpose; checked below.
+    const sitemaps = readdirSync(dir).filter((f) => f.startsWith('sitemap') && f.endsWith('.xml') && f !== 'sitemap-legacy.xml');
     const locs = sitemaps.flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
     const offDomain = locs.filter((l) => !l.startsWith(`${PRODUCTION_ORIGIN}/`));
     if (!locs.length) fail('production: sitemap has no URLs');
@@ -117,6 +118,7 @@ for (const [target, dir] of Object.entries(dirs)) {
       if (onSite && r.destination.includes('?')) fail(`redirect ${r.source} → ${r.destination}: sets its own query, which would mix with campaign tags`);
       if (onSite && [...(r.has ?? []), ...(r.missing ?? [])].some((c) => c.type === 'query')) fail(`redirect ${r.source}: matches on the query string`);
       if (/^https?:/.test(r.destination)) continue;
+      if (r.destination.includes(':')) continue; // the slash rules at the end (checked below)
       const dest = r.destination.split('?')[0];
       const target = dest.endsWith('/') ? join(dir, dest, 'index.html') : join(dir, dest);
       if (!existsSync(target)) fail(`redirect ${r.source} → ${r.destination}: destination not in the build`);
@@ -131,25 +133,47 @@ for (const [target, dir] of Object.entries(dirs)) {
     }
     console.log(`redirects: ${vercel.redirects.length} rules checked against the production build, none sets or matches a query (campaign tags pass through)`);
 
-    // With "trailingSlash": true, Vercel adds the slash (a 308) before it reads redirects and
-    // rewrites, so a rule only ever sees /blog/old-post/, never /blog/old-post. Sources match
-    // strictly: /blog/:path* does not match /blog/old-post/. So every page-like source needs a
-    // twin that ends in a slash. Exempt: files (a dot in the last segment, which Vercel leaves
-    // alone), the host rule, and /about → /about/, which only adds the slash itself.
-    // Checked against @vercel/routing-utils on Dec 10, 2026.
-    if (vercel.trailingSlash) {
+    // Trailing slash (Dec 19, 2026). Vercel's "trailingSlash": true adds the slash (a 308) BEFORE it
+    // reads redirects, so /nails took two hops (/nails → /nails/ → the new page). Instead, vercel.json
+    // leaves trailingSlash unset and ends its redirects with two rules of its own: add the slash to a
+    // path whose last segment has no dot, and drop it from a file path. Redirects run in order, so
+    // every old address above them is matched first and takes one hop. Checked against
+    // @vercel/routing-utils on Dec 19, 2026. These two must stay the LAST redirects.
+    if (vercel.trailingSlash !== undefined) fail('vercel.json: leave "trailingSlash" unset; the slash rules at the end of redirects do its job (one hop for old addresses)');
+    const slashRules = vercel.redirects.slice(-2);
+    if (slashRules[0]?.destination !== '/:path/' || slashRules[0]?.statusCode !== 308) fail('vercel.json: the second-to-last redirect must add the trailing slash (destination /:path/, 308)');
+    if (slashRules[1]?.destination !== '/:path' || slashRules[1]?.statusCode !== 308) fail('vercel.json: the last redirect must drop the slash from file paths (destination /:path, 308)');
+
+    // A request can still arrive with the slash (/nails/), and sources match strictly: /blog/:path*
+    // does not match /blog/old-post/. So every page-like source also needs a twin ending in a slash.
+    // Exempt: files (a dot in the last segment), the host rule, rules that only add the slash, and
+    // the slash rules themselves.
+    {
       let twins = 0;
-      for (const [kind, rules] of [['redirect', vercel.redirects], ['rewrite', vercel.rewrites ?? []]]) {
+      for (const [kind, rules] of [['redirect', vercel.redirects.slice(0, -2)], ['rewrite', vercel.rewrites ?? []]]) {
         const sources = new Set(rules.map((r) => r.source));
         for (const r of rules) {
           const last = r.source.split('/').pop();
           if (r.source.endsWith('/') || last.includes('.') || r.has || r.destination === `${r.source}/`) continue;
           // /blog/:path*/ also matches /blog/, so it is /blog's twin as well.
-          if (!sources.has(`${r.source}/`) && !sources.has(`${r.source}/:path*/`)) fail(`${kind} ${r.source}: no twin ${r.source}/, so it never matches on Vercel (the slash is added first)`);
+          if (!sources.has(`${r.source}/`) && !sources.has(`${r.source}/:path*/`)) fail(`${kind} ${r.source}: no twin ${r.source}/, so /…/ with a slash never matches`);
           else twins++;
         }
       }
-      console.log(`trailing slash: ${twins} redirect and rewrite sources each have a twin ending in /`);
+      console.log(`trailing slash: added by the last two redirects; ${twins} redirect and rewrite sources each have a twin ending in /`);
+    }
+
+    // Temporary legacy sitemap: every old address in it must redirect (an explicit rule, or the slash
+    // rule into a built page), and robots.txt must point at it. Remove with the file around Jan 30, 2027.
+    if (existsSync(join(dir, 'sitemap-legacy.xml'))) {
+      const legacy = [...readFileSync(join(dir, 'sitemap-legacy.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+      const explicit = new Set(vercel.redirects.map((r) => r.source));
+      for (const path of legacy) {
+        const viaRule = explicit.has(path) || vercel.redirects.some((r) => !r.has && r.source !== '/:path*' && r.source.endsWith('/:path*') && path.startsWith(r.source.slice(0, -'/:path*'.length) + '/'));
+        if (!viaRule && !existsSync(join(dir, path, 'index.html'))) fail(`legacy sitemap: ${path} neither has a redirect nor gets the slash into a built page`);
+      }
+      if (!robots.includes(`Sitemap: ${PRODUCTION_ORIGIN}/sitemap-legacy.xml`)) fail('production: robots.txt does not point at sitemap-legacy.xml');
+      console.log(`legacy sitemap: ${legacy.length} old addresses, each redirects in one hop (temporary, remove around Jan 30, 2027)`);
     }
 
     // Review shortcuts (/review/<salon>/): a 302 to Google's review form for that salon's own place ID, never in the sitemap.

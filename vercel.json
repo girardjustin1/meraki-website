@@ -3,7 +3,6 @@
   "framework": "astro",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true,
   "redirects": [
     {
       "source": "/:path*",
@@ -36,7 +35,10 @@
     { "source": "/review/lynnfield", "destination": "https://search.google.com/local/writereview?placeid=ChIJV3XXNqMN44kRC-YSbyTcjQI", "statusCode": 302 },
     { "source": "/review/lynnfield/", "destination": "https://search.google.com/local/writereview?placeid=ChIJV3XXNqMN44kRC-YSbyTcjQI", "statusCode": 302 },
     { "source": "/review/newburyport", "destination": "https://search.google.com/local/writereview?placeid=ChIJl9sAvH7h4okRlAH5k5C1Xv0", "statusCode": 302 },
-    { "source": "/review/newburyport/", "destination": "https://search.google.com/local/writereview?placeid=ChIJl9sAvH7h4okRlAH5k5C1Xv0", "statusCode": 302 }
+    { "source": "/review/newburyport/", "destination": "https://search.google.com/local/writereview?placeid=ChIJl9sAvH7h4okRlAH5k5C1Xv0", "statusCode": 302 },
+
+    { "source": "/:path((?!\\.well-known/)(?:[^/]+/)*[^/.]+)", "destination": "/:path/", "statusCode": 308 },
+    { "source": "/:path((?:[^/]+/)*[^/]+\\.\\w+)/", "destination": "/:path", "statusCode": 308 }
   ],
   "rewrites": [
     { "source": "/forum", "destination": "/api/gone" },

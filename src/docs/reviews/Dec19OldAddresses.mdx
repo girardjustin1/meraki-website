@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 19 · Old addresses in one redirect" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 19, 2026"
+  title={<>Old addresses, <em>one step</em></>}
+  lead="Google still showed the old Wix addresses in its results after the switch, and hardly anyone clicked them. This round makes each one reach its new page in a single redirect and asks Google to visit them again. Nothing changes for visitors on the current pages."
+  chips={['Dec 19, 2026', 'No change for visitors', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 18 · Google profile checklist')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What was found | Done | Where |
+| --- | --- | --- |
+| In the first week after the switch, old addresses such as /nails, /contact, /services and /massage still appeared in Google’s results, about 2,500 times, with under 1% clicked. Google last visited /nails and /contact before the switch. | Each old address now lands on its new page in one redirect instead of two. Vercel used to add the slash before it read the redirects; now the redirects come first and the slash is added last. | [Old addresses](?path=/story/components-site-components-files-for-search-and-ai--old-addresses-dec-19) |
+| Google needs a reason to visit the old addresses again. | A temporary list of the old addresses, linked from robots.txt, asks Google to recrawl them and see the redirects. It comes out around Jan 30, 2027. | [robots.txt](?path=/story/components-site-components-files-for-search-and-ai--robots-dec-11) |
+| The review shortcuts, /review/lynnfield/ and /review/newburyport/, have been live since launch. Without the slash they took two steps. | They now take one step either way, straight to that salon’s Google review form. No wording goes with them yet; the card, receipt or text wording waits for the owner. | [Old addresses](?path=/story/components-site-components-files-for-search-and-ai--old-addresses-dec-19) |
+
+</DocTable>
+
+<Callout title="How we’ll know it worked">
+  In Search Console, the old addresses should drop out of the results over the next few weeks while the new pages take their place, and the site’s click rate should rise. Checked again around Jan 8, 2027.
+</Callout>
+
+## Checked
+
+- A simulation of Vercel’s routing, old settings against new, on 32 addresses: the old addresses and review shortcuts go from two steps to one; every current page and file behaves as before. Campaign tags still pass through, because no rule touches the query.
+- The site’s checks pass, with two new ones: the slash rules stay last, and every address in the temporary list redirects.
+- The Storybook build passes.
+
+</Page>
