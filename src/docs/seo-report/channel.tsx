@@ -63,6 +63,7 @@ export const SEO_PAGE_GROUPS: Record<string, string> = {
   'Competitor websites': 'Market',
   'Competitor prices': 'Market',
   'Bookings and calls': 'Results',
+  'Before vs after the redesign': 'Results',
 };
 
 /** Link to an SEO progress page by its title, wherever its group puts it. */

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ByTool, ChannelIntro, ChannelMetrics, ChannelProgress, DecisionsWaiting, Scorecard } from './channel';
 import { CompetitorPricesReport } from './competitorprices';
 import { CompetitorNotes, SalonCompetitors } from './competitors';
+import { BookingBeforeAfter } from './beforeafter';
 import { GbpChecklist } from './gbpchecklist';
 import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } from './geo';
 
@@ -89,6 +90,16 @@ export const CompetitorsNewburyport: Story = {
     <div style={wide}>
       <SalonCompetitors salon="newburyport" />
       <CompetitorNotes />
+    </div>
+  ),
+};
+
+/** Dec 19: bookings and calls before vs after the redesign, per day. Reads src/data/booking-funnel.public.json (npm run seo:funnel). */
+export const BookingBeforeAfterDec19: Story = {
+  name: 'Bookings and calls, before vs after (Dec 19)',
+  render: () => (
+    <div style={wide}>
+      <BookingBeforeAfter />
     </div>
   ),
 };

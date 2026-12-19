@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 19 · Bookings and calls, before vs after" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 19, 2026"
+  title={
+    <>
+      Bookings and calls: <em>before vs after</em>
+    </>
+  }
+  lead="A new page in the SEO progress report that puts the old site and the new site side by side, per day: visits, Google clicks, Book taps and Call taps, then how each salon’s visitors get to booking. Nothing changes on the website."
+  chips={['Dec 19, 2026', 'SEO progress', 'Library only']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Results/Before vs after the redesign')}>
+        The page
+      </Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+- **New page:** Before vs after the redesign, under SEO progress → Results, after Bookings and calls, which now links to it.
+- **The two windows:** the old site from Nov 14 to Dec 9 and the new site from Dec 11. Launch day, Dec 10, mixes both and is left out, shown as a marker.
+- **Per day, before and after:** visits, clicks from Google Search, times the site showed in Google Search, visits that tapped Book, and Call taps, which the old site didn’t count.
+- **Each salon on the new site:** salon page, the “you’re going to Meevo” screen and what people did on it, Book and Call taps, and where the Book taps happened.
+- **Which first page leads to a booking,** where visitors land, and where visits come from, before and after.
+- **What this can’t tell us yet,** in plain words, including why there is no “before” for each salon.
+- **The data:** a weekly file from the SEO check, copied in by one command (`npm run seo:funnel`), so the “after” window grows each week without hand edits.
+
+See it: [the page block](?path=/story/seo-progress-channel-blocks--booking-before-after-dec-19).
+
+</Page>
