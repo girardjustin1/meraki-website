@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { BeforeAfterScorecard, BeforeAfterWindows, CantTellYet, ChannelsBeforeAfter, EntryToBook, LandingBeforeAfter, MeevoBookings, SalonFunnels } from '../beforeafter';
+
+<Meta title="SEO progress/Results/Before vs after the redesign" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · results · Dec 19, 2026"
+  title={
+    <>
+      Bookings and calls: <em>before vs after</em> the redesign
+    </>
+  }
+  lead="What visitors did on the old site, and what they have done since the new site went live on December 10. Every comparison is per day, because the two windows are different lengths."
+  chips={['Before: Nov 14 – Dec 9', 'Launch: Dec 10', 'After: Dec 11 – 18']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Results/Bookings and calls')}>
+        Bookings and calls
+      </Cta>
+      <Cta href={docs('SEO progress/Start here/Overview')}>All channels</Cta>
+    </CtaRow>
+  }
+/>
+
+<BeforeAfterWindows />
+
+## Per day, before and after
+
+<BeforeAfterScorecard />
+
+## Appointments booked online
+
+<MeevoBookings />
+
+## Each salon on the new site
+
+<SalonFunnels />
+
+## Which first page leads to a booking
+
+<EntryToBook />
+
+## Where visitors land
+
+<LandingBeforeAfter />
+
+## Where visits come from
+
+<ChannelsBeforeAfter />
+
+## What this can’t tell us yet
+
+<CantTellYet />
+
+</Page>

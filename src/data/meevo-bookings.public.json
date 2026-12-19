@@ -1,0 +1,108 @@
+{
+  "pulled": "2026-12-19",
+  "source": "Meevo, online booking report",
+  "windows": {
+    "before": {
+      "start": "2026-11-14",
+      "end": "2026-12-09",
+      "days": 26
+    },
+    "after": {
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "days": 8
+    },
+    "launchDay": "2026-12-10"
+  },
+  "salons": {
+    "lynnfield": {
+      "thisYear": {
+        "before": {
+          "appointments": 367,
+          "newClients": 15
+        },
+        "after": {
+          "appointments": 148,
+          "newClients": 9
+        },
+        "appointmentsChange": 0.311,
+        "newClientsChange": 0.95,
+        "revenueChange": 0.318
+      },
+      "lastYear": {
+        "before": {
+          "appointments": 430,
+          "newClients": 20
+        },
+        "after": {
+          "appointments": 162,
+          "newClients": 8
+        },
+        "appointmentsChange": 0.224,
+        "newClientsChange": 0.3,
+        "revenueChange": 0.137
+      }
+    },
+    "newburyport": {
+      "thisYear": {
+        "before": {
+          "appointments": 1056,
+          "newClients": 53
+        },
+        "after": {
+          "appointments": 352,
+          "newClients": 16
+        },
+        "appointmentsChange": 0.083,
+        "newClientsChange": -0.019,
+        "revenueChange": 0.156
+      },
+      "lastYear": {
+        "before": {
+          "appointments": 1092,
+          "newClients": 52
+        },
+        "after": {
+          "appointments": 376,
+          "newClients": 14
+        },
+        "appointmentsChange": 0.119,
+        "newClientsChange": -0.125,
+        "revenueChange": 0.121
+      }
+    },
+    "both": {
+      "thisYear": {
+        "before": {
+          "appointments": 1423,
+          "newClients": 68
+        },
+        "after": {
+          "appointments": 500,
+          "newClients": 25
+        },
+        "appointmentsChange": 0.142,
+        "newClientsChange": 0.195,
+        "revenueChange": 0.201
+      },
+      "lastYear": {
+        "before": {
+          "appointments": 1522,
+          "newClients": 72
+        },
+        "after": {
+          "appointments": 538,
+          "newClients": 22
+        },
+        "appointmentsChange": 0.149,
+        "newClientsChange": -0.007,
+        "revenueChange": 0.126
+      }
+    }
+  },
+  "notes": [
+    "The report counts every online booking, from the website, the Google profiles, Instagram or a saved link. It does not say where a booking came from.",
+    "The same dates in 2025 show the usual holiday rise, so the change this year is read against last year’s.",
+    "New-client counts are small, so a change in them is a signal to watch, not proof."
+  ]
+}

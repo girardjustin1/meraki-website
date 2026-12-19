@@ -1,0 +1,203 @@
+{
+  "title": "Bookings and calls: before vs after the redesign",
+  "pulled": "2026-12-19",
+  "windows": {
+    "before": {
+      "label": "Old Wix site",
+      "start": "2026-11-14",
+      "end": "2026-12-09",
+      "days": 26
+    },
+    "launchDay": {
+      "date": "2026-12-10",
+      "note": "Switch-over day, mixed old and new site: left out of both windows"
+    },
+    "after": {
+      "label": "New site",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "days": 8
+    }
+  },
+  "siteTraffic": {
+    "sessions": {
+      "before": 4152,
+      "after": 1502,
+      "perDayBefore": 159.7,
+      "perDayAfter": 187.8
+    },
+    "byChannel": {
+      "Organic Search": {
+        "before": 2144,
+        "after": 869
+      },
+      "Direct": {
+        "before": 1936,
+        "after": 609
+      },
+      "Unassigned": {
+        "before": 32,
+        "after": 4
+      },
+      "AI Assistant": {
+        "before": 19,
+        "after": 8
+      },
+      "Organic Social": {
+        "before": 16,
+        "after": 4
+      },
+      "Referral": {
+        "before": 5,
+        "after": 8
+      }
+    },
+    "topLandingBefore": [
+      {
+        "page": "/ (home)",
+        "sessions": 3707
+      },
+      {
+        "page": "/nails",
+        "sessions": 71
+      },
+      {
+        "page": "/services",
+        "sessions": 33
+      },
+      {
+        "page": "/contact",
+        "sessions": 31
+      },
+      {
+        "page": "/about",
+        "sessions": 28
+      }
+    ],
+    "topLandingAfter": [
+      {
+        "page": "/ (home)",
+        "sessions": 850
+      },
+      {
+        "page": "/locations/newburyport/",
+        "sessions": 319
+      },
+      {
+        "page": "/locations/lynnfield/",
+        "sessions": 140
+      },
+      {
+        "page": "/services/nails-and-pedicures/",
+        "sessions": 37
+      },
+      {
+        "page": "/book/",
+        "sessions": 36
+      }
+    ]
+  },
+  "googleSearch": {
+    "clicks": {
+      "before": 1451,
+      "after": 613,
+      "perDayBefore": 55.8,
+      "perDayAfter": 76.6
+    },
+    "impressions": {
+      "before": 5596,
+      "after": 3327,
+      "perDayBefore": 215.2,
+      "perDayAfter": 415.9
+    },
+    "note": "Dec 18 was not yet final in Search Console on Dec 19"
+  },
+  "bookingIntent": {
+    "metricBefore": "Sessions with an outbound click to Meevo (Google Analytics automatic outbound click; all went to the central-office booking page, no salon)",
+    "metricAfter": "Sessions with book_click (fires when the guest leaves for the salon's own Meevo page)",
+    "before": {
+      "sessions": 1933,
+      "shareOfSessions": 0.466,
+      "perDay": 74.3
+    },
+    "after": {
+      "sessions": 799,
+      "shareOfSessions": 0.532,
+      "perDay": 99.9
+    },
+    "afterSameMethodAsBefore": {
+      "sessions": 714,
+      "shareOfSessions": 0.475,
+      "perDay": 89.3,
+      "note": "Google Analytics automatic outbound clicks to Meevo, comparable to 'before'; misses some phone taps"
+    }
+  },
+  "phoneTaps": {
+    "before": null,
+    "beforeNote": "Not tracked on the old site",
+    "after": {
+      "sessions": 22,
+      "taps": 28
+    }
+  },
+  "afterBySalon": {
+    "newburyport": {
+      "locationPageSessions": 383,
+      "landedOnLocationPage": 319,
+      "handoffScreenShown": 568,
+      "handoffContinue": 462,
+      "handoffAutoAfter8s": 113,
+      "handoffStayed": 20,
+      "bookClickSessions": 559,
+      "bookClickTaps": 614,
+      "bookClickTapsByPage": {
+        "/book/": 424,
+        "/locations/newburyport/": 169,
+        "/services/nails-and-pedicures/": 18,
+        "/": 3
+      },
+      "phoneClickSessions": 16,
+      "phoneClickTaps": 19
+    },
+    "lynnfield": {
+      "locationPageSessions": 171,
+      "landedOnLocationPage": 140,
+      "handoffScreenShown": 251,
+      "handoffContinue": 220,
+      "handoffAutoAfter8s": 34,
+      "handoffStayed": 5,
+      "bookClickSessions": 247,
+      "bookClickTaps": 266,
+      "bookClickTapsByPage": {
+        "/book/": 171,
+        "/locations/lynnfield/": 86,
+        "/services/nails-and-pedicures/": 5,
+        "other": 4
+      },
+      "phoneClickSessions": 6,
+      "phoneClickTaps": 9
+    },
+    "bySalonBefore": null,
+    "bySalonBeforeNote": "Not possible: the old site sent every Book button to the central-office booking page, with no salon"
+  },
+  "afterFunnel": {
+    "bookPageSessions": 593,
+    "bookPageToMeevoSessions": 550,
+    "landingToBookRate": {
+      "newburyportPage": 0.74,
+      "lynnfieldPage": 0.72,
+      "home": 0.5
+    }
+  },
+  "caveats": [
+    "A Book tap means the guest left for Meevo, not that they finished booking. Meevo does not report completed bookings back yet (API pending).",
+    "Before Dec 10 the old site double-counted some Meevo return visits as new Direct sessions (switched off Dec 10), so 'before' Direct sessions are inflated and the real traffic gain is likely larger than shown.",
+    "The old Wix site sent two page views per page, so page-view and engagement numbers are not comparable; use sessions.",
+    "The after window is only 8 days; per-day numbers are the fair comparison. Refresh weekly.",
+    "Phone taps count only taps on the website, not calls made straight from the Google profiles."
+  ],
+  "sources": [
+    "Google Analytics",
+    "Search Console"
+  ]
+}

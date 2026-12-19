@@ -42,11 +42,23 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 19 Bookings and calls, before vs after',
+    status: 'in-review',
+    detail:
+      'A new SEO progress page for the owners: visits, Google clicks, Book taps and Call taps per day on the old site (Nov 14 – Dec 9) and the new site (Dec 11 – 18), each salon’s steps to booking, which first page leads to a booking, where visits land and come from, and what the numbers can’t tell us yet. Added the same day: appointments booked online from Meevo’s own report, with the same dates in 2025 (revenue as a percent change only), and the Book-tap headline counted the same way as the old site (+20%). Nothing changes on the website.',
+    where: 'In the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
+    links: [
+      ['The page', docs('SEO progress/Results/Before vs after the redesign')],
+      ['Meevo bookings', story('SEO progress/Channel blocks', 'Meevo Bookings Dec 19')],
+      ['What changed', docs('Project record/Dec 19 · Bookings and calls, before vs after')],
+    ],
+  },
+  {
     title: 'Dec 19 Salon pages link to three guides',
     status: 'in-review',
     detail:
       'Both salon pages now end their questions section with the “From the journal” row the service pages already use: how long hair should be before waxing, gel manicure aftercare and lash extension aftercare, each only where its service is offered. Links only. New titles, descriptions and a booking line for the guides come later, after the copywriter and the SEO check.',
-    where: 'Live on the site (old addresses, robots.txt) and in the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
+    where: 'Live on the site (both salon pages) and in the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
     links: [
       ['Lynnfield', story(`${NOV15}/Locations`, 'Lynnfield Guides Dec 19')],
       ['Newburyport, mobile', story(`${NOV15}/Locations`, 'Newburyport Guides Mobile Dec 19')],
@@ -58,7 +70,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The old Wix addresses Google still shows (/nails, /contact, /services, /massage and others) now reach their new page in one redirect instead of two, and a temporary list linked from robots.txt asks Google to visit them again (it comes out around Jan 30, 2027). The review shortcuts also take one step without the slash. Nothing changes for visitors.',
-    where: 'Live on the site (both salon pages) and in the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
+    where: 'Live on the site (old addresses, robots.txt) and in the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
     links: [
       ['Old addresses', story('Components/Site components/Files for search and AI', 'Old Addresses Dec 19')],
       ['What changed', docs('Project record/Dec 19 · Old addresses in one redirect')],
