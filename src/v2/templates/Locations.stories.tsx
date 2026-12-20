@@ -171,7 +171,7 @@ export const NewburyportGuidesMobileDec19: Story = {
 
 // Dec 20, 2026 (the owner, Dec 19): Lynnfield's landmark is now "next to Nova Adventure Park" (there are two
 // Starbucks on Route 1 South). Three lines on the salon page: directions, nearby towns and the parking answer.
-// Nova is a landmark only: no link to it, not in the schema, and the guest lot is not Nova's lot.
+// Nova is a landmark only: no link to it, not in the salon's business schema (the FAQ schema repeats the visible answers), and the guest lot is not Nova's lot.
 export const LynnfieldNovaDirectionsDec20: Story = {
   tags: ['in-review'],
   name: 'Lynnfield · Next to Nova Adventure Park (Dec 20)',
