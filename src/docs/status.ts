@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The owner’s new landmark for the Lynnfield salon: “next to Nova Adventure Park” replaces “next to Starbucks” (there are two on Route 1 South). Four lines change: the directions, the nearby-towns paragraph and the parking answer on the Lynnfield page, and one answer on the facials page. Nova is a landmark only: no link, not in the salon’s business details for Google (the FAQ answers there repeat the visible text), and the guest lot is not Nova’s lot.',
-    where: 'Built locally on Dec 20, 2026. Waiting for Justin’s OK.',
+    where: 'Live on the site (the Lynnfield and facials pages) and in the online library since Dec 20, 2026. Justin OK’d it on Dec 20.',
     links: [
       ['Lynnfield', story(`${NOV15}/Locations`, 'Lynnfield Nova Directions Dec 20')],
       ['Lynnfield, mobile', story(`${NOV15}/Locations`, 'Lynnfield Nova Directions Mobile Dec 20')],
