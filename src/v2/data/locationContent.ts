@@ -177,11 +177,13 @@ export const locationContent: Record<LocationSlug, LocationContent> = {
       'Meraki Spa Lynnfield is a nail salon at 28 Broadway, right on Route 1. Come in for a [manicure or pedicure](/services/nails-and-pedicures/), gel, dip powder, Gel X or acrylics, or book [lashes](/services/lashes/), [brows](/services/brows/) or [waxing](/services/waxing/). This is also where we offer [facials](/services/facials/) and [HydraFacials](/services/hydrafacials/). The salon is bright and calm, with a manicure bar, pedicure chairs and quiet treatment rooms, and your appointment time is reserved just for you.',
     // Copy: reference/copy/LYNNFIELD_COPY.md (Nov 29, 2026). Touch-ups and acrylics confirmed by Justin, Nov 29.
     bullets: ['Free touch-ups if a nail chips or lifts', 'Facials and HydraFacials, Lynnfield only', 'Open seven days, weekdays until 7 PM', 'Tools sterilized in a medical-grade autoclave'],
-    // Lynnfield wayfinding (the owner, Nov 30, 2026): on Route 1 South, next to Starbucks. Never mention
-    // Nova Adventure Park (a different lot) or Christmas Tree Shops (closed). Parking: free for guests.
+    // Lynnfield wayfinding (the owner, Dec 19, 2026): on Route 1 South, next to Nova Adventure Park. Starbucks is
+    // dropped (there are two on Route 1 South). Nova is a landmark only: the guest lot is NOT the Nova lot (the owner,
+    // Nov 30), so never say or imply guests park at Nova, never link to Nova, and never put Nova in the schema.
+    // Never mention Christmas Tree Shops (closed). Parking: free for guests.
     // Wording: reference/copy/LYNNFIELD_COPY.md, draft 3 (slot 7.7).
     wayfinding:
-      'We are on Route 1 South at 28 Broadway, next to Starbucks. The buttons below open turn-by-turn directions in Google Maps or Apple Maps. Not sure which door is ours? Call us and we will point you the right way.',
+      'We are on Route 1 South at 28 Broadway, next to Nova Adventure Park. The buttons below open turn-by-turn directions in Google Maps or Apple Maps. Not sure which door is ours? Call us and we will point you the right way.',
     closing: 'Time set aside for you, *in Lynnfield.*',
     reviewsTitle: 'What guests say *in Lynnfield*',
     visitTitle: 'Find our Lynnfield *nail salon*',
@@ -217,7 +219,7 @@ export const nearbyCopy: Record<LocationSlug, { title: string; paragraphs: strin
   lynnfield: {
     title: 'On Route 1, close to *Saugus, Danvers and Peabody*',
     paragraphs: [
-      'Meraki Spa Lynnfield is at 28 Broadway, right on Route 1 next to Starbucks. It is about 12 minutes from Saugus and a short drive from Wakefield and Reading. From Peabody it is about 15 minutes, and from Danvers or Lynn about 20. If you have been searching for a nail salon near Saugus, this is the Meraki you are looking for.',
+      'Meraki Spa Lynnfield is at 28 Broadway, right on Route 1 South next to Nova Adventure Park. It is about 12 minutes from Saugus and a short drive from Wakefield and Reading. From Peabody it is about 15 minutes, and from Danvers or Lynn about 20. If you have been searching for a nail salon near Saugus, this is the Meraki you are looking for.',
       'It is our full-menu salon, so it is also the place to book a facial or a HydraFacial if you live anywhere on the North Shore.',
     ],
   },
@@ -289,7 +291,7 @@ export const locationFaqs = (location: LocationV2): Faq[] => {
         answer: "Your time is reserved just for you. If your technician runs behind, we’ll tell you early, and you still get your full appointment time.",
       },
       ...(location.parking
-        ? [{ question: 'Is there parking at the Lynnfield salon?', answer: "Yes, parking is free for guests. We’re at 28 Broadway on Route 1 South, next to Starbucks." }]
+        ? [{ question: 'Is there parking at the Lynnfield salon?', answer: "Yes, parking is free for guests. We’re at 28 Broadway on Route 1 South, next to Nova Adventure Park." }]
         : []),
       {
         question: 'What if a nail chips or lifts after my visit?',

@@ -132,8 +132,9 @@ export const locations: Location[] = [
     name: 'Lynnfield',
     gbpName: 'Meraki Spa',
     nearbyTowns: ['Saugus', 'Danvers', 'Peabody', 'Wakefield', 'Lynn', 'Reading'],
-    // The owner, Nov 30, 2026: free for guests. It is NOT the Nova Adventure Park lot (two different lots):
-    // never mention Nova. Accessible spaces are still open.
+    // The owner, Nov 30, 2026: free for guests. It is NOT the Nova Adventure Park lot (two different lots).
+    // Since Dec 19 (the owner) the directions say "next to Nova Adventure Park" as a landmark only: never say or
+    // imply guests park at Nova. Never mention Christmas Tree Shops (closed). Accessible spaces are still open.
     parking: 'Parking is free for guests.',
     // Matches the Google Business Profile (Nov 23, 2026): "28 Broadway, Lynnfield, MA 01940", "(781) 502-1994".
     street: '28 Broadway',

@@ -756,7 +756,7 @@ const facials: FamilyContent = {
     },
     {
       question: 'Where is your facial spa in Lynnfield?',
-      answer: 'Our Lynnfield salon is on Route 1 South, next to Starbucks, with free parking for guests. Facials and HydraFacials are offered there, not in Newburyport. Our esthetician’s appointments are limited each week, so book ahead for the day you want.',
+      answer: 'Our Lynnfield salon is on Route 1 South, next to Nova Adventure Park, with free parking for guests. Facials and HydraFacials are offered there, not in Newburyport. Our esthetician’s appointments are limited each week, so book ahead for the day you want.',
     },
     cancellation('What is your cancellation policy for facials?', 'Your treatment room and esthetician are reserved for you, so please call, text or email as early as you can if you need to cancel or reschedule.'),
   ],

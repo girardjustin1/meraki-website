@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 20 · Lynnfield next to Nova Adventure Park" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 20, 2026"
+  title={<>A clearer <em>landmark</em></>}
+  lead="The owner asked for the Lynnfield salon to be described as “next to Nova Adventure Park.” There are two Starbucks on Route 1 South, so “next to Starbucks” could send guests to the wrong one. Four lines change; nothing else does."
+  chips={['Dec 20, 2026', 'The owner’s wording', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 19 · Bookings and calls, before vs after')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where | Now reads | Where to see it |
+| --- | --- | --- |
+| Lynnfield page, directions | “We are on Route 1 South at 28 Broadway, next to Nova Adventure Park.” The rest of the paragraph is unchanged. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-nova-directions-dec-20) · [Lynnfield, mobile](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-nova-directions-mobile-dec-20) |
+| Lynnfield page, nearby towns | “Meraki Spa Lynnfield is at 28 Broadway, right on Route 1 South next to Nova Adventure Park.” The drive times are unchanged. | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-nova-directions-dec-20) |
+| Lynnfield page, parking question | “Yes, parking is free for guests. We’re at 28 Broadway on Route 1 South, next to Nova Adventure Park.” | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-nova-directions-dec-20) |
+| Facials page, Lynnfield question | “Our Lynnfield salon is on Route 1 South, next to Nova Adventure Park, with free parking for guests.” The rest of the answer is unchanged. | [Facials](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-facials-nova-dec-20) |
+
+</DocTable>
+
+<Callout title="Nova is a landmark only">
+  The salon’s guest lot is its own, not Nova’s, so no line says or suggests that guests park at Nova. The pages don’t link to Nova, and the salon’s business details for Google (address and location) don’t mention Nova. The FAQ answers in the structured data repeat the visible answers word for word.
+</Callout>
+
+## Checked
+
+- “Starbucks” no longer appears anywhere on the site. It stays only in the Nov 23 record, which is history.
+- Nova appears only in these four lines. In the structured data, it appears only inside the two FAQ answers, word for word, never as the salon’s location.
+- The site’s checks pass, and the Storybook build passes.
+
+</Page>

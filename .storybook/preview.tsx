@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 20 · Lynnfield next to Nova Adventure Park',
+            ['Docs', 'Edits'],
             'Dec 19 · Bookings and calls, before vs after',
             ['Docs', 'Edits'],
             'Dec 19 · Salon pages link to three guides',
