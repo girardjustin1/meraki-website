@@ -37,7 +37,7 @@ export const NewburyportMobile: Story = { name: 'Newburyport · Mobile', globals
 /** Nov 24: the review shortcut note under the reviews (staging only). /review/lynnfield/ is a 302 to Google's review form, live on Vercel. */
 export const LynnfieldReviewShortcut: Story = { name: 'Lynnfield · Review shortcut note (Nov 24)', render: () => <LocationPageV2 location={lynnfield} /> };
 
-/** Nov 30 (the owner; copy draft 3): parking is free for guests; directions say Route 1 South, next to Starbucks; new rushed, parking and touch-up FAQs. Nova Adventure Park is a different lot and is not mentioned. */
+/** Nov 30 (the owner; copy draft 3): parking is free for guests; directions say Route 1 South; new rushed, parking and touch-up FAQs. The landmark was Starbucks until Dec 19; since then it is Nova Adventure Park (see the Dec 20 stories below). Nova's lot is not the guest lot. */
 export const LynnfieldParkingNov30: Story = { name: 'Lynnfield · Free parking, Route 1 South (Nov 30)', render: () => <LocationPageV2 location={lynnfield} /> };
 /** Nov 30 (the owner): Newburyport is in a shopping plaza with plenty of parking. Whether it is free is still open. */
 export const NewburyportParkingNov30: Story = { name: 'Newburyport · Parking in the plaza (Nov 30)', render: () => <LocationPageV2 location={newburyport} /> };
@@ -167,4 +167,19 @@ export const NewburyportGuidesMobileDec19: Story = {
   name: 'Newburyport · Guides from the journal (Dec 19, mobile)',
   globals: mobile,
   render: () => <LocationPageV2 location={newburyport} articles={salonGuides(newburyport, sampleArticlesV2)} />,
+};
+
+// Dec 20, 2026 (the owner, Dec 19): Lynnfield's landmark is now "next to Nova Adventure Park" (there are two
+// Starbucks on Route 1 South). Three lines on the salon page: directions, nearby towns and the parking answer.
+// Nova is a landmark only: no link to it, not in the schema, and the guest lot is not Nova's lot.
+export const LynnfieldNovaDirectionsDec20: Story = {
+  tags: ['in-review'],
+  name: 'Lynnfield · Next to Nova Adventure Park (Dec 20)',
+  render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
+};
+export const LynnfieldNovaDirectionsMobileDec20: Story = {
+  tags: ['in-review'],
+  name: 'Lynnfield · Next to Nova Adventure Park (Dec 20, mobile)',
+  globals: mobile,
+  render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
 };

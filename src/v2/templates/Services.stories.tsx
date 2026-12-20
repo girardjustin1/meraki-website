@@ -211,3 +211,5 @@ export const ServiceHubNailsQuestionsDec16: Story = { tags: ['in-review'], name:
 export const ServiceHubNailsQuestionsMobileDec16: Story = { tags: ['in-review'], name: 'Service hub · Nails, six new questions and answers (Dec 16, mobile)', globals: mobile, render: nails(false) };
 /** Dec 16: two aftercare lines removed from the HydraFacials page, because their timings disagreed with the salon’s consent form. */
 export const FamilyHubHydraFacialsAftercareDec16: Story = { tags: ['in-review'], name: 'Family hub · HydraFacials, two aftercare lines removed (Dec 16)', render: hub('hydrafacials') };
+/** Dec 20: the facials question about the Lynnfield salon now says "next to Nova Adventure Park" in place of Starbucks (the owner, Dec 19). */
+export const FamilyHubFacialsNovaDec20: Story = { tags: ['in-review'], name: 'Family hub · Facials, Lynnfield next to Nova Adventure Park (Dec 20)', render: hub('facials') };
