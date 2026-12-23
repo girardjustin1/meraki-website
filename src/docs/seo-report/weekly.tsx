@@ -26,6 +26,8 @@ function PairCell({ pair, unit = '', change = true }: { pair: Pair; unit?: strin
   );
 }
 
+const brandUp = (rows: { clicks: Pair }[]) => rows.filter((q) => q.clicks[1] > q.clicks[0]).length;
+
 const DEVICE: Record<string, string> = { mobile: 'Phones', desktop: 'Computers', tablet: 'Tablets' };
 
 /* ——— Google Search: this week vs last week ——— */
@@ -96,7 +98,14 @@ export function WeekInSearch({ data }: Props) {
       </Figure>
 
       {wr.brandSearches.length > 0 && (
-        <Figure title="Searches for Meraki by name" takeaway={<strong>People looking for Meraki by name clicked more this week on most of these searches.</strong>}>
+        <Figure
+          title="Searches for Meraki by name"
+          takeaway={
+            <strong>
+              {brandUp(wr.brandSearches)} of {wr.brandSearches.length} searches for Meraki by name got more clicks than the week before.
+            </strong>
+          }
+        >
           <table className={s.table}>
             <thead>
               <tr>
@@ -137,7 +146,11 @@ export function WeekInSearch({ data }: Props) {
       )}
 
       {wr.profileLinkShift && (
-        <Figure title="Google profile links: clicks moved to the tagged links" takeaway={<strong>{plain(wr.profileLinkShift.what)}</strong>} caption={plain(wr.note)}>
+        <Figure
+          title="Google profile links: clicks moved to the tagged links"
+          takeaway={<strong>{plain(wr.profileLinkShift.what)}</strong>}
+          caption={`${wr.source}, ${dates(wr.compareTo)} → ${dates(wr.window)}.`}
+        >
           <table className={s.table}>
             <thead>
               <tr>
@@ -185,8 +198,7 @@ export function MeevoBookingsLine({ data }: Props) {
       title={m.title}
       takeaway={
         <strong>
-          {num(total)} bookings finished online from {day(m.from)} to {day(m.dataThrough)}. This is its own line: a Book tap on the website is someone starting to book, this is
-          someone finishing.
+          {num(total)} bookings finished online, {dates(`${m.from}/${m.dataThrough}`)}. Counted on their own, never added to Book taps.
         </strong>
       }
       caption={`${m.source}. Retrieved ${day(m.retrieved)}.`}
@@ -205,7 +217,9 @@ export function MeevoBookingsLine({ data }: Props) {
               <th scope="row">{day(d.date)}</th>
               <td>
                 <span className={w.barRow}>
-                  <span className={w.bar} style={{ width: `${(d.bookings / max) * 100}%` }} aria-hidden="true" />
+                  <span className={w.track} aria-hidden="true">
+                    <span className={w.bar} style={{ width: `${(d.bookings / max) * 100}%` }} />
+                  </span>
                   <span>{num(d.bookings)}</span>
                 </span>
               </td>

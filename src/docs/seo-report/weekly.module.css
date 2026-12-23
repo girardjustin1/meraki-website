@@ -52,9 +52,13 @@
   gap: 0.5rem;
   min-width: 10rem;
 }
-.bar {
+.track {
   display: inline-block;
-  max-width: 12rem;
+  width: 12rem;
+  max-width: 50vw;
+}
+.bar {
+  display: block;
   height: 0.7rem;
   border-radius: 0 4px 4px 0;
   background: var(--series-1, #257de0);
