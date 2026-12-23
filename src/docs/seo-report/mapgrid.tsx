@@ -357,14 +357,37 @@ function topLeaders(points: GridPoint[], max = 4) {
     .map(([name, n]) => ({ name, points: n }));
 }
 
+/** "2026-11-29" inside a sentence → "Nov 29". */
+const isoDays = (text: string) => plain(text).replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (m) => day(m));
+
+/** How fresh each tool's maps are: Localo per salon, Local Falcon's latest scan. Never one line for both tools. */
+function LatestScan({ meta, source, salon, grid }: { meta: SeoReport['mapGridsMeta']; source: Source; salon: Salon; grid?: MapGrid }) {
+  if (source === 'Local Falcon') {
+    const lf = meta?.localFalconLatest;
+    if (!lf) return null;
+    return <p className={s.footnote}>Local Falcon: latest scan {day(lf.date)}. No new scan since.</p>;
+  }
+  const lo = meta?.localoLatest?.[salon];
+  if (!lo) return null;
+  return (
+    <p className={s.footnote}>
+      Localo maps for {salonName(salon)}: latest {day(lo)}
+      {grid?.previousNow ? `; the update before showed ${day(grid.previousNow.scanDate)}` : ''}
+      {grid?.nextFreeScan ? `. Next map ${day(grid.nextFreeScan)}` : ''}.
+    </p>
+  );
+}
+
 /** Before to now for one grid, in words: the change, whether it is within the noise, and point by point. */
 function ChangeLine({ grid }: { grid: MapGrid }) {
   const pc = grid.pointChanges;
   const noise = grid.change?.withinNoise;
-  if (!grid.plain && !pc) return null;
+  const unmatched = grid.matchedPointForPoint === false && grid.comparisonNote;
+  if (!grid.plain && !pc && !unmatched) return null;
   return (
     <p className={s.changeLine}>
       {grid.plain && <span>{plain(grid.plain)} </span>}
+      {unmatched && <span>{isoDays(grid.comparisonNote!)} </span>}
       {noise !== undefined && <span className={noise ? s.noiseTag : s.realTag}>{noise ? 'Within the noise' : 'More than the noise'}</span>}
       {pc && (
         <span className={s.pointTally}>
@@ -439,6 +462,8 @@ export function MapGrids({
           </div>
         )}
       </div>
+
+      <LatestScan meta={meta} source={source} salon={salon} grid={grid} />
 
       {!grid ? (
         <p className={s.none}>

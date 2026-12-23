@@ -6,6 +6,7 @@ import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 import { BookAndCallSection } from '../bookcall';
 import { AbTestPlan, CampaignWatchTable } from '../campaigns';
 import { ClickSourcesBlock, VisitFlow } from '../depth';
+import { MeevoBookingsLine, NotRefreshed } from '../weekly';
 
 <Meta title="SEO progress/Results/Bookings and calls" />
 
@@ -54,13 +55,21 @@ import { ClickSourcesBlock, VisitFlow } from '../depth';
 
 <BookAndCallSection />
 
+## Bookings finished in Meevo
+
+<MeevoBookingsLine />
+
 ## How visits flow to a booking
 
 Where visits come from, the first page they see, and whether they go on to book, call or leave.
 
+<NotRefreshed section="sankey" />
+
 <VisitFlow />
 
 ## Where Book and Call taps come from
+
+<NotRefreshed section="clickSources" />
 
 <ClickSourcesBlock />
 

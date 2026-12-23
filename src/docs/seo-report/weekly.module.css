@@ -1,0 +1,83 @@
+/* The weekly update's blocks (weekly.tsx). Colours come from the report's own tokens. */
+.stack {
+  display: grid;
+  gap: 0.5rem;
+}
+.sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.sub {
+  display: block;
+  color: var(--ink-2, #5c5c5c);
+  font-size: 0.8rem;
+}
+.lead {
+  margin: 0.5rem 0;
+  color: var(--ink-2, #5c5c5c);
+  font-size: 0.9rem;
+}
+.list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+.list li + li {
+  margin-top: 0.25rem;
+}
+.tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--grid, #e7e7e7);
+  border-radius: 999px;
+  color: var(--ink-2, #5c5c5c);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.page {
+  overflow-wrap: anywhere;
+  font-family: var(--sb-font-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.flagged th,
+.flagged td {
+  color: var(--ink-2, #5c5c5c);
+}
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 10rem;
+}
+.bar {
+  display: inline-block;
+  max-width: 12rem;
+  height: 0.7rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--series-1, #257de0);
+}
+.status {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.ok {
+  color: var(--good, #006c10);
+}
+.warn {
+  color: var(--warning, #8a5a00);
+}
+.bad {
+  color: var(--bad, #a3262a);
+}
+.stale {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--ink-2, #5c5c5c);
+  font-size: 0.85rem;
+}

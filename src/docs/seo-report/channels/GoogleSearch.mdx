@@ -5,6 +5,7 @@ import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
 import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 import { FocusOnThese, SearchPriorityTable } from '../searchpriority';
 import { ServicePagesBlock } from '../depth';
+import { NotRefreshed, WeekInSearch } from '../weekly';
 
 <Meta title="SEO progress/Google Search (website)/Google Search" />
 
@@ -44,6 +45,10 @@ import { ServicePagesBlock } from '../depth';
 
 <ChannelMetrics id="google-search" />
 
+## This week vs last week
+
+<WeekInSearch />
+
 ## Week by week
 
 <WeeklyBars field="clicks" title="Clicks from Google, week by week" unit="clicks" />
@@ -81,6 +86,8 @@ These searches already show the site just below the first page, so they are the 
 ## Service pages
 
 Every service page, whether Google shows it yet and whether people click it. The new site is days old, so most are still being found.
+
+<NotRefreshed section="servicePages" />
 
 <ServicePagesBlock />
 

@@ -1,5 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { BeforeAfterCards } from '../charts';
 import { BeforeAfterScorecard, BeforeAfterWindows, CantTellYet, ChannelsBeforeAfter, EntryToBook, LandingBeforeAfter, MeevoBookings, SalonFunnels } from '../beforeafter';
 
 <Meta title="SEO progress/Results/Before vs after the redesign" />
@@ -30,6 +31,12 @@ import { BeforeAfterScorecard, BeforeAfterWindows, CantTellYet, ChannelsBeforeAf
 ## Per day, before and after
 
 <BeforeAfterScorecard />
+
+## A typical week before launch vs the week after
+
+Website only (www.merakispainc.com), so the booking site’s own visits are left out. “Before” is the weekly average of Nov 19–25, Nov 26–Dec 2 and Dec 3–9. Each card shows its own dates: Google Search clicks use Dec 14–20, the latest settled week.
+
+<BeforeAfterCards beforeDate="2026-11-19/2026-12-09" />
 
 ## Appointments booked online
 
