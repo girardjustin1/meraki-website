@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The SEO progress pages get the week of Dec 14–20 next to the week before, from the SEO data file: Google Search this week vs last (566 clicks, up 16%), bookings finished in Meevo as their own line (174, Dec 19–22), a typical week before launch vs after (website only), Localo’s Dec 23 maps, profile checks and competitors’ moves, visitors by city and this week’s long questions. Local Falcon still shows its latest scan, Dec 14. Nothing changes on the website.',
-    where: 'On this computer only (branch seo/weekly-report-dec14-20). Waiting for Justin’s OK to publish.',
+    where: 'In the online library since Dec 23, 2026. Justin OK’d it on Dec 23.',
     links: [
       ['This week vs last', story('SEO progress/Blocks', 'Week In Search Dec 23')],
       ['Meevo bookings', story('SEO progress/Blocks', 'Meevo Bookings Line Dec 23')],
