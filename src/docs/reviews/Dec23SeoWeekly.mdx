@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 23 · SEO report, week of Dec 14–20" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 23, 2026"
+  title={
+    <>
+      This week’s <em>SEO numbers</em>
+    </>
+  }
+  lead="The SEO progress pages now show the week of Dec 14–20 next to the week before. The numbers come from Google Search Console, Google Analytics (the website only) and Localo. Local Falcon has not been re-run, so its maps still show the Dec 14 scan. Nothing changes on the website."
+  chips={['Dec 23, 2026', 'Data as of Dec 23', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Start here/Overview')}>
+        SEO progress
+      </Cta>
+      <Cta href={docs('Project record/Dec 20 · Lynnfield next to Nova Adventure Park')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where                        | What it shows now                                                                                                                                                                                                                                                                                             | Where to see it                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Google Search                | A new section compares this week with last week: 566 clicks (up 16%), 3,349 times shown (up 67%), and each device. It also shows searches for Meraki by name, one search to watch, and how clicks from the Google profiles moved to the tagged links (Newburyport 124 → 291, Lynnfield 50 → 133).             | [This week vs last](?path=/story/seo-progress-blocks--week-in-search-dec-23)                                                                                                                                                                                                                                                                                                                                           |
+| Bookings and calls           | A new section counts bookings finished in Meevo, Dec 19–22. It is its own line: a Book tap is someone starting to book, and this is someone finishing, so the two are never added together. The tagged-links table now shows visits for each link.                                                            | [Meevo bookings](?path=/story/seo-progress-blocks--meevo-bookings-line-dec-23), [Tagged links](?path=/story/seo-progress-blocks--tagged-links-dec-23)                                                                                                                                                                                                                                                                  |
+| Before vs after the redesign | A new section compares a typical week before launch with the week after, for the website only: visits, new visitors, visits from Google, clicks to Meevo and Google clicks a day.                                                                                                                             | [Before vs after](?path=/story/seo-progress-blocks--launch-week-before-after-dec-23)                                                                                                                                                                                                                                                                                                                                   |
+| Google Maps and profiles     | The Localo maps now show the Dec 23 maps for both salons, with the date of each salon’s latest map and the next one. Two new sections show Localo’s Google profile checks (Lynnfield 65%, Newburyport 61%) and nearby competitors’ moves. The Local Falcon maps and re-scan are labeled “latest scan Dec 14”. | [Localo, Lynnfield](?path=/story/seo-progress-blocks--localo-maps-lynnfield-dec-23), [Localo, Newburyport](?path=/story/seo-progress-blocks--localo-maps-newburyport-dec-23), [Profile checks](?path=/story/seo-progress-blocks--localo-profile-dec-23), [Competitors](?path=/story/seo-progress-blocks--localo-competitors-dec-23), [Local Falcon](?path=/story/seo-progress-blocks--local-falcon-latest-scan-dec-14) |
+| Where we show up             | A new table shows where website visitors are, by city. Cities that are probably not nearby customers, such as data centers, are marked “Check”.                                                                                                                                                               | [Visitors by city](?path=/story/seo-progress-blocks--geo-cities-dec-23)                                                                                                                                                                                                                                                                                                                                                |
+| What people ask              | A new table lists this week’s long questions (8 words or more).                                                                                                                                                                                                                                               | [This week’s questions](?path=/story/seo-progress-blocks--this-weeks-questions-dec-23)                                                                                                                                                                                                                                                                                                                                 |
+| Every page                   | The headline numbers, the week-by-week charts and the before → after cards include the new week. Sections that were not refreshed this time (service pages, where taps come from, how visits flow, page health) say so above the block.                                                                       | [Phone](?path=/story/seo-progress-blocks--weekly-blocks-phone-dec-23), [Without the data](?path=/story/seo-progress-blocks--weekly-blocks-without-data-dec-23)                                                                                                                                                                                                                                                         |
+
+</DocTable>
+
+<Callout title="Website only">
+  Since Dec 19 the Meevo booking site reports to the same Google Analytics account as the website. Website visits, Book taps and visitor cities count the website only, so the
+  booking site’s own visits are left out. Meevo bookings appear only on their own line.
+</Callout>
+
+## Checked
+
+- Every number comes from the SEO data file for Dec 23. None was typed by hand.
+- Localo and Local Falcon maps are never shown together or compared.
+- Google clicks a day before vs after are 56 → 81, over Dec 14–20, the latest settled week.
+- The library build passes, and the leak check is clean: no phone number other than the salons’, no personal email, no IDs.
+
+</Page>

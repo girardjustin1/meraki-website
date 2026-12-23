@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ReactNode } from 'react';
 import { BeforeAfterCards, KeywordPositions, MapRanks, MonthTiles, WeeklyBars, WeeklyVisits } from './charts';
 import { MapGrids } from './mapgrid';
 import { MapRescanTable } from './rescan';
@@ -13,6 +14,7 @@ import { MapDemand, MapPriority } from './mapdemand';
 import { BrandSearchBlock } from './brand';
 import { ServiceDemandBlock } from './services';
 import { PriorityPlanBlock } from './plan';
+import { GeoCities, LocaloCompetitorMoves, LocaloProfileChecks, MeevoBookingsLine, ThisWeeksQuestions, WeekInSearch } from './weekly';
 import { publicReport } from './data';
 
 /**
@@ -566,4 +568,48 @@ export const PriorityPlanWithoutData: Story = {
       <PriorityPlanBlock data={null} />
     </div>
   ),
+};
+
+/* Weekly update, Dec 23 (Dec 14–20 vs Dec 7–13): the new blocks, and the map and link blocks that changed. */
+const box = (node: ReactNode) => <div style={bookWide}>{node}</div>;
+export const WeekInSearchDec23: Story = { name: 'Google Search this week vs last (Dec 23)', render: () => box(<WeekInSearch />) };
+export const MeevoBookingsLineDec23: Story = { name: 'Bookings finished in Meevo, own line (Dec 23)', render: () => box(<MeevoBookingsLine />) };
+export const LaunchWeekBeforeAfterDec23: Story = {
+  name: 'A typical week before launch vs after, website only (Dec 23)',
+  render: () => box(<BeforeAfterCards beforeDate="2026-11-19/2026-12-09" />),
+};
+export const LocaloProfileDec23: Story = { name: 'Google profile checks, Localo (Dec 23)', render: () => box(<LocaloProfileChecks />) };
+export const LocaloCompetitorsDec23: Story = { name: 'Nearby competitors’ moves, Localo (Dec 23)', render: () => box(<LocaloCompetitorMoves />) };
+export const LocaloMapsLynnfieldDec23: Story = { name: 'Localo maps, Lynnfield (Dec 23)', render: () => box(<MapGrids salon="lynnfield" source="Localo" />) };
+export const LocaloMapsNewburyportDec23: Story = { name: 'Localo maps, Newburyport (Dec 23)', render: () => box(<MapGrids salon="newburyport" source="Localo" />) };
+export const LocalFalconLatestScanDec14: Story = {
+  name: 'Local Falcon maps, latest scan Dec 14 (Dec 23)',
+  render: () => box(<MapGrids salon="lynnfield" source="Local Falcon" keyword="nail salon" />),
+};
+export const GeoCitiesDec23: Story = { name: 'Where website visitors are (Dec 23)', render: () => box(<GeoCities />) };
+export const ThisWeeksQuestionsDec23: Story = { name: 'This week’s long questions (Dec 23)', render: () => box(<ThisWeeksQuestions />) };
+export const TaggedLinksDec23: Story = { name: 'Tagged links with visits (Dec 23)', render: () => box(<CampaignWatchTable />) };
+export const WeeklyBlocksPhoneDec23: Story = {
+  name: 'Weekly update blocks, phone (Dec 23)',
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+  render: () => (
+    <div>
+      <WeekInSearch />
+      <MeevoBookingsLine />
+      <LocaloProfileChecks />
+    </div>
+  ),
+};
+export const WeeklyBlocksWithoutDataDec23: Story = {
+  name: 'Weekly update blocks without the data (Dec 23)',
+  render: () =>
+    box(
+      <>
+        <WeekInSearch data={null} />
+        <MeevoBookingsLine data={null} />
+        <LocaloProfileChecks data={null} />
+        <GeoCities data={null} />
+        <ThisWeeksQuestions data={null} />
+      </>,
+    ),
 };

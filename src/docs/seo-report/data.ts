@@ -238,9 +238,17 @@ export interface MapGrid {
   id?: string;
   salonPin?: { lat: number; lng: number; label: string };
   /** Before to now, when the two scans match point for point. */
-  change?: { top3Count: number; foundIn: number; avgRankWhenFound: number | null; withinNoise?: boolean };
+  change?: { top3Count: number; foundIn: number; avgRankWhenFound: number | null; withinNoise?: boolean; top3SharePctPoints?: number };
   pointChanges?: PointChanges;
   plain?: string;
+  /** false when the two scans' points don't line up (Localo moved its rings, Dec 23), so no point-by-point tally. */
+  matchedPointForPoint?: boolean;
+  /** Why before and now can only be compared as shares and averages. */
+  comparisonNote?: string;
+  /** The scan the page showed as "now" before this update (Dec 23: the Dec 11/13 Localo maps). */
+  previousNow?: { scanDate: string; summary: GridScan['summary'] };
+  /** The next scheduled scan, free (Localo). */
+  nextFreeScan?: string;
 }
 
 export interface PointChanges {
@@ -436,6 +444,10 @@ export interface CampaignLink {
   setUp?: string;
   expectedFrom?: string;
   note?: string;
+  /** Visits that carried this tag in the window (Dec 23 on). */
+  sessions?: number | null;
+  /** Something to check about this link, e.g. a tag part missing. */
+  flag?: string;
 }
 
 export interface CampaignWatch {
@@ -448,6 +460,8 @@ export interface CampaignWatch {
   expected: CampaignLink[];
   otherCampaignsSeen?: { campaign: string; firstSeen: string; note?: string }[];
   summary?: { seen: number; notSeenYet: number; planned: number; total: number };
+  /** How the tags are named, e.g. Google posts. */
+  utmConvention?: string;
 }
 
 /** The /services/ A/B test: the plan now, a weekly readout once it is live. */
@@ -867,7 +881,17 @@ export interface SeoReport {
   caveats: string[];
   channels?: Channel[];
   mapGrids?: MapGrid[];
-  mapGridsMeta?: { note: string; ourRank: string; summaryFields: string; freshScanCost: string; headline: string[] };
+  mapGridsMeta?: {
+    note: string;
+    ourRank: string;
+    summaryFields: string;
+    freshScanCost: string;
+    headline: string[];
+    /** The newest Localo maps per salon (Dec 23 on). */
+    localoLatest?: { lynnfield: string; newburyport: string; note?: string };
+    /** The newest Local Falcon scan (no new scan since Dec 14). */
+    localFalconLatest?: { date: string; note?: string };
+  };
   competitors?: Competitors;
   whereWeShowUp?: WhereWeShowUp;
   bookAndCall?: BookAndCall;
@@ -884,6 +908,16 @@ export interface SeoReport {
   sankey?: VisitFlow;
   pageHealth?: PageHealth;
   realQuestions?: RealQuestions;
+  /** Online bookings finished in Meevo (Dec 19 on). Its own line: never added to Book taps. */
+  meevoBookings?: MeevoBookingsLine;
+  /** Search Console, this week vs last week. */
+  weekReport?: WeekReport;
+  /** Where website visitors are, by city (website only). */
+  geo?: GeoCities;
+  /** Localo's Google profile audit and nearby competitors' moves. */
+  localoProfile?: LocaloProfile;
+  /** Sections the latest update did not refresh, with the window they still show. */
+  staleSections?: Record<string, string>;
   brandSearch?: BrandSearch;
   serviceDemand?: ServiceDemand;
   priorityPlan?: PriorityPlan;
@@ -1127,4 +1161,62 @@ export interface RealQuestions {
   lists?: { eightPlusWords?: RealQuestionRow[]; questionWords?: RealQuestionRow[]; sixToSevenWords?: RealQuestionRow[] };
   caveats?: string[];
   measure?: string;
+  /** The latest week on its own (Dec 23 on). */
+  thisWeek?: { window: string; distinctQueries: number; eightPlusWordsCount: number; eightPlusWords: RealQuestionRow[]; note?: string };
+}
+
+/** A pair of numbers: [the week before, this week]. */
+export type Pair = [number, number];
+
+export interface WeekReport {
+  window: string;
+  compareTo: string;
+  source: string;
+  totals: { clicks: Pair; impressions: Pair; clickRatePct: Pair };
+  byDevice: { device: string; clicks: Pair; impressions: Pair; avgPosition?: Pair }[];
+  brandSearches: { query: string; clicks: Pair; avgPosition?: Pair; note?: string }[];
+  watch: { query: string; clicks: Pair; impressions?: Pair; avgPosition?: Pair; note?: string }[];
+  profileLinkShift?: { what: string; pages: { page: string; clicks?: Pair; clicksChange?: number; impressions?: Pair }[] };
+  note?: string;
+}
+
+export interface MeevoBookingsLine {
+  title: string;
+  what: string;
+  source: string;
+  from: string;
+  dataThrough: string;
+  retrieved: string;
+  daily: { date: string; bookings: number }[];
+  totals: Record<string, number>;
+  sessions?: { window: string; total: number; fromWebsite: number; direct: number; googleOrganic: number };
+  caveats: string[];
+}
+
+export interface GeoCities {
+  title: string;
+  window: string;
+  source: string;
+  rows: { city: string; sessions: number; keyEvents: number; flag?: string }[];
+  caveats: string[];
+}
+
+export interface LocaloProfile {
+  title: string;
+  source: string;
+  retrieved: string;
+  salons: {
+    salon: string;
+    score: number;
+    auditDate: string;
+    baseline: { score: number; date: string };
+    checks: { check: string; value: string; status: 'ok' | 'warning' | 'error' | string }[];
+  }[];
+  ignored?: string;
+  competitorActivity?: {
+    window: string;
+    note?: string;
+    lynnfield: { name: string; rank: string; change?: string }[];
+    newburyport: { name: string; rank: string; change?: string }[];
+  };
 }

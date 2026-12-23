@@ -1,5 +1,5 @@
 import { NoData } from './charts';
-import { dates, day, ownerName, plain, report as defaultReport, type AbTest, type CampaignLink, type SeoReport } from './data';
+import { dates, day, num, ownerName, plain, report as defaultReport, type AbTest, type CampaignLink, type SeoReport } from './data';
 import c from './campaigns.module.css';
 import s from './report.module.css';
 
@@ -65,6 +65,7 @@ export function CampaignWatchTable({ data = defaultReport }: { data?: SeoReport 
                   <th scope="row" className={c.linkCell}>
                     {link.label}
                     {link.note && <span className={c.sub}>{plain(link.note)}</span>}
+                    {link.flag && <span className={c.sub}>Check: {plain(link.flag)}</span>}
                   </th>
                   <td>
                     <span className={c.tag}>{tagText(link.utm)}</span>
@@ -87,6 +88,7 @@ export function CampaignWatchTable({ data = defaultReport }: { data?: SeoReport 
                       <>
                         {day(link.firstSeen)}
                         {link.lastSeen && link.lastSeen !== link.firstSeen && <span className={c.sub}>Last seen {day(link.lastSeen)}</span>}
+                        {typeof link.sessions === 'number' && <span className={c.sub}>{num(link.sessions)} visits</span>}
                       </>
                     ) : (
                       '–'
@@ -97,6 +99,7 @@ export function CampaignWatchTable({ data = defaultReport }: { data?: SeoReport 
             </tbody>
           </table>
         </div>
+        {w.utmConvention && <p className={c.sub}>How the tags are named: {plain(w.utmConvention)}</p>}
         {w.otherCampaignsSeen?.length ? (
           <div className={c.block}>
             <h4>Also seen, not one of ours</h4>

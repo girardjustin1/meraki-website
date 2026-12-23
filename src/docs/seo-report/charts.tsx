@@ -120,10 +120,12 @@ function BeforeAfterCard({ item }: { item: BeforeAfter }) {
   );
 }
 
-export function BeforeAfterCards({ data }: Props) {
+/** All the before → after cards, or only those whose "before" window is `beforeDate` (e.g. the pre-launch weekly average). */
+export function BeforeAfterCards({ data, beforeDate }: Props & { beforeDate?: string }) {
   const r = useData(data);
   if (!r) return <NoData what="Before and after" />;
-  const shown = r.beforeAfter.filter((b) => b.before !== null && b.after !== null);
+  const shown = r.beforeAfter.filter((b) => b.before !== null && b.after !== null && (!beforeDate || b.beforeDate === beforeDate));
+  if (!shown.length) return <NoData what="Before and after" />;
   const tally = (d: Direction) => shown.filter((b) => direction(b.before!, b.after!, b.betterWhen) === d).length;
   return (
     <div className={s.root}>
