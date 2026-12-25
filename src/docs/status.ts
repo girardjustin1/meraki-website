@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Some neighboring words had no space between them in the code, such as “Book nowSee the menu” or a price followed by the next service. People see them apart; a search engine or an AI tool may not. Every page now has the spaces. No page looks different and no wording changes.',
-    where: 'Branch seo/text-spacing-dec25. Built and checked locally; not on the site yet.',
+    where: 'Live on the site (every page) and in the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
     links: [
       ['Buttons, links and stars', story('Components/Site components/UI primitives', 'Separate Words Dec 25')],
       ['Home page', story(`${NOV15}/Home`, 'Neighbor Spacing Dec 25')],
