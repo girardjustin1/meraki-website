@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 25 · Empty lists in the text copies" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 25, 2026"
+  title={<>Empty lists in the <em>text copies</em></>}
+  lead="Every page has a plain-text copy for the tools that read websites. In some copies a list showed only its numbers or bullets. Now it has its words. The pages guests see do not change."
+  chips={['Dec 25, 2026', 'Text copies only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 25 · Gift card taps')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why
+
+The copies leave out links that only jump down the same page, such as “See the menu”. In a contents list, those links are the whole list, so nothing was left but “1. 2. 3.”
+
+## What changed
+
+<DocTable>
+
+| Copy | Before | Now | The list on the page |
+| --- | --- | --- | --- |
+| Seven journal articles, “In this article” | Numbers with nothing after them | The section names | [Article](?path=/story/site-pages-journal-article--desktop) |
+| Policies and FAQs, the list of sections | Empty bullets | The section names | [Policies](?path=/story/site-pages-about-visit-policies--desktop) |
+| Nails and pedicures, “On this page” | Empty bullets | Each group with its starting price | [Nails hub](?path=/story/site-pages-services-nails-hub--desktop) |
+| Both salon pages, the short list at the top | An empty bullet after the hours | The salon’s address | [Lynnfield](?path=/story/site-pages-locations-lynnfield--desktop) |
+| Lashes and brows, “looks to ask for” | Three empty bullets | No bullets: that list is only pictures | – |
+
+</DocTable>
+
+The one-file version of all the pages, `llms-full.txt`, has the same fixes.
+
+<Callout title="So it can’t come back">
+  Each build now stops if a copy has an empty list item, or if a contents list on a page is missing from its copy.
+</Callout>
+
+## Checked
+
+- The new check finds every empty list in the version before this one, and none in this one.
+- Every added line is the page’s own wording. Nothing else in the 76 copies changed.
+- All 78 pages are the same as before.
+
+</Page>

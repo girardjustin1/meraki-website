@@ -78,8 +78,13 @@ const clean = (node, origin, inHeading = false) => {
     if (DROP.has(child.tagName) || isHidden(child)) return [];
     // A toggle's label for its open state ("Hide details") is not shown until it is opened: keep the closed one.
     if (classes(child).some((c) => /^_\w*Open_/.test(c)) && node.children.some((/** @type {any} */ s) => classes(s).some((c) => /^_\w*Closed_/.test(c)))) return [];
-    // In-page jumps ("See the menu", "Search the menu") are controls, not content.
-    if (child.tagName === 'a' && String(child.properties?.href ?? '').startsWith('#')) return [];
+    // In-page jumps ("See the menu", "Search the menu") are controls, not content. One that is a whole list
+    // item is content (an article's contents list, a salon's address): keep its words, without the link.
+    if (child.tagName === 'a' && String(child.properties?.href ?? '').startsWith('#')) {
+      if (node.tagName !== 'li' || textOf(node).trim() !== textOf(child).trim()) return [];
+      clean(child, origin, heading);
+      return child.children;
+    }
     // A badge after the first in a row ("Facials", "Lynnfield only"), and a tile's note that is not a price,
     // read in parentheses, so they don't run into the name before them.
     const priorTag = node.children.slice(0, node.children.indexOf(child)).some((/** @type {any} */ s) => hasClass(s, 'tag'));
@@ -90,6 +95,8 @@ const clean = (node, origin, inHeading = false) => {
     // A picture made of characters, such as a star rating, reads as its label, the way a screen reader says it.
     if (child.properties?.role === 'img') return child.properties.ariaLabel ? [{ type: 'text', value: String(child.properties.ariaLabel) }] : [];
     clean(child, origin, heading);
+    // A list item with only a picture in it would leave a bare bullet.
+    if (child.tagName === 'li' && !textOf(child).trim()) return [];
     if (heading && ['em', 'i', 'strong', 'b', 'span'].includes(child.tagName)) return child.children;
     // A "View more" toggle is a control, not content; any other summary is a question, so it reads as a heading.
     if (child.tagName === 'summary') {
