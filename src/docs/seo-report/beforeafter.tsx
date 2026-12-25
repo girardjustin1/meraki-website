@@ -30,6 +30,8 @@ const span = (w: { start: string; end: string }) => {
   const [a, z] = [day(w.start), day(w.end)];
   return a.slice(0, 3) === z.slice(0, 3) ? `${a} – ${z.slice(4)}` : `${a} – ${z}`;
 };
+/** The three date chips under the page title, from the data, so they move with each refresh. */
+export const windowChips = (d: Funnel = data) => [`Before: ${span(d.windows.before)}`, `Launch: ${day(d.windows.launchDay.date)}`, `After: ${span(d.windows.after)}`, `Updated ${day(d.pulled)}`];
 /** Whole numbers from 10 up, one decimal below. */
 const perDay = (n: number) => (n >= 10 ? Math.round(n).toLocaleString('en-US') : n.toFixed(1).replace(/\.0$/, ''));
 const whole = (n: number) => Math.round(n).toLocaleString('en-US');
@@ -110,7 +112,7 @@ function Numbers({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
 }
 
 /** Before and after, in words beside the swatches: color never carries the meaning alone. */
-export function BeforeAfterKey({ d = data }: { d?: Funnel }) {
+export function BeforeAfterKey({ d = data }: { d?: Pick<Funnel, 'windows'> | Pick<Meevo, 'windows'> }) {
   return (
     <ul className={b.key} aria-label="Key">
       <li>
@@ -285,7 +287,7 @@ export function BeforeAfterScorecard({ d = data }: { d?: Funnel }) {
       <BeforeAfterKey d={d} />
       <Tiles tiles={tiles} />
       <p className={s.caption}>
-        Data from Google Analytics (visits, Book and Call taps) and Search Console (clicks, times shown). {d.googleSearch.note ? `${d.googleSearch.note}.` : ''}
+        Data from Google Analytics (visits, Book and Call taps) and Search Console (clicks, times shown). {d.googleSearch.note ? `${d.googleSearch.note.replace(/^Settled through (.*?)\.?$/, 'Search Console’s numbers are final through $1').replace(/\.$/, '')}.` : ''}
       </p>
     </div>
   );
@@ -351,14 +353,18 @@ export function MeevoBookings({ m = meevo }: { m?: Meevo }) {
       }
       caption={
         <>
-          From Meevo’s online booking report, pulled {day(m.pulled)}. Same windows as the rest of this page; launch day, {day(w.launchDay)}, is left out. {m.notes.join(' ')}
+          From Meevo’s online booking report, pulled {day(m.pulled)}.{' '}
+          {w.after.end === data.windows.after.end
+            ? 'Same windows as the rest of this page.'
+            : `This section covers ${span(w.after)} after launch, while the rest of the page runs to ${day(data.windows.after.end)}.`}{' '}
+          Launch day, {day(w.launchDay)}, is left out. {m.notes.join(' ')}
         </>
       }
     >
-      <BeforeAfterKey />
+      <BeforeAfterKey d={m} />
       <Tiles tiles={tiles} />
       <Numbers
-        head={['', 'Before (26 days)', 'After (8 days)', 'Change a day', 'Same dates 2025']}
+        head={['', `Before (${w.before.days} days)`, `After (${w.after.days} days)`, 'Change a day', 'Same dates 2025']}
         rows={MEEVO_ROWS.flatMap(({ key, name }) => {
           const { thisYear: t, lastYear: l } = m.salons[key];
           return [
@@ -433,7 +439,7 @@ export function SalonFunnels({ d = data }: { d?: Funnel }) {
       caption={
         <>
           Counts are visits, over {d.windows.after.days} days; both salons share one scale. More visits see the Meevo screen than the salon page, because it also opens from the
-          “choose a salon” page and from service pages. Only {d.windows.after.days} days, so there is no before for each salon: see below.
+          “choose a salon” page and from service pages. The old site didn’t record which salon a Book tap was for, so there is no before for each salon: see below.
         </>
       }
     >
@@ -466,13 +472,14 @@ export function SalonFunnels({ d = data }: { d?: Funnel }) {
 export function EntryToBook({ d = data }: { d?: Funnel }) {
   const rates = Object.entries(d.afterFunnel.landingToBookRate as Record<string, number>).sort((x, y) => y[1] - x[1]);
   const lowest = rates[rates.length - 1];
+  const salonRates = rates.filter(([k]) => k !== 'home').map(([, r]) => share(r));
   const bookPage = d.afterFunnel.bookPageToMeevoSessions / d.afterFunnel.bookPageSessions;
   return (
     <Figure
       title="How often a visit goes on to book, by the first page it saw"
       takeaway={
         <>
-          Visits that start on a salon page go on to book about three times in four. Visits that start on {RATE_NAMES[lowest[0]]?.toLowerCase() ?? lowest[0]} do so{' '}
+          Visits that start on a salon page go on to book {[...new Set([salonRates[salonRates.length - 1], salonRates[0]])].join(' to ')} of the time. Visits that start on {lowest[0] === 'home' ? 'the home page' : `the ${RATE_NAMES[lowest[0]] ?? lowest[0]}`} do so{' '}
           {share(lowest[1])} of the time: that is where people drop off.
         </>
       }

@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 25 · Before vs after, to Dec 23',
+            ['Docs', 'Edits'],
             'Dec 25 · What Google may quote',
             ['Docs', 'Edits'],
             'Dec 23 · SEO report, week of Dec 14–20',

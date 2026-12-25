@@ -1,6 +1,6 @@
 {
   "title": "Bookings and calls: before vs after the redesign",
-  "pulled": "2026-12-19",
+  "pulled": "2026-12-25",
   "windows": {
     "before": {
       "label": "Old Wix site",
@@ -15,37 +15,37 @@
     "after": {
       "label": "New site",
       "start": "2026-12-11",
-      "end": "2026-12-18",
-      "days": 8
+      "end": "2026-12-23",
+      "days": 13
     }
   },
   "siteTraffic": {
     "sessions": {
       "before": 4152,
-      "after": 1502,
+      "after": 2552,
       "perDayBefore": 159.7,
-      "perDayAfter": 187.8
+      "perDayAfter": 196.3
     },
     "byChannel": {
       "Organic Search": {
         "before": 2144,
-        "after": 869
+        "after": 1514
       },
       "Direct": {
         "before": 1936,
-        "after": 609
+        "after": 1001
       },
       "Unassigned": {
         "before": 32,
-        "after": 4
+        "after": 1
       },
       "AI Assistant": {
         "before": 19,
-        "after": 8
+        "after": 15
       },
       "Organic Social": {
         "before": 16,
-        "after": 4
+        "after": 8
       },
       "Referral": {
         "before": 5,
@@ -77,40 +77,40 @@
     "topLandingAfter": [
       {
         "page": "/ (home)",
-        "sessions": 850
+        "sessions": 1395
       },
       {
         "page": "/locations/newburyport/",
-        "sessions": 319
+        "sessions": 559
       },
       {
         "page": "/locations/lynnfield/",
-        "sessions": 140
-      },
-      {
-        "page": "/services/nails-and-pedicures/",
-        "sessions": 37
+        "sessions": 256
       },
       {
         "page": "/book/",
-        "sessions": 36
+        "sessions": 64
+      },
+      {
+        "page": "/services/nails-and-pedicures/",
+        "sessions": 53
       }
     ]
   },
   "googleSearch": {
     "clicks": {
       "before": 1451,
-      "after": 613,
+      "after": 1013,
       "perDayBefore": 55.8,
-      "perDayAfter": 76.6
+      "perDayAfter": 77.9
     },
     "impressions": {
       "before": 5596,
-      "after": 3327,
+      "after": 5923,
       "perDayBefore": 215.2,
-      "perDayAfter": 415.9
+      "perDayAfter": 455.6
     },
-    "note": "Dec 18 was not yet final in Search Console on Dec 19"
+    "note": "Settled through Dec 23."
   },
   "bookingIntent": {
     "metricBefore": "Sessions with an outbound click to Meevo (Google Analytics automatic outbound click; all went to the central-office booking page, no salon)",
@@ -121,14 +121,14 @@
       "perDay": 74.3
     },
     "after": {
-      "sessions": 799,
-      "shareOfSessions": 0.532,
-      "perDay": 99.9
+      "sessions": 1372,
+      "shareOfSessions": 0.538,
+      "perDay": 105.5
     },
     "afterSameMethodAsBefore": {
-      "sessions": 714,
-      "shareOfSessions": 0.475,
-      "perDay": 89.3,
+      "sessions": 1262,
+      "shareOfSessions": 0.495,
+      "perDay": 97.1,
       "note": "Google Analytics automatic outbound clicks to Meevo, comparable to 'before'; misses some phone taps"
     }
   },
@@ -136,64 +136,65 @@
     "before": null,
     "beforeNote": "Not tracked on the old site",
     "after": {
-      "sessions": 22,
-      "taps": 28
+      "sessions": 48,
+      "taps": 65
     }
   },
   "afterBySalon": {
     "newburyport": {
-      "locationPageSessions": 383,
-      "landedOnLocationPage": 319,
-      "handoffScreenShown": 568,
-      "handoffContinue": 462,
-      "handoffAutoAfter8s": 113,
-      "handoffStayed": 20,
-      "bookClickSessions": 559,
-      "bookClickTaps": 614,
+      "locationPageSessions": 662,
+      "landedOnLocationPage": 559,
+      "handoffScreenShown": 973,
+      "handoffContinue": 812,
+      "handoffAutoAfter8s": 172,
+      "handoffStayed": 27,
+      "bookClickSessions": 960,
+      "bookClickTaps": 1063,
       "bookClickTapsByPage": {
-        "/book/": 424,
-        "/locations/newburyport/": 169,
-        "/services/nails-and-pedicures/": 18,
-        "/": 3
+        "/book/": 647,
+        "/locations/newburyport/": 360,
+        "/services/nails-and-pedicures/": 46,
+        "/": 7,
+        "other": 3
       },
-      "phoneClickSessions": 16,
-      "phoneClickTaps": 19
+      "phoneClickSessions": 35,
+      "phoneClickTaps": 49
     },
     "lynnfield": {
-      "locationPageSessions": 171,
-      "landedOnLocationPage": 140,
-      "handoffScreenShown": 251,
-      "handoffContinue": 220,
-      "handoffAutoAfter8s": 34,
-      "handoffStayed": 5,
-      "bookClickSessions": 247,
-      "bookClickTaps": 266,
+      "locationPageSessions": 299,
+      "landedOnLocationPage": 256,
+      "handoffScreenShown": 431,
+      "handoffContinue": 382,
+      "handoffAutoAfter8s": 48,
+      "handoffStayed": 13,
+      "bookClickSessions": 422,
+      "bookClickTaps": 453,
       "bookClickTapsByPage": {
-        "/book/": 171,
-        "/locations/lynnfield/": 86,
-        "/services/nails-and-pedicures/": 5,
-        "other": 4
+        "/book/": 267,
+        "/locations/lynnfield/": 162,
+        "/services/nails-and-pedicures/": 18,
+        "other": 6
       },
-      "phoneClickSessions": 6,
-      "phoneClickTaps": 9
+      "phoneClickSessions": 13,
+      "phoneClickTaps": 16
     },
     "bySalonBefore": null,
     "bySalonBeforeNote": "Not possible: the old site sent every Book button to the central-office booking page, with no salon"
   },
   "afterFunnel": {
-    "bookPageSessions": 593,
-    "bookPageToMeevoSessions": 550,
+    "bookPageSessions": 919,
+    "bookPageToMeevoSessions": 840,
     "landingToBookRate": {
-      "newburyportPage": 0.74,
-      "lynnfieldPage": 0.72,
-      "home": 0.5
+      "newburyportPage": 0.72,
+      "lynnfieldPage": 0.7,
+      "home": 0.52
     }
   },
   "caveats": [
-    "A Book tap means the guest left for Meevo, not that they finished booking. Meevo does not report completed bookings back yet (API pending).",
+    "A Book tap means the guest left for Meevo, not that they finished booking. Meevo has sent finished online bookings to Google Analytics since Dec 19; they are not part of these numbers yet.",
     "Before Dec 10 the old site double-counted some Meevo return visits as new Direct sessions (switched off Dec 10), so 'before' Direct sessions are inflated and the real traffic gain is likely larger than shown.",
     "The old Wix site sent two page views per page, so page-view and engagement numbers are not comparable; use sessions.",
-    "The after window is only 8 days; per-day numbers are the fair comparison. Refresh weekly.",
+    "The after window is 13 days; per-day numbers are the fair comparison. It includes the holiday rush. Refreshed weekly.",
     "Phone taps count only taps on the website, not calls made straight from the Google profiles."
   ],
   "sources": [
