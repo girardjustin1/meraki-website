@@ -266,8 +266,8 @@ export function BeforeAfterScorecard({ d = data }: { d?: Funnel }) {
       note: (
         <>
           Counted the same way as the old site (clicks out to Meevo): {share(bk.before.shareOfSessions)} of visits before, {share(bk.afterSameMethodAsBefore.shareOfSessions)} now.
-          The new site also counts Book taps that stay on the page, which makes {perDay(bk.after.perDay)} a day ({change(bk.before.perDay, bk.after.perDay)}); the difference comes
-          from the fuller count.
+          The new site’s own count makes {perDay(bk.after.perDay)} a day ({change(bk.before.perDay, bk.after.perDay)}). It also catches visits the 8-second countdown sends on to
+          Meevo, which the old count can miss, so the difference comes from the fuller count.
         </>
       ),
     },
