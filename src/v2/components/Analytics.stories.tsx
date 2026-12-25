@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { v2Decorator } from '../../docs/components/v2Decorator';
+import { site } from '../../data/site';
 import { bookStepEvent, eventFor, landingCampaign, rememberCampaign, type BookStep } from '../../lib/analytics';
 import { bookHref, bookLink, locationsV2, type BookButtonSource, type BookTarget } from '../data/site';
 import { BookButton, Pill } from './ui';
@@ -8,7 +9,8 @@ import { BookButton, Pill } from './ui';
 /**
  * The GA4 events the site sends (src/lib/analytics.ts), added Nov 23, 2026.
  * One click listener covers every link, so a new button needs no tracking code:
- * a link to Meevo sends `book_click`, a tel: link sends `phone_click`. On site pages
+ * a link to Meevo sends `book_click`, a tel: link sends `phone_click`, and a link to
+ * Meevo's gift card shop sends `gift_card_click` (Dec 25, 2026). On site pages
  * a Meevo link first opens the hand-off screen (book_interstitial), and
  * `book_click` follows when the guest leaves for Meevo. Salon and
  * service come from `data-salon` / `data-service` on the link or a parent.
@@ -62,7 +64,7 @@ function EventsDemo() {
       if (!link) return;
       e.preventDefault();
       const event = eventFor(link);
-      setLast(event ? gtagLine(event.name, event.params) : 'No event: this link is not a booking or phone link.');
+      setLast(event ? gtagLine(event.name, event.params) : 'No event: this link is not a booking, gift card or phone link.');
     };
     el.addEventListener('click', onClick);
     return () => el.removeEventListener('click', onClick);
@@ -92,13 +94,20 @@ function EventsDemo() {
         </Pill>
         <span>the salon is worked out from the number</span>
       </div>
+      <h3 style={{ margin: '1.5rem 0 0.75rem' }}>gift_card_click</h3>
+      <div style={row}>
+        <Pill href={site.giftUrl} variant="solid" data-gift-button="gift-page-hero">
+          Buy a gift card
+        </Pill>
+        <span>which button, from data-gift-button; never counted as a booking</span>
+      </div>
       <h3 style={{ margin: '1.5rem 0 0.75rem' }}>No event</h3>
       <div style={row}>
         <Pill href="/book/?location=lynnfield" variant="outline">
           The booking chooser (/book/)
         </Pill>
-        <Pill href="https://na1.meevo.com/EgiftApp/home?tenantId=200179" variant="outline">
-          Gift card shop
+        <Pill href="/gift-cards/" variant="outline">
+          The gift cards page
         </Pill>
       </div>
       <h3 style={{ margin: '1.5rem 0 0.75rem' }}>book_step</h3>
@@ -141,6 +150,69 @@ function EventsDemo() {
 }
 
 export const Events: Story = { render: () => <EventsDemo /> };
+
+/** Every "Buy a gift card" button on the site, by the name it sends. */
+const giftButtons: [string, string][] = [
+  ['home-band', 'Home page, gift card band'],
+  ['services-band', 'Services page, gift card band'],
+  ['service-line', 'Service menu pages and paused services, gift card line near the end'],
+  ['service-hero', 'Massage page, top'],
+  ['gift-page-hero', 'Gift cards page, top'],
+  ['gift-page-steps', 'Gift cards page, under the three steps'],
+  ['gift-page-moment', 'Gift cards page, beside the picture of friends'],
+];
+
+function GiftCardTaps() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [last, setLast] = useState('Click a button to see its event.');
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('a[href]') as HTMLAnchorElement | null;
+      const event = link && eventFor(link);
+      if (!event) return;
+      e.preventDefault();
+      setLast(gtagLine(event.name, event.params));
+    };
+    el.addEventListener('click', onClick);
+    return () => el.removeEventListener('click', onClick);
+  }, []);
+  return (
+    <div ref={ref} style={{ maxWidth: 760 }}>
+      <table style={table}>
+        <thead>
+          <tr>
+            <th style={cell}>Where, and its source_button</th>
+            <th style={cell}>Try it</th>
+          </tr>
+        </thead>
+        <tbody>
+          {giftButtons.map(([button, where]) => (
+            <tr key={button}>
+              <th scope="row" style={cell}>
+                {where}
+                <br />
+                <code style={{ fontWeight: 400 }}>{button}</code>
+              </th>
+              <td style={cell}>
+                <Pill href={site.giftUrl} variant="solid" size="sm" data-gift-button={button}>
+                  Buy a gift card
+                </Pill>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <pre style={log} aria-live="polite">
+        {last}
+      </pre>
+    </div>
+  );
+}
+
+/** Dec 25: gift card taps get a count of their own, with the button and the landing campaign. The buttons look and work the same. */
+export const GiftCardTapsDec25: Story = { tags: ['in-review'], name: 'Gift card taps · Counted on their own (Dec 25)', render: () => <GiftCardTaps /> };
 
 /** Landing addresses to try, from the tagged links in src/marketing/data/utm.ts. */
 const landings = [

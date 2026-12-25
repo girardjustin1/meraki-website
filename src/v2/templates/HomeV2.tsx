@@ -63,7 +63,7 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
           <h3>Why it makes a good gift</h3>
           <CheckList onDark items={['Good for any service on the menu', 'Use it in Lynnfield or Newburyport', 'Buy online and send it by email', 'A treat for someone you love, including you']} />
           <div className={t.giftActions}>
-            <Pill href={site.giftUrl} variant="light" rel="noopener">
+            <Pill href={site.giftUrl} variant="light" rel="noopener" data-gift-button="home-band">
               Buy a gift card
             </Pill>
             <TextLink href="/gift-cards/" onDark>

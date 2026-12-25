@@ -171,7 +171,7 @@ export function ServicesIndexV2({ finder, articles = [] }: ServicesIndexV2Props)
           <div className={t.giftBandCopy}>
             <CheckList onDark items={['Good for any service on the menu', 'Use it in Lynnfield or Newburyport', 'Buy online and send it by email']} />
             <div className={t.giftActions}>
-              <Pill href={site.giftUrl} variant="light" rel="noopener">
+              <Pill href={site.giftUrl} variant="light" rel="noopener" data-gift-button="services-band">
                 Buy a gift card
               </Pill>
               <TextLink href="/gift-cards/" onDark>

@@ -120,7 +120,7 @@ export function GiftLine({ title = 'Give someone *time off*', children }: { titl
           <p>{children}</p>
         </div>
         <div className={t.giftActions}>
-          <Pill href={site.giftUrl} variant="solid" rel="noopener">
+          <Pill href={site.giftUrl} variant="solid" rel="noopener" data-gift-button="service-line">
             Buy a gift card
           </Pill>
           <TextLink href="/gift-cards/">How gift cards work</TextLink>
@@ -217,7 +217,7 @@ function MassagePage({ family, content }: { family: ServiceFamily; content: Fami
             <Pill href="#other" variant="solid">
               See other services
             </Pill>
-            <Pill href={site.giftUrl} variant="outline" rel="noopener">
+            <Pill href={site.giftUrl} variant="outline" rel="noopener" data-gift-button="service-hero">
               Buy a gift card
             </Pill>
           </>

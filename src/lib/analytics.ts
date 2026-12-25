@@ -7,6 +7,11 @@
  *                source_button (which button, from data-book-button: e.g. location-hero,
  *                mobile-bar, book-chooser; "other" when the link has none; Dec 14, 2026),
  *                plus the landing campaign (below).
+ *   gift_card_click  any link to Meevo's gift card shop (Dec 25, 2026). Params: link_url,
+ *                source_button (which button, from data-gift-button; "other" when the
+ *                link has none), plus the landing campaign. Kept apart from book_click,
+ *                so gift cards never count as bookings, and never goes through the
+ *                hand-off screen.
  *   phone_click  any tel: link. Params: salon, phone, plus the landing campaign.
  *   book_interstitial  the screen between a Book link and Meevo (src/v2/handoff.ts).
  *                Params: action (shown, continue, auto, stay), salon, service.
@@ -24,6 +29,10 @@
  * They are kept in sessionStorage (this tab only, gone when it closes) and are
  * never added to Meevo links. Not named campaign_*: gtag treats those as
  * overrides of its own campaign fields.
+ *
+ * GA4 joins a visit here to the same visit on Meevo by adding a code (_gl) to
+ * Meevo links as they are clicked (Dec 25, 2026). It differs for every visitor,
+ * so link_url is sent without it.
  *
  * Salon and service come from data attributes on the link or its nearest
  * ancestor (data-salon="lynnfield", data-service="gel-x-full-set"). A salon's
@@ -55,14 +64,20 @@ const salonByBookingUrl = new Map(
 /** Meevo online booking, but not the Meevo gift card shop. */
 export const isBookingUrl = (href: string) => /(^|\.)meevo\.com\//i.test(href.replace(/^https?:\/\//, '')) && !/egiftapp/i.test(href);
 
-const fromContext = (el: Element, attr: 'salon' | 'service' | 'book-button') =>
+/** Meevo's gift card shop. */
+export const isGiftCardUrl = (href: string) => /(^|\.)meevo\.com\/egiftapp/i.test(href.replace(/^https?:\/\//, ''));
+
+/** The link as we wrote it, without the visitor code GA4 adds for cross-domain measurement. */
+export const withoutLinker = (href: string) => href.replace(/([?&])_gl=[^&#]*(&|(?=#)|$)/, (_, before: string, after: string) => (after ? before : ''));
+
+const fromContext = (el: Element, attr: 'salon' | 'service' | 'book-button' | 'gift-button') =>
   (el.closest(`[data-${attr}]`) as HTMLElement | null)?.dataset[attr.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())] || undefined;
 
 /* ── Campaign the visit landed with ─────────────────────────────────────── */
 
 const LANDING_KEY = 'meraki:landing';
-/** Events that carry the landing campaign: the two actions that lead to a booking. */
-const WITH_LANDING = new Set(['book_click', 'phone_click']);
+/** Events that carry the landing campaign: the two actions that lead to a booking, and gift cards. */
+const WITH_LANDING = new Set(['book_click', 'phone_click', 'gift_card_click']);
 
 export interface LandingCampaign {
   landing_source?: string;
@@ -110,7 +125,7 @@ export function track(event: string, params: Params) {
 
 /** The event a click on this link should send, if any. Exported for tests and stories. */
 export function eventFor(link: HTMLAnchorElement): { name: string; params: Params } | null {
-  const href = link.getAttribute('href') ?? '';
+  const href = withoutLinker(link.getAttribute('href') ?? '');
   if (href.startsWith('tel:')) {
     return { name: 'phone_click', params: { salon: fromContext(link, 'salon') ?? salonByPhone.get(digits(href)), phone: href.slice(4) } };
   }
@@ -124,6 +139,9 @@ export function eventFor(link: HTMLAnchorElement): { name: string; params: Param
         link_url: href,
       },
     };
+  }
+  if (isGiftCardUrl(href)) {
+    return { name: 'gift_card_click', params: { source_button: fromContext(link, 'gift-button') ?? 'other', link_url: href } };
   }
   return null;
 }

@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 25 · Gift card taps" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 25, 2026"
+  title={<>Gift card <em>taps</em></>}
+  lead="“Buy a gift card” opens Meevo’s gift card shop. Google Analytics counted those taps on its own until Dec 25. This round gives them their own count, apart from bookings. Nothing on the site looks or works differently."
+  chips={['Dec 25, 2026', 'Code only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 25 · Words that ran together')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## Why
+
+On Dec 25 at 1:38 PM the site and Meevo were joined in Google Analytics, so a finished booking can show where the guest came from. Google’s automatic count of clicks to other sites leaves out sites joined this way. Book taps have their own count and were not affected. Gift card taps had none.
+
+## What changed
+
+<DocTable>
+
+| What | Before | Now | Where to see it |
+| --- | --- | --- | --- |
+| Tap on “Buy a gift card”, any page | Google’s automatic outbound click | `gift_card_click`, with which button (`source_button`), the link, and the campaign the visit landed with | [Gift card taps](?path=/story/design-system-site-components-·-nov-15-analytics-events--gift-card-taps-dec-25) |
+| Link sent with a Book tap | Since 1:38 PM on Dec 25, the link plus a long code that differs for every visitor | The plain link again | [All events](?path=/story/design-system-site-components-·-nov-15-analytics-events--events) |
+
+</DocTable>
+
+<Callout title="How to read the numbers">
+  A gift card tap is not a sale. It says a guest opened the gift card shop. It never adds to Book taps, and it does not open the screen between Book and Meevo. Gift card taps between 1:38 PM on Dec 25 and the moment this goes live were not counted.
+</Callout>
+
+## Checked
+
+- In a browser, each tap sends one `gift_card_click`: by mouse, by keyboard, on a phone-size screen and in a new tab. All 14 gift card links on the site have a name.
+- On the live site before this change, a gift card tap sent Google nothing, while a tap on the Instagram link still did.
+- Book and phone taps still send the same events, and the screen between Book and Meevo works as before.
+
+</Page>
