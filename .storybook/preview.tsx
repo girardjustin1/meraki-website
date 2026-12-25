@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 25 · Gift card taps',
+            ['Docs', 'Edits'],
             'Dec 25 · Words that ran together',
             ['Docs', 'Edits'],
             'Dec 25 · Before vs after, to Dec 23',

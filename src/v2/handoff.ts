@@ -9,7 +9,7 @@
  * hand-offs and is not doubled.
  */
 import { HANDOFF_ID } from './components/handoffId';
-import { track } from '../lib/analytics';
+import { track, withoutLinker } from '../lib/analytics';
 
 type Params = Record<string, string | undefined>;
 interface Salon {
@@ -101,7 +101,12 @@ export function openHandoff(link: HTMLAnchorElement, params: Params): boolean {
       leaving = true;
       stop(dialog);
       track('book_interstitial', { action: 'auto', salon: go.dataset.salon, service: go.dataset.service, source_button: go.dataset.bookButton });
-      track('book_click', { salon: go.dataset.salon ?? 'any', service: go.dataset.service ?? 'any', source_button: go.dataset.bookButton ?? 'other', link_url: go.href });
+      track('book_click', {
+        salon: go.dataset.salon ?? 'any',
+        service: go.dataset.service ?? 'any',
+        source_button: go.dataset.bookButton ?? 'other',
+        link_url: withoutLinker(go.href),
+      });
       window.location.assign(go.href);
     }, 1000);
   }

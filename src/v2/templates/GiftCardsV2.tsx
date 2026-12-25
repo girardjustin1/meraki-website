@@ -26,9 +26,10 @@ const illustrated = LOOK === 'painted';
 /** Massage is not offered yet, so it is not promised here. */
 const coveredFamilies = mainFamilies.filter((f) => f.slug !== 'massage');
 
-const BuyButton = ({ variant = 'solid' }: { variant?: 'solid' | 'light' }) => (
+/** `button` says which one was tapped, sent with gift_card_click (src/lib/analytics.ts). */
+const BuyButton = ({ button, variant = 'solid' }: { button: string; variant?: 'solid' | 'light' }) => (
   // Cobalt is kept for booking, so this is the teal pill.
-  <Pill href={site.giftUrl} variant={variant} rel="noopener">
+  <Pill href={site.giftUrl} variant={variant} rel="noopener" data-gift-button={button}>
     Buy a gift card
   </Pill>
 );
@@ -44,7 +45,7 @@ export function GiftCardsV2() {
         ratio="3 / 2"
         actions={
           <>
-            <BuyButton />
+            <BuyButton button="gift-page-hero" />
             <TextLink href="#how">How it works</TextLink>
           </>
         }
@@ -65,7 +66,7 @@ export function GiftCardsV2() {
           ))}
         </ol>
         <div className={c.sectionActions}>
-          <BuyButton />
+          <BuyButton button="gift-page-steps" />
         </div>
       </section>
 
@@ -79,7 +80,7 @@ export function GiftCardsV2() {
               </h2>
               <p>One card, any service, either salon. They choose what they would like best and when.</p>
               <CheckList items={['Good for any service on the menu', 'Use it in Lynnfield or Newburyport', 'Buy online and send it by email']} />
-              <BuyButton />
+              <BuyButton button="gift-page-moment" />
             </div>
           </div>
         </section>
