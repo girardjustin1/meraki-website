@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Google is asked not to quote the menus, the Call list or the ticker’s repeats in search results. A space now separates each salon from its phone number and each home page tile from its price in the code. The home page’s search-engine data says more clearly that the site is Meraki Spa. No page looks different and no wording changes.',
-    where: 'Built on a branch and ready for review. Not on the site yet.',
+    where: 'Live on the site (every page’s header, and the home page) and in the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
     links: [
       ['Header, marked', story('Components/Site components/Page shell', 'Header No Snippet Dec 25')],
       ['Home tiles', story(`${NOV15}/Home`, 'Tile Spacing Dec 25')],
