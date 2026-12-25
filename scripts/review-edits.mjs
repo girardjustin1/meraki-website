@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec25SearchSnippets.mdx', title: 'Project record/Dec 25 · What Google may quote', status: 'in-review' },
   { file: 'Dec23SeoWeekly.mdx', title: 'Project record/Dec 23 · SEO report, week of Dec 14–20', status: 'in-review' },
   { file: 'Dec20NovaDirections.mdx', title: 'Project record/Dec 20 · Lynnfield next to Nova Adventure Park', status: 'in-review' },
   { file: 'Dec19BeforeAfter.mdx', title: 'Project record/Dec 19 · Bookings and calls, before vs after', status: 'in-review' },

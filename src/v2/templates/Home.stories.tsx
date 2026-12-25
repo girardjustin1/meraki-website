@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { sampleArticles } from '../../journal/sample-articles';
+import { webSiteSchema } from '../../lib/seo';
 import { TILE_FROM_PROPOSAL } from '../data/homeSettings';
 import { liveSampleArticles } from '../data/sampleArticlesV2';
 import { HomeV2 } from './HomeV2';
@@ -92,4 +93,19 @@ export const ServiceLinksUnderTilesMobileDec15: Story = {
   name: 'Home · Three services linked under the tiles (Dec 15, mobile)',
   globals: mobile,
   render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} />,
+};
+
+/** Dec 25: a space in the code between each tile's name and price, so search engines read "Lashes from $30", not "Lashesfrom $30". It looks the same. */
+export const TileSpacingDec25: Story = { tags: ['in-review'], name: 'Home · Tile names and prices read as separate words (Dec 25)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+
+/** Dec 25: the site-name details in the home page's search-engine data, from the same code the page uses. The visible page doesn't change. */
+export const SiteNameSchemaDec25: Story = {
+  tags: ['in-review'],
+  name: 'Home · Site name in the search-engine data (Dec 25)',
+  render: () => (
+    <div style={{ padding: '2rem', fontFamily: 'var(--font-body, system-ui)' }}>
+      <p style={{ fontWeight: 600 }}>The home page’s WebSite block, as published</p>
+      <pre style={{ whiteSpace: 'pre-wrap' }}>{JSON.stringify(webSiteSchema('https://www.merakispainc.com'), null, 2)}</pre>
+    </div>
+  ),
 };

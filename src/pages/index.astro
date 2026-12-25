@@ -4,6 +4,7 @@ import { HomeV2, homeHero } from '../v2/templates/HomeV2';
 import { site } from '../data/site';
 import { locations } from '../data/locations';
 import { getLiveArticles } from '../lib/journal';
+import { webSiteSchema } from '../lib/seo';
 import { heroPreload } from '../v2/components/sections';
 import { salonSchema } from '../v2/data/salonSchema';
 import { locationsV2 } from '../v2/data/site';
@@ -28,7 +29,7 @@ const jsonLd = [
     sameAs: Object.values(site.social),
     subOrganization: locations.map((l) => ({ '@id': `${origin}/locations/${l.slug}/#business` })),
   },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${origin}/` },
+  webSiteSchema(origin),
   // Both salons, the same nodes (and @id) as their location pages.
   ...locationsV2.map((l) => salonSchema(l, origin)),
 ];

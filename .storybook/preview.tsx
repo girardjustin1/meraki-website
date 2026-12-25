@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 25 · What Google may quote',
+            ['Docs', 'Edits'],
             'Dec 23 · SEO report, week of Dec 14–20',
             ['Docs', 'Edits'],
             'Dec 20 · Lynnfield next to Nova Adventure Park',

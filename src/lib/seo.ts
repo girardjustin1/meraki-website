@@ -19,6 +19,23 @@ export interface Crumb {
 const abs = (origin: string, path: string) => new URL(path, origin).toString();
 
 /**
+ * The home page's one WebSite block. Google reads the site name from here; the
+ * other name, the @id and the publisher (the Organization on the same page)
+ * were added Dec 25, 2026 to make that name clearer.
+ */
+export function webSiteSchema(origin: string): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs(origin, '/#website'),
+    name: site.name,
+    alternateName: ['Meraki Spa Inc.'],
+    url: abs(origin, '/'),
+    publisher: { '@id': abs(origin, '/#organization') },
+  };
+}
+
+/**
  * One NailSalon block per salon (Nov 23, 2026). Meraki is positioned as a nail
  * salon, never a "day spa" (the owner, Nov 24, 2026). Name, address and
  * phone are written exactly as on the salon's Google Business Profile, and

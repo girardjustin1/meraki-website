@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 25 · What Google may quote" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 25, 2026"
+  title={<>What Google <em>may quote</em></>}
+  lead="Google can use any text on a page as the description under a search result, including menus and phone lists. This round asks it to skip those, and states the site’s name more clearly. No page looks different and no wording changes."
+  chips={['Dec 25, 2026', 'Code only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 23 · SEO report, week of Dec 14–20')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where | What changed | Where to see it |
+| --- | --- | --- |
+| Header, every page | The main menu, the phone menu and the Call list are marked “do not quote” (`data-nosnippet`). So are the repeats of the moving message bar; its first “Two North Shore salons” can still be quoted. | [Header, marked](?path=/story/design-system-site-components-·-nov-15-page-shell--header-no-snippet-dec-25) · [Header, mobile](?path=/story/design-system-site-components-·-nov-15-page-shell--header-no-snippet-mobile-dec-25) |
+| Call list, every page | A space between the salon and its number, so it reads “Lynnfield (781) 502-1994”. | [Header, mobile](?path=/story/design-system-site-components-·-nov-15-page-shell--header-no-snippet-mobile-dec-25) |
+| Home page tiles | A space between the service and its price, so it reads “Lashes from $30”, not “Lashesfrom $30”. | [Home tiles](?path=/story/prototypes-nov-15-2026-·-new-site-home--tile-spacing-dec-25) |
+| Home page, search-engine data | The site’s entry now also gives its other name, “Meraki Spa Inc.”, and names Meraki Spa as its publisher. | [Site name](?path=/story/prototypes-nov-15-2026-·-new-site-home--site-name-schema-dec-25) |
+
+</DocTable>
+
+<Callout title="What this can and can’t do">
+  Google follows the “do not quote” mark, but it still chooses the description itself, and it only sees the change when it next visits a page. The site name is a hint too: Google decides what to show.
+</Callout>
+
+## Checked
+
+- Google reads the mark only on `div`, `span` and `section`, so the menus carry it on a `div` inside the `nav`. All 78 built pages have it on `div` and `span` only.
+- The home page is identical, pixel for pixel, at phone, tablet and desktop widths. So is the open phone menu.
+- The menu and the Call list open and close by click and by keyboard, focus returns to the button, and the tab order is unchanged.
+- The search-engine data on every page is valid, and the home page has one site entry.
+
+</Page>

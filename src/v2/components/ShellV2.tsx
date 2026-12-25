@@ -34,6 +34,10 @@ export interface ShellV2Props {
 
 /**
  * Value-prop ticker. The second copy is decorative and hidden from assistive tech.
+ * Google may not quote the repeats (data-nosnippet, Dec 25, 2026): the static line
+ * keeps the first "Two North Shore salons", the ticker's copy of it and the whole
+ * second copy are left out of search snippets. Google reads the attribute only on
+ * div, span and section, so the wrappers are those, with display: contents.
  * Phones show one static message and the Gift cards link instead, because a
  * scrolling line on a narrow screen cuts words in half (audit, Nov 24, 2026).
  * Reduced motion stops the scrolling at every width.
@@ -41,8 +45,8 @@ export interface ShellV2Props {
 function UtilityBar() {
   const items = (hidden?: boolean) => (
     <ul className={s.ticker} aria-hidden={hidden || undefined}>
-      {valueProps.map((v) => (
-        <li key={v}>{v}</li>
+      {valueProps.map((v, i) => (
+        <li key={v}>{!hidden && i === 0 ? <span data-nosnippet="">{v}</span> : v}</li>
       ))}
     </ul>
   );
@@ -55,7 +59,9 @@ function UtilityBar() {
       <div className={s.marquee}>
         <div className={s.track}>
           {items()}
-          {items(true)}
+          <div data-nosnippet="" className={s.contents}>
+            {items(true)}
+          </div>
         </div>
       </div>
       <a className={`${s.utilityLink} ${s.utilityEnd}`} href={url('/gift-cards/')}>
@@ -92,14 +98,15 @@ function BookForm({ location, id }: { location?: LocationSlug; id: string }) {
 
 function CallPopover() {
   return (
-    <div id="v2-call" popover="auto" className={s.callSheet}>
+    // Kept out of Google's snippets (Dec 25, 2026): the header is not what a result should quote.
+    <div id="v2-call" popover="auto" className={s.callSheet} data-nosnippet="">
       <p className={s.callTitle}>Call a salon</p>
       <ul>
         {locationsV2.map((l) => (
           <li key={l.slug}>
             <a href={l.tel}>
-              <span>{l.name}</span>
-              <strong>{l.phone}</strong>
+              {/* The space keeps "Lynnfield (781)…" from reading as one word to crawlers; flex ignores it. */}
+              <span>{l.name}</span> <strong>{l.phone}</strong>
             </a>
           </li>
         ))}
@@ -122,22 +129,25 @@ function Header({ currentPath = '/', location }: Pick<ShellV2Props, 'currentPath
         <div className={s.navPill}>
           <Logo href="/" size={26} />
           <nav aria-label="Main" className={s.nav}>
-            <ul className={s.groups}>
-              {navV2.map((group) => (
-                <li key={group.label} className={s.group}>
-                  <a href={url(group.href)} className={s.top} aria-current={isCurrent(group) ? (currentPath === group.href ? 'page' : 'true') : undefined}>
-                    {group.label}
-                  </a>
-                  <ul className={s.menu}>
-                    {group.items.map((item) => (
-                      <li key={item.label}>
-                        <a href={url(item.href)}>{item.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
+            {/* Out of Google's snippets (Dec 25, 2026). data-nosnippet is ignored on nav, so a div carries it. */}
+            <div data-nosnippet="" className={s.contents}>
+              <ul className={s.groups}>
+                {navV2.map((group) => (
+                  <li key={group.label} className={s.group}>
+                    <a href={url(group.href)} className={s.top} aria-current={isCurrent(group) ? (currentPath === group.href ? 'page' : 'true') : undefined}>
+                      {group.label}
+                    </a>
+                    <ul className={s.menu}>
+                      {group.items.map((item) => (
+                        <li key={item.label}>
+                          <a href={url(item.href)}>{item.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
           {/*
             The only menu control on small screens. The Popover API gives it its
@@ -158,38 +168,41 @@ function Header({ currentPath = '/', location }: Pick<ShellV2Props, 'currentPath
       </div>
 
       <nav id="v2-menu" popover="auto" aria-label="Menu" className={s.drawer}>
-        {/* On a phone the drawer fills the screen, so there is no backdrop to tap: Close is needed. */}
-        <div className={s.drawerTop}>
-          <Logo href="/" size={26} />
-          <button type="button" className={s.drawerClose} popoverTarget="v2-menu" popoverTargetAction="hide" aria-controls="v2-menu">
-            Close
-          </button>
+        {/* Out of Google's snippets (Dec 25, 2026); the nav stays the popover, a div carries data-nosnippet. */}
+        <div data-nosnippet="" className={s.drawerBody}>
+          {/* On a phone the drawer fills the screen, so there is no backdrop to tap: Close is needed. */}
+          <div className={s.drawerTop}>
+            <Logo href="/" size={26} />
+            <button type="button" className={s.drawerClose} popoverTarget="v2-menu" popoverTargetAction="hide" aria-controls="v2-menu">
+              Close
+            </button>
+          </div>
+          {navV2.map((group) => (
+            <details key={group.label} className={s.drawerGroup}>
+              <summary>{group.label}</summary>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item.label}>
+                    <a href={url(item.href)}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <BookButton location={location} button="menu-drawer" />
+          <ul className={s.drawerSocial}>
+            <li>
+              <a href={site.social.instagram} rel="noopener">
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href={site.social.facebook} rel="noopener">
+                Facebook
+              </a>
+            </li>
+          </ul>
         </div>
-        {navV2.map((group) => (
-          <details key={group.label} className={s.drawerGroup}>
-            <summary>{group.label}</summary>
-            <ul>
-              {group.items.map((item) => (
-                <li key={item.label}>
-                  <a href={url(item.href)}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))}
-        <BookButton location={location} button="menu-drawer" />
-        <ul className={s.drawerSocial}>
-          <li>
-            <a href={site.social.instagram} rel="noopener">
-              Instagram
-            </a>
-          </li>
-          <li>
-            <a href={site.social.facebook} rel="noopener">
-              Facebook
-            </a>
-          </li>
-        </ul>
       </nav>
       <CallPopover />
     </header>

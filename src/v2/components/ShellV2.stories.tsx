@@ -140,3 +140,35 @@ export const FooterLegalRowDec11: Story = {
   tags: ['completed'],
   render: () => <ShellV2 currentPath="/privacy/">{body()}</ShellV2>,
 };
+
+/** Outlines what Google is asked not to quote. Only in these stories; the site shows no marks. */
+const markNoSnippet = (
+  <style>{`
+    span[data-nosnippet], [data-nosnippet] > * { outline: 2px dashed #c2410c; outline-offset: 3px; }
+  `}</style>
+);
+
+/**
+ * Dec 25, 2026. Google was free to quote header text in search results. The
+ * main menu, the phone menu, the Call list and the ticker's repeats now carry
+ * data-nosnippet, on a div or span, because Google ignores it on nav. The dashed
+ * outlines mark those parts here; on the site nothing looks different.
+ */
+export const HeaderNoSnippetDec25: Story = {
+  name: 'Header · Parts Google may not quote, marked (Dec 25)',
+  tags: ['in-review'],
+  render: () => (
+    <>
+      {markNoSnippet}
+      <ShellV2 currentPath="/">{body()}</ShellV2>
+    </>
+  ),
+};
+
+/** Dec 25, on a phone, as on the site: open Menu and Call to see that both work as before. */
+export const HeaderNoSnippetMobileDec25: Story = {
+  name: 'Header · Menu and Call unchanged (Dec 25, mobile)',
+  tags: ['in-review'],
+  globals: mobile,
+  render: () => <ShellV2 currentPath="/">{body()}</ShellV2>,
+};

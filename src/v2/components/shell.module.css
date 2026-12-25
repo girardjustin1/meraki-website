@@ -339,6 +339,15 @@
   }
 }
 
+/*
+ * Wrappers that only carry data-nosnippet (Dec 25, 2026). They take no box of
+ * their own, so flex and grid layouts see the same children as before.
+ */
+.contents,
+.drawerBody {
+  display: contents;
+}
+
 /* ── Drawer (small screens) ────────────────────────────── */
 .drawer {
   inset: 0 0 0 auto;
@@ -362,7 +371,7 @@
   background: rgb(23 38 46 / 0.55);
 }
 
-.drawer > :first-child {
+.drawerBody > :first-child {
   margin-bottom: 1.25rem;
 }
 
@@ -432,7 +441,7 @@
   text-decoration: none;
 }
 
-.drawer > a:last-of-type {
+.drawerBody > a:last-of-type {
   margin-top: 1.5rem;
 }
 
