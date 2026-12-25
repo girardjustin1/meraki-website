@@ -19,8 +19,7 @@ export function ServiceCard({ service, headingLevel = 'h3', availability }: Serv
     <article className={styles.card}>
       <ConceptImage image={service.image} ratio="3 / 2" className={styles.media} />
       <div className={styles.tags}>
-        <Tag>{service.familyName}</Tag>
-        {availability && <Tag tone="outline">{availability}</Tag>}
+        <Tag>{service.familyName}</Tag> {availability && <Tag tone="outline">{availability}</Tag>}
       </div>
       <H className={styles.title}>
         <a href={url(`/services/${service.slug}/`)} className={styles.link}>

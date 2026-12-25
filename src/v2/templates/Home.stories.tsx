@@ -98,6 +98,9 @@ export const ServiceLinksUnderTilesMobileDec15: Story = {
 /** Dec 25: a space in the code between each tile's name and price, so search engines read "Lashes from $30", not "Lashesfrom $30". It looks the same. */
 export const TileSpacingDec25: Story = { tags: ['in-review'], name: 'Home · Tile names and prices read as separate words (Dec 25)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
 
+/** Dec 25, second pass: the same space between one tile and the next ("$30 Brows"), and around the addresses and phone numbers further down and in the footer. It looks the same. */
+export const NeighborSpacingDec25: Story = { tags: ['in-review'], name: 'Home · Tiles, buttons and phone numbers read as separate words (Dec 25)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+
 /** Dec 25: the site-name details in the home page's search-engine data, from the same code the page uses. The visible page doesn't change. */
 export const SiteNameSchemaDec25: Story = {
   tags: ['in-review'],

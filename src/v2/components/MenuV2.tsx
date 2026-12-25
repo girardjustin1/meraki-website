@@ -59,8 +59,7 @@ export function OptionsTable({ service }: { service: Service }) {
         {service.options.map((o) => (
           <tr key={o.name}>
             <th scope="row">
-              {optionLabel(service, o.name)}
-              {optionDetails[o.name] && <span className={m.optionDetail}>{optionDetails[o.name]}</span>}
+              {optionLabel(service, o.name)} {optionDetails[o.name] && <span className={m.optionDetail}>{optionDetails[o.name]}</span>}
             </th>
             {timed && <td>{optionTime(o.name, o.minutes)}</td>}
             <td className={m.price}>{formatPrice(o.price)}</td>
@@ -108,8 +107,7 @@ function MenuRow({ service, heading: H, collapseOver }: { service: Service; head
         ) : service.options.length > collapseOver ? (
           <details className={m.fold}>
             <summary>
-              <span className={m.foldClosed}>Show all {service.options.length} prices</span>
-              <span className={m.foldOpen}>Hide prices</span>
+              <span className={m.foldClosed}>Show all {service.options.length} prices</span> <span className={m.foldOpen}>Hide prices</span>
               <Chevron />
             </summary>
             <OptionsTable service={service} />
@@ -133,8 +131,7 @@ function MenuRow({ service, heading: H, collapseOver }: { service: Service; head
         {!single && service.options.length <= collapseOver && (
           <details className={m.phoneToggle}>
             <summary>
-              <span className={m.foldClosed}>Show prices</span>
-              <span className={m.foldOpen}>Hide prices</span>
+              <span className={m.foldClosed}>Show prices</span> <span className={m.foldOpen}>Hide prices</span>
               <Chevron />
             </summary>
           </details>

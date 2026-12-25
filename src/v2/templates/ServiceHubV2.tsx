@@ -96,7 +96,7 @@ function ServiceRow({ service }: { service: Service }) {
         {where.length === 1 && <p className={h.rowWhere}>{where[0].name} only</p>}
       </div>
       <p className={h.rowMeta}>
-        <span className={h.rowPrice}>{priceSummary(service)}</span>
+        <span className={h.rowPrice}>{priceSummary(service)}</span>{' '}
         <span>{timed ? formatMinutes(service.minutes) : service.options.length > 1 ? `${service.options.length} options` : timeSummary(service)}</span>
       </p>
     </li>
@@ -140,7 +140,7 @@ function TreatmentSection({ hub, section }: { hub: ServiceHub; section: HubSecti
         {list.length > 0 && (
           <details className={h.phoneToggle}>
             <summary>
-              <span className={h.toggleClosed}>Details</span>
+              <span className={h.toggleClosed}>Details</span>{' '}
               <span className={h.toggleOpen}>Hide details</span>
               <Chevron />
             </summary>
@@ -253,7 +253,7 @@ export function ServiceHubV2({ hub, articles = [], photos = [], placeholders: sh
                   .map((s) => (
                     <li key={s.id}>
                       <a href={`#${s.id}`}>
-                        <span>{s.title}</span>
+                        <span>{s.title}</span>{' '}
                         {sectionFrom(s) !== null && <span className={h.jumpPrice}>from {formatPrice(sectionFrom(s))}</span>}
                       </a>
                     </li>

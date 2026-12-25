@@ -183,3 +183,10 @@ export const LynnfieldNovaDirectionsMobileDec20: Story = {
   globals: mobile,
   render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
 };
+
+/** Dec 25: spaces in the code between the address lines, phone number, labels, buttons and prices, so they read as separate words to search engines. It looks the same. */
+export const LynnfieldSpacingDec25: Story = {
+  tags: ['in-review'],
+  name: 'Lynnfield · Address, phone and prices read as separate words (Dec 25)',
+  render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
+};

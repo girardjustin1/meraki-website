@@ -172,7 +172,7 @@ function Header({ currentPath = '/', location }: Pick<ShellV2Props, 'currentPath
         <div data-nosnippet="" className={s.drawerBody}>
           {/* On a phone the drawer fills the screen, so there is no backdrop to tap: Close is needed. */}
           <div className={s.drawerTop}>
-            <Logo href="/" size={26} />
+            <Logo href="/" size={26} />{' '}
             <button type="button" className={s.drawerClose} popoverTarget="v2-menu" popoverTargetAction="hide" aria-controls="v2-menu">
               Close
             </button>
@@ -237,7 +237,7 @@ function MobileBar({ location, booking, action }: { location?: LocationSlug; boo
         <a className={s.mobileBook} {...bookLink({ location }, 'mobile-bar').attrs} href={url(bookLink({ location }).href)}>
           Book now
         </a>
-      )}
+      )}{' '}
       <button type="button" className={s.mobileAction} popoverTarget="v2-call" aria-controls="v2-call">
         <PhoneIcon />
         <span>Call</span>
@@ -330,10 +330,10 @@ function Footer({ joined }: { joined: boolean }) {
                     <a href={url(`/locations/${l.slug}/`)}>Meraki Spa {l.name}</a>
                   </li>
                   <li>
-                    {l.street}, {l.city}, {l.region} {l.postalCode}
+                    {l.street}, {l.city}, {l.region} {l.postalCode}{' '}
                   </li>
                   <li>
-                    <a href={l.tel}>{l.phone}</a>
+                    <a href={l.tel}>{l.phone}</a>{' '}
                   </li>
                   <li>
                     <a href={l.directionsUrl} rel="noopener">
@@ -347,14 +347,14 @@ function Footer({ joined }: { joined: boolean }) {
             <dl className={s.contact}>
               {locationsV2.map((l) => (
                 <div key={l.slug}>
-                  <dt>Call {l.name}</dt>
+                  <dt>Call {l.name} </dt>
                   <dd>
-                    <a href={l.tel}>{l.phone}</a>
+                    <a href={l.tel}>{l.phone}</a>{' '}
                   </dd>
                 </div>
               ))}
               <div>
-                <dt>Social</dt>
+                <dt>Social </dt>
                 <dd>
                   <a href={site.social.instagram} rel="noopener">
                     Instagram

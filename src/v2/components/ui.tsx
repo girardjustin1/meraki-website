@@ -52,13 +52,21 @@ export interface PillProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
   chevron?: boolean;
 }
 
-/** Full-pill link button. `book` (cobalt) is reserved for booking. */
+/**
+ * Full-pill link button. `book` (cobalt) is reserved for booking.
+ *
+ * Pill, TextLink and Stars each end with a space (Dec 25, 2026). They sit side
+ * by side in flex rows, which ignore it, so nothing moves; without it the page
+ * text reads "Book nowSee the menu" to search engines.
+ */
 export function Pill({ href, variant = 'solid', size = 'md', chevron, className, children, ...rest }: PillProps) {
   return (
-    <a href={url(href)} className={cx(s.pill, s[variant], size === 'sm' && s.sm, className)} {...rest}>
-      {children}
-      {chevron && <Chevron />}
-    </a>
+    <>
+      <a href={url(href)} className={cx(s.pill, s[variant], size === 'sm' && s.sm, className)} {...rest}>
+        {children}
+        {chevron && <Chevron />}
+      </a>{' '}
+    </>
   );
 }
 
@@ -100,10 +108,12 @@ export function ClientTodo({ children, className }: { children: ReactNode; class
 /** Uppercase tracked text link with a chevron. */
 export function TextLink({ href, children, onDark, ...rest }: { href: string; children: ReactNode; onDark?: boolean } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
   return (
-    <a href={url(href)} className={cx(s.textLink, onDark && s.onDark)} {...rest}>
-      {children}
-      <Chevron />
-    </a>
+    <>
+      <a href={url(href)} className={cx(s.textLink, onDark && s.onDark)} {...rest}>
+        {children}
+        <Chevron />
+      </a>{' '}
+    </>
   );
 }
 
@@ -111,12 +121,14 @@ export function TextLink({ href, children, onDark, ...rest }: { href: string; ch
 export function Stars({ rating = 5, label, tone = 'brand' }: { rating?: number; label?: string; tone?: 'brand' | 'deep' }) {
   const pct = `${Math.round((Math.min(5, Math.max(0, rating)) / 5) * 100)}%`;
   return (
-    <span className={cx(s.stars, tone === 'deep' && s.starsDeep)} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      <span className={s.starsFill} style={{ width: pct }}>
-        ★★★★★
-      </span>
-      <span className={s.starsBase}>★★★★★</span>
-    </span>
+    <>
+      <span className={cx(s.stars, tone === 'deep' && s.starsDeep)} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+        <span className={s.starsFill} style={{ width: pct }}>
+          ★★★★★
+        </span>
+        <span className={s.starsBase}>★★★★★</span>
+      </span>{' '}
+    </>
   );
 }
 

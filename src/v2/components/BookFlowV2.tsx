@@ -281,8 +281,8 @@ function NoScript() {
         <ul>
           {locationsV2.map((l) => (
             <li key={l.slug} data-salon={l.slug}>
-              <strong>Meraki Spa {l.name}</strong>
-              <span>{address(l)}</span>
+              <strong>Meraki Spa {l.name}</strong>{' '}
+              <span>{address(l)}</span>{' '}
               <a href={l.tel}>{l.phone}</a>
             </li>
           ))}
@@ -468,11 +468,11 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
         <div className={s.salonBody}>
           <h3 className={s.salonName}>{single ? `Meraki Spa ${l.name}` : l.name}</h3>
           <Rating location={l} />
-          <address>{address(l)}</address>
+          <address>{address(l)}</address>{' '}
           <a className={s.salonPhone} href={l.tel}>
             <PhoneIcon />
             {l.phone}
-          </a>
+          </a>{' '}
           {l.hours && (
             <ul className={s.hours} aria-label={`${l.name} hours`}>
               {l.hours.map((h) => (

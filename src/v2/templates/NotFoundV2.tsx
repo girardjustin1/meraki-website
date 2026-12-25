@@ -57,8 +57,7 @@ export function NotFoundV2() {
               </h3>
               <p>
                 {l.street}, {l.city}, {l.region} {l.postalCode}
-                <br />
-                <a href={l.tel}>{l.phone}</a>
+                <br /> <a href={l.tel}>{l.phone}</a>{' '}
               </p>
               <BookButton location={l.slug} label={`Book ${l.name}`} size="sm" button="not-found" />
             </li>

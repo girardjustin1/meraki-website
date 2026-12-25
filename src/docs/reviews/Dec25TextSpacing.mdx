@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 25 · Words that ran together" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 25, 2026"
+  title={<>Words that <em>ran together</em></>}
+  lead="On the page, a button sits apart from the next one because of the layout. In the code there was often no space between them, so plain text read “Book nowSee the menu”. This round adds the spaces. No page looks different and no wording changes."
+  chips={['Dec 25, 2026', 'Code only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 25 · What Google may quote')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where | It read | It reads now | Where to see it |
+| --- | --- | --- | --- |
+| Buttons side by side, every page | “Book nowSee the menu” | “Book now See the menu” | [Buttons, links and stars](?path=/story/design-system-site-components-·-nov-15-ui-primitives--separate-words-dec-25) |
+| Text links side by side | “Before you bookSpa policies” | “Before you book Spa policies” | [Buttons, links and stars](?path=/story/design-system-site-components-·-nov-15-ui-primitives--separate-words-dec-25) |
+| Home page tiles, one to the next | “from $30Brows” | “from $30 Brows” | [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--neighbor-spacing-dec-25) |
+| Salon address and phone, on the pages and in the footer | “MA 01940(781) 502-1994” | “MA 01940 (781) 502-1994” | [Lynnfield page](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-spacing-dec-25) |
+| Salon pages, services with prices | “Signature ManicureFrom $30” | “Signature Manicure From $30” | [Lynnfield page](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-spacing-dec-25) |
+
+</DocTable>
+
+The same fix covers review cards, star ratings, numbered steps, price tables and the menu’s show and hide toggles. The plain-text copies of the pages that AI tools read improve too: “1Consultation” is now “1 Consultation”.
+
+<Callout title="What this can and can’t do">
+  This is a tidy-up, not a ranking change. Google generally treats list items, paragraphs and line breaks as separate, so the most useful spaces are the ones between buttons, links and labels on the same line.
+</Callout>
+
+## Checked
+
+- All 78 built pages were compared with the live version: the only difference in the text is the added spaces.
+- Every element is in the same place on all 78 pages at phone, tablet and desktop widths. Screenshots of 16 pages match pixel for pixel.
+- The spaces are part of the shared button, link and star pieces, so new pages get them too.
+
+</Page>
