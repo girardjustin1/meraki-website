@@ -155,3 +155,14 @@ export const ChannelsWithoutData: Story = {
     </div>
   ),
 };
+
+/** Dec 25: the same page with the new site's window grown to Dec 11–23 (13 days). The Meevo section keeps its own dates until its report is refreshed. */
+export const BookingBeforeAfterDec25: Story = {
+  name: 'Bookings and calls, before vs after, to Dec 23 (Dec 25)',
+  tags: ['in-review'],
+  render: () => (
+    <div style={wide}>
+      <BookingBeforeAfter />
+    </div>
+  ),
+};

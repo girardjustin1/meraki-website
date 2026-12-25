@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 25 · Before vs after, to Dec 23" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 25, 2026"
+  title={<>Before vs after, <em>to Dec 23</em></>}
+  lead="The page that compares the old site with the new one now covers 13 days of the new site instead of 8. Nothing changes on the website."
+  chips={['Dec 25, 2026', 'SEO progress', 'Library only']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Results/Before vs after the redesign')}>The page</Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+## The numbers, per day
+
+<DocTable>
+
+| | Old site, Nov 14 – Dec 9 | New site, Dec 11 – 18 (shown before) | New site, Dec 11 – 23 (now) |
+| --- | --- | --- | --- |
+| Visits to the website | 160 | 188 | 196 (+23% on the old site) |
+| Clicks from Google Search | 56 | 77 | 78 (+40%) |
+| Visits that tapped Book, counted the same way | 74 | 89 | 97 (+31%) |
+
+</DocTable>
+
+See it: [the page block](?path=/story/seo-progress-channel-blocks--booking-before-after-dec-25).
+
+<Callout title="Read the rise with the holidays in mind">
+  The new dates run into the week before Christmas, a busy time every year, so not all of the rise comes from the new site. A Book tap also means the guest went on to Meevo, not that they finished booking.
+</Callout>
+
+## What else changed
+
+- The dates under the page title now come from the data, so they move with each refresh.
+- The Meevo appointments section still covers Dec 11 – 18. It now shows its own dates and says the rest of the page runs to Dec 23.
+- Visits that start on a salon page go on to book 70% to 72% of the time. The page used to say “about three times in four”; it now reads the figure from the data.
+- The note on finished bookings is new: Meevo has sent them to Google Analytics since Dec 19, but they aren’t part of these numbers yet.
+- The page now gives the right reason there is no “before” for each salon: the old site didn’t record which salon a Book tap was for.
+- The note under Book taps is corrected. The new site’s own count is higher because it also catches visits the 8-second countdown sends on to Meevo, not because it counts taps that stay on the page.
+
+</Page>

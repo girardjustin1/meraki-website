@@ -1,21 +1,21 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
 import { BeforeAfterCards } from '../charts';
-import { BeforeAfterScorecard, BeforeAfterWindows, CantTellYet, ChannelsBeforeAfter, EntryToBook, LandingBeforeAfter, MeevoBookings, SalonFunnels } from '../beforeafter';
+import { BeforeAfterScorecard, BeforeAfterWindows, CantTellYet, ChannelsBeforeAfter, EntryToBook, LandingBeforeAfter, MeevoBookings, SalonFunnels, windowChips } from '../beforeafter';
 
 <Meta title="SEO progress/Results/Before vs after the redesign" />
 
 <Page>
 
 <PageHeader
-  eyebrow="SEO progress · results · Dec 19, 2026"
+  eyebrow="SEO progress · results · since Dec 19, 2026"
   title={
     <>
       Bookings and calls: <em>before vs after</em> the redesign
     </>
   }
   lead="What visitors did on the old site, and what they have done since the new site went live on December 10. Every comparison is per day, because the two windows are different lengths."
-  chips={['Before: Nov 14 – Dec 9', 'Launch: Dec 10', 'After: Dec 11 – 18']}
+  chips={windowChips()}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('SEO progress/Results/Bookings and calls')}>
