@@ -468,11 +468,11 @@ export function BookFlowV2({ initial, salonBookingUrls, flow: flowLength = BOOK_
         <div className={s.salonBody}>
           <h3 className={s.salonName}>{single ? `Meraki Spa ${l.name}` : l.name}</h3>
           <Rating location={l} />
-          <address>{address(l)}</address>
+          <address>{address(l)}</address>{' '}
           <a className={s.salonPhone} href={l.tel}>
             <PhoneIcon />
             {l.phone}
-          </a>
+          </a>{' '}
           {l.hours && (
             <ul className={s.hours} aria-label={`${l.name} hours`}>
               {l.hours.map((h) => (

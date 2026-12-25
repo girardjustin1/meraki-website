@@ -60,8 +60,7 @@ export function LocationChoice({ offered, service, unavailable }: LocationChoice
             </h3>
             <address className={t.choiceAddress}>
               {l.street}, {l.city}, {l.region} {l.postalCode}
-              <br />
-              <a href={l.tel}>{l.phone}</a>
+              <br /> <a href={l.tel}>{l.phone}</a>{' '}
             </address>
             {l.hours && (
               <ul className={t.choiceHours} aria-label={`${l.name} hours`}>

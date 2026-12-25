@@ -171,7 +171,7 @@ export function LocationPageV2({ location, articles = [] }: { location: Location
                   <ClockIcon />
                 </span>
                 <span className={t.quickText}>
-                  <span className={t.quickLabel}>Hours</span>
+                  <span className={t.quickLabel}>Hours</span>{' '}
                   <span>{hoursLine(location)}</span>
                 </span>
                 <span className={t.quickEnd}>
@@ -187,7 +187,7 @@ export function LocationPageV2({ location, articles = [] }: { location: Location
                 <PinIcon />
               </span>
               <span className={t.quickText}>
-                <span className={t.quickLabel}>Address</span>
+                <span className={t.quickLabel}>Address</span>{' '}
                 <span>{fullAddress(location)}</span>
               </span>
             </a>
@@ -198,7 +198,7 @@ export function LocationPageV2({ location, articles = [] }: { location: Location
                 <TurnIcon />
               </span>
               <span className={t.quickText}>
-                <span className={t.quickLabel}>Directions</span>
+                <span className={t.quickLabel}>Directions</span>{' '}
                 <span>Open in Google Maps</span>
               </span>
             </a>
@@ -297,7 +297,7 @@ export function LocationPageV2({ location, articles = [] }: { location: Location
             <ul aria-labelledby="featured">
               {featured.map((sv) => (
                 <li key={sv.slug} data-service={sv.slug}>
-                  <a href={url(`/services/${sv.slug}/`)}>{serviceTitle(sv)}</a>
+                  <a href={url(`/services/${sv.slug}/`)}>{serviceTitle(sv)}</a>{' '}
                   {sv.fromPrice !== null && <span>From {formatPrice(sv.fromPrice)}</span>}
                 </li>
               ))}
@@ -338,12 +338,9 @@ export function LocationPageV2({ location, articles = [] }: { location: Location
               {/* Name, address and phone exactly as on the Google Business Profile. */}
               <address className={t.address}>
                 {location.gbpName}
-                <br />
-                {location.street}
-                <br />
-                {location.city}, {location.region} {location.postalCode}
-                <br />
-                <a href={location.tel}>{location.phone}</a>
+                <br /> {location.street}
+                <br /> {location.city}, {location.region} {location.postalCode}
+                <br /> <a href={location.tel}>{location.phone}</a>{' '}
               </address>
               {location.addressToConfirm && <ClientTodo>{location.addressToConfirm}</ClientTodo>}
               <p className={t.textLinks}>
@@ -413,8 +410,7 @@ export function LocationPageV2({ location, articles = [] }: { location: Location
             <RatingRow location={other} />
             <address className={t.address}>
               {fullAddress(other)}
-              <br />
-              <a href={other.tel}>{other.phone}</a>
+              <br /> <a href={other.tel}>{other.phone}</a>{' '}
             </address>
             <p>{offerLine(other)}</p>
             <div className={t.actions}>

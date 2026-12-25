@@ -164,7 +164,7 @@ export function FamilyTiles({
                   {/* A family with no price yet says when and where instead: massage, "Lynnfield, from January". */}
                   {withPrices && from === null && availabilityLabel(f.slug) && <span className={s.tilePrice}>{availabilityLabel(f.slug)}</span>}
                 </span>
-              </a>
+              </a>{' '}
             </li>
           );
         })}
@@ -286,7 +286,7 @@ export function ChipGrid({ chips, visible = 8, visibleSmall = 4, onDark }: { chi
       {(rest.length > 0 || between.length > 0) && (
         <details className={cx(s.more, onDark && s.moreDark, rest.length === 0 && s.smallOnly)}>
           <summary>
-            <span className={s.moreClosed}>View more</span>
+            <span className={s.moreClosed}>View more</span>{' '}
             <span className={s.moreOpen}>View less</span>
             <Chevron />
           </summary>
@@ -349,7 +349,7 @@ export function ReviewCarousel({ reviews, title = 'Why people love *Meraki*', id
               {r.text.length > LONG && (
                 <details className={s.readMore}>
                   <summary>
-                    <span className={s.moreClosed}>Read more</span>
+                    <span className={s.moreClosed}>Read more</span>{' '}
                     <span className={s.moreOpen}>Read less</span>
                   </summary>
                 </details>
@@ -357,7 +357,7 @@ export function ReviewCarousel({ reviews, title = 'Why people love *Meraki*', id
             </div>
             <footer className={s.reviewFoot}>
               <Stars rating={r.rating} label={`${r.rating} out of 5 stars`} />
-              <span className={s.reviewSource}>Google review · {reviewMonth(r.date)}</span>
+              <span className={s.reviewSource}>Google review · {reviewMonth(r.date)}</span>{' '}
               <cite className={s.reviewBy}>
                 <strong>{r.author}</strong> {locationName(r.location)}
               </cite>
@@ -411,10 +411,10 @@ export function LocationMap({ locations = locationsV2, className, label = 'Map o
         <ul className={s.mapFallback}>
           {locations.map((l) => (
             <li key={l.slug}>
-              <strong>Meraki Spa {l.name}</strong>
+              <strong>Meraki Spa {l.name}</strong>{' '}
               <span>
                 {l.street}, {l.city}, {l.region} {l.postalCode}
-              </span>
+              </span>{' '}
               <a href={l.directionsUrl} rel="noopener">
                 Get directions
               </a>
@@ -444,8 +444,7 @@ export function LocationRow({ location, headingLevel = 'h3' }: { location: Locat
       </div>
       <address className={s.locAddress}>
         {location.street}, {location.city}, {location.region} {location.postalCode}
-        <br />
-        <a href={location.tel}>{location.phone}</a>
+        <br /> <a href={location.tel}>{location.phone}</a>{' '}
       </address>
       {location.hours && (
         <ul className={s.locHours} aria-label={`${location.name} hours`}>
@@ -683,7 +682,7 @@ export function ExpandPills({ items, ordered }: { items: { label: string; detail
             <summary>
               <span className={s.expandMark} aria-hidden="true">
                 {ordered ? i + 1 : '✓'}
-              </span>
+              </span>{' '}
               <span>{item.label}</span>
               <Chevron />
             </summary>
@@ -720,8 +719,7 @@ export function IllustratedSteps({ steps, ordered, onDark, compact }: { steps: S
           </span>
           <div className={s.stepCopy}>
             <h3>
-              {ordered && <span className={s.stepNum}>{i + 1}</span>}
-              {step.label}
+              {ordered && <span className={s.stepNum}>{i + 1}</span>} {step.label}
             </h3>
             {!compact && <p>{step.detail}</p>}
           </div>
@@ -751,7 +749,7 @@ export function SceneStrip({ id, title, lead, scenes }: { id: string; title: str
           <li key={scene.href}>
             <a href={url(scene.href)} className={s.sceneCard}>
               <MaskedImage image={scene.image} shape="card" ratio="4 / 3" />
-              <span className={s.sceneTitle}>{scene.title}</span>
+              <span className={s.sceneTitle}>{scene.title}</span>{' '}
               {scene.meta && <span className={s.sceneMeta}>{scene.meta}</span>}
             </a>
           </li>

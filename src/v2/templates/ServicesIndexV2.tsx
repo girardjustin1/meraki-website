@@ -112,7 +112,7 @@ export function ServicesIndexV2({ finder, articles = [] }: ServicesIndexV2Props)
           <ul className={t.phones}>
             {locationsV2.map((l) => (
               <li key={l.slug}>
-                {l.name} <a href={l.tel}>{l.phone}</a>
+                {l.name} <a href={l.tel}>{l.phone}</a>{' '}
               </li>
             ))}
           </ul>

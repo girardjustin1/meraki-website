@@ -42,6 +42,19 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 25 Words that ran together',
+    status: 'in-review',
+    detail:
+      'Some neighboring words had no space between them in the code, such as “Book nowSee the menu” or a price followed by the next service. People see them apart; a search engine or an AI tool may not. Every page now has the spaces. No page looks different and no wording changes.',
+    where: 'Branch seo/text-spacing-dec25. Built and checked locally; not on the site yet.',
+    links: [
+      ['Buttons, links and stars', story('Components/Site components/UI primitives', 'Separate Words Dec 25')],
+      ['Home page', story(`${NOV15}/Home`, 'Neighbor Spacing Dec 25')],
+      ['Lynnfield page', story(`${NOV15}/Locations`, 'Lynnfield Spacing Dec 25')],
+      ['What changed', docs('Project record/Dec 25 · Words that ran together')],
+    ],
+  },
+  {
     title: 'Dec 25 Before vs after the redesign, to Dec 23',
     status: 'in-review',
     detail:

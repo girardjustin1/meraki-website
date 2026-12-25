@@ -31,8 +31,7 @@ function LocationCard({ location, priority }: { location: LocationV2; priority?:
         </h2>
         <address className={t.address}>
           {location.street}, {location.city}, {location.region} {location.postalCode}
-          <br />
-          <a href={location.tel}>{location.phone}</a>
+          <br /> <a href={location.tel}>{location.phone}</a>{' '}
         </address>
         <p>{offerLine(location)}</p>
         <div className={t.actions}>
@@ -44,7 +43,7 @@ function LocationCard({ location, priority }: { location: LocationV2; priority?:
         <p className={t.textLinks}>
           <a href={location.directionsUrl} rel="noopener" aria-label={`Directions to Meraki Spa ${name}`}>
             Directions
-          </a>
+          </a>{' '}
           <a href={location.appleMapsUrl} rel="noopener" aria-label={`Meraki Spa ${name} in Apple Maps`}>
             Apple Maps
           </a>

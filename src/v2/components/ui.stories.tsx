@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { v2Decorator } from '../../docs/components/v2Decorator';
 import { portraits, teamPhotos } from '../data/images';
 import { locationsV2 } from '../data/site';
@@ -142,6 +142,48 @@ export const StarRatings: Story = {
       <div style={band}>
         <Stars rating={5} label="5 out of 5" />
       </div>
+    </div>
+  ),
+};
+
+/** Shows its children, and below them the same words as plain text, the way a search engine or an AI tool collects them. */
+const AsPlainText = ({ children }: { children: ReactNode }) => {
+  const box = useRef<HTMLDivElement>(null);
+  const [text, setText] = useState('');
+  useEffect(() => setText((box.current?.textContent ?? '').replace(/\s+/g, ' ').trim()), []);
+  return (
+    <div>
+      <div ref={box} style={row}>
+        {children}
+      </div>
+      <p style={{ margin: '0.75rem 0 0', fontSize: '0.9375rem' }}>
+        <strong>As plain text:</strong> {text}
+      </p>
+    </div>
+  );
+};
+
+/** Dec 25: buttons, text links and stars each end with a space in the code, so neighbors read as separate words. The row looks the same. */
+export const SeparateWordsDec25: Story = {
+  tags: ['in-review'],
+  name: 'Buttons, links and stars · Read as separate words (Dec 25)',
+  render: () => (
+    <div style={{ display: 'grid', gap: '2rem' }}>
+      <AsPlainText>
+        <BookButton />
+        <Pill href="#" variant="outline">
+          See the menu
+        </Pill>
+      </AsPlainText>
+      <AsPlainText>
+        <TextLink href="#">Before you book</TextLink>
+        <TextLink href="#">Spa policies</TextLink>
+        <TextLink href="#">All FAQs</TextLink>
+      </AsPlainText>
+      <AsPlainText>
+        <Stars rating={locationsV2[0].rating} tone="deep" label={`${locationsV2[0].rating} out of 5 on Google`} />
+        <span>{locationsV2[0].rating} on Google</span>
+      </AsPlainText>
     </div>
   ),
 };

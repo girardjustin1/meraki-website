@@ -66,7 +66,7 @@ export function HandoffDialog({ preview }: HandoffDialogProps) {
         <div className={s.actions}>
           <a className={s.continue} href={salon ? salon.bookingUrl : site.bookingUrl} rel="noopener" data-handoff-continue="" data-salon={salon?.slug}>
             Continue to booking
-          </a>
+          </a>{' '}
           <button type="button" className={s.stay} data-handoff-stay="">
             Stay on this page
           </button>
