@@ -42,6 +42,19 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 25 What Google may quote, and the site name',
+    status: 'in-review',
+    detail:
+      'Google is asked not to quote the menus, the Call list or the ticker’s repeats in search results. A space now separates each salon from its phone number and each home page tile from its price in the code. The home page’s search-engine data says more clearly that the site is Meraki Spa. No page looks different and no wording changes.',
+    where: 'Built on a branch and ready for review. Not on the site yet.',
+    links: [
+      ['Header, marked', story('Components/Site components/Page shell', 'Header No Snippet Dec 25')],
+      ['Home tiles', story(`${NOV15}/Home`, 'Tile Spacing Dec 25')],
+      ['Site name', story(`${NOV15}/Home`, 'Site Name Schema Dec 25')],
+      ['What changed', docs('Project record/Dec 25 · What Google may quote')],
+    ],
+  },
+  {
     title: 'Dec 23 SEO report, week of Dec 14–20',
     status: 'in-review',
     detail:

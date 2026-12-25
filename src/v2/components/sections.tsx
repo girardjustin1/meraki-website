@@ -158,7 +158,8 @@ export function FamilyTiles({
               <a href={url(`/services/${f.slug}/`)} className={cx(s.tile, withPrices && s.tileRich)}>
                 {withPrices && <img className={s.tileThumb} src={f.image.src} {...responsive(f.image, { sizes: '4rem', cover: f.image.width / f.image.height })} alt="" width={64} height={64} loading="lazy" decoding="async" />}
                 <span className={s.tileText}>
-                  <span className={s.tileName}>{f.name}</span>
+                  {/* The space keeps "Nails from $25" from reading as "Nailsfrom $25" in snippets; the column layout ignores it. */}
+                  <span className={s.tileName}>{f.name}</span>{' '}
                   {from !== null && <span className={s.tilePrice}>from {formatPrice(from)}</span>}
                   {/* A family with no price yet says when and where instead: massage, "Lynnfield, from January". */}
                   {withPrices && from === null && availabilityLabel(f.slug) && <span className={s.tilePrice}>{availabilityLabel(f.slug)}</span>}
