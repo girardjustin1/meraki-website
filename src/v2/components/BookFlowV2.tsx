@@ -281,8 +281,8 @@ function NoScript() {
         <ul>
           {locationsV2.map((l) => (
             <li key={l.slug} data-salon={l.slug}>
-              <strong>Meraki Spa {l.name}</strong>
-              <span>{address(l)}</span>
+              <strong>Meraki Spa {l.name}</strong>{' '}
+              <span>{address(l)}</span>{' '}
               <a href={l.tel}>{l.phone}</a>
             </li>
           ))}
