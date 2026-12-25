@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The before vs after page now counts the new site from Dec 11 to 23 (13 days, was 8). Counted the same way as the old site, visits that tapped Book went from 74 to 97 a day (+31%); the new dates include the holiday rush. The Meevo appointments section still ends Dec 18 and now says so. Nothing changes on the website.',
-    where: 'Built on a branch and ready for review. Not in the online library yet.',
+    where: 'In the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
     links: [
       ['The page', docs('SEO progress/Results/Before vs after the redesign')],
       ['The page block', story('SEO progress/Channel blocks', 'Booking Before After Dec 25')],
