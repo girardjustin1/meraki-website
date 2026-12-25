@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Taps on “Buy a gift card” get a count of their own in Google Analytics, with the button and the campaign that brought the guest. They were counted by Google’s automatic outbound clicks, which leave Meevo out since the site and Meevo were joined in Analytics on Dec 25. Book taps also send a clean link again. Nothing on the site looks or works differently.',
-    where: 'Branch seo/gift-card-taps-dec25. Built and checked locally; not on the site yet.',
+    where: 'Live on the site (every “Buy a gift card” button) and in the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
     links: [
       ['Gift card taps', story('Components/Site components/Analytics events', 'Gift Card Taps Dec 25')],
       ['What changed', docs('Project record/Dec 25 · Gift card taps')],
