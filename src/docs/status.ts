@@ -45,7 +45,7 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 26 Links, narrow phones and page source',
     status: 'in-review',
     detail:
-      'Three small repairs. “Read each step” on seven nail pages now opens the right part of the nails page. On the narrowest phones, buttons, prices and the salon table fit the screen. Our working notes on prices no longer travel in the page source. No words guests read changed.',
+      'Three small repairs. Seven nail pages lose a “Read each step” link that led to a page with no steps; the steps are already above it. On the narrowest phones, buttons, prices and the salon table fit the screen. Our working notes on prices no longer travel in the page source. Nothing else guests read changed.',
     where: 'Live on the site and in the online library since Dec 26, 2026.',
     links: [
       ['Signature manicure', story(services, 'Service Detail Steps Link Manicure Dec 26')],

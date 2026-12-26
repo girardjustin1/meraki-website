@@ -17,7 +17,7 @@ export default {
 
 export const ServiceDetailStepsLinkManicureDec26 = {
   ...reshow(ServicesStories, 'ServiceDetailStepsLinkManicureDec26'),
-  name: 'Service detail · Signature manicure, “Read each step” opens Manicures (Dec 26)',
+  name: 'Service detail · Signature manicure, no “Read each step” link under the steps (Dec 26)',
   tags: ['in-review'],
 };
 export const LynnfieldNarrowDec26 = { ...reshow(LocationsStories, 'LynnfieldNarrowDec26'), name: 'Lynnfield · Find us fits a narrow phone (Dec 26, 320)', tags: ['in-review'] };
