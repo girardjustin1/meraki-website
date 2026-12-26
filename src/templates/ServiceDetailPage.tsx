@@ -9,6 +9,7 @@ import { PriceTime } from '../components/PriceTime/PriceTime';
 import { SectionHeading } from '../components/SectionHeading/SectionHeading';
 import { ServiceCard } from '../components/ServiceCard/ServiceCard';
 import { ServiceMenuTable } from '../components/ServiceMenuTable/ServiceMenuTable';
+import { optionsWithNotes } from '../data/serviceNotes';
 import { availabilityLabel, servicesInFamily, type Service } from '../data/services';
 import { site } from '../data/site';
 import t from './templates.module.css';
@@ -90,7 +91,7 @@ export function ServiceDetailPage({ service, faq }: ServiceDetailPageProps) {
 
       <section className={`container ${t.section}`} aria-labelledby="options">
         <SectionHeading id="options" title="Options & *pricing.*" />
-        <ServiceMenuTable caption={`${service.name} menu`} options={service.options} />
+        <ServiceMenuTable caption={`${service.name} menu`} options={optionsWithNotes(service)} />
       </section>
 
       <section className={`container ${t.section}`} aria-labelledby="faq">

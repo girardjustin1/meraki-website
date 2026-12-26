@@ -94,7 +94,7 @@ public/
 .storybook/                Storybook config (noindex head tags, sidebar order, redirects for moved docs pages)
 .github/workflows/         GitHub Pages deploy (website + Storybook)
 reference/                 the menu CSV, logo files and illustration explorations (see reference/README.md; private working files are git-ignored)
-scripts/generate-services.py   regenerate src/data/services.generated.ts from the inventory CSV
+scripts/generate-services.py   regenerate src/data/services.generated.ts (what pages read) and serviceNotes.generated.ts (working notes, library only) from the inventory CSV
 scripts/review-edits.mjs       rebuild each review round's Edits folder from its page's story links
 scripts/image-variants.mjs     make each picture's 400, 800 and 1200 px copies (npm run images)
 scripts/brand-svg.mjs          make the small web copies of the logo files (npm run brand:svg)

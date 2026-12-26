@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 26 · Links, narrow phones and page source',
+            ['Docs', 'Edits'],
             'Dec 26 · Nail pages that fit a phone',
             ['Docs', 'Edits'],
             'Dec 25 · Empty lists in the text copies',
@@ -188,6 +190,7 @@ const preview: Preview = {
     },
     viewport: {
       options: {
+        narrow: { name: 'Narrow phone 320', styles: { width: '320px', height: '693px' } },
         mobile: { name: 'Mobile 390', styles: { width: '390px', height: '844px' } },
         tablet768: { name: 'Tablet 768', styles: { width: '768px', height: '1024px' } },
         tablet: { name: 'Tablet 834', styles: { width: '834px', height: '1112px' } },

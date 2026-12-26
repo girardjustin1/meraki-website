@@ -201,6 +201,26 @@ for (const [target, dir] of Object.entries(dirs)) {
         if (!ok) broken.set(path, [...(broken.get(path) ?? []), `/${relative(dir, file)}`]);
       }
     }
+
+    // A link to a spot on a page (/services/…/#manicures) must name an id that page has (Dec 26, 2026).
+    const idsOn = new Map();
+    const spots = (file) => {
+      if (!idsOn.has(file)) idsOn.set(file, new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+      return idsOn.get(file);
+    };
+    const missingSpots = new Map();
+    let spotCount = 0;
+    for (const file of pages) {
+      for (const [, path, spot] of readFileSync(file, 'utf8').matchAll(/<a\b[^>]*\bhref="((?:\/[^"#?]*)?)(?:\?[^"#]*)?#([^"]+)"/g)) {
+        const target = path ? join(dir, decodeURI(path), 'index.html') : file;
+        if (path.startsWith('//') || !existsSync(target)) continue;
+        spotCount++;
+        if (!spots(target).has(decodeURIComponent(spot))) missingSpots.set(`${path}#${spot}`, [...(missingSpots.get(`${path}#${spot}`) ?? []), `/${relative(dir, file)}`]);
+      }
+    }
+    for (const [spot, from] of missingSpots) fail(`production: ${spot} is linked but that page has no such spot (on ${from.slice(0, 3).join(', ')}${from.length > 3 ? ` and ${from.length - 3} more` : ''})`);
+    console.log(`links to a spot on a page: ${spotCount} checked, ${missingSpots.size} missing`);
+
     // Every picture a page names must be in the build: each <img> src, each entry of a srcset
     // (the smaller copies from scripts/image-variants.mjs) and each preloaded picture (Dec 8, 2026).
     const missingPictures = new Map();
@@ -270,6 +290,21 @@ for (const [target, dir] of Object.entries(dirs)) {
     const daySpa = textFiles(dir).filter((file) => /day[\s_-]*spa/i.test(readFileSync(file, 'utf8')));
     daySpa.forEach((file) => fail(`production: /${relative(dir, file)} says "day spa"`));
     console.log(`"day spa": ${daySpa.length} of ${textFiles(dir).length} built files`);
+
+    // Working notes on the menu stay in the library (src/data/serviceNotes.ts), never in a page or script (Dec 26, 2026).
+    const noteSource = readFileSync(join(root, 'src/data/serviceNotes.generated.ts'), 'utf8');
+    const workingNotes = [...new Set([...noteSource.matchAll(/"(?:note|availabilityNote)": ("(?:[^"\\]|\\.)*")/g)].map((m) => JSON.parse(m[1])).filter(Boolean))];
+    if (!workingNotes.length) fail('serviceNotes.generated.ts: no notes read, so the working-notes check would pass on nothing');
+    const plain = (text) => text.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&');
+    let noted = 0;
+    for (const file of textFiles(dir)) {
+      const text = plain(readFileSync(file, 'utf8'));
+      const found = ['pdfPrice', 'PDF only', ...workingNotes].filter((note) => text.includes(note));
+      if (!found.length) continue;
+      noted++;
+      fail(`production: /${relative(dir, file)} carries a working note, e.g. "${found[0]}"`);
+    }
+    console.log(`working notes: ${workingNotes.length + 2} looked for, in ${noted} built files`);
 
     for (const [path, from] of broken) fail(`production: broken internal link ${path} (on ${from.slice(0, 3).join(', ')}${from.length > 3 ? ` and ${from.length - 3} more` : ''})`);
     console.log(`internal links: ${linkCount} checked, ${broken.size} broken`);

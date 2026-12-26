@@ -29,6 +29,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const mobile = { viewport: { value: 'mobile', isRotated: false } };
+/** The narrowest phones, 320 pixels wide. */
+const narrow = { viewport: { value: 'narrow', isRotated: false } };
 
 /** As the route does: only articles on the family's own topic, never "latest three". */
 const about = (familySlug: string) => sampleArticles.filter((a) => a.category === getFamilyContent(familySlug).journalCategory);
@@ -218,3 +220,9 @@ export const FamilyHubFacialsNovaDec20: Story = { tags: ['in-review'], name: 'Fa
 export const ServiceDetailPhoneFitPolishDec26: Story = { tags: ['in-review'], name: 'Service detail · Polish and trims fits a phone (Dec 26, mobile)', globals: mobile, render: detail('polish-trims-removals') };
 export const ServiceDetailPhoneFitCombosDec26: Story = { tags: ['in-review'], name: 'Service detail · Combinations fits a phone (Dec 26, mobile)', globals: mobile, render: detail('manicure-pedicure-combinations') };
 export const ServiceDetailPhoneFitGelXDec26: Story = { tags: ['in-review'], name: 'Service detail · Gel X fits a phone (Dec 26, mobile)', globals: mobile, render: detail('gel-x-full-set') };
+
+/** Dec 26: the “Read each step on the nails & pedicures page” link is gone from seven nail pages. The steps are on this page already, and the nails page has none. */
+export const ServiceDetailStepsLinkManicureDec26: Story = { tags: ['in-review'], name: 'Service detail · Signature manicure, no “Read each step” link under the steps (Dec 26)', render: detail('signature-manicure') };
+/** Dec 26: at 320 pixels wide the prices and one long button ran off the right side. They fit now. */
+export const ServiceDetailGelXNarrowDec26: Story = { tags: ['in-review'], name: 'Service detail · Gel X, the prices fit a narrow phone (Dec 26, 320)', globals: narrow, render: detail('gel-x-full-set') };
+export const FamilyHubBrowsNarrowDec26: Story = { tags: ['in-review'], name: 'Family hub · Brows, the guides button fits a narrow phone (Dec 26, 320)', globals: narrow, render: hub('brows') };

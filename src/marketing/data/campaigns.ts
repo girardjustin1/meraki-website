@@ -188,7 +188,7 @@ const signature = service('signature-hydrafacial');
 const clarifying = service('clarifying-hydrafacial');
 const platinum = service('platinum-hydrafacial');
 const boosters = service('hydrafacial-add-ons')
-  .options.filter((o) => typeof o.price === 'number' && !o.name.includes('PDF only'))
+  .options.filter((o) => typeof o.price === 'number' && !o.printedMenuOnly)
   .map((o) => `${o.name.replace('HydraFacial ', '')} ($${o.price})`);
 
 const hydrafacial: Campaign = {

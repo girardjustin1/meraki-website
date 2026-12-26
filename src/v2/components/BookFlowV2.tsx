@@ -88,9 +88,9 @@ const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-/** Menu option names repeat the service name and carry audit markers ("— PDF only"); tidy them for guests. */
+/** Menu option names repeat the service name; tidy them for guests. */
 const optionLabel = (service: Service, o: ServiceOption) => {
-  let name = o.name.replace(/\s+—\s+PDF only$/i, '');
+  let name = o.name;
   const prefix = `${service.name} — `;
   if (name.startsWith(prefix)) name = name.slice(prefix.length);
   name = name.replace(/\s+—\s+/g, ', ');
@@ -98,14 +98,10 @@ const optionLabel = (service: Service, o: ServiceOption) => {
 };
 const optionSlug = (service: Service, o: ServiceOption) => slugify(optionLabel(service, o));
 
-/**
- * The `note` field holds research notes from the menu audit, not guest copy,
- * so only two kinds are translated for guests.
- * TODO(client): confirm or remove the options the audit found on the printed menu only.
- */
+/** TODO(client): confirm or remove the options found on the printed menu only. */
 const optionNote = (o: ServiceOption) => {
-  if (/PDF.only/i.test(`${o.name} ${o.note ?? ''}`)) return 'Listed on our printed menu only. Call the salon to confirm it.';
-  if (/^Package total/.test(o.note ?? '')) return 'Price for the whole package.';
+  if (o.printedMenuOnly) return 'Listed on our printed menu only. Call the salon to confirm it.';
+  if (o.packageTotal) return 'Price for the whole package.';
   return undefined;
 };
 

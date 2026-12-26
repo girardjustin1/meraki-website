@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec26SmallFixes.mdx', title: 'Project record/Dec 26 · Links, narrow phones and page source', status: 'in-review' },
   { file: 'Dec26PhoneFit.mdx', title: 'Project record/Dec 26 · Nail pages that fit a phone', status: 'in-review' },
   { file: 'Dec25CopyLists.mdx', title: 'Project record/Dec 25 · Empty lists in the text copies', status: 'in-review' },
   { file: 'Dec25GiftCardTaps.mdx', title: 'Project record/Dec 25 · Gift card taps', status: 'in-review' },

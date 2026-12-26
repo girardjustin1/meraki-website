@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 26 · Links, narrow phones and page source" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 26, 2026"
+  title={
+    <>
+      Links, narrow phones <em>and page source</em>
+    </>
+  }
+  lead="Three small repairs. A link that led nowhere useful is gone, the narrowest phones show whole buttons and prices, and our working notes stay out of the pages."
+  chips={['Dec 26, 2026', 'No new words', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+      <Cta href={docs('Project record/Dec 26 · Nail pages that fit a phone')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where                                                            | Before                                                                         | Now                                                                                                      | See it                                                                                                                                                                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| “Read each step on the nails & pedicures page”, seven nail pages | A link under the steps, to a page that has no steps                            | Removed. The steps are on the page already. Lash, brow, facial, HydraFacial and waxing pages keep theirs | [Signature manicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-steps-link-manicure-dec-26)                                                                         |
+| Long buttons, narrowest phones                                   | Ran off the right side on the salon pages, Brows, Lashes and two lash articles | Wrap onto a second line                                                                                  | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-narrow-dec-26), [Brows](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-brows-narrow-dec-26) |
+| Prices, narrowest phones                                         | Partly cut off on Gel X and structured gel                                     | On the screen, with the time on two lines                                                                | [Gel X](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-gel-x-narrow-dec-26)                                                                                             |
+| Services by salon, narrowest phones                              | The table was wider than the screen                                            | Fits the screen                                                                                          | [Locations](?path=/story/prototypes-nov-15-2026-·-new-site-locations--index-narrow-dec-26)                                                                                                       |
+| Page source of Services and Book                                 | Carried our working notes on prices                                            | Carries only what guests can read                                                                        | Not visible on the page                                                                                                                                                                          |
+
+</DocTable>
+
+The narrowest phones are 320 pixels wide. One lash article button was also too long at 360.
+
+## Working notes
+
+Notes such as where a price came from now live in a file of their own, for this library only. The website gets names, prices and times. Each build now stops if a working note reaches the site, or if a link names a spot that isn’t on the page.
+
+<Callout title="Not changed">Apart from the link that was removed, the words guests read are the same on all 78 pages.</Callout>
+
+</Page>

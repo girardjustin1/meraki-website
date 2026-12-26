@@ -3,14 +3,19 @@ import { familyImage, serviceImage } from './lookImages';
 import { serviceDescriptions } from './serviceDescriptions';
 import { serviceRecords } from './services.generated';
 
+/**
+ * Everything in these records can reach a page's source, so they hold only what guests may read.
+ * Working notes (where a price came from, what still needs checking) are in serviceNotes.ts.
+ */
 export interface ServiceOption {
   name: string;
   /** Web menu price in USD; null when not published. */
   price: number | null;
-  /** PDF menu price when it differs from the web menu. */
-  pdfPrice?: number;
   minutes?: number;
-  note?: string;
+  /** Found on the printed menu only, so guests are asked to call and confirm it. */
+  printedMenuOnly?: true;
+  /** The price covers a whole package, not one visit. */
+  packageTotal?: true;
 }
 
 export interface ServiceRecord {
@@ -18,9 +23,6 @@ export interface ServiceRecord {
   name: string;
   family: string;
   type: string;
-  /** Internal research note from the menu audit. Not guest-facing copy. */
-  availabilityNote: string;
-  source: string;
   options: ServiceOption[];
 }
 

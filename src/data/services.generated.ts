@@ -9,8 +9,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Classic Lash Set",
     "family": "lashes",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Classic Lash Set — full set",
@@ -19,18 +17,15 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "2-week refill",
-        "price": 65,
-        "note": "Refill duration is not published."
+        "price": 65
       },
       {
         "name": "3-week refill",
-        "price": 80,
-        "note": "Refill duration is not published."
+        "price": 80
       },
       {
         "name": "4-week refill",
-        "price": 95,
-        "note": "Refill duration is not published."
+        "price": 95
       }
     ]
   },
@@ -39,29 +34,23 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Light Volume Set (2D–3D)",
     "family": "lashes",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Light Volume Set (2D–3D) — full set",
         "price": 225,
-        "minutes": 150,
-        "note": "The PDF calls the corresponding price tier Volume Lash Set (Hybrid). Confirm whether the names describe the same service."
+        "minutes": 150
       },
       {
         "name": "2-week refill",
-        "price": 85,
-        "note": "Refill duration is not published."
+        "price": 85
       },
       {
         "name": "3-week refill",
-        "price": 100,
-        "note": "Refill duration is not published."
+        "price": 100
       },
       {
         "name": "4-week refill",
-        "price": 115,
-        "note": "Refill duration is not published."
+        "price": 115
       }
     ]
   },
@@ -70,29 +59,23 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Russian Volume Set (4D+)",
     "family": "lashes",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Russian Volume Set (4D+) — full set",
         "price": 275,
-        "minutes": 180,
-        "note": "The PDF calls the corresponding price tier Mega Volume Set. Confirm whether the names describe the same service."
+        "minutes": 180
       },
       {
         "name": "2-week refill",
-        "price": 95,
-        "note": "Refill duration is not published."
+        "price": 95
       },
       {
         "name": "3-week refill",
-        "price": 110,
-        "note": "Refill duration is not published."
+        "price": 110
       },
       {
         "name": "4-week refill",
-        "price": 125,
-        "note": "Refill duration is not published."
+        "price": 125
       }
     ]
   },
@@ -101,8 +84,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Lash Tinting",
     "family": "lashes",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Lash Tinting",
@@ -116,8 +97,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "ElleeBana Lash Lift",
     "family": "lashes",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "ElleeBana Lash Lift",
@@ -131,15 +110,11 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Brow Tinting",
     "family": "brows",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Brow Tinting",
         "price": 20,
-        "pdfPrice": 25,
-        "minutes": 20,
-        "note": "Published fees differ."
+        "minutes": 20
       }
     ]
   },
@@ -148,13 +123,11 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Brow Lamination",
     "family": "brows",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/_files/ugd/f01d02_3b6f65f214e148ffbf50aaef14d8a30e.pdf",
     "options": [
       {
         "name": "Brow Lamination",
         "price": 85,
-        "note": "PDF-only listing; current availability unconfirmed"
+        "printedMenuOnly": true
       }
     ]
   },
@@ -163,8 +136,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Express Facial",
     "family": "facials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Express Facial",
@@ -178,8 +149,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Signature Facial",
     "family": "facials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Signature Facial",
@@ -193,8 +162,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Ultimate Hydrating Facial",
     "family": "facials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Ultimate Hydrating Facial",
@@ -208,8 +175,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Ageless Glow Facial",
     "family": "facials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Ageless Glow Facial",
@@ -223,8 +188,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Meraki Purifying Facial",
     "family": "facials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Meraki Purifying Facial",
@@ -238,8 +201,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Meraki Luminous Facial",
     "family": "facials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Meraki Luminous Facial",
@@ -253,15 +214,11 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Meraki Signature HydraFacial",
     "family": "hydrafacials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Meraki Signature HydraFacial",
         "price": 185,
-        "pdfPrice": 180,
-        "minutes": 50,
-        "note": "Web treatment and PDF/package figures differ."
+        "minutes": 50
       }
     ]
   },
@@ -270,8 +227,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Meraki Clarifying HydraFacial",
     "family": "hydrafacials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Meraki Clarifying HydraFacial",
@@ -285,8 +240,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Meraki Platinum HydraFacial",
     "family": "hydrafacials",
     "type": "service",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Meraki Platinum HydraFacial",
@@ -300,14 +253,10 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Facial waxing",
     "family": "waxing",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Brow waxing",
-        "price": 18,
-        "pdfPrice": 20,
-        "note": "Web: $18; PDF: $20."
+        "price": 18
       },
       {
         "name": "Lip",
@@ -332,8 +281,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Body waxing",
     "family": "waxing",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Underarm",
@@ -373,9 +320,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Half back",
-        "price": 40,
-        "pdfPrice": 45,
-        "note": "Web: $40; PDF: $45."
+        "price": 40
       },
       {
         "name": "Full back",
@@ -388,8 +333,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Bikini & Brazilian waxing",
     "family": "waxing",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Basic bikini",
@@ -401,8 +344,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Brazilian",
-        "price": 70,
-        "note": "Meraki confirmed $70 (the owner, Nov 30, 2026)."
+        "price": 70
       }
     ]
   },
@@ -411,8 +353,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Express Manicure",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Express Manicure",
@@ -426,8 +366,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Signature Manicure",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Signature Manicure",
@@ -441,8 +379,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Seasonal Spa Manicure",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Seasonal Spa Manicure",
@@ -456,8 +392,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Gel Application On Nails",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Gel Application On Nails",
@@ -471,8 +405,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Signature Pedicure",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Signature Pedicure",
@@ -486,8 +418,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Express Pedicure",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Express Pedicure",
@@ -501,8 +431,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Seasonal Spa Pedicure",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Seasonal Spa Pedicure",
@@ -516,8 +444,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Structured Gel",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Structured Gel overlay",
@@ -529,9 +455,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Structured Gel refill",
-        "price": 60,
-        "pdfPrice": 70,
-        "note": "Web and PDF refill fees differ."
+        "price": 60
       }
     ]
   },
@@ -540,8 +464,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Gel X Full Set",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Gel X full set",
@@ -558,8 +480,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Dip Powder",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Dip Powder",
@@ -580,14 +500,10 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "French Polish Finish",
     "family": "add-ons",
     "type": "add-on",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "French Polish Finish / French Tip Finish",
-        "price": 10,
-        "pdfPrice": 15,
-        "note": "Names and fees differ; confirm equivalence."
+        "price": 10
       }
     ]
   },
@@ -596,8 +512,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Nail Design or Repair",
     "family": "add-ons",
     "type": "add-on",
-    "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Nail Design or Repair",
@@ -610,8 +524,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Junior & mini nail care",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Junior Manicure",
@@ -660,18 +572,17 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Mini toe polish",
-        "price": 18,
-        "note": "Time not separately published."
+        "price": 18
       },
       {
-        "name": "Junior Gel Manicure — PDF only",
+        "name": "Junior Gel Manicure",
         "price": 40,
-        "note": "PDF-only full-service entry."
+        "printedMenuOnly": true
       },
       {
-        "name": "Junior Gel Pedicure — PDF only",
+        "name": "Junior Gel Pedicure",
         "price": 60,
-        "note": "PDF-only full-service entry."
+        "printedMenuOnly": true
       }
     ]
   },
@@ -680,8 +591,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Manicure & pedicure combinations",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Express Mani & Pedi",
@@ -704,9 +613,9 @@ export const serviceRecords: ServiceRecord[] = [
         "minutes": 90
       },
       {
-        "name": "Dip Powder & Pedicure Kit — PDF only",
+        "name": "Dip Powder & Pedicure Kit",
         "price": 105,
-        "note": "PDF-only entry; confirm inclusions and time."
+        "printedMenuOnly": true
       }
     ]
   },
@@ -715,18 +624,16 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Meraki Works treatments",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/_files/ugd/f01d02_3b6f65f214e148ffbf50aaef14d8a30e.pdf",
     "options": [
       {
         "name": "Meraki Works Manicure",
         "price": 60,
-        "note": "PDF-only listing; current availability unconfirmed"
+        "printedMenuOnly": true
       },
       {
         "name": "Meraki Works Pedicure",
         "price": 100,
-        "note": "PDF-only listing; current availability unconfirmed"
+        "printedMenuOnly": true
       }
     ]
   },
@@ -735,28 +642,22 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Acrylic Nails",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Both salons offer acrylics (the owner, Nov 30, 2026).",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Acrylic full set",
-        "price": 65,
-        "note": "Meraki confirmed (the owner, Nov 30, 2026). Regular polish; a gel polish finish adds $15."
+        "price": 65
       },
       {
         "name": "Acrylic refill",
-        "price": 50,
-        "note": "Meraki confirmed (the owner, Nov 30, 2026). Regular polish; a gel polish finish adds $15."
+        "price": 50
       },
       {
         "name": "Acrylic full set with gel polish",
-        "price": 80,
-        "note": "Meraki confirmed (the owner, Nov 30, 2026). Includes the $15 gel polish finish."
+        "price": 80
       },
       {
         "name": "Acrylic refill with gel polish",
-        "price": 65,
-        "note": "Meraki confirmed (the owner, Nov 30, 2026). Includes the $15 gel polish finish."
+        "price": 65
       }
     ]
   },
@@ -765,8 +666,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Additional nail enhancements",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Builder Gel overlay",
@@ -778,9 +677,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Builder Gel refill",
-        "price": 80,
-        "pdfPrice": 75,
-        "note": "Web and PDF fees differ."
+        "price": 80
       },
       {
         "name": "Hybrid Gel",
@@ -804,9 +701,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Liquid Gel full set",
-        "price": 80,
-        "pdfPrice": 90,
-        "note": "The web page also lists $90; confirm the fee."
+        "price": 80
       },
       {
         "name": "Liquid Gel refill",
@@ -819,8 +714,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Polish, trims & removal options",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Polish application — nails",
@@ -897,19 +790,14 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Gel manicure & pedicure",
     "family": "nails-and-pedicures",
     "type": "service",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Gel Manicure",
-        "price": 45,
-        "pdfPrice": 45,
-        "note": "Meraki confirmed $45 (Nov 24, 2026); the old web page listed $43."
+        "price": 45
       },
       {
         "name": "Gel Pedicure",
-        "price": 65,
-        "note": "Meraki confirmed $65 (the owner, Nov 30, 2026); the old web page listed $63."
+        "price": 65
       }
     ]
   },
@@ -918,8 +806,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Skin-care add-ons",
     "family": "add-ons",
     "type": "add-on",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "SuperGreens Jelly Mask",
@@ -950,8 +836,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "HydraFacial add-ons",
     "family": "add-ons",
     "type": "add-on",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "Britenol Booster",
@@ -984,9 +868,9 @@ export const serviceRecords: ServiceRecord[] = [
         "minutes": 15
       },
       {
-        "name": "HydraFacial Enhancement — PDF only",
+        "name": "HydraFacial Enhancement",
         "price": 100,
-        "note": "PDF-only entry; identity and compatibility need confirmation."
+        "printedMenuOnly": true
       }
     ]
   },
@@ -995,8 +879,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Nail & spa upgrades",
     "family": "add-ons",
     "type": "add-on",
-    "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
-    "source": "https://www.merakispainc.com/nails",
     "options": [
       {
         "name": "Dazzle Dry Finish",
@@ -1034,28 +916,26 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Signature Facial treatment packages",
     "family": "packages",
     "type": "package",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "1 treatment",
         "price": 100,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       },
       {
         "name": "4 treatments",
         "price": 360,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       },
       {
         "name": "6 treatments",
         "price": 510,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       },
       {
         "name": "12 treatments",
         "price": 960,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       }
     ]
   },
@@ -1064,28 +944,26 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Signature HydraFacial treatment packages",
     "family": "packages",
     "type": "package",
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
     "options": [
       {
         "name": "1 treatment",
         "price": 180,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       },
       {
         "name": "4 treatments",
         "price": 660,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       },
       {
         "name": "6 treatments",
         "price": 920,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       },
       {
         "name": "12 treatments",
         "price": 1725,
-        "note": "Package total, not an appointment duration."
+        "packageTotal": true
       }
     ]
   },
@@ -1094,8 +972,6 @@ export const serviceRecords: ServiceRecord[] = [
     "name": "Massage — availability notice",
     "family": "massage",
     "type": "service",
-    "availabilityNote": "Published notice: massage temporarily unavailable in Lynnfield and Newburyport. Confirm any change directly with Meraki.",
-    "source": "https://www.merakispainc.com/massage",
     "options": [
       {
         "name": "Massage — availability notice",

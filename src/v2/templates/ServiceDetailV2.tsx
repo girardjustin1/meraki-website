@@ -96,7 +96,8 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
   const menuLabel = inHub ? `${inHub.section.title} on the ${inHub.hub.name.toLowerCase()} page` : `${family.name} menu`;
   // The treatment itself, with a team member and the person receiving it; the still life when there is no scene.
   const hero = serviceHero(service);
-  // Family steps only where they describe this service; see STEPS_HIDDEN_ON.
+  // Family steps only where they describe this service; see STEPS_HIDDEN_ON. The link under them goes to the family
+  // page's own steps. A hub (nails) has no steps to link to, so its services go without it (Dec 26, 2026).
   const steps = paused || STEPS_HIDDEN_ON.has(service.slug) ? undefined : familySteps(family.slug);
   // A draft waiting for Meraki's approval shows on staging and in Storybook only, never on the live site.
   const draft = !copyOverride && !servicePageCopy[service.slug] && !live ? servicePageCopyDraft[service.slug] : undefined;
@@ -213,9 +214,11 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
         <section className={cx('container', t.section)} aria-labelledby="steps">
           <SectionIntro id="steps" title={content.expect.title} lead={content.expect.lead} />
           <IllustratedSteps steps={steps} ordered={content.expect.ordered} compact />
-          <p className={cx(t.menuNote, t.menuNoteCenter)}>
-            <TextLink href={`${hub}#expect`}>Read each step on the {family.name.toLowerCase()} page</TextLink>
-          </p>
+          {!inHub && (
+            <p className={cx(t.menuNote, t.menuNoteCenter)}>
+              <TextLink href={`${hub}#expect`}>Read each step on the {family.name.toLowerCase()} page</TextLink>
+            </p>
+          )}
         </section>
       )}
 
