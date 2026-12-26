@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The wording the owner OK’d on Dec 16 and 17: steps for seven service pages, a short intro for three menus, one Google review line with no stars, and fixes to the FAQs, two articles and four journal topics.',
-    where: 'Branch copy/owner-wording-dec26. Built and checked locally; goes live after the two prices.',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
     links: [
       ['Lash lift', story(services, 'Service Detail Lash Lift Steps Dec 26')],
       ['Home', story(`${NOV15}/Home`, 'Review Line Dec 26')],
