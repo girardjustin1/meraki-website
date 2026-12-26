@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Brow waxing is $20 at both salons (the site said $18), and a Liquid Gel full set is $90 (it said $80). The owner confirmed both on Dec 17. The Privacy Policy loses one sentence, about what guests enter after they leave our site, and its effective date moves to December 26. The Terms keep December 11.',
-    where: 'Branch fix/prices-privacy-dec26. Built and checked locally; not on the site yet.',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
     links: [
       ['Facial waxing', story(services, 'Service Detail Facial Waxing Price Dec 26')],
       ['Liquid Gel', story(services, 'Service Detail Liquid Gel Price Dec 26')],
