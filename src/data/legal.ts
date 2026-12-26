@@ -13,13 +13,14 @@
  */
 
 /**
- * The date both pages take effect, as YYYY-MM-DD: the day they go live (the
- * merge day), not the site's launch day, since the policies did not exist
- * before then. Both pages read this one value, so they always match. While it
- * is null, the preview shows a marked placeholder and the production build
+ * The date each page takes effect, as YYYY-MM-DD: the day that version goes live
+ * (the merge day). One date per page since Dec 26, 2026, because each policy says
+ * its date changes when it does: change only the one whose words changed. While a
+ * date is null, the preview shows a marked placeholder and the production build
  * stops with an error.
  */
-export const LEGAL_EFFECTIVE_DATE: string | null = '2026-12-11';
+export const PRIVACY_EFFECTIVE_DATE: string | null = '2026-12-26';
+export const TERMS_EFFECTIVE_DATE: string | null = '2026-12-11';
 
 /** A paragraph, or a bulleted list. */
 export type LegalBlock = string | { list: string[] };
@@ -37,6 +38,8 @@ export interface LegalPage {
   /** The H1 with its italic accent, in *asterisks*. */
   heading: string;
   description: string;
+  /** Shown at the top of the page. */
+  effectiveDate: string | null;
   intro: LegalBlock[];
   sections: LegalSection[];
 }
@@ -46,6 +49,7 @@ export const privacyPolicy: LegalPage = {
   title: 'Privacy Policy',
   heading: 'Privacy *Policy*',
   description: 'How Meraki Spa’s website handles your information: what we collect, why, the services we use, and how to reach us with questions.',
+  effectiveDate: PRIVACY_EFFECTIVE_DATE,
   intro: [
     'This page explains what information the Meraki Spa website (merakispainc.com) collects when you visit, why we collect it, and the choices you have. The website is run by Meraki, Inc., which does business as Meraki Spa. In this policy, “we”, “us” and “our” mean Meraki Spa. Our [Terms of Use](/terms/) also apply when you use the site.',
   ],
@@ -158,6 +162,7 @@ export const termsOfUse: LegalPage = {
   title: 'Terms of Use',
   heading: 'Terms *of Use*',
   description: 'The terms for using Meraki Spa’s website, including online booking and gift cards through Meevo and our spa policies.',
+  effectiveDate: TERMS_EFFECTIVE_DATE,
   intro: [
     'Welcome to the Meraki Spa website (merakispainc.com). The site is run by Meraki, Inc., which does business as Meraki Spa. By using the site, you agree to these terms. If you don’t agree, please don’t use the site.',
   ],
