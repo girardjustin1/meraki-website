@@ -1,10 +1,11 @@
+import type { OptionNotes } from '../../data/serviceNotes';
 import type { ServiceOption } from '../../data/services';
 import { formatMinutes, formatPrice } from '../../lib/format';
 import styles from './ServiceMenuTable.module.css';
 
 export interface ServiceMenuTableProps {
   caption: string;
-  options: ServiceOption[];
+  options: (ServiceOption & OptionNotes)[];
   /** Show where web and PDF menus disagree. Turn off once the owner approves one menu. */
   showSourceNotes?: boolean;
 }

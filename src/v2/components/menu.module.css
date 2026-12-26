@@ -293,6 +293,20 @@
   }
 }
 
+/* The narrowest phones: a time range wraps, so the price stays on the screen. */
+@media (max-width: 22rem) {
+  .table td:not(.price) {
+    min-width: 5.25rem;
+    white-space: normal;
+  }
+
+  .table tbody th,
+  .table td,
+  .table thead th {
+    padding-inline: 0.7rem;
+  }
+}
+
 /* ── Service card ──────────────────────────────────────── */
 .card {
   position: relative;

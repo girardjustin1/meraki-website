@@ -124,6 +124,14 @@
   margin-top: 0.25rem;
 }
 
+/* On a phone, a long button wraps instead of running off the screen. */
+@media (max-width: 30rem) {
+  .actions > * {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 /* Under the Book button (Dec 14); pulled up into the hero's 1.25rem gap so it reads with the buttons. */
 .bookNote {
   margin: -0.6rem 0 0;
@@ -275,6 +283,25 @@
   /* The label carries the meaning; the dot is decoration and costs width. */
   .dot {
     display: none;
+  }
+}
+
+/* The narrowest phones: tighter cells, so the table fits the screen. */
+@media (max-width: 22rem) {
+  .matrix th,
+  .matrix td {
+    padding-inline: 0.3rem;
+    font-size: 0.875rem;
+  }
+
+  .matrix tbody th {
+    padding-left: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .matrix thead th {
+    font-size: 0.75rem;
+    letter-spacing: 0;
   }
 }
 
@@ -747,7 +774,7 @@
 
 @media (max-width: 56rem) {
   .visit {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

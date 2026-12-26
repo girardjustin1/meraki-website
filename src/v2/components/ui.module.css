@@ -209,6 +209,14 @@
   gap: var(--space-3);
 }
 
+/* On a phone, a long button wraps instead of running off the screen. */
+@media (max-width: 30rem) {
+  .introAction > * {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 /* ── Check chips ───────────────────────────────────────── */
 .chip {
   display: flex;

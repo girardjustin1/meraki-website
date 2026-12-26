@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 26 Links, narrow phones and page source',
+    status: 'in-review',
+    detail:
+      'Three small repairs. “Read each step” on seven nail pages now opens the right part of the nails page. On the narrowest phones, buttons, prices and the salon table fit the screen. Our working notes on prices no longer travel in the page source. No words guests read changed.',
+    where: 'Live on the site and in the online library since Dec 26, 2026.',
+    links: [
+      ['Signature manicure', story(services, 'Service Detail Steps Link Manicure Dec 26')],
+      ['Gel X, narrow phone', story(services, 'Service Detail Gel X Narrow Dec 26')],
+      ['What changed', docs('Project record/Dec 26 · Links, narrow phones and page source')],
+    ],
+  },
+  {
     title: 'Dec 26 Nail pages that fit a phone',
     status: 'in-review',
     detail: 'On phones, the top of 13 nail pages ran off the right side of the screen, because one long button could not wrap. The words fit now and the button wraps. No words changed.',

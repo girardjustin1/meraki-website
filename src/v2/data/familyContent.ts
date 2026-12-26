@@ -1214,11 +1214,11 @@ export const fitDescription = (required: string[], optional: string[] = []) => {
 };
 
 /**
- * Option names carry inventory notes ("— PDF only") and repeat the service
- * name ("Classic Lash Set — full set"). This is the label a guest should read.
+ * Option names can repeat the service name ("Classic Lash Set — full set") or say
+ * they are an add-on. This is the label a guest should read.
  */
 export const optionLabel = (service: Service, name: string) => {
-  let label = name.replace(/\s+—\s+(PDF only|nail-service add-on)$/i, '');
+  let label = name.replace(/\s+—\s+nail-service add-on$/i, '');
   const prefix = `${service.name} — `;
   if (label.startsWith(prefix)) label = label.slice(prefix.length);
   label = label.replace(/\s+—\s+/g, ', ');

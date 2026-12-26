@@ -21,6 +21,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const mobile = { viewport: { value: 'mobile', isRotated: false } };
+/** The narrowest phones, 320 pixels wide. */
+const narrow = { viewport: { value: 'narrow', isRotated: false } };
 const lynnfield = getLocationV2('lynnfield')!;
 const newburyport = getLocationV2('newburyport')!;
 
@@ -188,5 +190,14 @@ export const LynnfieldNovaDirectionsMobileDec20: Story = {
 export const LynnfieldSpacingDec25: Story = {
   tags: ['in-review'],
   name: 'Lynnfield · Address, phone and prices read as separate words (Dec 25)',
+  render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
+};
+
+/** Dec 26: on the narrowest phones (320 pixels) the table and the Directions button ran off the right side. They fit now. */
+export const IndexNarrowDec26: Story = { tags: ['in-review'], name: 'Index · The salon table fits a narrow phone (Dec 26, 320)', globals: narrow, render: () => <LocationsIndexV2 /> };
+export const LynnfieldNarrowDec26: Story = {
+  tags: ['in-review'],
+  name: 'Lynnfield · Find us fits a narrow phone (Dec 26, 320)',
+  globals: narrow,
   render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
 };
