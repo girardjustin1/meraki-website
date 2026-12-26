@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 26 · Three more prices match the booking system',
+            ['Docs', 'Edits'],
             'Dec 26 · Three prices match the booking system',
             ['Docs', 'Edits'],
             'Dec 26 · The owner’s wording, page by page',
