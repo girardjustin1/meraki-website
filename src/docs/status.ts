@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 26 Three prices match the booking system',
+    status: 'in-review',
+    detail:
+      'When the site and the booking system show different prices, the booking system’s price is the right one. Three change: a structured gel refill is $70 (the site said $60), a dip powder fill is $65 (it said $60) and brow lamination is $80 (it said $85). The owner OK’d them on Dec 26.',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
+    links: [
+      ['Structured gel', story(services, 'Service Detail Structured Gel Refill Price Dec 26')],
+      ['Brow lamination', story(services, 'Service Detail Brow Lamination Price Dec 26')],
+      ['What changed', docs('Project record/Dec 26 · Three prices match the booking system')],
+    ],
+  },
+  {
     title: 'Dec 26 The owner’s wording, page by page',
     status: 'in-review',
     detail:
