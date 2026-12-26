@@ -69,8 +69,7 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
     "source": "https://www.merakispainc.com/beauty-1",
     "options": {
       "Brow Tinting": {
-        "pdfPrice": 25,
-        "note": "Published fees differ."
+        "note": "$25 is the price in Meraki's booking system, checked Dec 26, 2026; the old website listed $20."
       }
     }
   },
@@ -147,8 +146,7 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
     "source": "https://www.merakispainc.com/beauty-1",
     "options": {
       "Half back": {
-        "pdfPrice": 45,
-        "note": "Web: $40; PDF: $45."
+        "note": "$45 is the price in Meraki's booking system, checked Dec 26, 2026; the old website listed $40."
       }
     }
   },
@@ -304,7 +302,11 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
   "polish-trims-removals": {
     "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",
     "source": "https://www.merakispainc.com/nails",
-    "options": {}
+    "options": {
+      "Gel removal without another service": {
+        "note": "$15 is the price in Meraki's booking system, checked Dec 26, 2026; the old website listed $10."
+      }
+    }
   },
   "gel-manicure-pedicure": {
     "availabilityNote": "Confirm the service, qualified provider and location with Meraki.",

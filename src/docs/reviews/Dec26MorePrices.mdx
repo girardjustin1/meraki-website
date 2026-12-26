@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 26 · Three more prices match the booking system" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 26, 2026"
+  title={<>Three more prices match the <em>booking system</em></>}
+  lead="Every service in the booking system was compared with the site, for both salons. Three more prices were out of date."
+  chips={['Dec 26, 2026', 'Prices', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 26 · Three prices match the booking system')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What, at both salons | Before | Now | Where to see it |
+| --- | --- | --- | --- |
+| Brow tinting | $20 | $25 | [Brow tinting](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-brow-tinting-price-dec-26), [Brows](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-brows-tinting-price-dec-26) |
+| Body waxing, half back | $40 | $45 | [Body waxing](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-body-waxing-half-back-price-dec-26) |
+| Gel removal without another service | $10 | $15 | [Polish and trims](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-gel-removal-price-dec-26) |
+
+</DocTable>
+
+Brow tinting is the lowest brow price, so “Brows from $20” now reads “from $25” on the home page, the Services page, both salon pages and the other menus. The service search, the prices search engines read and the plain-text copies change too.
+
+<Callout title="One number guests don’t see">
+  The price list also had $180 for a single Signature HydraFacial in the packages list. It now says $185, the same as the service itself. The packages list isn’t on the site.
+</Callout>
+
+## Checked
+
+- Every built page was compared with the live version. Only these prices changed.
+- No page, search listing data or text copy still shows an old price for these services.
+
+</Page>

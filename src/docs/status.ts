@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 26 Three more prices match the booking system',
+    status: 'in-review',
+    detail:
+      'Every service in the booking system was compared with the site. Three prices change at both salons: brow tinting is $25 (the site said $20), waxing half the back is $45 (it said $40) and gel removal without another service is $15 (it said $10).',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
+    links: [
+      ['Brow tinting', story(services, 'Service Detail Brow Tinting Price Dec 26')],
+      ['Body waxing', story(services, 'Service Detail Body Waxing Half Back Price Dec 26')],
+      ['What changed', docs('Project record/Dec 26 · Three more prices match the booking system')],
+    ],
+  },
+  {
     title: 'Dec 26 Three prices match the booking system',
     status: 'in-review',
     detail:

@@ -113,7 +113,7 @@ export const serviceRecords: ServiceRecord[] = [
     "options": [
       {
         "name": "Brow Tinting",
-        "price": 20,
+        "price": 25,
         "minutes": 20
       }
     ]
@@ -320,7 +320,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Half back",
-        "price": 40
+        "price": 45
       },
       {
         "name": "Full back",
@@ -761,7 +761,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Gel removal without another service",
-        "price": 10
+        "price": 15
       },
       {
         "name": "Enhancement removal with reapplication",
@@ -947,7 +947,7 @@ export const serviceRecords: ServiceRecord[] = [
     "options": [
       {
         "name": "1 treatment",
-        "price": 180,
+        "price": 185,
         "packageTotal": true
       },
       {
