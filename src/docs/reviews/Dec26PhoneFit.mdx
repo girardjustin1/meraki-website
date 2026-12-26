@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 26 · Nail pages that fit a phone" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 26, 2026"
+  title={<>Nail pages that <em>fit a phone</em></>}
+  lead="On phones, the top of 13 nail pages ran off the right side of the screen, and guests could not scroll to the rest. The words fit now."
+  chips={['Dec 26, 2026', 'Layout only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 25 · Empty lists in the text copies')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| On a phone | Before | Now | See it |
+| --- | --- | --- | --- |
+| Name, description and picture | Cut off on the right | Fit the screen | [Polish and trims](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-phone-fit-polish-dec-26), [Combinations](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-phone-fit-combos-dec-26), [Gel X](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-phone-fit-gel-x-dec-26) |
+| The long button to the nails page | One line, wider than the screen | Wraps onto a second line | [Polish and trims](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-phone-fit-polish-dec-26) |
+
+</DocTable>
+
+The long button could not wrap, so it stretched everything beside it.
+
+<Callout title="Not changed">
+  No words changed, and the pages look the same on a computer.
+</Callout>
+
+</Page>

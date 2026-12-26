@@ -213,3 +213,8 @@ export const ServiceHubNailsQuestionsMobileDec16: Story = { tags: ['in-review'],
 export const FamilyHubHydraFacialsAftercareDec16: Story = { tags: ['in-review'], name: 'Family hub · HydraFacials, two aftercare lines removed (Dec 16)', render: hub('hydrafacials') };
 /** Dec 20: the facials question about the Lynnfield salon now says "next to Nova Adventure Park" in place of Starbucks (the owner, Dec 19). */
 export const FamilyHubFacialsNovaDec20: Story = { tags: ['in-review'], name: 'Family hub · Facials, Lynnfield next to Nova Adventure Park (Dec 20)', render: hub('facials') };
+
+/** Dec 26: on phones the top of these pages ran off the right side, because one long button could not wrap. The words fit now and the button wraps. */
+export const ServiceDetailPhoneFitPolishDec26: Story = { tags: ['in-review'], name: 'Service detail · Polish and trims fits a phone (Dec 26, mobile)', globals: mobile, render: detail('polish-trims-removals') };
+export const ServiceDetailPhoneFitCombosDec26: Story = { tags: ['in-review'], name: 'Service detail · Combinations fits a phone (Dec 26, mobile)', globals: mobile, render: detail('manicure-pedicure-combinations') };
+export const ServiceDetailPhoneFitGelXDec26: Story = { tags: ['in-review'], name: 'Service detail · Gel X fits a phone (Dec 26, mobile)', globals: mobile, render: detail('gel-x-full-set') };

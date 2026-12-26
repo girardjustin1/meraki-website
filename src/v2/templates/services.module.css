@@ -500,6 +500,8 @@
 
 .detailCopy {
   display: grid;
+  /* Never wider than the page: a long button must not push the words off a phone’s screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem;
   justify-items: start;
 }
@@ -576,7 +578,12 @@
 
 @media (max-width: 56rem) {
   .detail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detailActions > * {
+    white-space: normal;
+    text-align: center;
   }
 }
 
