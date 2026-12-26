@@ -31,7 +31,12 @@ export const priceSummary = (service: Service) => {
 /** One time when every option agrees, a range when they differ, and an honest note when some are unpublished. */
 export const timeSummary = (service: Service) => {
   const timed = service.options.filter((o) => o.minutes);
-  if (!timed.length) return service.timeRange ? formatMinutesRange(service.timeRange.low, service.timeRange.high) : 'Confirmed when you book';
+  if (!timed.length) {
+    if (service.timeRange) return formatMinutesRange(service.timeRange.low, service.timeRange.high);
+    // One option with a confirmed range, named: "45 min to 1 hr (builder gel refill)".
+    const [known] = Object.entries(service.optionTimes ?? {});
+    return known ? `${formatMinutesRange(known[1].low, known[1].high)} (${optionLabel(service, known[0]).toLowerCase()})` : 'Confirmed when you book';
+  }
   const all = timed.map((o) => o.minutes!);
   const [low, high] = [Math.min(...all), Math.max(...all)];
   if (timed.length < service.options.length) return `${formatMinutes(timed[0].minutes)} (${optionLabel(service, timed[0].name).toLowerCase()})`;
@@ -41,10 +46,10 @@ export const timeSummary = (service: Service) => {
 /** Every option of one service with its time and price. Sits on a soft surface. */
 export function OptionsTable({ service }: { service: Service }) {
   const range = service.timeRange;
-  const timed = service.options.some((o) => o.minutes) || !!range;
+  const timed = service.options.some((o) => o.minutes) || !!range || !!service.optionTimes;
   // A range covers the full set or overlay; refill times are confirmed when you book.
   const optionTime = (name: string, minutes?: number) =>
-    minutes ? formatMinutes(minutes) : range && !/\brefill\b/i.test(name) ? formatMinutesRange(range.low, range.high) : 'Ask';
+    minutes ? formatMinutes(minutes) : service.optionTimes?.[name] ? formatMinutesRange(service.optionTimes[name].low, service.optionTimes[name].high) : range && !/\brefill\b/i.test(name) ? formatMinutesRange(range.low, range.high) : 'Ask';
   return (
     <table className={m.table}>
       <caption className="visually-hidden">{serviceTitle(service)}: options and prices</caption>

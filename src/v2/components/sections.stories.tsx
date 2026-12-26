@@ -23,6 +23,7 @@ import {
   HeroV2,
   IllustratedSteps,
   JournalRow,
+  NumberedSteps,
   LocationMap,
   LocationRow,
   LocationsSection,
@@ -34,6 +35,7 @@ import {
   Split,
   type Feature,
 } from './sections';
+import { serviceSteps } from '../data/serviceSteps';
 import { BookButton, CheckList, MaskedImage, Pill, TextLink } from './ui';
 
 /**
@@ -237,6 +239,7 @@ export const Rating: Story = {
       <RatingLine />
       <RatingLine location={lynnfield} />
       <RatingLine location={newburyport} />
+      <RatingLine location={lynnfield} textOnly />
       <div style={{ padding: '1.5rem', borderRadius: 25, background: 'var(--v2-band)' }}>
         <RatingLine onDark />
       </div>
@@ -467,3 +470,16 @@ export const OfferBandLayout: Story = {
   ),
 };
 export const OfferBandMobile: Story = { name: 'OfferBand · empty slot (mobile)', globals: mobile, render: () => <OfferBand preview family={getFamily('lashes')} /> };
+
+/** Dec 26: a service page's own steps, numbered and without pictures. Three, four or five of them. */
+export const NumberedStepList: Story = {
+  tags: ['in-review'],
+  name: 'NumberedSteps (Dec 26)',
+  render: () => (
+    <div className="container" style={{ display: 'grid', gap: '3rem', padding: '2rem var(--gutter)' }}>
+      {['lash-tinting', 'dip-powder', 'acrylic-nails'].map((slug) => (
+        <NumberedSteps key={slug} steps={serviceSteps[slug].items} />
+      ))}
+    </div>
+  ),
+};

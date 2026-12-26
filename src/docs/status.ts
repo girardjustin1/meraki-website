@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 26 The owner’s wording, page by page',
+    status: 'in-review',
+    detail:
+      'The wording the owner OK’d on Dec 16 and 17: steps for seven service pages, a short intro for three menus, one Google review line with no stars, and fixes to the FAQs, two articles and four journal topics.',
+    where: 'Branch copy/owner-wording-dec26. Built and checked locally; goes live after the two prices.',
+    links: [
+      ['Lash lift', story(services, 'Service Detail Lash Lift Steps Dec 26')],
+      ['Home', story(`${NOV15}/Home`, 'Review Line Dec 26')],
+      ['What changed', docs('Project record/Dec 26 · The owner’s wording, page by page')],
+    ],
+  },
+  {
     title: 'Dec 26 Two prices and a privacy line',
     status: 'in-review',
     detail:

@@ -207,21 +207,24 @@ export function HeroRating({ location }: { location: LocationV2 }) {
 
 /* ── Rating summary ───────────────────────────────────── */
 
-/** "327 Google reviews" with stars. Numbers come from the two Google profiles. */
-export function RatingLine({ location, onDark }: { location?: LocationV2; onDark?: boolean }) {
-  const count = location ? location.reviewCount : totalReviewCount;
-  const best = location ?? locationsV2.reduce((a, b) => (a.rating >= b.rating ? a : b));
+/**
+ * The Google review line. Numbers come from the two Google profiles. As the owner chose on Dec 16, 2026:
+ * no salon: "327 Google reviews across both salons", with no stars and no rating;
+ * `textOnly`: "4.7 from 196 Google reviews of our Lynnfield salon", for services one salon offers;
+ * a salon on its own page: its stars, rating and count, as before.
+ */
+export function RatingLine({ location, onDark, textOnly }: { location?: LocationV2; onDark?: boolean; textOnly?: boolean }) {
   return (
     <p className={cx(s.ratingLine, onDark && s.ratingDark)}>
-      <Stars rating={location ? location.rating : 5} tone={onDark ? 'brand' : 'deep'} />
+      {location && !textOnly && <Stars rating={location.rating} tone={onDark ? 'brand' : 'deep'} />}
       <span>
         {location ? (
           <>
-            <strong>{location.rating.toFixed(1)}</strong> from {count} Google reviews
+            <strong>{location.rating.toFixed(1)}</strong> from {location.reviewCount} Google reviews{textOnly && ` of our ${location.name} salon`}
           </>
         ) : (
           <>
-            <strong>{count} Google reviews</strong> across both salons · {best.rating.toFixed(1)} in {best.name}
+            <strong>{totalReviewCount} Google reviews</strong> across both salons
           </>
         )}
       </span>
@@ -726,6 +729,25 @@ export function IllustratedSteps({ steps, ordered, onDark, compact }: { steps: S
         </li>
       ))}
     </List>
+  );
+}
+
+/** Numbered steps with their words and no pictures: a service page's own "what happens" list. */
+export function NumberedSteps({ steps }: { steps: { label: string; detail: string }[] }) {
+  return (
+    <ol className={cx(s.steps, s.stepsNumbered, steps.length === 4 && s.stepsFour)}>
+      {steps.map((step, i) => (
+        <li key={step.label} className={s.step}>
+          <span className={s.stepBadge} aria-hidden="true">
+            {i + 1}
+          </span>
+          <div className={s.stepCopy}>
+            <h3>{step.label}</h3>
+            <p>{step.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 

@@ -112,3 +112,7 @@ export const SiteNameSchemaDec25: Story = {
     </div>
   ),
 };
+
+/** Dec 26: the opening shows one Google review count for both salons, with no stars or rating, and the second line further down is gone. */
+export const ReviewLineDec26: Story = { tags: ['in-review'], name: 'Home · 327 Google reviews across both salons (Dec 26)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+export const ReviewLineMobileDec26: Story = { tags: ['in-review'], name: 'Home · 327 Google reviews across both salons (Dec 26, mobile)', globals: mobile, render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };

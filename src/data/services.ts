@@ -118,6 +118,8 @@ export interface Service extends ServiceRecord {
    * ("45 min to 1 hr"). Applies to the full set or overlay; refills are confirmed when you book.
    */
   timeRange?: { low: number; high: number; note: string };
+  /** Time ranges for single options, by option name, where the rest of the service has no confirmed time. */
+  optionTimes?: Record<string, { low: number; high: number }>;
   image: SiteImage;
   /** One-line guest-facing description (draft copy, see serviceDescriptions.ts). */
   description?: string;
@@ -127,6 +129,11 @@ export interface Service extends ServiceRecord {
 const timeRanges: Record<string, Service['timeRange']> = {
   'gel-x-full-set': { low: 45, high: 60, note: 'depending on your technician' },
   'structured-gel': { low: 45, high: 60, note: 'depending on your technician' },
+};
+
+/** Builder Gel refill: about 45 to 60 minutes (the owner, Dec 16, 2026). */
+const optionTimes: Record<string, Service['optionTimes']> = {
+  'additional-nail-enhancements': { 'Builder Gel refill': { low: 45, high: 60 } },
 };
 
 /** Each family uses its own photo when there is one. */
@@ -146,6 +153,7 @@ export const services: Service[] = serviceRecords.map((r) => {
     fromPrice: prices.length ? Math.min(...prices) : null,
     minutes: r.options.find((o) => o.minutes)?.minutes ?? null,
     ...(timeRanges[r.slug] && { timeRange: timeRanges[r.slug] }),
+    ...(optionTimes[r.slug] && { optionTimes: optionTimes[r.slug] }),
     image: serviceImage(r.slug) ?? family?.image ?? images.selfCare,
     description: serviceDescriptions[r.slug],
   };

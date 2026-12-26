@@ -23,7 +23,7 @@ import { useLaunchView } from '../../lib/launchView';
 import { formatMinutes, formatPrice } from '../../lib/format';
 import { priceSummary, timeSummary } from '../components/MenuV2';
 import { photoSlots } from '../../data/realPhotos';
-import { HeroV2, JournalRow, RealPhotoBand, ReviewCarousel, Split } from '../components/sections';
+import { HeroV2, JournalRow, RatingLine, RealPhotoBand, ReviewCarousel, Split } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
 import { BookButton, Chevron, CheckList, ClientTodo, Crumbs, Pill, Rich, SectionIntro, TextLink } from '../components/ui';
 import { familyLocations, getFamilyContent, serviceLocations, serviceTitle, townList } from '../data/familyContent';
@@ -230,6 +230,8 @@ export function ServiceHubV2({ hub, articles = [], photos = [], placeholders: sh
                 </dd>
               </div>
             </dl>
+            {/* The owner listed Nails among the both-salon pages that show this line (Dec 16, 2026). */}
+            <RatingLine />
             {hub.todos?.map((todo) => (
               <ClientTodo key={todo}>{todo}</ClientTodo>
             ))}
