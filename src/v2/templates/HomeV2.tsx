@@ -1,6 +1,6 @@
 import { site } from '../../data/site';
 import type { ArticleSummary } from '../../journal/types';
-import { DarkBand, ChipGrid, FamilyTiles, OfferBand, FeatureBand, HeroEyebrow, HeroRating, HeroV2, JournalRow, LocationsSection, RatingLine, ReviewCarousel, Split } from '../components/sections';
+import { DarkBand, ChipGrid, FamilyTiles, OfferBand, FeatureBand, HeroEyebrow, HeroV2, JournalRow, LocationsSection, RatingLine, ReviewCarousel, Split } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
 import { BookButton, CheckList, ClientTodo, MaskedImage, Pill, TextLink } from '../components/ui';
 import { HOME_GIFT_POSITION, HOME_TILE_ORDER, TILE_FROM_SERVICE, VALUE_TILE_ORDER, type GiftPosition, type TileOrder } from '../data/homeSettings';
@@ -99,12 +99,12 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
             </Pill>
           </>
         }
-        // Lynnfield's Google rating, named as such: Newburyport's profile has its own (see the Split below for both).
+        // Dec 16, the owner's choice: both salons' reviews in one count, no stars or rating. The home page shows it here only.
         // Dec 14 (SEO questions §7 and §3): booking any time and Sunday hours, right under the buttons.
         below={
           <div className={t.heroBelow}>
             <p className={t.heroNote}>Book online any time. Open seven days in Lynnfield and Newburyport, including Sundays from 10 AM to 5 PM.</p>
-            <HeroRating location={lynnfield} />
+            <RatingLine />
           </div>
         }
       />
@@ -123,7 +123,6 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
 
       <Split id="difference" image={lynnfield.photos[0]} title="The Meraki *difference*">
         <p>Meraki means doing something with soul, creativity and love. For us that is a calm, spotless salon, providers who listen, and an hour that belongs to you from the moment you sit down.</p>
-        <RatingLine />
         <BookButton />
         <ChipGrid chips={benefits} />
       </Split>

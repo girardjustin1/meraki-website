@@ -223,3 +223,5 @@ export const NotFound: Story = { name: '404', render: () => <NotFoundV2 /> };
 
 // Dec 11: the hero's right portrait is preloaded and loads first; on a phone it is the higher of the two first pictures.
 export const AboutHeroPictureMobileDec11: Story = { tags: ['completed'], name: 'About · Hero picture loads first (Dec 11, mobile)', globals: mobile, render: () => <AboutV2 /> };
+/** Dec 26: the walk-ins answer names both salons. */
+export const FaqsWalkInsBothSalonsDec26: Story = { tags: ['in-review'], name: 'FAQs · Walk-ins at both salons (Dec 26)', render: () => <FaqsV2 /> };

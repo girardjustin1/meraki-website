@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { JournalPlan } from '../components/JournalPlan';
 import { topicForCategory } from '../data/journalPlan';
 import { liveSampleArticles, sampleArticle } from '../data/sampleArticlesV2';
@@ -306,3 +306,64 @@ const waxLengthByArea = linkArticle(
 );
 export const WaxLengthByAreaDec16: Story = { tags: ['in-review'], name: 'Waxing article · Face, underarms, bikini and legs (Dec 16)', render: waxLengthByArea };
 export const WaxLengthByAreaMobileDec16: Story = { tags: ['in-review'], name: 'Waxing article · Face, underarms, bikini and legs (Dec 16, mobile)', globals: mobile, render: waxLengthByArea };
+
+/* Dec 26: the owner's wording, OK'd Dec 16 and 17. The topic pages say what their articles cover today. */
+const topicPage = (category: string) => () => {
+  const t = topicForCategory(category)!;
+  return <JournalTopicV2 topic={t} articles={published.filter((a) => a.category === t.category)} topicsWithArticles={topicsWithArticles} />;
+};
+export const TopicSkinDec26: Story = { tags: ['in-review'], name: 'Topic · Skin, a new intro (Dec 26)', render: topicPage('Skin') };
+export const TopicVisitGuidesDec26: Story = { tags: ['in-review'], name: 'Topic · Visit guides, a new intro (Dec 26)', render: topicPage('Visit guides') };
+
+/** The four topic descriptions search engines show, from the same data the pages use. */
+export const TopicDescriptionsDec26: Story = {
+  tags: ['in-review'],
+  name: 'Topics · Google descriptions (Dec 26)',
+  render: () => (
+    <dl style={{ maxWidth: '44rem', margin: '0 auto', padding: '2rem 1.25rem', display: 'grid', gap: '0.35rem' }}>
+      {['Skin', 'Visit guides', 'Lashes & brows', 'Waxing'].map((c) => (
+        <Fragment key={c}>
+          <dt style={{ marginTop: '1rem', fontWeight: 600 }}>{c}</dt>
+          <dd style={{ margin: 0 }}>{topicForCategory(c)!.description}</dd>
+        </Fragment>
+      ))}
+    </dl>
+  ),
+};
+
+/* Shortened bodies; the full text lives in src/content/journal. */
+export const WaxSameForEveryAreaDec26: Story = {
+  tags: ['in-review'],
+  name: 'Waxing article · Is it the same for every area? (Dec 26)',
+  render: linkArticle(
+    'how-long-should-hair-be-before-waxing',
+    'waxing',
+    <>
+      <h2>Is it the same for every area?</h2>
+      <p>
+        Yes. Aim for about a quarter of an inch for every area, brows included: your face (brows, upper lip and chin), underarms, arms, legs, bikini line and Brazilian. Facial and underarm
+        hair can be finer or grow at a different pace, so check the length on the day rather than counting weeks. If you are not sure, call the salon before your appointment.
+      </p>
+    </>,
+  ),
+};
+export const GelArticleDipLampDec26: Story = {
+  tags: ['in-review'],
+  name: 'Gel article · Dip powder’s top coat is cured under a lamp (Dec 26)',
+  render: linkArticle(
+    'gel-dip-or-structured-gel',
+    'nails-and-pedicures',
+    <>
+      <p>
+        What’s the difference between structured gel and a <a href="/services/gel-manicure-pedicure/">gel manicure</a>? A gel manicure is gel color brushed onto your natural nails and cured
+        under a lamp. <a href="/services/structured-gel/">Structured gel</a> adds a thicker layer of gel shaped over the nail, for extra strength while your nails grow. Dip powder is the
+        third option: layers of colored powder with a top coat cured under a lamp, for a sturdy finish. All three give you a glossy, chip-resistant finish.
+      </p>
+      <ComparisonTable
+        caption="At a glance"
+        columns={[{ label: 'Gel manicure' }, { label: 'Dip powder' }, { label: 'Structured gel' }]}
+        rows={[{ label: 'Good for', values: ['Frequent color changes', 'A sturdy finish', 'Extra strength while nails grow'] }]}
+      />
+    </>,
+  ),
+};

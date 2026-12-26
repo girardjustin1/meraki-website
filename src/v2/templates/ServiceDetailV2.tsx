@@ -9,12 +9,13 @@ import type { ArticleSummary } from '../../journal/types';
 import { url } from '../../lib/asset';
 import { useLaunchView } from '../../lib/launchView';
 import { OptionsTable, priceSummary, ServiceCardV2, serviceBookTarget, timeSummary } from '../components/MenuV2';
-import { FaqSection, IllustratedSteps, JournalRow, ReviewCarousel } from '../components/sections';
+import { FaqSection, IllustratedSteps, JournalRow, NumberedSteps, ReviewCarousel } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
 import { BookButton, ClientTodo, Crumbs, Label, MaskedImage, Pill, SectionIntro, TextLink } from '../components/ui';
 import { SERVICE_COPY_FIRST, SERVICE_PAGES_WITHOUT_COPY, servicePageCopy, servicePageCopyChecks, servicePageCopyDraft, servicePageCopyLinks } from '../../data/servicePageCopy.mjs';
 import { fitDescription, getFamilyContent, localTitle, relatedServices, searchName, serviceFaqs, serviceHeading, serviceLocations, serviceSearchTitle, serviceTitle, townList } from '../data/familyContent';
 import { mixedReviews, reviewsMentioning } from '../data/reviews';
+import { serviceMenuIntro, serviceSteps, stepsLead } from '../data/serviceSteps';
 import { familySteps, STEPS_HIDDEN_ON } from '../data/steps';
 import { hubSectionFor } from '../data/hubs';
 import { GiftLine, LocationChoice, OtherFamilies } from './FamilyPageV2';
@@ -96,9 +97,12 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
   const menuLabel = inHub ? `${inHub.section.title} on the ${inHub.hub.name.toLowerCase()} page` : `${family.name} menu`;
   // The treatment itself, with a team member and the person receiving it; the still life when there is no scene.
   const hero = serviceHero(service);
-  // Family steps only where they describe this service; see STEPS_HIDDEN_ON. The link under them goes to the family
-  // page's own steps. A hub (nails) has no steps to link to, so its services go without it (Dec 26, 2026).
-  const steps = paused || STEPS_HIDDEN_ON.has(service.slug) ? undefined : familySteps(family.slug);
+  // The page’s own steps where it has them; otherwise the family’s, only where they describe this service (STEPS_HIDDEN_ON).
+  // The link under the family’s steps goes to the family page’s own steps. A hub (nails) has no steps to link to, so its
+  // services go without it (Dec 26, 2026).
+  const own = paused ? undefined : serviceSteps[service.slug];
+  const menuIntro = paused ? undefined : serviceMenuIntro[service.slug];
+  const steps = paused || own || STEPS_HIDDEN_ON.has(service.slug) ? undefined : familySteps(family.slug);
   // A draft waiting for Meraki's approval shows on staging and in Storybook only, never on the live site.
   const draft = !copyOverride && !servicePageCopy[service.slug] && !live ? servicePageCopyDraft[service.slug] : undefined;
   const copy = copyOverride ?? servicePageCopy[service.slug] ?? draft ?? [];
@@ -197,6 +201,15 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
         )
       )}
 
+      {menuIntro && (
+        <section className={cx('container', t.section)} aria-labelledby="menu-intro">
+          <SectionIntro id="menu-intro" title={menuIntro.title} />
+          <div className={t.aboutTreatment}>
+            <p>{menuIntro.text}</p>
+          </div>
+        </section>
+      )}
+
       {/* A one-option service has already said its price and time above. */}
       {many && (
         <section className={cx('container', t.section)} aria-labelledby="options">
@@ -205,14 +218,22 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
             <OptionsTable service={service} />
           </div>
           <p className={cx(t.menuNote, t.menuNoteCenter)}>
-            Prices are base prices from our menu of October 28, 2026, and gratuity is not included. Where a time or price shows Ask, we confirm it when you book.
+            Prices are base prices from our menu of October 28, 2026, and gratuity is not included. Where a time or price shows Ask, we confirm it when you book.{' '}
+            <a href={url('/before-you-book/')}>Before you book</a> explains what a base price covers.
           </p>
+        </section>
+      )}
+
+      {own && (
+        <section className={cx('container', t.section)} aria-labelledby="steps">
+          <SectionIntro id="steps" title={own.title} lead={own.lead} />
+          <NumberedSteps steps={own.items} />
         </section>
       )}
 
       {steps && content.expect && (
         <section className={cx('container', t.section)} aria-labelledby="steps">
-          <SectionIntro id="steps" title={content.expect.title} lead={content.expect.lead} />
+          <SectionIntro id="steps" title={content.expect.title} lead={stepsLead[service.slug] ?? content.expect.lead} />
           <IllustratedSteps steps={steps} ordered={content.expect.ordered} compact />
           {!inHub && (
             <p className={cx(t.menuNote, t.menuNoteCenter)}>

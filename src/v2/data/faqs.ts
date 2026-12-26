@@ -146,7 +146,7 @@ export const faqCategories: FaqCategory[] = [
       // Walk-ins and groups: the owner's Dec 14 answers, approved Dec 15, 2026, word for word.
       {
         question: 'Do you take walk-ins?',
-        answer: 'Yes, walk-ins are welcome. Spots fill quickly, so if you have a day and time in mind, we recommend [booking online](/book/) ahead.',
+        answer: 'Yes, walk-ins are welcome at both our Lynnfield and Newburyport salons. Spots fill quickly, so if you have a day and time in mind, we recommend [booking online](/book/) ahead.',
       },
       {
         question: 'Do you take group bookings?',

@@ -25,7 +25,7 @@
 /**
  * Approved by the owner on Dec 15, 2026: the 12 pages first drafted on Dec 4, plus the Signature Pedicure and the
  * gel manicure, word for word as she approved them. Brazilian: she gave no words for what a
- * deep bikini covers, so, as she was told it would be, "deep bikini" is taken out of paragraph 2 (Justin OK'd, Dec 16).
+ * deep bikini covers, so "deep bikini" came out of paragraph 2 (Justin OK'd, Dec 16); it is back with her own words, OK'd on Dec 17.
  * Platinum: the Platinum's added steps stay as "added steps", as written.
  * @type {Record<string, string[]>}
  */
@@ -33,7 +33,7 @@ export const servicePageCopy = {
   'acrylic-nails': [
     'Acrylic nails are made by mixing a liquid and a powder into a bead that your technician shapes over your natural nail, or over a tip for extra length. It sets hard, then it is filed, shaped and finished with regular polish or gel polish. Both our Lynnfield and Newburyport salons offer full sets and refills.',
     'Acrylics suit you if you want length, or a strong nail that holds its shape between visits. As your natural nail grows, a refill fills in the gap at the base, so you don’t need a new full set each time. If a nail chips or lifts within 5 days of your visit, tell us and send a photo, and we’ll touch it up at no charge.',
-    'Not sure which to choose? Gel X uses soft-gel tips for length and shape without acrylic. Builder gel is a separate gel service, as an overlay or a full set, made with its own gel. Acrylic is built up by hand, so it can be shaped to the length you want and refilled as it grows. Your technician can help you decide at your visit.',
+    'Not sure which to choose? Gel X uses soft-gel tips for length and shape without acrylic. Builder gel is a separate gel service, as an overlay or a full set, made with its own gel. Your technician can help you decide at your visit.',
   ],
   'gel-x-full-set': [
     'Gel X nails are soft-gel tips, shaped to the length you want, bonded to your natural nails with gel and cured under an LED lamp. They give you length and shape without acrylic. Both our Lynnfield and Newburyport salons offer Gel X full sets and refills.',
@@ -47,7 +47,7 @@ export const servicePageCopy = {
   ],
   'bikini-brazilian-waxing': [
     'Bikini and Brazilian waxing at Meraki comes in three options: a basic bikini, a deep bikini or a Brazilian wax. Warm wax removes hair from the root, unlike shaving, and your service is done in a private room. Both our Lynnfield and Newburyport salons offer bikini and Brazilian waxing.',
-    'Not sure which to book? A basic bikini tidies the line that shows outside a swimsuit, and a Brazilian removes the hair from the whole area. If you’re unsure, tell us when you arrive and we’ll talk it through before we start.',
+    'Not sure which to book? A basic bikini tidies the line that shows outside a swimsuit, a deep bikini goes about an inch in from the bikini line, and a Brazilian removes the hair from the whole area. If you’re unsure, tell us when you arrive and we’ll talk it through before we start.',
     'For your first wax, let the hair grow to about a quarter of an inch, roughly the length of a grain of rice, so the wax has something to hold. After shaving, that usually takes two to three weeks.',
   ],
   'classic-lash-extensions': [

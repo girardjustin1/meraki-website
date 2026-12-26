@@ -310,7 +310,7 @@ export function FamilyPageV2({ family, articles = [], offerPreview }: FamilyPage
         below={
           <div className={t.heroBelow}>
             <CheckList items={content.bullets.map((b) => <Rich key={b} text={b} />)} />
-            <RatingLine />
+            <RatingLine location={only} textOnly />
           </div>
         }
       />

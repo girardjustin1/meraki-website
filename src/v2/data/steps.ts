@@ -30,19 +30,12 @@ export interface IllustratedStep {
  * Service pages where the family's steps describe a different treatment (SEO check, Dec 16, 2026).
  * The block is left off these pages until each has steps of its own. The steps stay in familyContent;
  * take a slug out of this list to show them again. Hiding the block adds no words.
+ * Dec 26, 2026: seven pages left this list because they now have their own steps (serviceSteps.ts).
  */
 export const STEPS_HIDDEN_ON = new Set([
-  // Lashes: the steps and lead describe a full set of extensions.
-  'lash-tinting',
-  'elleebana-lash-lift',
   // Nails: the steps describe a signature manicure or pedicure, with a soak and massage.
-  'gel-x-full-set',
-  'structured-gel',
-  'acrylic-nails',
   'junior-mini-nail-care',
   'polish-trims-removals',
-  'gel-application-on-nails',
-  'dip-powder',
   'additional-nail-enhancements',
   'express-manicure',
   'express-pedicure',

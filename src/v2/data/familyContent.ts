@@ -1247,7 +1247,9 @@ export const serviceFaqs = (service: Service): FaqItem[] => {
   const length = !timed.length
     ? service.timeRange
       ? `${it} usually ${plural ? 'take' : 'takes'} ${spokenMinutes(service.timeRange.low)} to ${spokenMinutes(service.timeRange.high)}, ${service.timeRange.note}. Refill times are confirmed when you book.`
-      : 'The appointment time is confirmed when you book.'
+      : service.optionTimes
+        ? 'Times are listed above for the options that publish one, and the rest are confirmed when you book.'
+        : 'The appointment time is confirmed when you book.'
     : !many
       ? `${it} ${is} booked for ${spokenMinutes(service.minutes)}.`
       : timed.length === service.options.length

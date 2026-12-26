@@ -221,6 +221,28 @@ export const ServiceDetailFacialWaxingPriceDec26: Story = { tags: ['in-review'],
 export const ServiceDetailLiquidGelPriceDec26: Story = { tags: ['in-review'], name: 'Service detail · Additional nail enhancements, Liquid Gel full set $90 (Dec 26)', render: detail('additional-nail-enhancements') };
 export const FamilyHubWaxingPriceDec26: Story = { tags: ['in-review'], name: 'Family hub · Waxing, brow waxing $20 (Dec 26)', render: hub('waxing') };
 export const FamilyHubBrowsWaxPriceDec26: Story = { tags: ['in-review'], name: 'Family hub · Brows, the answer that names the brow waxing price (Dec 26)', render: hub('brows') };
+
+// Dec 26: the owner’s wording, OK’d Dec 16 and 17. Seven pages get steps of their own, three get a short menu intro, and the note under the prices links Before you book.
+export const ServiceDetailLashLiftStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Lash lift, its own steps (Dec 26)', render: detail('elleebana-lash-lift') };
+export const ServiceDetailLashLiftStepsMobileDec26: Story = { tags: ['in-review'], name: 'Service detail · Lash lift, its own steps (Dec 26, mobile)', globals: mobile, render: detail('elleebana-lash-lift') };
+export const ServiceDetailLashTintStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Lash tint, its own steps (Dec 26)', render: detail('lash-tinting') };
+export const ServiceDetailGelXStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Gel X, what’s included (Dec 26)', render: detail('gel-x-full-set') };
+export const ServiceDetailAcrylicStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Acrylic nails, what’s included (Dec 26)', render: detail('acrylic-nails') };
+export const ServiceDetailAcrylicStepsMobileDec26: Story = { tags: ['in-review'], name: 'Service detail · Acrylic nails, what’s included (Dec 26, mobile)', globals: mobile, render: detail('acrylic-nails') };
+export const ServiceDetailStructuredGelStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Structured gel, what’s included (Dec 26)', render: detail('structured-gel') };
+export const ServiceDetailGelApplicationStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Gel application, what’s included (Dec 26)', render: detail('gel-application-on-nails') };
+export const ServiceDetailDipPowderStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Dip powder, what happens (Dec 26)', render: detail('dip-powder') };
+export const ServiceDetailPolishTrimsIntroDec26: Story = { tags: ['in-review'], name: 'Service detail · Polish and trims, what’s on the menu (Dec 26)', render: detail('polish-trims-removals') };
+export const ServiceDetailJuniorMiniIntroDec26: Story = { tags: ['in-review'], name: 'Service detail · Junior and mini, what’s on the menu (Dec 26)', render: detail('junior-mini-nail-care') };
+export const ServiceDetailNailEnhancementsIntroDec26: Story = { tags: ['in-review'], name: 'Service detail · Nail enhancements, what’s on the menu and the builder gel refill time (Dec 26)', render: detail('additional-nail-enhancements') };
+export const ServiceDetailNailEnhancementsIntroMobileDec26: Story = { tags: ['in-review'], name: 'Service detail · Nail enhancements, what’s on the menu and the builder gel refill time (Dec 26, mobile)', globals: mobile, render: detail('additional-nail-enhancements') };
+export const ServiceDetailPlatinumTimeDec26: Story = { tags: ['in-review'], name: 'Service detail · Platinum HydraFacial, 80 minutes (Dec 26)', render: detail('platinum-hydrafacial') };
+export const ServiceDetailDeepBikiniDec26: Story = { tags: ['in-review'], name: 'Service detail · Bikini and Brazilian, the deep bikini line (Dec 26)', render: detail('bikini-brazilian-waxing') };
+/** The Google review line as the owner chose it: one count for both salons, no stars or rating. */
+export const FamilyHubLashesReviewLineDec26: Story = { tags: ['in-review'], name: 'Family hub · Lashes, 327 reviews across both salons (Dec 26)', render: hub('lashes') };
+export const ServiceHubNailsReviewLineDec26: Story = { tags: ['in-review'], name: 'Service hub · Nails, the review line added (Dec 26)', render: nails(false) };
+export const FamilyHubFacialsReviewLineDec26: Story = { tags: ['in-review'], name: 'Family hub · Facials, 4.7 from the Lynnfield reviews (Dec 26)', render: hub('facials') };
+export const FamilyHubHydraFacialsReviewLineDec26: Story = { tags: ['in-review'], name: 'Family hub · HydraFacials, 4.7 from the Lynnfield reviews (Dec 26)', render: hub('hydrafacials') };
 /** Dec 26: on phones the top of these pages ran off the right side, because one long button could not wrap. The words fit now and the button wraps. */
 export const ServiceDetailPhoneFitPolishDec26: Story = { tags: ['in-review'], name: 'Service detail · Polish and trims fits a phone (Dec 26, mobile)', globals: mobile, render: detail('polish-trims-removals') };
 export const ServiceDetailPhoneFitCombosDec26: Story = { tags: ['in-review'], name: 'Service detail · Combinations fits a phone (Dec 26, mobile)', globals: mobile, render: detail('manicure-pedicure-combinations') };
