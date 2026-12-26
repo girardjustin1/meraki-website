@@ -1,6 +1,6 @@
 {
   "title": "Competitor prices",
-  "stamp": "Competitor prices: published prices, checked Nov 23, 2026. Meraki prices: menu of Oct 28, 2026, as on the website (main, Dec 16, 2026).",
+  "stamp": "Competitor prices: published prices, checked Nov 23, 2026. Meraki prices: menu of Oct 28, 2026, as on the website (main, Dec 16, 2026); brow lamination updated Dec 26, 2026.",
   "internalOnly": false,
   "sources": [
     "Each salon’s own website, read on Nov 23, 2026 (published menus only; no booking logins).",
@@ -423,13 +423,13 @@
       "id": "brow-lamination",
       "service": "Brow lamination",
       "meraki": {
-        "price": 85,
+        "price": 80,
         "label": "Brow Lamination (Lynnfield only)",
         "derived": false,
         "andUp": false
       },
       "range": "$80–$105",
-      "sits": "Middle, $5 above Polished (which includes a tint).",
+      "sits": "Lowest, level with Polished (which includes a tint).",
       "note": "Both competitors are in Newburyport; Meraki offers brow lamination in Lynnfield only.",
       "competitors": {
         "paradise": "not offered",
@@ -568,7 +568,7 @@
   "summary": [
     "Meraki is at or near the top of the published range on most nail services: gel manicure, gel pedicure, Gel X (level with Polished) and dip.",
     "Meraki’s Signature Pedicure ($50) is above the regular pedicure range ($35–$47); the Express Pedicure ($35) is at its bottom.",
-    "Lash lift and brow lamination sit in the middle of the few published prices.",
+    "Lash lift sits in the middle of the few published prices; brow lamination ($80) is level with the lowest.",
     "Classic lash extensions and HydraFacial are rare nearby: only one salon publishes a lash set price, and none of the 8 offers HydraFacial.",
     "Brazilian ($70) is above every published price."
   ]
