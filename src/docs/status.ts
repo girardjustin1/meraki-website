@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Every page has a plain-text copy for the tools that read websites. In 14 of them a list showed only its numbers or bullets, such as “In this article” on the journal pages. The lists have their words again, and each build now checks for it. The pages guests see do not change.',
-    where: 'Branch seo/article-contents-dec25. Built and checked locally; not on the site yet.',
+    where: 'Live on the site (the text copies) and in the online library since Dec 26, 2026. Justin OK’d it.',
     links: [
       ['Article', story('Site pages/Journal/Article', 'Desktop')],
       ['What changed', docs('Project record/Dec 25 · Empty lists in the text copies')],
