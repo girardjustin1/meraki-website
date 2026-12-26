@@ -7,6 +7,7 @@
  * For each copy, against the text of its page's <main> (read straight from the
  * HTML, not through the converter):
  *   - the same prices, times of day, phone numbers and email addresses;
+ *   - no empty list item, and the words of every list of in-page jumps (an article's contents list);
  * and against the site's data:
  *   - a service page says where the service is offered, and the salons match
  *     the data (src/v2/data/site.ts onlyAtSalons, src/data/locations.ts
@@ -74,6 +75,13 @@ export const markdownText = (md) =>
     .replace(/\]\([^)]*\)/g, ']')
     .replace(/\\([\\`*_{}[\]()#+\-.!|<>~$&@])/g, '$1')
     .replace(/\s+/g, ' ');
+
+/** The lines of a Markdown copy, without its front matter, link targets or escapes. @param {string} md */
+const markdownLines = (md) =>
+  md
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .split('\n')
+    .map((line) => markdownText(line));
 
 /** A normalized phone number, "(781) 502-1994". @param {string} s */
 const phone = (s) => {
@@ -307,6 +315,20 @@ export function checkAgentPages(dir, copies, { origin = PRODUCTION_ORIGIN, base 
       const ok = named.length === expected.length && expected.every((n) => named.includes(n)) && (!onlyOne || /\bonly\b/.test(where));
       if (!ok) problems.push(`${path}: "Where" reads "${where.trim()}", but the data says ${expected.join(' and ')}${onlyOne ? ' only' : ''}`);
     }
+
+    // No list item is empty, and a list of in-page jumps (an article's contents, a salon's address) keeps its words.
+    const empty = md.split('\n').filter((line) => /^\s*(?:[-*]|\d+\.)\s*$/.test(line)).length;
+    if (empty) problems.push(`${path}: ${empty} empty list item${empty === 1 ? '' : 's'} in the copy`);
+    const items = new Set(
+      markdownLines(md)
+        .filter((line) => /^\s*(?:[-*]|\d+\.)\s/.test(line))
+        .map((line) => line.replace(/^\s*(?:[-*]|\d+\.)\s+/, '').trim()),
+    );
+    const jumps = [...mainHtml(readFileSync(htmlFile, 'utf8')).matchAll(/<li\b[^>]*>\s*<a\b[^>]*\bhref="#[^"]*"[^>]*>([\s\S]*?)<\/a>\s*<\/li>/g)].map((m) =>
+      decode(m[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(),
+    );
+    const gone = [...new Set(jumps)].filter((x) => !items.has(x));
+    if (gone.length) problems.push(`${path}: list items on the page but not in the copy: ${gone.join(', ')}`);
 
     // The copy links to the same pages as the page's <main>.
     const pageLinks = links(mainHtml(readFileSync(htmlFile, 'utf8')), /href="([^"]+)"/g, origin);

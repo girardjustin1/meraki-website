@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec25CopyLists.mdx', title: 'Project record/Dec 25 · Empty lists in the text copies', status: 'in-review' },
   { file: 'Dec25GiftCardTaps.mdx', title: 'Project record/Dec 25 · Gift card taps', status: 'in-review' },
   { file: 'Dec25TextSpacing.mdx', title: 'Project record/Dec 25 · Words that ran together', status: 'in-review' },
   { file: 'Dec25BeforeAfter.mdx', title: 'Project record/Dec 25 · Before vs after, to Dec 23', status: 'in-review' },
