@@ -222,6 +222,12 @@ export const ServiceDetailLiquidGelPriceDec26: Story = { tags: ['in-review'], na
 export const FamilyHubWaxingPriceDec26: Story = { tags: ['in-review'], name: 'Family hub · Waxing, brow waxing $20 (Dec 26)', render: hub('waxing') };
 export const FamilyHubBrowsWaxPriceDec26: Story = { tags: ['in-review'], name: 'Family hub · Brows, the answer that names the brow waxing price (Dec 26)', render: hub('brows') };
 
+// Dec 26: three prices now match the booking system. The brows hub, the menus and the service search read the same price list.
+export const ServiceDetailStructuredGelRefillPriceDec26: Story = { tags: ['in-review'], name: 'Service detail · Structured gel, refill $70 (Dec 26)', render: detail('structured-gel') };
+export const ServiceDetailDipPowderFillPriceDec26: Story = { tags: ['in-review'], name: 'Service detail · Dip powder, fill $65 (Dec 26)', render: detail('dip-powder') };
+export const ServiceDetailBrowLaminationPriceDec26: Story = { tags: ['in-review'], name: 'Service detail · Brow lamination $80 (Dec 26)', render: detail('brow-lamination') };
+export const FamilyHubBrowsLaminationPriceDec26: Story = { tags: ['in-review'], name: 'Family hub · Brows, brow lamination $80 (Dec 26)', render: hub('brows') };
+
 // Dec 26: the owner’s wording, OK’d Dec 16 and 17. Seven pages get steps of their own, three get a short menu intro, and the note under the prices links Before you book.
 export const ServiceDetailLashLiftStepsDec26: Story = { tags: ['in-review'], name: 'Service detail · Lash lift, its own steps (Dec 26)', render: detail('elleebana-lash-lift') };
 export const ServiceDetailLashLiftStepsMobileDec26: Story = { tags: ['in-review'], name: 'Service detail · Lash lift, its own steps (Dec 26, mobile)', globals: mobile, render: detail('elleebana-lash-lift') };

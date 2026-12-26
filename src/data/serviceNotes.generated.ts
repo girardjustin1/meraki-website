@@ -79,7 +79,7 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
     "source": "https://www.merakispainc.com/_files/ugd/f01d02_3b6f65f214e148ffbf50aaef14d8a30e.pdf",
     "options": {
       "Brow Lamination": {
-        "note": "PDF-only listing; current availability unconfirmed"
+        "note": "PDF-only listing at $85. Meraki confirmed $80, the price in its booking system (the owner, Dec 26, 2026)."
       }
     }
   },
@@ -201,8 +201,7 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
     "source": "https://www.merakispainc.com/nails",
     "options": {
       "Structured Gel refill": {
-        "pdfPrice": 70,
-        "note": "Web and PDF refill fees differ."
+        "note": "Meraki confirmed $70, the price in its booking system (the owner, Dec 26, 2026); the old website listed $60."
       }
     }
   },
@@ -214,7 +213,11 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
   "dip-powder": {
     "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",
     "source": "https://www.merakispainc.com/nails",
-    "options": {}
+    "options": {
+      "Dip Powder fill": {
+        "note": "Meraki confirmed $65, the price in its booking system (the owner, Dec 26, 2026); the old website listed $60."
+      }
+    }
   },
   "french-polish-finish": {
     "availabilityNote": "Confirm current location, service variant and artist capability with Meraki.",

@@ -126,7 +126,7 @@ export const serviceRecords: ServiceRecord[] = [
     "options": [
       {
         "name": "Brow Lamination",
-        "price": 85,
+        "price": 80,
         "printedMenuOnly": true
       }
     ]
@@ -455,7 +455,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Structured Gel refill",
-        "price": 60
+        "price": 70
       }
     ]
   },
@@ -491,7 +491,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Dip Powder fill",
-        "price": 60
+        "price": 65
       }
     ]
   },
