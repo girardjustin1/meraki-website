@@ -256,7 +256,7 @@ export const serviceRecords: ServiceRecord[] = [
     "options": [
       {
         "name": "Brow waxing",
-        "price": 18
+        "price": 20
       },
       {
         "name": "Lip",
@@ -701,7 +701,7 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Liquid Gel full set",
-        "price": 80
+        "price": 90
       },
       {
         "name": "Liquid Gel refill",

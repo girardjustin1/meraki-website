@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 26 · Two prices and a privacy line" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 26, 2026"
+  title={<>Two prices and a <em>privacy line</em></>}
+  lead="The owner confirmed two prices on Dec 17 that the site still showed the old way. One sentence also comes off the Privacy Policy, which gets a new effective date."
+  chips={['Dec 26, 2026', 'Prices and one sentence', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 26 · Links, narrow phones and page source')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| What | Before | Now | Where to see it |
+| --- | --- | --- | --- |
+| Brow waxing, both salons | $18 | $20 | [Facial waxing](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-facial-waxing-price-dec-26), [Waxing](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-waxing-price-dec-26), [an answer on Brows](?path=/story/prototypes-nov-15-2026-·-new-site-services--family-hub-brows-wax-price-dec-26) |
+| Liquid Gel full set | $80 | $90 | [Additional nail enhancements](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-liquid-gel-price-dec-26) |
+| Privacy Policy, “When you click to book or call” | “We don’t see what you enter after you leave our site, and we don’t hear or record your call.” | “We don’t hear or record your call.” | [Privacy Policy](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--privacy-book-or-call-dec-26) |
+| Privacy Policy, effective date | December 11, 2026 | December 26, 2026 | [Privacy Policy](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--privacy-book-or-call-dec-26) |
+
+</DocTable>
+
+The service search on the Services page, the prices search engines read and the plain-text copies all use the same price list, so they change too.
+
+<Callout title="Not changed">
+  The Liquid Gel refill stays at $80. The rest of the Privacy Policy stays as it is. The Terms of Use keep their date, December 11, 2026: the two pages now have a date each.
+</Callout>
+
+## Checked
+
+- Every built page was compared with the version before. Only the two prices, the one sentence and the Privacy Policy’s effective date changed.
+- No page, search listing data or text copy still shows $18 for brow waxing or $80 for a Liquid Gel full set.
+
+</Page>

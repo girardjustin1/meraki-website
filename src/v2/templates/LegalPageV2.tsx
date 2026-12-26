@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { LEGAL_EFFECTIVE_DATE, formatEffectiveDate, privacyPolicy, termsOfUse, type LegalBlock, type LegalPage } from '../../data/legal';
+import { formatEffectiveDate, privacyPolicy, termsOfUse, type LegalBlock, type LegalPage } from '../../data/legal';
 import { ShellV2 } from '../components/ShellV2';
 import { Rich, type Crumb } from '../components/ui';
 import { PageHead } from './PlanVisitV2';
@@ -44,8 +44,8 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }) {
   );
 }
 
-/** The effective date, shared by both pages. Until it is set, a marked placeholder (the production build refuses to run). */
-export function EffectiveDate({ date = LEGAL_EFFECTIVE_DATE }: { date?: string | null }) {
+/** The page’s own effective date. Until it is set, a marked placeholder (the production build refuses to run). */
+export function EffectiveDate({ date }: { date: string | null }) {
   return (
     <span className={l.effective}>
       Effective date:{' '}
@@ -61,7 +61,7 @@ export function EffectiveDate({ date = LEGAL_EFFECTIVE_DATE }: { date?: string |
 }
 
 /** A plain text page: the Privacy Policy or the Terms of Use. */
-export function LegalPageV2({ page, effectiveDate }: { page: LegalPage; effectiveDate?: string | null }) {
+export function LegalPageV2({ page, effectiveDate = page.effectiveDate }: { page: LegalPage; effectiveDate?: string | null }) {
   return (
     <ShellV2 currentPath={page.path}>
       <PageHead crumbs={legalCrumbs(page)} title={page.heading} lead={<EffectiveDate date={effectiveDate} />} />
