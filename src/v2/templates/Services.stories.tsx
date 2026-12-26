@@ -216,6 +216,11 @@ export const FamilyHubHydraFacialsAftercareDec16: Story = { tags: ['in-review'],
 /** Dec 20: the facials question about the Lynnfield salon now says "next to Nova Adventure Park" in place of Starbucks (the owner, Dec 19). */
 export const FamilyHubFacialsNovaDec20: Story = { tags: ['in-review'], name: 'Family hub · Facials, Lynnfield next to Nova Adventure Park (Dec 20)', render: hub('facials') };
 
+// Dec 26: two prices the owner confirmed on Dec 17. The waxing and brows pages read the brow waxing price from the same data.
+export const ServiceDetailFacialWaxingPriceDec26: Story = { tags: ['in-review'], name: 'Service detail · Facial waxing, brow waxing $20 (Dec 26)', render: detail('facial-waxing') };
+export const ServiceDetailLiquidGelPriceDec26: Story = { tags: ['in-review'], name: 'Service detail · Additional nail enhancements, Liquid Gel full set $90 (Dec 26)', render: detail('additional-nail-enhancements') };
+export const FamilyHubWaxingPriceDec26: Story = { tags: ['in-review'], name: 'Family hub · Waxing, brow waxing $20 (Dec 26)', render: hub('waxing') };
+export const FamilyHubBrowsWaxPriceDec26: Story = { tags: ['in-review'], name: 'Family hub · Brows, the answer that names the brow waxing price (Dec 26)', render: hub('brows') };
 /** Dec 26: on phones the top of these pages ran off the right side, because one long button could not wrap. The words fit now and the button wraps. */
 export const ServiceDetailPhoneFitPolishDec26: Story = { tags: ['in-review'], name: 'Service detail · Polish and trims fits a phone (Dec 26, mobile)', globals: mobile, render: detail('polish-trims-removals') };
 export const ServiceDetailPhoneFitCombosDec26: Story = { tags: ['in-review'], name: 'Service detail · Combinations fits a phone (Dec 26, mobile)', globals: mobile, render: detail('manicure-pedicure-combinations') };

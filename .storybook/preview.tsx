@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 26 · Two prices and a privacy line',
+            ['Docs', 'Edits'],
             'Dec 26 · Links, narrow phones and page source',
             ['Docs', 'Edits'],
             'Dec 26 · Nail pages that fit a phone',

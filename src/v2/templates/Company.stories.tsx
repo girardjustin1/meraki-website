@@ -200,6 +200,8 @@ export const Sitemap: Story = { render: () => <SitemapV2 articles={sampleArticle
  */
 export const PrivacyDec11: Story = { tags: ['completed'], name: 'Privacy Policy (Dec 11)', render: () => <PrivacyV2 /> };
 export const PrivacyMobileDec11: Story = { tags: ['completed'], name: 'Privacy Policy (Dec 11, mobile)', globals: mobile, render: () => <PrivacyV2 /> };
+/** Dec 26: “When you click to book or call” loses one sentence, about what guests enter after they leave the site. */
+export const PrivacyBookOrCallDec26: Story = { tags: ['in-review'], name: 'Privacy Policy · When you click to book or call (Dec 26)', render: () => <PrivacyV2 /> };
 export const TermsDec11: Story = { tags: ['completed'], name: 'Terms of Use (Dec 11)', render: () => <TermsV2 /> };
 export const TermsMobileDec11: Story = { tags: ['completed'], name: 'Terms of Use (Dec 11, mobile)', globals: mobile, render: () => <TermsV2 /> };
 export const SitemapLegalDec11: Story = { tags: ['completed'], name: 'Sitemap · Legal group, Privacy Policy and Terms of Use (Dec 11)', render: () => <SitemapV2 articles={sampleArticles} /> };

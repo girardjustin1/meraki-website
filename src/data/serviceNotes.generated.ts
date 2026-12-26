@@ -138,8 +138,7 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
     "source": "https://www.merakispainc.com/beauty-1",
     "options": {
       "Brow waxing": {
-        "pdfPrice": 20,
-        "note": "Web: $18; PDF: $20."
+        "note": "Meraki confirmed $20 at both salons (the owner, Dec 17, 2026); the old website listed $18."
       }
     }
   },
@@ -295,8 +294,7 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
         "note": "Web and PDF fees differ."
       },
       "Liquid Gel full set": {
-        "pdfPrice": 90,
-        "note": "The web page also lists $90; confirm the fee."
+        "note": "Meraki confirmed $90 (the owner, Dec 17, 2026); the old website listed both $80 and $90."
       }
     }
   },

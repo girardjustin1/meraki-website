@@ -78,7 +78,7 @@ export const privacyPolicy: LegalPage = {
           ],
         },
         'We use this to see which pages are helpful, fix what isn’t working and understand how people find us. Google Analytics gives us reports about visitors as a group. It doesn’t give us your name, email address or phone number.',
-        '**When you click to book or call.** We record that a “Book” or phone link was clicked, along with the salon and service the link was for, and which steps of our booking page you go through. That tells us which pages lead to bookings and calls. We don’t see what you enter after you leave our site, and we don’t hear or record your call.',
+        '**When you click to book or call.** We record that a “Book” or phone link was clicked, along with the salon and service the link was for, and which steps of our booking page you go through. That tells us which pages lead to bookings and calls. We don’t hear or record your call.',
         '**Where your visit came from.** If you arrive from a link with campaign tags (for example, from one of our ads or social posts), we keep those tags in your browser for that tab, and they’re cleared when you close it. They’re sent to Google Analytics along with a “Book” or phone click, so we can tell which campaigns lead to bookings. They aren’t passed on to Meevo.',
         // TODO(client): if Google Ads remarketing or other advertising features are ever switched on, update
         // this paragraph (Privacy Policy, "When you reach us from a Google ad") before they go live.

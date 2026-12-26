@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 26 Two prices and a privacy line',
+    status: 'in-review',
+    detail:
+      'Brow waxing is $20 at both salons (the site said $18), and a Liquid Gel full set is $90 (it said $80). The owner confirmed both on Dec 17. The Privacy Policy loses one sentence, about what guests enter after they leave our site.',
+    where: 'Branch fix/prices-privacy-dec26. Built and checked locally; not on the site yet.',
+    links: [
+      ['Facial waxing', story(services, 'Service Detail Facial Waxing Price Dec 26')],
+      ['Liquid Gel', story(services, 'Service Detail Liquid Gel Price Dec 26')],
+      ['What changed', docs('Project record/Dec 26 · Two prices and a privacy line')],
+    ],
+  },
+  {
     title: 'Dec 26 Links, narrow phones and page source',
     status: 'in-review',
     detail:
