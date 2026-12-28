@@ -385,6 +385,16 @@
       "clicks": 1
     }
   ],
+  "profileClicks": [
+    {
+      "page": "Newburyport page",
+      "clicks": 610
+    },
+    {
+      "page": "Lynnfield page",
+      "clicks": 268
+    }
+  ],
   "bookTaps": {
     "window": {
       "from": "2026-12-11",
@@ -405,6 +415,11 @@
         "page": "Lynnfield page",
         "visits": 297,
         "visitsWithBookTap": 223
+      },
+      {
+        "page": "Nails and pedicures page",
+        "visits": 27,
+        "visitsWithBookTap": 2
       },
       {
         "page": "Booking page",

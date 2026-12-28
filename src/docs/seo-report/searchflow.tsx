@@ -19,8 +19,10 @@ interface Search {
   clicks: number;
   type: Kind;
 }
-interface Flow extends Omit<typeof json, 'searches'> {
+interface Flow extends Omit<typeof json, 'searches' | 'profileClicks'> {
   searches: Search[];
+  /** Clicks through the Google profiles' website links. The caption leaves the sentence out when the file has none. */
+  profileClicks?: { page: string; clicks: number }[];
 }
 const flow = json as Flow;
 
@@ -227,6 +229,8 @@ const GENERAL: Kind[] = ['general'];
 
 export function SearchesToPages({ d = flow }: { d?: Flow }) {
   const t = d.totals;
+  const profile = (d.profileClicks ?? []).reduce((n, r) => n + r.clicks, 0);
+  const salonPages = d.pages.filter((p) => d.profileClicks?.some((r) => r.page === p.name)).reduce((n, p) => n + p.clicks, 0);
   const amount: Record<Kind, number> = { general: t.general, brand: t.brand, hidden: t.searchHidden };
   return (
     <Figure
@@ -239,6 +243,11 @@ export function SearchesToPages({ d = flow }: { d?: Flow }) {
       }
       caption={
         <>
+          {profile > 0 && (
+            <>
+              Most clicks to the two salon pages came through the website links on the Google profiles: {whole(profile)} of {whole(salonPages)}.{' '}
+            </>
+          )}
           The wider the ribbon, the more clicks. The thinnest are drawn one pixel wide so they can be seen; every number is in the table below. From Google Search Console, pulled{' '}
           {day(d.pulled)}.
         </>

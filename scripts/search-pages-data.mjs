@@ -39,6 +39,16 @@ need(
   Array.isArray(taps.rows) && taps.rows.every((r) => typeof r.page === 'string' && count(r.visits) && count(r.visitsWithBookTap) && r.visitsWithBookTap <= r.visits),
   'bookTaps.rows',
 );
+/* Optional: how many of a page's clicks came through the tagged Website link of its Google profile. */
+const profile = raw.profileClicks?.rows;
+if (raw.profileClicks) {
+  need(
+    Array.isArray(profile) && profile.length && profile.every((r) => count(r.clicks) && r.clicks <= (raw.pages?.find((p) => p.name === r.page)?.clicks ?? -1)),
+    'profileClicks.rows (a known page, and no more clicks than the page has)',
+  );
+  const dates = String(raw.profileClicks.source ?? '').match(/\d{4}-\d{2}-\d{2}/g) ?? [];
+  need(dates[0] === raw.window?.from && dates[1] === raw.window?.to, 'profileClicks.source (the same dates as the window)');
+}
 
 if (!problems.length) {
   const t = raw.totals;
@@ -68,6 +78,7 @@ const pub = {
   searches: raw.searches.map(({ name, clicks, type }) => ({ name: cleanText(name), clicks, type })),
   pages: raw.pages.map(({ name, clicks }) => ({ name: cleanText(name), clicks })),
   links: raw.links.map(({ from, to, clicks }) => ({ from: cleanText(from), to: cleanText(to), clicks })),
+  ...(profile && { profileClicks: profile.map(({ page, clicks }) => ({ page: cleanText(page), clicks })) }),
   bookTaps: {
     window: { from: tapDates[0], to: tapDates[1] },
     rows: taps.rows.map(({ page, visits, visitsWithBookTap }) => ({ page: cleanText(page), visits, visitsWithBookTap })),
