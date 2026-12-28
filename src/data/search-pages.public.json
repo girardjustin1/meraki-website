@@ -1,0 +1,421 @@
+{
+  "pulled": "2026-12-28",
+  "window": {
+    "from": "2026-12-11",
+    "to": "2026-12-26",
+    "days": 16
+  },
+  "sources": [
+    "Search Console",
+    "Google Analytics"
+  ],
+  "totals": {
+    "siteClicks": 1164,
+    "clicksCountedByPage": 1184,
+    "searchShown": 890,
+    "searchHidden": 294,
+    "brand": 825,
+    "general": 65
+  },
+  "searches": [
+    {
+      "name": "Search not shown by Google",
+      "clicks": 294,
+      "type": "hidden"
+    },
+    {
+      "name": "meraki newburyport",
+      "clicks": 230,
+      "type": "brand"
+    },
+    {
+      "name": "meraki",
+      "clicks": 155,
+      "type": "brand"
+    },
+    {
+      "name": "meraki nails",
+      "clicks": 127,
+      "type": "brand"
+    },
+    {
+      "name": "Other searches with the Meraki name",
+      "clicks": 82,
+      "type": "brand"
+    },
+    {
+      "name": "meraki spa",
+      "clicks": 78,
+      "type": "brand"
+    },
+    {
+      "name": "meraki lynnfield",
+      "clicks": 66,
+      "type": "brand"
+    },
+    {
+      "name": "meraki spa newburyport",
+      "clicks": 46,
+      "type": "brand"
+    },
+    {
+      "name": "Nail and pedicure searches with “Newburyport”",
+      "clicks": 29,
+      "type": "general"
+    },
+    {
+      "name": "meraki spa lynnfield",
+      "clicks": 23,
+      "type": "brand"
+    },
+    {
+      "name": "“near me” searches",
+      "clicks": 20,
+      "type": "general"
+    },
+    {
+      "name": "meraki saugus",
+      "clicks": 18,
+      "type": "brand"
+    },
+    {
+      "name": "Nail salon searches with “Lynnfield”",
+      "clicks": 8,
+      "type": "general"
+    },
+    {
+      "name": "Other searches",
+      "clicks": 8,
+      "type": "general"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Newburyport page",
+      "clicks": 635
+    },
+    {
+      "name": "Lynnfield page",
+      "clicks": 280
+    },
+    {
+      "name": "Home page",
+      "clicks": 229
+    },
+    {
+      "name": "Old page addresses",
+      "clicks": 18
+    },
+    {
+      "name": "Other pages",
+      "clicks": 7
+    },
+    {
+      "name": "Booking page",
+      "clicks": 5
+    },
+    {
+      "name": "All services page",
+      "clicks": 5
+    },
+    {
+      "name": "Single service pages",
+      "clicks": 5
+    }
+  ],
+  "links": [
+    {
+      "from": "meraki newburyport",
+      "to": "Newburyport page",
+      "clicks": 179
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "Newburyport page",
+      "clicks": 124
+    },
+    {
+      "from": "meraki",
+      "to": "Newburyport page",
+      "clicks": 91
+    },
+    {
+      "from": "meraki nails",
+      "to": "Newburyport page",
+      "clicks": 90
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "Home page",
+      "clicks": 78
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "Lynnfield page",
+      "clicks": 70
+    },
+    {
+      "from": "meraki",
+      "to": "Lynnfield page",
+      "clicks": 60
+    },
+    {
+      "from": "meraki lynnfield",
+      "to": "Lynnfield page",
+      "clicks": 52
+    },
+    {
+      "from": "Other searches with the Meraki name",
+      "to": "Newburyport page",
+      "clicks": 48
+    },
+    {
+      "from": "meraki newburyport",
+      "to": "Home page",
+      "clicks": 47
+    },
+    {
+      "from": "meraki spa newburyport",
+      "to": "Newburyport page",
+      "clicks": 35
+    },
+    {
+      "from": "meraki spa",
+      "to": "Newburyport page",
+      "clicks": 29
+    },
+    {
+      "from": "meraki spa",
+      "to": "Home page",
+      "clicks": 28
+    },
+    {
+      "from": "Nail and pedicure searches with “Newburyport”",
+      "to": "Newburyport page",
+      "clicks": 26
+    },
+    {
+      "from": "meraki spa",
+      "to": "Lynnfield page",
+      "clicks": 19
+    },
+    {
+      "from": "meraki nails",
+      "to": "Lynnfield page",
+      "clicks": 18
+    },
+    {
+      "from": "Other searches with the Meraki name",
+      "to": "Home page",
+      "clicks": 18
+    },
+    {
+      "from": "meraki spa lynnfield",
+      "to": "Lynnfield page",
+      "clicks": 17
+    },
+    {
+      "from": "meraki saugus",
+      "to": "Lynnfield page",
+      "clicks": 16
+    },
+    {
+      "from": "meraki nails",
+      "to": "Home page",
+      "clicks": 15
+    },
+    {
+      "from": "Other searches with the Meraki name",
+      "to": "Lynnfield page",
+      "clicks": 14
+    },
+    {
+      "from": "meraki lynnfield",
+      "to": "Home page",
+      "clicks": 13
+    },
+    {
+      "from": "meraki spa newburyport",
+      "to": "Home page",
+      "clicks": 11
+    },
+    {
+      "from": "“near me” searches",
+      "to": "Newburyport page",
+      "clicks": 9
+    },
+    {
+      "from": "Nail salon searches with “Lynnfield”",
+      "to": "Lynnfield page",
+      "clicks": 8
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "Old page addresses",
+      "clicks": 8
+    },
+    {
+      "from": "“near me” searches",
+      "to": "Home page",
+      "clicks": 6
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "Other pages",
+      "clicks": 6
+    },
+    {
+      "from": "“near me” searches",
+      "to": "Lynnfield page",
+      "clicks": 5
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "Single service pages",
+      "clicks": 5
+    },
+    {
+      "from": "meraki spa lynnfield",
+      "to": "Home page",
+      "clicks": 4
+    },
+    {
+      "from": "meraki newburyport",
+      "to": "Old page addresses",
+      "clicks": 4
+    },
+    {
+      "from": "Other searches",
+      "to": "Newburyport page",
+      "clicks": 4
+    },
+    {
+      "from": "meraki",
+      "to": "Home page",
+      "clicks": 3
+    },
+    {
+      "from": "Nail and pedicure searches with “Newburyport”",
+      "to": "Home page",
+      "clicks": 3
+    },
+    {
+      "from": "meraki nails",
+      "to": "Booking page",
+      "clicks": 2
+    },
+    {
+      "from": "Other searches",
+      "to": "Home page",
+      "clicks": 2
+    },
+    {
+      "from": "Other searches with the Meraki name",
+      "to": "Old page addresses",
+      "clicks": 2
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "All services page",
+      "clicks": 2
+    },
+    {
+      "from": "Other searches",
+      "to": "Other pages",
+      "clicks": 1
+    },
+    {
+      "from": "meraki",
+      "to": "Booking page",
+      "clicks": 1
+    },
+    {
+      "from": "meraki lynnfield",
+      "to": "Old page addresses",
+      "clicks": 1
+    },
+    {
+      "from": "meraki nails",
+      "to": "Old page addresses",
+      "clicks": 1
+    },
+    {
+      "from": "meraki nails",
+      "to": "All services page",
+      "clicks": 1
+    },
+    {
+      "from": "meraki saugus",
+      "to": "Home page",
+      "clicks": 1
+    },
+    {
+      "from": "meraki saugus",
+      "to": "All services page",
+      "clicks": 1
+    },
+    {
+      "from": "meraki spa",
+      "to": "Booking page",
+      "clicks": 1
+    },
+    {
+      "from": "meraki spa",
+      "to": "Old page addresses",
+      "clicks": 1
+    },
+    {
+      "from": "meraki spa lynnfield",
+      "to": "Old page addresses",
+      "clicks": 1
+    },
+    {
+      "from": "meraki spa lynnfield",
+      "to": "All services page",
+      "clicks": 1
+    },
+    {
+      "from": "Other searches",
+      "to": "Lynnfield page",
+      "clicks": 1
+    },
+    {
+      "from": "Search not shown by Google",
+      "to": "Booking page",
+      "clicks": 1
+    }
+  ],
+  "bookTaps": {
+    "window": {
+      "from": "2026-12-11",
+      "to": "2026-12-27"
+    },
+    "rows": [
+      {
+        "page": "Newburyport page",
+        "visits": 646,
+        "visitsWithBookTap": 467
+      },
+      {
+        "page": "Home page",
+        "visits": 632,
+        "visitsWithBookTap": 355
+      },
+      {
+        "page": "Lynnfield page",
+        "visits": 297,
+        "visitsWithBookTap": 223
+      },
+      {
+        "page": "Booking page",
+        "visits": 22,
+        "visitsWithBookTap": 16
+      },
+      {
+        "page": "All services page",
+        "visits": 21,
+        "visitsWithBookTap": 6
+      }
+    ]
+  }
+}

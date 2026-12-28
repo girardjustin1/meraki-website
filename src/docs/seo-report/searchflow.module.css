@@ -1,0 +1,143 @@
+/* Searches to pages (Dec 28). Blue and orange are the report's two series colors; grey is what Google doesn't show. */
+.root {
+  --general: #f47230;
+  --brand: #257de0;
+  --hidden: #8a8a8a;
+}
+.box {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+.svg {
+  display: block;
+  max-width: 100%;
+}
+.svg text {
+  font-family: inherit;
+}
+
+.general {
+  --tone: var(--general);
+}
+.brand {
+  --tone: var(--brand);
+}
+.hidden {
+  --tone: var(--hidden);
+}
+
+.ribbon {
+  fill: var(--tone);
+  fill-opacity: 0.32;
+}
+.ribbon.general {
+  fill-opacity: 0.7;
+}
+.ribbon:hover {
+  fill-opacity: 0.85;
+}
+.bar {
+  fill: var(--tone);
+}
+.page {
+  fill: #3b4a57;
+}
+
+.name,
+.onRibbon {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.name {
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.count {
+  font-weight: 700;
+}
+.onRibbon {
+  font-size: 11.5px;
+  pointer-events: none;
+}
+.group {
+  fill: var(--ink-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.root ul.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+.swatch {
+  flex: none;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tone);
+}
+
+/* The library's own table styles are strong; the .root prefix lets these win. */
+.root table.table {
+  display: table;
+  width: 100%;
+}
+.root table.table td,
+.root table.table thead th:not(:first-child) {
+  text-align: right;
+}
+.root table.links .to th {
+  padding-left: 1.9rem;
+  font-weight: 400;
+}
+.root table.links .search th,
+.root table.links .search td {
+  font-weight: 650;
+  background: #f7f7f7;
+}
+.root table.links .kindRow th,
+.root table.links .kindRow td {
+  padding-top: 1rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  background: #fff;
+}
+.search .swatch {
+  margin-right: 0.45rem;
+  vertical-align: -1px;
+}
+@media (max-width: 480px) {
+  .root table.table th,
+  .root table.table td {
+    padding: 0.4rem 0.25rem;
+    font-size: 0.8rem;
+  }
+  .root table.links .to th {
+    padding-left: 1.5rem;
+  }
+}
+
+.notes {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 2rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

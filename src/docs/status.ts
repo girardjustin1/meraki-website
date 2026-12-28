@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 28 Searches to pages',
+    status: 'in-review',
+    detail:
+      'A new SEO progress page: a flow chart of which Google searches bring clicks to which pages, Dec 11 to 26. A second, larger chart shows only the general searches, and a table lists every number. Nothing changes on the website.',
+    where: 'On a branch, not in the online library yet. Waiting for the SEO check.',
+    links: [
+      ['The page', docs('SEO progress/Google Search (website)/Searches to pages')],
+      ['What changed', docs('Project record/Dec 28 · Searches to pages')],
+    ],
+  },
+  {
     title: 'Dec 26 Three more prices match the booking system',
     status: 'in-review',
     detail:
