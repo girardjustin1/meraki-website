@@ -419,7 +419,7 @@ export interface BookAndCall {
 
 export interface Conversions {
   pctChange: { metric: string; change: string; compare: string }[];
-  bySalon: { newburyportShareOfBookTaps: string; lynnfieldShareOfBookTaps: string; note: string };
+  bySalon: { newburyportShareOfBookTaps: string; lynnfieldShareOfBookTaps: string; window: string; note: string };
   byChannel: Record<string, string>;
   reconciliation: { verdict: string };
   likelyCause: string;

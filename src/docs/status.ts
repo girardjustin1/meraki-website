@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 29 SEO report, week of Dec 21–27',
+    status: 'in-review',
+    detail:
+      'The SEO progress pages now cover Christmas week, next to the week before: 476 clicks from Google (566 the week before) and 3,504 times shown (3,349 the week before). Map ranks, Google profile scores, visitor cities, long questions, tagged links and finished online bookings are updated too. Parts that keep an earlier date say so. Nothing changes on the website.',
+    where: 'Live in the online library since Dec 29, 2026.',
+    links: [
+      ['The Overview', docs('SEO progress/Start here/Overview')],
+      ['What changed', docs('Project record/Dec 29 · SEO report, week of Dec 21–27')],
+    ],
+  },
+  {
     title: 'Dec 29 Booking counts corrected',
     status: 'in-review',
     detail:

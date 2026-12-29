@@ -5,7 +5,7 @@ import { ChannelIntro, ChannelMetrics, ChannelProgress } from '../channel';
 import { FixFirst, PageAnswer, PageFooter, PageSolutions } from '../template';
 import { TownPositions, MapGridSummary, SearchByTown, DemandByTown, NearMe, TownGaps, StepsForEveryGap, WhereCaveats } from '../geo';
 import { MapGrids } from '../mapgrid';
-import { GeoCities } from '../weekly';
+import { GeoCities, NotRefreshed } from '../weekly';
 
 <Meta title="SEO progress/Google Maps (local)/Where we show up" />
 
@@ -70,6 +70,10 @@ import { GeoCities } from '../weekly';
 <StepsForEveryGap />
 
 ## On the map
+
+<NotRefreshed section="mapGridsLocalo" />
+
+<NotRefreshed section="mapGridsLocalFalcon" />
 
 <MapGrids />
 

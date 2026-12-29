@@ -1,0 +1,60 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 29 · SEO report, week of Dec 21–27" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 29, 2026"
+  title={
+    <>
+      SEO report, <em>week of Dec 21–27</em>
+    </>
+  }
+  lead="The SEO progress pages now cover Christmas week, next to the week before. Most counts are lower than the week before. Nothing changes on the website."
+  chips={['Dec 29, 2026', 'SEO progress', 'Library only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Start here/Overview')}>
+        The Overview
+      </Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+## Christmas week, next to the week before
+
+Dec 14–20 → Dec 21–27:
+
+- **Clicks from Google Search:** 566 → 476
+- **Times shown in Google Search:** 3,349 → 3,504
+- **Visits to the website:** 1,366 → 1,278
+- **Book taps:** 855 → 711
+- **Phone taps on the website:** 33 → 26
+
+## Where it changed
+
+<DocTable>
+
+| Page                     | What it shows now                                                                                                                                    | Where to see it                                                                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Google Search            | The new week next to the last one, by device, by searches for Meraki by name and by page.                                                            | [This week vs last](?path=/story/seo-progress-blocks--week-in-search-dec-29)                                                                                 |
+| Bookings and calls       | Finished online bookings run to Dec 28: at least 348 since tracking started on Dec 19. They stay on their own line and are never added to Book taps. | [Finished bookings](?path=/story/seo-progress-blocks--finished-bookings-dec-29), [Tagged links](?path=/story/seo-progress-blocks--tagged-links-dec-23)       |
+| Overview                 | The before and after cards include the new week. The booking counts have no “Better” label, because the new dates include the holiday rush.          | [Before and after cards](?path=/story/seo-progress-blocks--before-after-cards-dec-29)                                                                        |
+| Google Maps and profiles | Map ranks and Google profile scores from Dec 27 and 28. Both profiles score 65%; Newburyport was at 61% on Dec 20.                                   | [Profile checks](?path=/story/seo-progress-blocks--localo-profile-dec-23), [Nearby competitors](?path=/story/seo-progress-blocks--localo-competitors-dec-23) |
+| Where we show up         | Visitors by city, Dec 21–27.                                                                                                                         | [Visitors by city](?path=/story/seo-progress-blocks--geo-cities-dec-23)                                                                                      |
+| What people ask          | The week’s long questions.                                                                                                                           | [This week’s questions](?path=/story/seo-progress-blocks--this-weeks-questions-dec-23)                                                                       |
+| Five page summaries      | “How are we doing?” is brought up to date on the Overview, Google Search, AI search, Website health and Listings.                                    | [The Overview](?path=/docs/seo-progress-start-here-overview--docs)                                                                                           |
+
+</DocTable>
+
+See the [date notes](?path=/story/seo-progress-blocks--date-notes-dec-29) that mark the parts below.
+
+<Callout title="Not updated this time">
+  These parts keep their earlier dates, and a note above each one says so: search priorities, search keywords, service pages, page health, question themes, competitors, Book and
+  Call taps in launch week, visit flow, where taps come from, and both sets of map grids. Appointments booked online, from Meevo, also stays as it was.
+</Callout>
+
+</Page>

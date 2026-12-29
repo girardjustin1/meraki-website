@@ -77,7 +77,10 @@ export function WeekInSearch({ data }: Props) {
               <th scope="row">Share of showings that got a click</th>
               <td>
                 <PairCell pair={t.clickRatePct} unit="%" change={false} />
-                <span className={w.sub}>Lower because the site was shown far more often, mostly further down the page on computers, where few people click.</span>
+                <span className={w.sub}>
+                  Lower because Meraki was shown more often for general searches, mostly further down the page on computers, and fewer people searched for it by name in Christmas
+                  week.
+                </span>
               </td>
             </tr>
             {wr.byDevice.map((d) => (
@@ -111,7 +114,7 @@ export function WeekInSearch({ data }: Props) {
               <tr>
                 <th scope="col">Search</th>
                 <th scope="col">Clicks</th>
-                <th scope="col">Average position</th>
+                {wr.brandSearches.some((q) => q.avgPosition) && <th scope="col">Average position</th>}
               </tr>
             </thead>
             <tbody>
@@ -123,7 +126,7 @@ export function WeekInSearch({ data }: Props) {
                   <td>
                     <PairCell pair={q.clicks} change={false} />
                   </td>
-                  <td>{q.avgPosition ? `${num(q.avgPosition[0])} → ${num(q.avgPosition[1])}` : '–'}</td>
+                  {wr.brandSearches.some((x) => x.avgPosition) && <td>{q.avgPosition ? `${num(q.avgPosition[0])} → ${num(q.avgPosition[1])}` : '–'}</td>}
                 </tr>
               ))}
             </tbody>
@@ -147,7 +150,7 @@ export function WeekInSearch({ data }: Props) {
 
       {wr.profileLinkShift && (
         <Figure
-          title="Google profile links: clicks moved to the tagged links"
+          title="Clicks through the Google profile links"
           takeaway={<strong>{plain(wr.profileLinkShift.what)}</strong>}
           caption={`${wr.source}, ${dates(wr.compareTo)} → ${dates(wr.window)}.`}
         >
@@ -198,7 +201,7 @@ export function MeevoBookingsLine({ data }: Props) {
       title={m.title}
       takeaway={
         <strong>
-          {num(total)} bookings finished online, {dates(`${m.from}/${m.dataThrough}`)}. Counted on their own, never added to Book taps.
+          At least {num(total)} bookings finished online, {dates(`${m.from}/${m.dataThrough}`)}. Tracking starts {day(m.from)}. Counted on their own, never added to Book taps.
         </strong>
       }
       caption={`${m.source}. Retrieved ${day(m.retrieved)}.`}
@@ -346,6 +349,7 @@ export function LocaloCompetitorMoves({ data }: Props) {
   const r = useData(data);
   const a = r?.localoProfile?.competitorActivity;
   if (!a) return <NoData what="Nearby competitors’ moves (Localo)" />;
+  const caption = `Localo, ${plain(a.window).replace(/\d{4}-\d{2}-\d{2}/g, (d) => day(d))}. ${plain(a.note)}`;
   const list = (rows: { name: string; rank: string; change?: string }[]): ReactNode => (
     <table className={s.table}>
       <thead>
@@ -368,10 +372,10 @@ export function LocaloCompetitorMoves({ data }: Props) {
   );
   return (
     <div className={w.sides}>
-      <Figure title="Near Lynnfield" caption={`Localo, ${plain(a.window)}. ${plain(a.note)}`}>
+      <Figure title="Near Lynnfield" caption={caption}>
         {list(a.lynnfield)}
       </Figure>
-      <Figure title="Near Newburyport" caption={`Localo, ${plain(a.window)}. ${plain(a.note)}`}>
+      <Figure title="Near Newburyport" caption={caption}>
         {list(a.newburyport)}
       </Figure>
     </div>
@@ -428,6 +432,13 @@ const SECTION_WORDS: Record<string, string> = {
   clickSources: 'Where Book and Call taps come from',
   sankey: 'How visits flow to a booking',
   pageHealth: 'Page health',
+  bookAndCall: 'Book and Call taps in launch week',
+  googleSearch: 'Search priorities',
+  keywords: 'Search keywords',
+  questionThemes: 'Question themes',
+  competitors: 'Competitors',
+  mapGridsLocalo: 'Localo map grids',
+  mapGridsLocalFalcon: 'Local Falcon map grids',
 };
 
 /** A one-line note above a block that still shows an older window. */
@@ -435,9 +446,10 @@ export function NotRefreshed({ data, section }: Props & { section: string }) {
   const r = useData(data);
   const win = r?.staleSections?.[section];
   if (!win || !r) return null;
+  const [from, to] = win.split('/');
   return (
     <p className={w.stale}>
-      <span aria-hidden="true">⏸</span> {SECTION_WORDS[section] ?? section}: still {dates(win)}. Not refreshed in the {day(r.asOf)} update.
+      <span aria-hidden="true">⏸</span> {SECTION_WORDS[section] ?? section}: still {from === to ? day(from) : dates(win)}. Not refreshed in the {day(r.asOf)} update.
     </p>
   );
 }

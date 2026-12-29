@@ -14,7 +14,7 @@ import { MapDemand, MapPriority } from './mapdemand';
 import { BrandSearchBlock } from './brand';
 import { ServiceDemandBlock } from './services';
 import { PriorityPlanBlock } from './plan';
-import { GeoCities, LocaloCompetitorMoves, LocaloProfileChecks, MeevoBookingsLine, ThisWeeksQuestions, WeekInSearch } from './weekly';
+import { GeoCities, LocaloCompetitorMoves, LocaloProfileChecks, MeevoBookingsLine, NotRefreshed, ThisWeeksQuestions, WeekInSearch } from './weekly';
 import { publicReport } from './data';
 
 /**
@@ -610,6 +610,22 @@ export const WeeklyBlocksWithoutDataDec23: Story = {
         <LocaloProfileChecks data={null} />
         <GeoCities data={null} />
         <ThisWeeksQuestions data={null} />
+      </>,
+    ),
+};
+
+/* Weekly update, Dec 29 (Dec 21–27 vs Dec 14–20): new wording, the finished bookings as a minimum, no rating on the booking counts, and the date notes. */
+export const WeekInSearchDec29: Story = { name: 'Google Search, Christmas week vs the week before (Dec 29)', render: () => box(<WeekInSearch />) };
+export const FinishedBookingsDec29: Story = { name: 'Finished online bookings, at least (Dec 29)', render: () => box(<MeevoBookingsLine />) };
+export const BeforeAfterCardsDec29: Story = { name: 'Before and after cards, booking counts not rated (Dec 29)', render: () => box(<BeforeAfterCards />) };
+export const DateNotesDec29: Story = {
+  name: 'Notes on parts that keep an earlier date (Dec 29)',
+  render: () =>
+    box(
+      <>
+        {['bookAndCall', 'googleSearch', 'keywords', 'questionThemes', 'competitors', 'mapGridsLocalo', 'mapGridsLocalFalcon', 'servicePages', 'pageHealth'].map((x) => (
+          <NotRefreshed key={x} section={x} />
+        ))}
       </>,
     ),
 };

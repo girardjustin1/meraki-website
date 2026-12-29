@@ -357,7 +357,11 @@ export function SalonSplit({ data, conversions }: { data: BookAndCall; conversio
         <p>
           <strong>Why Newburyport leads.</strong> {scrub(data.explain.newburyportVsLynnfield)}
         </p>
-        {conversions?.bySalon.note && <p>{scrub(conversions.bySalon.note)}</p>}
+        {conversions?.bySalon.note && (
+          <p>
+            {dateWords(conversions.bySalon.window)}: {scrub(conversions.bySalon.note)}
+          </p>
+        )}
         <p>
           <strong>Why there are few phone taps.</strong> {scrub(data.explain.phoneTapsLow)}
         </p>
@@ -441,7 +445,7 @@ const arrow = { up: '▲', down: '▼', other: '●' } as const;
 
 export function ConversionChanges({ data }: { data: Conversions }) {
   return (
-    <Figure title="Changes since the new site" takeaway={scrub(data.likelyCause)} caption="Shown as a change since the new site.">
+    <Figure title="Changes since the new site" takeaway={scrub(data.likelyCause)} caption="Each card names the dates it compares.">
       <div className={s.cards}>
         {data.pctChange.map((c) => {
           const kind = /^\+/.test(c.change) ? 'up' : /^[-−]/.test(c.change) ? 'down' : 'other';
