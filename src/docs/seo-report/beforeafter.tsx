@@ -257,17 +257,15 @@ export function BeforeAfterScorecard({ d = data }: { d?: Funnel }) {
       bars: [i.perDayBefore, i.perDayAfter],
     },
     {
-      // Dec 19, 2026: the like-for-like count is the headline (the old site only counted clicks out to Meevo).
-      label: 'Visits that tapped Book',
+      // Counts and shares only: the new dates include the holiday rush, so a percentage would mislead (SEO, Dec 29, 2026).
+      label: 'Visits that left for the booking page',
       before: perDay(bk.before.perDay),
-      after: perDay(bk.afterSameMethodAsBefore.perDay),
-      change: change(bk.before.perDay, bk.afterSameMethodAsBefore.perDay),
-      bars: [bk.before.perDay, bk.afterSameMethodAsBefore.perDay],
+      after: perDay(bk.after.perDay),
+      bars: [bk.before.perDay, bk.after.perDay],
       note: (
         <>
-          Counted the same way as the old site (clicks out to Meevo): {share(bk.before.shareOfSessions)} of visits before, {share(bk.afterSameMethodAsBefore.shareOfSessions)} now.
-          The new site’s own count makes {perDay(bk.after.perDay)} a day ({change(bk.before.perDay, bk.after.perDay)}). It also catches visits the 8-second countdown sends on to
-          Meevo, which the old count can miss, so the difference comes from the fuller count.
+          {share(bk.before.shareOfSessions)} of visits before, {share(bk.after.shareOfSessions)} now. Both sites count every guest who left for the booking page, without gift card
+          links. The new dates include the holiday rush, so no percentage is shown.
         </>
       ),
     },
@@ -577,7 +575,7 @@ export function ChannelsBeforeAfter({ d = data }: { d?: Funnel }) {
           </>
         ) : undefined
       }
-      caption="Visits per day in each window, as Google Analytics groups them. The smaller channels are a visit or two a day, so their changes are noise for now."
+      caption={`Visits per day in each window, as Google Analytics groups them. ${d.siteTraffic.byChannelNote} The smaller channels are a visit or two a day, so their changes are noise for now.`}
     >
       <BeforeAfterKey d={d} />
       <div className={b.channels}>

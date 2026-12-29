@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 29 · Booking counts corrected" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 29, 2026"
+  title={
+    <>
+      Booking counts <em>corrected</em>
+    </>
+  }
+  lead="The page that compares the old site with the new one counted visits to the booking page wrong. The counts are now right, and the page shows no percentage. Nothing changes on the website."
+  chips={['Dec 29, 2026', 'SEO progress', 'Library only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Results/Before vs after the redesign')}>
+        The page
+      </Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+## Visits that left for the booking page
+
+<DocTable>
+
+|                          | Per day | Of all visits |
+| ------------------------ | ------- | ------------- |
+| Old site, Nov 14 – Dec 9 | 78      | 49%           |
+| New site, Dec 11 – 27    | 98      | 52%           |
+
+</DocTable>
+
+<Callout title="Not finished bookings">
+  These visits went on to the booking page. They don’t say whether the guest finished booking. The new dates include the holiday rush, so no percentage is shown.
+</Callout>
+
+## What was wrong
+
+- The old site’s count missed a second booking link.
+- The new site’s count included gift card clicks.
+- The new site’s count missed guests the countdown sends on to the booking page.
+
+Both sites now count every guest who left for the booking page, without gift card links.
+
+## Where it changed
+
+<DocTable>
+
+| Page                         | Where to see it                                                                                                                                                                                       |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Before vs after the redesign | [The page block](?path=/story/seo-progress-channel-blocks--booking-before-after-dec-29)                                                                                                               |
+| Bookings and calls           | [Visits and clicks to book, week by week](?path=/story/seo-progress-blocks--weekly-visits-and-booking)                                                                                                |
+| Google Search                | [Month by month](?path=/story/seo-progress-blocks--month-by-month)                                                                                                                                    |
+| Earlier records              | [Dec 19](?path=/docs/project-record-dec-19-·-bookings-and-calls-before-vs-after--docs) and [Dec 25](?path=/docs/project-record-dec-25-·-before-vs-after-to-dec-23--docs), each with a correction note |
+
+</DocTable>
+
+The other numbers on the before vs after page now run to Dec 27 too.
+
+</Page>

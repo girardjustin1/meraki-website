@@ -449,14 +449,14 @@
       "private": false
     },
     {
-      "metric": "Clicks out to Meevo booking per day",
-      "before": 88.9,
-      "after": 79,
-      "unit": "clicks per day",
+      "metric": "Visits that left for the booking page, per day",
+      "before": 78.3,
+      "after": 98.4,
+      "unit": "visits per day",
       "betterWhen": "higher",
       "beforeDate": "2026-11-14/2026-12-09",
-      "afterDate": "2026-12-11/2026-12-13",
-      "note": "Only 3 days on the new site; recheck around Dec 28.",
+      "afterDate": "2026-12-11/2026-12-27",
+      "note": "The new dates include the holiday rush. Corrected Dec 29.",
       "private": false
     },
     {
@@ -603,14 +603,14 @@
       "private": false
     },
     {
-      "metric": "Clicks out to Meevo booking per week",
-      "before": 578,
-      "after": 835,
+      "metric": "Clicks to book per week",
+      "before": 634,
+      "after": 918,
       "unit": "clicks per week",
       "betterWhen": "higher",
       "beforeDate": "2026-11-19/2026-12-09",
       "afterDate": "2026-12-16/2026-12-22",
-      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +44%. Same measure on both sites (clicks to the booking site).",
+      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. The later week is the one before Christmas. Corrected Dec 29: booking links only, on both sites.",
       "private": false
     },
     {
@@ -676,10 +676,10 @@
       "clicks": 486,
       "impressions": 2005,
       "avgPosition": 7.8,
-      "bookClicks": 713,
+      "bookClicks": 749,
       "phoneClicks": 13,
       "sessions": 1371,
-      "note": "New site live from Dec 10; Google profile fixes live Dec 11. Visits now count the public website only (the earlier 1,399 included test hosts)."
+      "note": "New site live from Dec 10; Google profile fixes live Dec 11. Visits now count the public website only (the earlier 1,399 included test hosts). Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links. Dec 10 mixes both sites."
     },
     {
       "weekStart": "2026-12-14",
@@ -687,10 +687,10 @@
       "clicks": 566,
       "impressions": 3349,
       "avgPosition": 8.3,
-      "bookClicks": 749,
+      "bookClicks": 855,
       "phoneClicks": 33,
       "sessions": 1364,
-      "note": "First full week on the new site. Book clicks = clicks out to the booking site (same measure as earlier weeks); the Book-tap event counted 855. Average position is pulled down by new non-brand showings, not lost brand rankings."
+      "note": "First full week on the new site. Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links. Average position is pulled down by new non-brand showings, not lost brand rankings."
     }
   ],
   "monthly": [
@@ -718,8 +718,8 @@
       "impressions": 3242,
       "avgPosition": 8.1,
       "clicksPerDay": 60.9,
-      "bookClicks": 1224,
-      "bookClicksPerDay": 94.2,
+      "bookClicks": 1260,
+      "bookClicksPerDay": 96.9,
       "phoneClicks": 13,
       "sessionsPerDay": 179.2,
       "note": "Month to date, 13 days. Compare per-day figures."
@@ -2120,23 +2120,8 @@
       },
       {
         "metric": "Website visits, week total",
-        "change": "+31%",
+        "change": "+28%",
         "compare": "Dec 7–13 vs Nov 30–Dec 6"
-      },
-      {
-        "metric": "Book taps per day",
-        "change": "+6%",
-        "compare": "new-site Book taps vs old-site outbound booking clicks"
-      },
-      {
-        "metric": "Book taps per day (outbound clicks, like for like)",
-        "change": "-8%",
-        "compare": "same measure on both sites"
-      },
-      {
-        "metric": "Share of visits that tap Book",
-        "change": "-13%",
-        "compare": "about 45% of visits now vs about 52% on the old site"
       },
       {
         "metric": "Phone taps",
@@ -2164,20 +2149,22 @@
       "note": "Key events per visit (one visit can have more than one). Google profile Website links: Newburyport 261 of 314 visits, Lynnfield 123 of 150. Other Google Search visits 212 of 333; direct 264 of 524."
     },
     "reconciliation": {
-      "bookClickPerDay": 90.7,
-      "outboundPerDay": 79,
-      "verdict": "Use the Book-tap event. Both count the same taps on the /book/ page's two salon buttons (Newburyport and Lynnfield links). The Book-tap event is the site's own event, sent the moment the button is tapped. Google Analytics's automatic outbound click is sent as the browser leaves the page, and phones drop some of those. So the Book-tap event runs 10–15% higher (Newburyport 193 vs 172, Lynnfield 80 vs 77). The outbound count also includes gift-card taps. Use outbound clicks only to compare with the old site, because it's the only measure both sites have."
+      "bookClickPerDay": 111.4,
+      "outboundPerDay": 93.7,
+      "window": "2026-12-11/2026-12-24",
+      "verdict": "Use the Book-tap event. It is sent when a guest leaves for the booking page, either by pressing Continue or when the 8-second countdown runs out. From Dec 11 to 24 there were 1,560: 1,317 pressed Continue and 243 were sent on by the countdown. Google Analytics’ automatic outbound click saw 1,312, because it only counts presses. On the old site every Book button was a direct link, so its outbound clicks are the fair match for today’s Book taps. Gift card links are left out of both."
     },
-    "likelyCause": "On the old site, every Book link went straight to Meevo. On the new site, every Book button goes to /book/ first, and the salon is picked there. That's one extra step, and it fits the drop in the share of visits that tap Book, most of all for direct visitors (returning clients). This is the known 'deep-link Book buttons after launch' item from Dec 8.",
-    "nextStep": "Done Dec 14: each location page’s Book button now goes straight to that salon’s booking page (live Dec 14, 14:52 UTC). Measuring: the share of visits with a book tap before (52%) vs after, rechecked Dec 21; target back above 50%.",
+    "likelyCause": "From Dec 11 to 27, 52% of visits to the new site left for the booking page: 98 a day. On the old site, from Nov 14 to Dec 9, it was 49%: 78 a day. The new dates include the holiday rush, so this isn’t a clean test of the redesign.",
+    "nextStep": "The recheck of the Dec 14 change is done. In the first full week after salon pages’ Book buttons went straight to that salon, 57% of visits left for the booking page; in Christmas week, 50%. Next check: Jan 4–10, the first full week without a holiday.",
     "caveats": [
-      "The new site has 3–4 days of data; mid-December holiday traffic swings.",
+      "Mid-December holiday traffic swings for reasons unrelated to the website.",
       "Key events were switched on partway through Dec 11, so channel and page rates for Dec 11 undercount.",
       "The internal-traffic filter went Active this week, so Justin's own visits are now excluded. Launch-week testing (Dec 8–10) may still be in this week's totals.",
       "purchase, close_convert_lead and qualify_lead didn't fire in either week. They're left over from Wix. Gift cards and bookings complete inside Meevo, which Google Analytics can't see.",
       "A tap isn't a completed booking. Completed bookings need a Meevo report.",
       "From Dec 23 all website counts filter to the public website host; earlier figures included a few test-host visits.",
-      "Finished online bookings (meevoBookings) are a separate line from Book taps. Never add the two."
+      "Finished online bookings (meevoBookings) are a separate line from Book taps. Never add the two.",
+      "Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links."
     ],
     "rawCounts": {
       "prev": {
@@ -2685,7 +2672,7 @@
       "newburyportVsLynnfield": "It's real, and the layout doesn't cause it. Lynnfield is listed first on /book/, and Newburyport still gets about 7 of 10 booking taps. The difference comes from Google: Newburyport's profile sent about twice as many website clicks as Lynnfield's before the new site existed (28 days to Dec 8, Google's own numbers). This week its tagged profile link brought 3 times as many visitors to /book/. Lynnfield's clients seem to book by phone or walk in more. Its profile is also the one Localo flagged for fewer posts and photos.",
       "phoneTapsLow": "Expected. Most people call straight from the Google profile, not the website. Before launch, the two profiles logged roughly 4 calls for every phone tap on the site (Google's numbers, 28 days to Dec 8). Newburyport's profile logged about 2.7 times Lynnfield's calls. A fresh profile-calls read for Dec 10 onward is due around Jan 8 (free); Google's numbers lag 2–3 days."
     },
-    "nextStep": "Done Dec 14: each location page’s Book button now goes straight to that salon’s booking page, skipping /book/. Measuring: the share of visits with a book tap before vs after, rechecked Dec 21; target back above 50%."
+    "nextStep": "Done Dec 14: each location page’s Book button now goes straight to that salon’s booking page, skipping /book/. Rechecked Dec 29: 57% of visits left for the booking page in Dec 14–20 and 50% in Christmas week. Next check: Jan 4–10."
   },
   "competitors": {
     "title": "Who we're up against",
@@ -4241,17 +4228,18 @@
           "private": false,
           "beforeDate": "2026-12-11/2026-12-13",
           "nowDate": "2026-12-14/2026-12-20",
-          "note": "Book-tap event on the new site, both weeks. Old-site outbound clicks averaged 88.9 a day."
+          "note": "Book-tap event on the new site, both weeks."
         },
         {
           "name": "Share of visits that tap Book",
-          "before": "52%",
-          "now": "45%",
-          "change": "−7 points",
+          "before": "49%",
+          "now": "52%",
+          "change": "n/a",
           "source": "Google Analytics",
           "private": false,
-          "beforeDate": "2026-11-30/2026-12-06",
-          "nowDate": "2026-12-11/2026-12-13"
+          "beforeDate": "2026-11-14/2026-12-09",
+          "nowDate": "2026-12-11/2026-12-27",
+          "note": "The new dates include the holiday rush."
         },
         {
           "name": "Phone taps (week)",
@@ -4271,7 +4259,7 @@
           "change": "live",
           "source": "Manual check",
           "private": false,
-          "note": "Each location page’s Book button goes straight to that salon’s booking page since Dec 14 (14:52 UTC). Measure: share of visits that tap Book, before vs after, rechecked Dec 21.",
+          "note": "Each location page’s Book button goes straight to that salon’s booking page since Dec 14 (14:52 UTC). Rechecked Dec 29: 57% of visits left for the booking page in Dec 14–20 and 50% in Christmas week. Next check: Jan 4–10.",
           "beforeDate": "2026-12-13",
           "nowDate": "2026-12-14"
         },
@@ -4302,7 +4290,7 @@
       ],
       "next": [
         {
-          "action": "Recheck the share of visits that tap Book, before vs after the Dec 14 deep link",
+          "action": "Compare a normal week, Jan 4–10, with the old site",
           "owner": "SEO"
         }
       ],
@@ -32122,7 +32110,7 @@
         "explain": "45% bounce, but 45% of home visits are returning visitors and 59% are direct. Many people check hours or the phone number and leave satisfied, and 45% go on to the booking page. Not a problem page; watch it."
       }
     ],
-    "measurementNote": "The Book-tap and Call-tap events have been Google Analytics key events since Dec 11, 3:08 pm ET. Only a small share of /book/ bounces in this window chose a salon, so the bounce rates here are mostly real. Meevo opens in the same tab after the hand-off countdown and gtag sends events by beacon, so the Book-tap event survives the navigation. Recheck the /book/ bounce rate on Dec 21.",
+    "measurementNote": "The Book-tap and Call-tap events have been Google Analytics key events since Dec 11, 3:08 pm ET. Only a small share of /book/ bounces in this window chose a salon, so the bounce rates here are mostly real. Meevo opens in the same tab after the hand-off countdown and gtag sends events by beacon, so the Book-tap event survives the navigation. Recheck the /book/ bounce rate Jan 4–10.",
     "ctrOpportunities": {
       "what": "Pages and searches with impressions but few clicks. Title and description fixes go copywriter → SEO → Design.",
       "pages": [
@@ -32472,7 +32460,7 @@
         "do": "Make /book/ work for cold arrivals: people who land there directly (bookmarks, untagged links) and leave in about 8 seconds without choosing. Design checked Dec 14: there is no wait or countdown, but both salon buttons sit below the first screen (phone 390×844: Book Lynnfield at 977 px, Book Newburyport at 1,674 px; desktop 1440×900: both at 1,198 px). Fix proposed: a compact Book Lynnfield / Book Newburyport pair right under the H1, cards with photos below (existing labels, no new copy). Ship it before the /services/ A/B test starts, or note the date, because /book/ reach is the test's next step.",
         "owner": "Design (reviewed before it ships), SEO rechecks",
         "effect": "Fewer of these visitors leave without choosing.",
-        "check": "the page health check /book/ bounce rate and salon-choice rate, Dec 21."
+        "check": "/book/ bounce rate and Book-tap rate, Jan 4–10."
       }
     ]
   },
@@ -34493,7 +34481,7 @@
           "where": "being built, reviewed before it ships"
         },
         "why": "See the page health check.",
-        "measure": "/book/ to booking-tool click rate (Dec 21 recheck).",
+        "measure": "/book/ to booking-tool click rate (next check Jan 4–10).",
         "quadrant": "quick win",
         "beatsOrMatches": {
           "beats": [
@@ -34530,7 +34518,7 @@
           "where": "live Dec 14"
         },
         "why": "Fewer taps to a time slot.",
-        "measure": "Dec 21 /book/ recheck.",
+        "measure": "/book/ recheck, Jan 4–10.",
         "quadrant": "quick win",
         "beatsOrMatches": {
           "beats": [
@@ -37117,12 +37105,12 @@
         },
         {
           "label": "Share of visits that tap Book",
-          "value": "45%",
-          "change": "−7 points",
-          "changePct": -13,
-          "good": false,
+          "value": "52%",
+          "change": "n/a",
+          "changePct": null,
+          "good": null,
           "source": "Google Analytics",
-          "period": "2026-11-30/2026-12-06 → 2026-12-11/2026-12-13"
+          "period": "2026-12-11/2026-12-27"
         },
         {
           "label": "Times shown in Google AI features (14 days)",
@@ -39518,29 +39506,29 @@
       }
     },
     "bookings-and-calls": {
-      "checkedOn": "2026-12-14",
-      "headline": "Book taps are steady, and Book buttons now go straight to each salon.",
-      "whatChanged": "The share of visits that tap Book dipped from 52% to 45% around launch; the straight-to-salon fix went live Dec 14.",
+      "checkedOn": "2026-12-29",
+      "headline": "About half of visits go on to the booking page.",
+      "whatChanged": "The share of visits that leave for the booking page was 49% on the old site and is 52% on the new one so far, with the holiday rush included. Salon pages’ Book buttons have gone straight to that salon since Dec 14.",
       "whyItMatters": "Book taps are the closest measure we have to new bookings.",
-      "next": "Recheck the Book share on Dec 21 and start a weekly bookings export.",
+      "next": "Compare a normal week, Jan 4–10, with the old site.",
       "stats": [
         {
           "label": "Share of visits that tap Book",
-          "value": "45%",
-          "change": "−7 points",
-          "changePct": -13,
-          "good": false,
+          "value": "52%",
+          "change": "n/a",
+          "changePct": null,
+          "good": null,
           "source": "Google Analytics",
-          "period": "2026-11-30/2026-12-06 → 2026-12-11/2026-12-13"
+          "period": "2026-12-11/2026-12-27"
         },
         {
           "label": "Book taps per day",
-          "value": 90.7,
-          "change": "+2%",
-          "changePct": 2,
-          "good": true,
+          "value": 108.1,
+          "change": "n/a",
+          "changePct": null,
+          "good": null,
           "source": "Google Analytics",
-          "period": "2026-11-14/2026-12-09 → 2026-12-11/2026-12-13"
+          "period": "2026-12-11/2026-12-27"
         },
         {
           "label": "Book buttons go straight to each salon",
@@ -39670,7 +39658,7 @@
           ],
           "whatToChange": "Already in progress: Design’s compact salon pair on /book/. No new work.",
           "why": "See the page health check.",
-          "measure": "/book/ to booking-tool click rate (Dec 21 recheck).",
+          "measure": "/book/ to booking-tool click rate (next check Jan 4–10).",
           "evidence": [
             {
               "url": "https://www.elysiannailbar.com/book-appointment",
@@ -39699,9 +39687,9 @@
           "owner": [
             "Design"
           ],
-          "whatToChange": "Done Dec 14: each salon page’s Book button goes straight to that salon in the booking system. Recheck the share of visits that tap Book on Dec 21.",
+          "whatToChange": "Done Dec 14: each salon page’s Book button goes straight to that salon in the booking system. Rechecked Dec 29: 57% of visits left for the booking page in Dec 14–20 and 50% in Christmas week. Next check: Jan 4–10.",
           "why": "Fewer taps to a time slot.",
-          "measure": "Dec 21 /book/ recheck.",
+          "measure": "/book/ recheck, Jan 4–10.",
           "evidence": [
             {
               "url": "https://miniluxe.com/pages/lynnfield",

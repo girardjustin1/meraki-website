@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 29 Booking counts corrected',
+    status: 'in-review',
+    detail:
+      'Visits that left for the booking page were 78 a day on the old site (49% of visits) and 98 a day on the new site, Dec 11 to 27 (52%). The earlier figures were counted wrong. The new dates include the holiday rush, so no percentage is shown. Nothing changes on the website.',
+    where: 'Live in the online library since Dec 29, 2026. Justin OK’d it.',
+    links: [
+      ['The page', docs('SEO progress/Results/Before vs after the redesign')],
+      ['What changed', docs('Project record/Dec 29 · Booking counts corrected')],
+    ],
+  },
+  {
     title: 'Dec 29 Five-day touch-ups',
     status: 'in-review',
     detail:
@@ -196,7 +207,7 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 25 Before vs after the redesign, to Dec 23',
     status: 'in-review',
     detail:
-      'The before vs after page now counts the new site from Dec 11 to 23 (13 days, was 8). Counted the same way as the old site, visits that tapped Book went from 74 to 97 a day (+31%); the new dates include the holiday rush. The Meevo appointments section still ends Dec 18 and now says so. Nothing changes on the website.',
+      'The before vs after page now counts the new site from Dec 11 to 23 (13 days, was 8). Corrected Dec 29: visits that left for the booking page were 78 a day on the old site (49% of visits) and 106 a day on the new site, Dec 11 to 23 (54%). The new dates include the holiday rush. The Meevo appointments section still ends Dec 18 and now says so. Nothing changes on the website.',
     where: 'In the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
     links: [
       ['The page', docs('SEO progress/Results/Before vs after the redesign')],
@@ -247,7 +258,7 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 19 Bookings and calls, before vs after',
     status: 'in-review',
     detail:
-      'A new SEO progress page for the owners: visits, Google clicks, Book taps and Call taps per day on the old site (Nov 14 – Dec 9) and the new site (Dec 11 – 18), each salon’s steps to booking, which first page leads to a booking, where visits land and come from, and what the numbers can’t tell us yet. Added the same day: appointments booked online from Meevo’s own report, with the same dates in 2025 (revenue as a percent change only), and the Book-tap headline counted the same way as the old site (+20%). Nothing changes on the website.',
+      'A new SEO progress page for the owners: visits, Google clicks, Book taps and Call taps per day on the old site (Nov 14 – Dec 9) and the new site (Dec 11 – 18), each salon’s steps to booking, which first page leads to a booking, where visits land and come from, and what the numbers can’t tell us yet. Added the same day: appointments booked online from Meevo’s own report, with the same dates in 2025 (revenue as a percent change only), and the Book-tap headline (corrected Dec 29: 78 a day before, 100 a day on Dec 11 to 18). Nothing changes on the website.',
     where: 'In the online library since Dec 19, 2026. Justin OK’d it on Dec 19.',
     links: [
       ['The page', docs('SEO progress/Results/Before vs after the redesign')],
