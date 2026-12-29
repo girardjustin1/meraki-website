@@ -64,6 +64,10 @@
         {
           "channel": "ai-search",
           "metric": "Share of all Google showings that were AI"
+        },
+        {
+          "channel": "google-search",
+          "metric": "Clicks / times shown (week)"
         }
       ]
     },
@@ -87,11 +91,15 @@
         },
         {
           "channel": "bookings-and-calls",
-          "metric": "Phone taps (Dec 11–14)"
+          "metric": "Phone taps (week)"
         },
         {
           "channel": "ai-search",
           "metric": "Visits from ChatGPT per day"
+        },
+        {
+          "channel": "bookings-and-calls",
+          "metric": "Online bookings finished (Dec 21–27)"
         }
       ]
     },
@@ -175,6 +183,10 @@
         {
           "channel": "reviews",
           "metric": "Owner reply rate"
+        },
+        {
+          "channel": "google-maps",
+          "metric": "Photos"
         }
       ]
     },
@@ -295,10 +307,6 @@
         },
         {
           "channel": "google-maps",
-          "metric": "Photos"
-        },
-        {
-          "channel": "google-maps",
           "metric": "Posts (live)"
         },
         {
@@ -331,10 +339,6 @@
         },
         {
           "channel": "listings",
-          "metric": "Listings updated or sent in (of 6)"
-        },
-        {
-          "channel": "listings",
           "metric": "Directories with the old suite number"
         },
         {
@@ -344,10 +348,6 @@
         {
           "channel": "listings",
           "metric": "Directories listing massage"
-        },
-        {
-          "channel": "listings",
-          "metric": "Apple Maps / Bing claimed"
         },
         {
           "channel": "ai-search",
@@ -384,6 +384,25 @@
         {
           "channel": "google-ads",
           "metric": "Cost per book tap"
+        }
+      ]
+    },
+    {
+      "tool": "Our records",
+      "measures": "Listing work we noted as done or sent in. Not a fresh check of each site.",
+      "lastPull": "2026-12-26",
+      "cost": "free",
+      "feeds": [
+        "listings"
+      ],
+      "metrics": [
+        {
+          "channel": "listings",
+          "metric": "Listings updated or sent in (of 6)"
+        },
+        {
+          "channel": "listings",
+          "metric": "Apple Maps / Bing claimed"
         }
       ]
     }
