@@ -19,8 +19,10 @@ interface Search {
   clicks: number;
   type: Kind;
 }
-interface Flow extends Omit<typeof json, 'searches' | 'profileClicks'> {
+interface Flow extends Omit<typeof json, 'searches' | 'profileClicks' | 'bookTaps'> {
   searches: Search[];
+  /** straightFromGoogle: visits that came straight from google.com. The caption leaves its sentence out when the file has none. */
+  bookTaps: { window: { from: string; to: string }; rows: { page: string; visits: number; visitsWithBookTap: number; straightFromGoogle?: number }[] };
   /** Clicks through the Google profiles' website links. The caption leaves the sentence out when the file has none. */
   profileClicks?: { page: string; clicks: number }[];
 }
@@ -301,14 +303,24 @@ export function GeneralSearchesToPages({ d = flow }: { d?: Flow }) {
 /** Visits and taps on Book, by first page. Another tool and another count, so never joined to the ribbons. */
 export function BookTapsByFirstPage({ d = flow }: { d?: Flow }) {
   const b = d.bookTaps;
+  /* The home page shows the gap between visits and clicks best. The sentence goes if the file lacks any of its numbers. */
+  const home = b.rows.find((r) => r.page === 'Home page');
+  const homeClicks = d.pages.find((p) => p.name === 'Home page')?.clicks;
   return (
     <Figure
-      title={`Visits from Google that tapped Book, ${span(b.window)}`}
+      title={`Visits credited to Google that tapped Book, ${span(b.window)}`}
       takeaway="Counted by the first page of the visit. Search Console doesn’t show which search led to a booking, so these numbers can’t be joined to the charts above."
       caption={
         <>
-          From Google Analytics, through {day(b.window.to)}. It counts visits, not clicks, so its numbers don’t match the charts. A tap on Book means the guest went on to the
-          booking site, not that they finished booking. Not every page is listed.
+          From Google Analytics, through {day(b.window.to)}. It counts visits, not clicks, so its numbers don’t match the charts. When a guest who first found Meraki on Google
+          comes back on their own, Analytics still credits Google.{' '}
+          {home?.straightFromGoogle !== undefined && homeClicks !== undefined && (
+            <>
+              That’s why the home page shows {whole(home.visits)} visits here and {whole(homeClicks)} clicks above: {whole(home.straightFromGoogle)} of the {whole(home.visits)} are
+              recorded as coming straight from Google.{' '}
+            </>
+          )}
+          A tap on Book means the guest went on to the booking site, not that they finished booking. Not every page is listed.
         </>
       }
     >
@@ -395,6 +407,9 @@ export function SearchFlowNotes({ d = flow }: { d?: Flow }) {
       </li>
       <li>
         <strong>“Old page addresses”</strong> are links from before the launch that Google still shows, such as /nails and /blog. They lead to the new pages.
+      </li>
+      <li>
+        <strong>Close spellings are combined.</strong> “meraki newburyport” includes “meraki newburyport ma”.
       </li>
       <li>
         <strong>Bookings:</strong> Search Console doesn’t show which search led to a booking.

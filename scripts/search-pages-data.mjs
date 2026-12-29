@@ -39,6 +39,13 @@ need(
   Array.isArray(taps.rows) && taps.rows.every((r) => typeof r.page === 'string' && count(r.visits) && count(r.visitsWithBookTap) && r.visitsWithBookTap <= r.visits),
   'bookTaps.rows',
 );
+/* Optional: how many of a page's visits came straight from Google. All rows have it, or none. */
+const straight = taps.rows?.some((r) => 'straightFromGoogle' in r);
+if (straight)
+  need(
+    taps.rows.every((r) => count(r.straightFromGoogle) && r.straightFromGoogle <= r.visits),
+    'bookTaps.rows: straightFromGoogle (on every row, and no more than its visits)',
+  );
 /* Optional: how many of a page's clicks came through the tagged Website link of its Google profile. */
 const profile = raw.profileClicks?.rows;
 if (raw.profileClicks) {
@@ -81,7 +88,12 @@ const pub = {
   ...(profile && { profileClicks: profile.map(({ page, clicks }) => ({ page: cleanText(page), clicks })) }),
   bookTaps: {
     window: { from: tapDates[0], to: tapDates[1] },
-    rows: taps.rows.map(({ page, visits, visitsWithBookTap }) => ({ page: cleanText(page), visits, visitsWithBookTap })),
+    rows: taps.rows.map(({ page, visits, visitsWithBookTap, straightFromGoogle }) => ({
+      page: cleanText(page),
+      visits,
+      visitsWithBookTap,
+      ...(straight && { straightFromGoogle }),
+    })),
   },
 };
 const { found } = leaks(pub);

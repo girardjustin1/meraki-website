@@ -104,18 +104,18 @@
     },
     {
       "name": "Old page addresses",
-      "clicks": 18
+      "clicks": 17
     },
     {
       "name": "Other pages",
       "clicks": 7
     },
     {
-      "name": "Booking page",
-      "clicks": 5
+      "name": "All services page",
+      "clicks": 6
     },
     {
-      "name": "All services page",
+      "name": "Booking page",
       "clicks": 5
     },
     {
@@ -366,13 +366,8 @@
     },
     {
       "from": "meraki spa lynnfield",
-      "to": "Old page addresses",
-      "clicks": 1
-    },
-    {
-      "from": "meraki spa lynnfield",
       "to": "All services page",
-      "clicks": 1
+      "clicks": 2
     },
     {
       "from": "Other searches",
@@ -404,32 +399,32 @@
       {
         "page": "Newburyport page",
         "visits": 646,
-        "visitsWithBookTap": 467
+        "visitsWithBookTap": 467,
+        "straightFromGoogle": 565
       },
       {
         "page": "Home page",
         "visits": 632,
-        "visitsWithBookTap": 355
+        "visitsWithBookTap": 355,
+        "straightFromGoogle": 216
       },
       {
         "page": "Lynnfield page",
         "visits": 297,
-        "visitsWithBookTap": 223
-      },
-      {
-        "page": "Nails and pedicures page",
-        "visits": 27,
-        "visitsWithBookTap": 2
+        "visitsWithBookTap": 223,
+        "straightFromGoogle": 239
       },
       {
         "page": "Booking page",
         "visits": 22,
-        "visitsWithBookTap": 16
+        "visitsWithBookTap": 16,
+        "straightFromGoogle": 8
       },
       {
         "page": "All services page",
         "visits": 21,
-        "visitsWithBookTap": 6
+        "visitsWithBookTap": 6,
+        "straightFromGoogle": 10
       }
     ]
   }
