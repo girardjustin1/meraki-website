@@ -575,7 +575,7 @@ export function ChannelsBeforeAfter({ d = data }: { d?: Funnel }) {
           </>
         ) : undefined
       }
-      caption="Visits per day in each window, as Google Analytics groups them. The smaller channels are a visit or two a day, so their changes are noise for now."
+      caption={`Visits per day in each window, as Google Analytics groups them. ${d.siteTraffic.byChannelNote} The smaller channels are a visit or two a day, so their changes are noise for now.`}
     >
       <BeforeAfterKey d={d} />
       <div className={b.channels}>
