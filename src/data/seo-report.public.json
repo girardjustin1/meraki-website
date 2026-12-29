@@ -31541,7 +31541,7 @@
       "Stage 4: sessions with a Book tap, by the salon chosen. A session that chose both salons is scaled down so stage 4 never exceeds stage 3.",
       "All joins use date + source + medium + campaign + landing page, so the numbers flow without double-counting. Small mismatches are trimmed and listed under 'adjustments'.",
       "Values are sessions. 'share' is the % of the source node's sessions that took that path.",
-      "What Google Analytics can't see: whether the booking was completed in Meevo. Stage 4 stops at the salon choice."
+      "This chart stops at the salon choice (stage 4). Finished online bookings aren’t part of it; they have been counted separately since Dec 19."
     ],
     "caveat": "Dec 10 was the DNS switch-over day. Some visitors still saw the old Wix site, whose Book button went to login.meevo.com and never sent a Book tap. That makes 'Home page → Left' look bigger in this view. The fullDays variant (Dec 11–13) is the cleaner picture; Design may want to show it by default.",
     "variants": {
@@ -32707,7 +32707,7 @@
       },
       {
         "q": "Where do mobile and desktop visitors drop off?",
-        "answer": "No mobile penalty to the booking page: about 50% of mobile sessions and 53% of desktop sessions reach /book/. On /book/, about 1 in 10 leave without choosing a salon. After Meevo opens, Google Analytics can't see.",
+        "answer": "No mobile penalty to the booking page: about 50% of mobile sessions and 53% of desktop sessions reach /book/. On /book/, about 1 in 10 leave without choosing a salon. Finished bookings weren’t counted until Dec 19.",
         "status": "answered up to Meevo"
       },
       {
@@ -32735,7 +32735,7 @@
       },
       {
         "q": "How many Book taps become finished Meevo bookings?",
-        "answer": "Unknown. Meevo runs on its own domain, without our Google Analytics.",
+        "answer": "Known only in part. Finished online bookings have been counted in Google Analytics since Dec 19, as a minimum and without a salon split.",
         "status": "needs Meevo",
         "need": "A weekly Meevo report of online bookings by location, to compare with Book taps by salon. Later, a Google Ads offline conversion import."
       },
@@ -37687,12 +37687,12 @@
             "The owner"
           ],
           "whatToChange": "Once a week, export online bookings by salon with first-time vs returning guests.",
-          "why": "The only way to see which book taps turn into real bookings.",
+          "why": "It would show finished bookings by salon, and first-time against returning guests. Google Analytics can’t split finished bookings by salon.",
           "measure": "Bookings by salon, matched to book taps each week.",
           "evidence": [
             {
               "url": "Google Analytics",
-              "saw": "Book taps are tracked; finished bookings are not."
+              "saw": "Book taps are tracked. Finished bookings have been counted since Dec 19, as a minimum and without a salon split."
             }
           ],
           "inFlight": null,
@@ -39895,7 +39895,7 @@
       "checkedOn": "2026-12-29",
       "headline": "About half of visits go on to the booking page.",
       "whatChanged": "The share of visits that leave for the booking page was 49% on the old site and is 52% on the new one so far, with the holiday rush included. Salon pages’ Book buttons have gone straight to that salon since Dec 14.",
-      "whyItMatters": "Book taps are the closest measure we have to new bookings.",
+      "whyItMatters": "Book taps show how many people start to book. Finished online bookings are counted separately, as a minimum, since Dec 19.",
       "next": "Compare a normal week, Jan 4–10, with the old site.",
       "stats": [
         {
@@ -39937,12 +39937,12 @@
             "The owner"
           ],
           "whatToChange": "Once a week, export online bookings by salon with first-time vs returning guests.",
-          "why": "The only way to see which book taps turn into real bookings.",
+          "why": "It would show finished bookings by salon, and first-time against returning guests. Google Analytics can’t split finished bookings by salon.",
           "measure": "Bookings by salon, matched to book taps each week.",
           "evidence": [
             {
               "url": "Google Analytics",
-              "saw": "Book taps are tracked; finished bookings are not."
+              "saw": "Book taps are tracked. Finished bookings have been counted since Dec 19, as a minimum and without a salon split."
             }
           ],
           "inFlight": null,
