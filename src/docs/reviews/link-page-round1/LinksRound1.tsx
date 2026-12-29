@@ -13,9 +13,12 @@ import { LineIcon } from '../../../v2/components/LineIcon';
 import { BookButton, Chevron, PhoneIcon, PinIcon } from '../../../v2/components/ui';
 import { familyFromPrice } from '../../../v2/data/fromPrice';
 import { TILE_FROM_SERVICE } from '../../../v2/data/homeSettings';
-import { featuredLink, linkFamilies, linkRows, linkSalons, type LinkRow } from '../../../v2/data/linksPage';
+import { featuredLink, giftRow, linkCards, linkSalons, menuRow, type LinkRow } from '../../../v2/data/linksPage';
 import { enhance } from '../../../v2/enhance';
 import s from './round1.module.css';
+
+const linkFamilies = linkCards.map((c) => c.family);
+const linkRows = [menuRow, giftRow];
 
 type Round1Version = 'stack' | 'salon' | 'services';
 

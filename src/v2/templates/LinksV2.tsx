@@ -1,9 +1,7 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import '../v2.css';
 import { Logo } from '../../components/Logo/Logo';
 import { holidayLine } from '../../data/locations';
-import { familyCardImage } from '../../data/lookImages';
-import { painted } from '../../data/painted';
 import { site } from '../../data/site';
 import { Accent } from '../../lib/Accent';
 import { url } from '../../lib/asset';
@@ -11,416 +9,228 @@ import { formatPrice } from '../../lib/format';
 import { responsive } from '../../lib/responsive';
 import { HandoffDialog } from '../components/HandoffDialog';
 import { LineIcon } from '../components/LineIcon';
-import { BookButton, Chevron, PhoneIcon, PinIcon } from '../components/ui';
+import { BookButton, Chevron, PhoneIcon, PinIcon, Stars } from '../components/ui';
 import { familyFromPrice } from '../data/fromPrice';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
-import { featuredLink, linkFamilies, linkRows, linkSalons, LINKS_VERSION, type LinkRow, type LinksVersion } from '../data/linksPage';
+import { giftArt } from '../data/images';
+import { featuredLink, giftRow, linkCards, linkHeadlines, linkReviews, linkSalons, LINKS_HEADLINE, menuRow, todayText, type LinkRow, type LinksHeadline } from '../data/linksPage';
+import { hoursRows } from '../data/locationContent';
 import { enhance } from '../enhance';
+import { showToday, type TodayData } from '../linksToday';
 import s from './links.module.css';
 
 export interface LinksV2Props {
-  /** Which of the six layouts (src/v2/data/linksPage.ts). */
-  version?: LinksVersion;
+  /** Which headline (src/v2/data/linksPage.ts). */
+  headline?: LinksHeadline;
   /** The featured link; the site uses the one in src/v2/data/linksPage.ts. */
   featured?: LinkRow | null;
 }
 
 type Salon = (typeof linkSalons)[number];
 
-/** Each salon's town, painted; the same pictures as on the two salon pages. */
-const TOWN: Record<Salon['slug'], string> = { newburyport: 'locations/newburyport-harbour', lynnfield: 'locations/lynnfield-pond' };
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-/* ── Shared pieces ─────────────────────────────────────── */
+/** Both salons keep the same hours today, so they are shown once; if they ever differ, each salon shows its own and "Both salons today" goes. */
+const sharedHours = linkSalons.every((l) => l.hours?.join() === linkSalons[0].hours?.join());
 
-/**
- * Straight to the salon's own Meevo booking, through the usual "You're heading to our booking page"
- * screen, like every button tied to one salon since Dec 14, 2026. The tap is counted on this page.
- */
-const Book = ({ salon, label = `Book ${salon.name}`, className }: { salon: Salon; label?: string; className?: string }) => (
-  <BookButton location={salon.slug} label={label} button="links-page" className={className} />
-);
-
-/** Both salons' buttons next to each other. */
-const BookPair = () => linkSalons.map((l) => <Book key={l.slug} salon={l} />);
-
-const Foot = () => (
-  <footer className={s.foot}>
-    <a href={url('/privacy/')}>Privacy</a>{' '}
-    <span>
-      © {new Date().getFullYear()} {site.legalName}
-    </span>
-  </footer>
-);
-
-const Photo = ({ salon, sizes, className }: { salon: Salon; sizes: string; className?: string }) => (
-  <img
-    className={className}
-    src={salon.image.src}
-    {...responsive(salon.image, { sizes, lazy: false })}
-    alt=""
-    width={salon.image.width}
-    height={salon.image.height}
-    decoding="async"
-  />
-);
-
-/** A painted picture from the site's own set. Decorative, so alt is empty. */
-const Art = ({ name, sizes, className }: { name: string; sizes: string; className?: string }) => {
-  const image = painted(name);
-  return <img className={className} src={image.src} {...responsive(image, { sizes, lazy: false })} alt="" width={image.width} height={image.height} decoding="async" />;
+const todayData: TodayData = {
+  week: WEEK.map((day) => hoursRows(linkSalons[0]).find((r) => r.dayOfWeek.includes(day))?.hours ?? null),
+  holidays: linkSalons[0].holidays?.days ?? [],
+  ...todayText,
 };
 
-/**
- * The logo keeps its own aqua, so it never sits straight on a picture: it is on
- * white or on the site's deep teal, as in the site's header and footer.
- */
-const LogoLink = ({ size = 28, className = '' }: { size?: number; className?: string }) => (
-  <div className={`${s.logo} ${className}`}>
-    <Logo href="/" size={size} />
+/** One link across the column. */
+const Row = ({ row, featured = false }: { row: LinkRow; featured?: boolean }) => (
+  <p className={featured ? `${s.row} ${s.featured}` : s.row}>
+    <span className={s.icon}>
+      <LineIcon name={row.icon} />
+    </span>
+    <a href={url(row.href)} rel={/^https?:/.test(row.href) ? 'noopener' : undefined} data-gift-button={row.giftButton}>
+      {row.title}
+    </a>{' '}
+    <Chevron />
+  </p>
+);
+
+/** Swipe or scroll without JavaScript; the arrows (wide screens) appear once enhance() has wired them up. */
+const Arrows = ({ what }: { what: string }) => (
+  <div className={s.arrows} data-carousel-controls hidden>
+    <button type="button" data-carousel-prev aria-label={`Previous ${what}`}>
+      <Chevron />
+    </button>
+    <button type="button" data-carousel-next aria-label={`Next ${what}`}>
+      <Chevron />
+    </button>
   </div>
 );
 
-/** The service menu, gift cards and, when there is one, the featured link (`only` leaves the first two out). */
-function Rows({ featured, only = false }: { featured?: LinkRow | null; only?: boolean }) {
-  return (
-    <ul className={s.rows}>
-      {[...(featured ? [featured] : []), ...(only ? [] : linkRows)].map((row) => (
-        <li key={row.title} className={row === featured ? `${s.row} ${s.featured}` : s.row}>
-          <span className={s.icon}>
-            <LineIcon name={row.icon} />
-          </span>
-          <a href={url(row.href)} rel={/^https?:/.test(row.href) ? 'noopener' : undefined} data-gift-button={row.giftButton}>
-            {row.title}
-          </a>{' '}
-          <Chevron />
+/** The service cards. Each has its own address (/links/#lashes), so a story can open the page on that card. */
+const Services = () => (
+  <section className={s.services} aria-labelledby="links-services" data-carousel>
+    <div className={s.head}>
+      <h2 id="links-services">Find your service</h2>
+      <Arrows what="service" />
+    </div>
+    <ul className={s.cards} data-carousel-track>
+      {linkCards.map(({ slug, line, about, wall, family }, i) => {
+        const from = familyFromPrice(slug, TILE_FROM_SERVICE[slug]);
+        const lazy = i > 1;
+        return (
+          <li key={slug} id={slug} className={s.service} style={{ '--wall': wall } as CSSProperties}>
+            <h3>{family.name}</h3>
+            <p>{line}</p>
+            <img
+              src={family.image.src}
+              {...responsive(family.image, { sizes: '(min-width: 48rem) 18rem, 70vw', lazy })}
+              alt=""
+              width={family.image.width}
+              height={family.image.height}
+              loading={lazy ? 'lazy' : 'eager'}
+              fetchPriority={i === 0 ? 'high' : undefined}
+              decoding="async"
+            />
+            <div className={s.price}>
+              {from !== null && <span>from {formatPrice(from)}</span>}{' '}
+              <a href={url(`/services/${slug}/`)}>
+                See prices<span className="visually-hidden"> for {about}</span> <Chevron />
+              </a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <div className={s.progress} aria-hidden="true" />
+  </section>
+);
+
+const Reviews = () => (
+  <section className={s.reviews} aria-labelledby="links-reviews" data-carousel>
+    <div className={s.head}>
+      <h2 id="links-reviews">
+        <Accent text="Why people love *Meraki*" />
+      </h2>
+      <Arrows what="review" />
+    </div>
+    <ul className={s.quotes} data-carousel-track>
+      {linkReviews.map((r) => (
+        <li key={r.id} className={s.quote}>
+          <Stars rating={r.rating} label={`${r.rating} out of 5 stars`} />
+          <blockquote>{r.text}</blockquote>
+          <p>
+            <cite>{r.author}</cite> {linkSalons.find((l) => l.slug === r.location)?.name}
+          </p>
         </li>
       ))}
     </ul>
-  );
-}
+  </section>
+);
 
-const Actions = ({ salon }: { salon: Salon }) => (
-  <div className={s.actions}>
-    <a href={salon.tel}>
-      <PhoneIcon /> Call<span className="visually-hidden"> {salon.name}</span>
-    </a>{' '}
-    <a href={salon.directionsUrl} rel="noopener">
-      <PinIcon /> Directions<span className="visually-hidden"> to {salon.name}</span>
-    </a>
-  </div>
+const GiftCard = () => (
+  <section className={s.gift}>
+    <img
+      src={giftArt.friends.src}
+      {...responsive(giftArt.friends, { sizes: '(min-width: 48rem) 30rem, 94vw' })}
+      alt=""
+      width={giftArt.friends.width}
+      height={giftArt.friends.height}
+      loading="lazy"
+      decoding="async"
+    />
+    <Row row={giftRow} />
+  </section>
 );
 
 const Hours = ({ salon }: { salon: Salon }) => (
   <div className={s.hours}>
     <ul>
-      {salon.hours?.map((h) => (
-        <li key={h}>{h}</li>
+      {hoursRows(salon).map((r) => (
+        <li key={r.days} data-days={r.dayOfWeek.map((d) => WEEK.indexOf(d)).join(' ')}>
+          <span>{r.days}</span> <span>{r.hours}</span>
+        </li>
       ))}
     </ul>
     {salon.holidays && <p>{holidayLine(salon.holidays)}</p>}
   </div>
 );
 
-/** Both salons keep the same hours today, so they are shown once; if they ever differ, each salon shows its own. */
-const sharedHours = linkSalons.every((l) => l.hours?.join() === linkSalons[0].hours?.join());
-
-/** Both salons: address, call, directions and hours (all but B and E). */
-function FindUs() {
-  return (
-    <section className={s.card} aria-labelledby="links-find">
-      <h2 id="links-find">Locations and hours</h2>
-      <ul className={s.places}>
-        {linkSalons.map((l) => (
-          <li key={l.slug} data-salon={l.slug}>
+const FindUs = () => (
+  <section className={s.find} aria-labelledby="links-find">
+    <h2 id="links-find">Locations and hours</h2>
+    <ul className={s.places}>
+      {linkSalons.map((l) => (
+        <li key={l.slug} data-salon={l.slug}>
+          <img src={l.image.src} {...responsive(l.image, { sizes: '11rem' })} alt="" width={l.image.width} height={l.image.height} loading="lazy" decoding="async" />
+          <div>
             <h3>
               <a href={url(`/locations/${l.slug}/`)}>Meraki Spa {l.name}</a>
             </h3>
             <p>
               {l.street}, {l.city}, {l.region} {l.postalCode}
             </p>
-            <Actions salon={l} />
-            {!sharedHours && <Hours salon={l} />}
-          </li>
-        ))}
-      </ul>
-      {sharedHours && <Hours salon={linkSalons[0]} />}
-    </section>
-  );
-}
-
-/* ── A. Lakeside ───────────────────────────────────────── */
-
-/** The site's closing scene, moved to the top: the lake, then a white card over the water. */
-const Lakeside = ({ featured }: LinksV2Props) => (
-  <>
-    <header className={s.lake}>
-      <LogoLink className={s.tab} />
-      <Art name="scenery/lake-band" sizes="100vw" />
-    </header>
-    <main className={s.column}>
-      <div className={s.lakeCard}>
-        <h1>
-          <Accent text="Book your *visit*" />
-        </h1>
-        <ul className={s.stack}>
-          {linkSalons.map((l) => (
-            <li key={l.slug} className={s.stackBook}>
-              <Photo salon={l} sizes="52px" />
-              <Book salon={l} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <Rows featured={featured} />
-      <FindUs />
-      <Foot />
-    </main>
-  </>
-);
-
-/* ── B. Two towns ──────────────────────────────────────── */
-
-/**
- * No JavaScript: each salon is a part of the page with its own address (/links/#lynnfield), and CSS
- * shows the chosen one, with its town alone at the top. Back returns to the choice, and a story can
- * link straight to one salon. A browser too old for :has() shows the choice with both salons under it.
- */
-const TwoTowns = ({ featured }: LinksV2Props) => (
-  <>
-    <header className={s.towns}>
-      <LogoLink size={30} />
-      <div className={s.view}>
-        {linkSalons.map((l) => (
-          <Art key={l.slug} name={TOWN[l.slug]} sizes="(min-width: 48rem) 60vw, 100vw" className={s[l.slug]} />
-        ))}
-      </div>
-    </header>
-    <main className={s.sheet}>
-      <div className={s.column}>
-        <div className={s.choose}>
-          <h1>
-            <Accent text="Choose your *salon*" />
-          </h1>
-          <ul className={s.choices}>
-            {linkSalons.map((l) => (
-              <li key={l.slug} className={s.choice}>
-                <Photo salon={l} sizes="(min-width: 48rem) 12rem, 7rem" />
-                <div>
-                  <h2>
-                    <a href={`#${l.slug}`}>{l.name}</a>
-                  </h2>
-                  <p>{l.street}</p>
-                </div>
-                <Chevron />
-              </li>
-            ))}
-          </ul>
-        </div>
-        {linkSalons.map((l) => {
-          const other = linkSalons.find((x) => x !== l)!;
-          return (
-            <section key={l.slug} id={l.slug} className={s.panel} data-salon={l.slug} aria-labelledby={`links-${l.slug}`}>
-              <h2 id={`links-${l.slug}`}>Meraki Spa {l.name}</h2>
-              <p className={s.address}>
-                {l.street}, {l.city}, {l.region} {l.postalCode}
-              </p>
-              <Book salon={l} label="Book now" className={s.wide} />
-              {l.unavailableFamilies.includes('facials') && <p className={s.note}>{l.availabilityNote}</p>}
-              <Rows featured={featured} />
-              <div className={s.card}>
-                <h3>
-                  <a href={url(`/locations/${l.slug}/`)}>Locations and hours</a>
-                </h3>
-                <Actions salon={l} />
-                <Hours salon={l} />
-              </div>
-              <a className={s.other} href={`#${other.slug}`}>
-                Switch to {other.name}
-              </a>
-            </section>
-          );
-        })}
-        <Foot />
-      </div>
-    </main>
-  </>
-);
-
-/* ── C. Services first ─────────────────────────────────── */
-
-const ServicesFirst = ({ featured }: LinksV2Props) => (
-  <>
-    <header className={s.arch}>
-      <div className={s.archInner}>
-        <div>
-          <LogoLink size={30} />
-          <h1>
-            <Accent text="Nails, lashes, brows *and skin*" />
-          </h1>
-        </div>
-        <Art name="people/nails-show" sizes="(min-width: 48rem) 16rem, 9rem" />
-      </div>
-    </header>
-    <main className={s.column}>
-      <ul className={s.tiles}>
-        {linkFamilies.map((f, i) => {
-          const image = familyCardImage(f.slug) ?? f.image;
-          const from = familyFromPrice(f.slug, TILE_FROM_SERVICE[f.slug]);
-          return (
-            <li key={f.slug} className={s.tile}>
-              <img
-                src={image.src}
-                {...responsive(image, { sizes: '(min-width: 48rem) 18rem, 46vw', lazy: i > 3 })}
-                alt=""
-                width={image.width}
-                height={image.height}
-                loading={i > 3 ? 'lazy' : 'eager'}
-                decoding="async"
-              />
-              <a href={url(`/services/${f.slug}/`)}>{f.name}</a> {from !== null && <span>from {formatPrice(from)}</span>}
-            </li>
-          );
-        })}
-      </ul>
-      <p className={s.note}>Facials and HydraFacials are in Lynnfield only.</p>
-      <Rows featured={featured} />
-      <FindUs />
-      <Foot />
-    </main>
-    <div className={s.bar}>
-      <BookPair />
-    </div>
-  </>
-);
-
-/* ── D. Poster ─────────────────────────────────────────── */
-
-const Poster = ({ featured }: LinksV2Props) => (
-  <main>
-    <div className={s.poster}>
-      <Art name="scenes/tall-lashes" sizes="(min-width: 48rem) 34rem, 100vw" />
-      <LogoLink className={s.chip} />
-      <h1>
-        <Accent text="A little time for you *is never wasted.*" />
-      </h1>
-      <div className={s.posterBook}>
-        <BookPair />
-      </div>
-    </div>
-    <div className={s.column}>
-      <Rows featured={featured} />
-      <FindUs />
-      <Foot />
-    </div>
-  </main>
-);
-
-/* ── E. Two postcards ──────────────────────────────────── */
-
-const Postcards = ({ featured }: LinksV2Props) => (
-  <>
-    <header className={s.night}>
-      <LogoLink size={38} />
-      <h1>
-        <Accent text="Our two *salons*" />
-      </h1>
-    </header>
-    <main className={s.column}>
-      <ul className={s.postcards}>
-        {linkSalons.map((l) => (
-          <li key={l.slug} className={s.postcard} data-salon={l.slug}>
-            <Art name={TOWN[l.slug]} sizes="(min-width: 48rem) 28rem, 100vw" />
-            <div>
-              <h2>
-                <a href={url(`/locations/${l.slug}/`)}>{l.name}</a>
-              </h2>
-              <p>{l.street}</p>
-              <Book salon={l} />
-              <a className={s.round} href={l.tel}>
-                <PhoneIcon />
-                <span className="visually-hidden">Call {l.name}</span>
-              </a>
-              <a className={s.round} href={l.directionsUrl} rel="noopener">
-                <PinIcon />
-                <span className="visually-hidden">Directions to {l.name}</span>
-              </a>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <Rows featured={featured} />
-      <div className={s.card}>
-        <h2>Locations and hours</h2>
-        {sharedHours ? (
-          <Hours salon={linkSalons[0]} />
-        ) : (
-          linkSalons.map((l) => (
-            <div key={l.slug}>
-              <h3>{l.name}</h3>
-              <Hours salon={l} />
-            </div>
-          ))
-        )}
-      </div>
-      <Foot />
-    </main>
-  </>
-);
-
-/* ── F. Profile ────────────────────────────────────────── */
-
-const PROFILE_TILE: Record<string, string> = { '/services/': 'scenes/manicure', [site.giftUrl]: 'gift/cards' };
-
-const Profile = ({ featured }: LinksV2Props) => (
-  <>
-    <header className={s.profile}>
-      <div className={s.cover}>
-        {linkSalons.map((l) => (
-          <Photo key={l.slug} salon={l} sizes="(min-width: 48rem) 40vw, 60vw" />
-        ))}
-      </div>
-      <a className={s.avatar} href={url('/')}>
-        <Logo variant="swan" size={50} />
-      </a>
-      <Logo variant="wordmark" size={30} />
-      <h1>
-        <Accent text="Nails, lashes, brows *and skin*" />
-      </h1>
-    </header>
-    <main className={s.column}>
-      <div className={s.pair}>
-        <BookPair />
-      </div>
-      {featured && <Rows featured={featured} only />}
-      <ul className={s.grid}>
-        {linkRows.map((row) => (
-          <li key={row.title} className={s.tile}>
-            <Art name={PROFILE_TILE[row.href]} sizes="(min-width: 48rem) 15rem, 46vw" />
-            <a href={url(row.href)} rel={/^https?:/.test(row.href) ? 'noopener' : undefined} data-gift-button={row.giftButton}>
-              {row.title}
+          </div>
+          <div className={s.actions}>
+            <a href={l.tel}>
+              <PhoneIcon /> Call<span className="visually-hidden"> {l.name}</span>
+            </a>{' '}
+            <a href={l.directionsUrl} rel="noopener">
+              <PinIcon /> Directions<span className="visually-hidden"> to {l.name}</span>
             </a>
-          </li>
-        ))}
-      </ul>
-      <FindUs />
-      <Foot />
-    </main>
-  </>
+          </div>
+          {!sharedHours && <Hours salon={l} />}
+        </li>
+      ))}
+    </ul>
+    {sharedHours && <Hours salon={linkSalons[0]} />}
+  </section>
 );
 
-const layouts: Record<LinksVersion, (props: LinksV2Props) => ReactNode> = { a: Lakeside, b: TwoTowns, c: ServicesFirst, d: Poster, e: Postcards, f: Profile };
-
 /**
- * /links/: the page behind the link in Meraki's Instagram profile (Dec 29, 2026).
- * No menu or site footer, so nothing competes with booking; the logo leads to the home page.
+ * The page behind the link in the Instagram profile (/links/). It opens inside Instagram's own browser,
+ * so booking either salon is on the first screen and stays there. Book goes straight to the salon's own
+ * Meevo booking, through the usual "You're heading to our booking page" screen.
  */
-export function LinksV2({ version = LINKS_VERSION, featured = featuredLink }: LinksV2Props) {
-  // Storybook only: Astro pages are static HTML and run enhance() from BaseLayout.
-  useEffect(() => enhance(), []);
-  const Layout = layouts[version];
+export function LinksV2({ headline = LINKS_HEADLINE, featured = featuredLink }: LinksV2Props) {
+  // Storybook only: Astro pages are static HTML and run both from the page.
+  useEffect(() => {
+    enhance();
+    showToday();
+  }, []);
+  const { title, line } = linkHeadlines[headline];
   return (
-    <div className={`v2 ${s.page} ${s[version]}`} id="top">
-      <Layout featured={featured} />
+    <div className={`v2 ${s.page}`} id="top">
+      <main className={s.column}>
+        <header className={s.header}>
+          <div className={s.logo}>
+            <Logo href="/" size={26} />
+          </div>
+          <h1>
+            <Accent text={title} />
+          </h1>
+          <p>{line}</p>
+        </header>
+        <Services />
+        <div className={s.rows}>
+          {featured && <Row row={featured} featured />}
+          <Row row={menuRow} />
+        </div>
+        <Reviews />
+        <GiftCard />
+        <FindUs />
+        <footer className={s.foot}>
+          <a href={url('/privacy/')}>Privacy</a>{' '}
+          <span>
+            © {new Date().getFullYear()} {site.legalName}
+          </span>
+        </footer>
+      </main>
+      <div className={s.bar}>
+        {sharedHours && <p data-today={JSON.stringify(todayData)} hidden />}
+        <div>
+          {linkSalons.map((l) => (
+            <BookButton key={l.slug} location={l.slug} label={`Book ${l.name}`} button="links-page" />
+          ))}
+        </div>
+      </div>
       {/* Explains Meevo before a guest leaves for it, as on every page (BOOK_INTERSTITIAL in src/data/site.ts). */}
       <HandoffDialog />
     </div>

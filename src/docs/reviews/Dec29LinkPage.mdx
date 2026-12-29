@@ -8,8 +8,8 @@ import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../co
 <PageHeader
   eyebrow="Working round · Dec 29, 2026"
   title={<>Instagram link <em>page</em></>}
-  lead="A page of our own for the link in the Instagram profile, in place of a service such as Linktree. Six versions to choose from. Round 2 gives A, B and C a proper header and background, and adds D, E and F."
-  chips={['Dec 29, 2026', 'New page', 'Round 2', 'In review']}
+  lead="A page of our own for the link in the Instagram profile, in place of a service such as Linktree. Round 3 starts from round 1, version C: it adds a headline, puts the services in a row you swipe, and speaks to people coming from Instagram."
+  chips={['Dec 29, 2026', 'New page', 'Round 3', 'In review']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
@@ -18,88 +18,81 @@ import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../co
   }
 />
 
-## Round 2, side by side
+## Round 3: one page, three headlines
 
-Each one is the live page in a phone window, 375 by 667. Scroll and tap inside it.
+The three are the same page with a different headline. Each one is live in a phone window, 375 by 667. Swipe, scroll and tap inside it.
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
-  <StoryFrame id="site-pages-instagram-links-link-page--version-a" title="Version A" width={375} height={667} caption="A · Lakeside (our pick)" />
-  <StoryFrame id="site-pages-instagram-links-link-page--version-b" title="Version B" width={375} height={667} caption="B · Two towns" />
-  <StoryFrame id="site-pages-instagram-links-link-page--version-c" title="Version C" width={375} height={667} caption="C · Services first" />
-  <StoryFrame id="site-pages-instagram-links-link-page--version-d" title="Version D" width={375} height={667} caption="D · Poster" />
-  <StoryFrame id="site-pages-instagram-links-link-page--version-e" title="Version E" width={375} height={667} caption="E · Two postcards" />
-  <StoryFrame id="site-pages-instagram-links-link-page--version-f" title="Version F" width={375} height={667} caption="F · Profile" />
+  <StoryFrame id="site-pages-instagram-links-link-page--headline-1" title="Headline 1" width={375} height={667} caption="1 · Saw something you like? (our pick)" />
+  <StoryFrame id="site-pages-instagram-links-link-page--headline-2" title="Headline 2" width={375} height={667} caption="2 · From your feed to our chair" />
+  <StoryFrame id="site-pages-instagram-links-link-page--headline-3" title="Headline 3" width={375} height={667} caption="3 · An hour that belongs to you" />
 </div>
 
-**Our pick is A:** it opens on the lake from the foot of every page, both salons can be booked with one tap from the first screen, and it is the simplest to use.
+**Our pick is 1.** It starts from the post the guest has just seen, it fits every service, and the line under it answers what it costs and how to book.
 
-## The idea behind each
+## What changed from round 1, version C
 
 <DocTable>
 
-| Version | The idea | Header and background | Taps to the booking screen | Trade-off |
-| --- | --- | --- | --- | --- |
-| A · Lakeside, our pick | A white card over the lake, then one stack of buttons | The site’s lake scene, carried on in the color of the water | 1 | Says the least about the services |
-| B · Two towns | Choose a salon; the view changes to its town | Newburyport’s harbor and Lynnfield’s pond, on white | 2 | One more tap for everyone |
-| C · Services first | Service pictures with prices; Book stays at the bottom of the screen | A deep teal header with a portrait in an arch, on blush | 1 | The longest page |
-| D · Poster | One picture fills the first screen, like an Instagram story | The lash scene with the headline on its wall, on blush | 1 | The other links are all below the first screen |
-| E · Two postcards | One card per salon: book, call and directions together | Each town’s picture on a deep teal page | 1 | Call and Directions are icons without words |
-| F · Profile | Laid out like an Instagram profile, then a grid | Real photos of both salons, with a round logo | 1 | Uses photos where the others use the painted scenes |
-
-</DocTable>
-
-The booking screen is the same short “You’re heading to our booking page” screen as on the rest of the site.
-
-## What changed from round 1
-
-- **The logo and the headline are apart.** They now sit on different surfaces, or have clear space between them.
-- **Every page has a header picture and a background**, in place of flat mint. All the pictures are already on the site.
-- **The logo keeps its own color.** It is always on white or deep teal, never straight on a picture, so it stays easy to read.
-- **Booking did not move off the first screen**, even on a small phone.
-
-## Round 1, for comparison
-
-<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
-  <StoryFrame id="site-pages-instagram-links-round-1--round-one-a" title="Round 1, version A" width={375} height={667} caption="Round 1 · A" />
-  <StoryFrame id="site-pages-instagram-links-round-1--round-one-b" title="Round 1, version B" width={375} height={667} caption="Round 1 · B" />
-  <StoryFrame id="site-pages-instagram-links-round-1--round-one-c" title="Round 1, version C" width={375} height={667} caption="Round 1 · C" />
-</div>
-
-## See each one
-
-<DocTable>
-
-| Version | Phone | Desktop |
+| Part | Round 1 | Round 3 |
 | --- | --- | --- |
-| A · Lakeside | [Phone](?path=/story/site-pages-instagram-links-link-page--version-a) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-a) |
-| B · Two towns | [Phone](?path=/story/site-pages-instagram-links-link-page--version-b), [Newburyport chosen](?path=/story/site-pages-instagram-links-link-page--version-b-chosen) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-b) |
-| C · Services first | [Phone](?path=/story/site-pages-instagram-links-link-page--version-c) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-c) |
-| D · Poster | [Phone](?path=/story/site-pages-instagram-links-link-page--version-d) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-d) |
-| E · Two postcards | [Phone](?path=/story/site-pages-instagram-links-link-page--version-e) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-e) |
-| F · Profile | [Phone](?path=/story/site-pages-instagram-links-link-page--version-f) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-f) |
+| Top of the page | A small heading that named the services | A headline and one line for people coming from Instagram, with clear space under the logo |
+| Services | Six small pictures in a grid | Six large, colorful cards in a row you swipe, each with a line and a “from” price |
+| Only in Lynnfield | One note under the grid | Said on the Facials and HydraFacials cards, and on Brows for lamination |
+| Book buttons | Fixed at the bottom | The same, with today’s hours above them |
+| Below the services | Links in a list | The service menu, a row of guest reviews, a gift card picture, then a photo card for each salon |
+| Hours | A list | Today is marked |
 
 </DocTable>
 
-[All six on one screen](?path=/story/site-pages-instagram-links-link-page--side-by-side).
+## How it works
 
-## The same in all six
-
-<DocTable>
-
-| Link | Goes to |
-| --- | --- |
-| Book, for each salon | That salon’s own online booking |
-| The service menu | The services page |
-| Buy a gift card | The online gift card shop |
-| Call and Directions, for each salon | The salon’s phone number and its map |
-| Locations and hours | Each salon’s page |
-| The logo and Privacy | The home page and the Privacy Policy |
-
-</DocTable>
-
-- **Wording:** every word is already on the live site.
+- **Booking is one tap to the booking screen**, for either salon, from anywhere on the page.
+- **Today’s hours follow the calendar**, in Massachusetts time, with the holiday hours. On December 31 they say 9:30 AM to 5 PM, and on New Year’s Day that both salons are closed.
+- **Each service card has its own address.** A story about lashes can link to `/links/#lashes`, and the page opens on that card.
 - **A seasonal link:** there is a place for one featured link. It is empty now and takes no room. [See it filled](?path=/story/site-pages-instagram-links-link-page--featured), with an example.
 - **Search engines:** the page asks not to be listed and is not in the sitemap, because it is for people coming from Instagram.
 - **Counting taps:** Book, Call and gift card taps use the counts the site already has. Nothing new is tracked.
+- **Pictures and reviews:** all of them are already on the site.
+
+## New wording
+
+The search check is done. The owner’s approval comes next.
+
+<DocTable>
+
+| Where | Wording |
+| --- | --- |
+| Headline 1 | Saw something you *like*? See what we do and what it costs, then book online in minutes. |
+| Headline 2 | From your feed to *our chair*. Book online any time. Open seven days, with weekday evenings until 7. |
+| Headline 3 | An hour that *belongs to you*. Choose a service, pick a time, and leave the rest to us. |
+| Services heading | Find your service |
+| Nails & pedicures | Manicures, gel, dip, Gel X and acrylics. |
+| Lashes | A tint, a lift or a full set of extensions. |
+| Brows | Brow tints. Lamination in Lynnfield only. |
+| Facials | Tailored to your skin. Lynnfield only. |
+| HydraFacials | Cleanse, extract, hydrate. Lynnfield only. |
+| Waxing | A lip or brow tidy, up to full legs. |
+| On every card | See prices |
+| Above the Book buttons | Both salons today: 9:30 AM to 7 PM |
+| On a day both are closed | Both salons are closed today. Book online any time. |
+
+</DocTable>
+
+## See more
+
+- Phone: [headline 1](?path=/story/site-pages-instagram-links-link-page--headline-1), [headline 2](?path=/story/site-pages-instagram-links-link-page--headline-2), [headline 3](?path=/story/site-pages-instagram-links-link-page--headline-3)
+- [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop)
+- [All three on one screen](?path=/story/site-pages-instagram-links-link-page--side-by-side)
+
+## Round 1, for comparison
+
+Round 3 starts from version C. Round 2 tried painted headers and is no longer in the library.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-c" title="Round 1, version C" width={375} height={667} caption="Round 1 · C, the starting point" />
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-a" title="Round 1, version A" width={375} height={667} caption="Round 1 · A" />
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-b" title="Round 1, version B" width={375} height={667} caption="Round 1 · B" />
+</div>
 
 </Page>

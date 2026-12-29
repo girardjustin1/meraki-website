@@ -2,23 +2,27 @@
 // The page behind the link in the Instagram profile. It is for people who tap that link, not for
 // search, so it is noindex and out of the sitemap (astro.config.mjs).
 //
-// The six versions also have an address each for review: /links/a/ to /links/f/. The production
-// build leaves those out and has only /links/ with the chosen one (LINKS_VERSION).
+// The three headlines also have an address each for review: /links/1/ to /links/3/. The production
+// build leaves those out and has only /links/ with the chosen one (LINKS_HEADLINE).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { LINKS_VERSION, type LinksVersion } from '../../v2/data/linksPage';
+import { LINKS_HEADLINE, linkHeadlines, type LinksHeadline } from '../../v2/data/linksPage';
 import { LinksV2 } from '../../v2/templates/LinksV2';
 
 export function getStaticPaths() {
-  const review: LinksVersion[] = ['a', 'b', 'c', 'd', 'e', 'f'];
+  const review = Object.keys(linkHeadlines) as LinksHeadline[];
   return [
-    { params: { version: undefined }, props: { version: LINKS_VERSION } },
-    ...(import.meta.env.PUBLIC_SITE_ENV === 'production' ? [] : review.map((version) => ({ params: { version }, props: { version } }))),
+    { params: { version: undefined }, props: { headline: LINKS_HEADLINE } },
+    ...(import.meta.env.PUBLIC_SITE_ENV === 'production' ? [] : review.map((headline) => ({ params: { version: headline }, props: { headline } }))),
   ];
 }
 
-const { version } = Astro.props as { version: LinksVersion };
+const { headline } = Astro.props as { headline: LinksHeadline };
 ---
 
 <BaseLayout title="Our two salons" description="Addresses, hours and directions for Lynnfield and Newburyport." noindex>
-  <LinksV2 version={version} />
+  <LinksV2 headline={headline} />
+  <script>
+    import { showToday } from '../../v2/linksToday';
+    showToday();
+  </script>
 </BaseLayout>

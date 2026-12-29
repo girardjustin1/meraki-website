@@ -1,35 +1,41 @@
 /*
- * The Instagram link page (/links/), six versions. Drawn for the smallest
- * window it opens in: Instagram's own browser on a small phone, about 375 x 550
- * with its bars. The way to book must sit inside that without scrolling, so
- * each header is sized to leave room for it.
- *
- * The logo is never straight on a picture. It keeps its own aqua and sits on
- * white or on the deep teal of the site's footer.
+ * The Instagram link page (/links/). Drawn for the smallest window it opens in:
+ * Instagram's own browser on a small phone, about 375 x 550 with its bars. The
+ * Book buttons are fixed at the bottom of it.
  */
 .page {
-  --water: #80ccca; /* where the lake ends (scenery/lake-band) */
-  --blush: #f5cfca; /* the wall in scenes/tall-lashes */
+  --side: 1rem;
   min-height: 100vh;
   min-height: 100svh;
-  overflow-x: clip;
   background: var(--v2-mint);
 }
 
 .column {
   max-width: 30rem;
   margin-inline: auto;
-  padding: 0.8rem 1rem 2rem;
+  /* Room for the fixed bar at the end. */
+  padding: 0.8rem var(--side) 8rem;
 }
 
-.page ul {
+.column ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.page header img {
-  max-width: none;
+.column h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.column h3,
+.column p {
+  margin: 0;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.header {
+  text-align: center;
 }
 
 .logo {
@@ -43,55 +49,206 @@
   min-height: 44px;
 }
 
-.page h1 {
-  margin: 0;
-  font-size: clamp(1.7rem, 1.15rem + 2.6vw, 2.75rem);
-  text-align: center;
+.header h1 {
+  margin: 0.8rem 0 0.35rem;
+  font-size: clamp(1.75rem, 0.6rem + 5.3vw, 3.25rem);
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
-.column h2 {
-  margin: 0;
+.header > p {
+  max-width: 24rem;
+  margin-inline: auto;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* ── Rows that swipe ───────────────────────────────────── */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+/* A finger swipes; the arrows are for a mouse. */
+.arrows {
+  display: none;
+}
+
+.column .cards,
+.column .quotes {
+  display: flex;
+  gap: 0.75rem;
+  /* Edge to edge, so the next card runs off the screen. */
+  margin-inline: calc(var(--side) * -1);
+  padding-inline: var(--side);
+  scroll-padding-inline: var(--side);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards::-webkit-scrollbar,
+.quotes::-webkit-scrollbar {
+  display: none;
+}
+
+.cards > li,
+.quotes > li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* ── Service cards ─────────────────────────────────────── */
+.services {
+  margin-top: 1.1rem;
+}
+
+.service {
+  position: relative; /* the link covers the whole card */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(70vw, 18rem);
+  border-radius: var(--v2-radius-card);
+  background: var(--wall);
+  color: var(--v2-heading);
+  scroll-margin-block: 5rem;
+}
+
+.service h3 {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 1.1rem 0;
+  font-family: var(--v2-font-display);
   font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
 }
 
-.page .wide {
-  width: 100%;
-  min-height: 56px;
-}
-
-.note {
-  margin: 0.7rem 0 0;
+.service > p {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 0.3rem 1.1rem 0;
   font-size: 0.9375rem;
   line-height: 1.35;
-  text-align: center;
 }
 
-/* Both Book buttons in one row (C, D and F). Sentence case, so the longer name fits. */
-.bar,
-.posterBook,
-.pair {
+/* The top quarter of each picture is an empty wall. It fades into the card, and the words sit over it. */
+.service img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -4.75rem;
+  mask-image: linear-gradient(transparent, #000 42%);
+}
+
+.price {
+  position: absolute;
+  z-index: 2; /* its link covers the card, so it goes over the words too */
+  inset: auto 0.6rem 0.6rem;
   display: flex;
-  justify-content: center;
-  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding-inline: 1.1rem 1rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  color: var(--v2-heading);
+  font-size: 0.9375rem;
 }
 
-.bar a,
-.posterBook a,
-.pair a {
-  flex: 1;
-  max-width: 22rem;
-  min-height: 54px;
-  padding-inline: 0.5rem;
-  font-size: 1rem;
-  letter-spacing: 0;
-  text-transform: none;
+.price a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
 }
 
-/* ── The other links ───────────────────────────────────── */
-.page .rows {
+/* .price is positioned, so the cover is measured from it and stretched to the top of the card. */
+.price a::after {
+  content: '';
+  position: absolute;
+  inset: -40rem -0.6rem -0.6rem;
+}
+
+/* How far along the row you are. Decoration, and only where the browser can draw it without a script. */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) and (timeline-scope: --cards) {
+  .services {
+    timeline-scope: --cards;
+  }
+
+  .cards {
+    scroll-timeline: --cards inline;
+  }
+
+  .progress {
+    display: block;
+    overflow: hidden;
+    width: 5rem;
+    height: 4px;
+    margin: 0.85rem auto 0;
+    border-radius: 2px;
+    background: var(--color-white);
+  }
+
+  .progress::before {
+    content: '';
+    display: block;
+    width: 33.4%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--v2-heading);
+    animation: along linear both;
+    animation-timeline: --cards;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Each picture drifts a little as its card passes. */
+    .service img {
+      animation: drift linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes along {
+  to {
+    translate: 200% 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.12) translateX(5%);
+    transform-origin: bottom;
+  }
+  50% {
+    transform: none;
+    transform-origin: bottom;
+  }
+  to {
+    transform: scale(1.12) translateX(-5%);
+    transform-origin: bottom;
+  }
+}
+
+/* ── One link across the column ────────────────────────── */
+.rows {
   display: grid;
   gap: 0.6rem;
-  margin-top: 0.6rem;
+  margin-top: 1rem;
 }
 
 .row {
@@ -146,27 +303,96 @@
   color: var(--color-white);
 }
 
-/* ── Call, directions, hours ───────────────────────────── */
-.card {
-  margin-top: 1rem;
-  padding: 1.25rem 1.15rem;
+/* ── Guest reviews ─────────────────────────────────────── */
+.reviews {
+  margin-top: 2.2rem;
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(78vw, 21rem);
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--v2-card);
+  color: var(--color-white);
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.quote p {
+  margin-top: auto;
+  font-size: 0.875rem;
+}
+
+.quote cite {
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Gift card ─────────────────────────────────────────── */
+.gift {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.6rem;
+  border-radius: var(--v2-radius-card);
+}
+
+.gift img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gift .row {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem;
+}
+
+/* A tap on the picture counts too. */
+.gift .row > a::after {
+  inset: -40rem -0.75rem -0.75rem;
+}
+
+/* ── Locations and hours ───────────────────────────────── */
+.find {
+  margin-top: 2.2rem;
+}
+
+.column .places {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
+}
+
+.places > li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: center;
+  gap: 0.8rem 0.9rem;
+  padding: 0.75rem;
   border-radius: var(--v2-radius-card);
   background: var(--color-white);
 }
 
-.places {
-  display: grid;
-  gap: 1rem;
+.places img {
+  width: 100%;
+  height: 6rem;
+  border-radius: 16px;
+  object-fit: cover;
 }
 
-.places h3,
-.panel h3 {
-  margin: 0.4rem 0 0;
+.places h3 {
   font-size: 1.0625rem;
 }
 
-.places h3 a,
-.panel h3 a {
+.places h3 a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -174,8 +400,13 @@
 }
 
 .places p {
-  margin: 0 0 0.6rem;
   font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.actions,
+.places .hours {
+  grid-column: 1 / -1;
 }
 
 .actions {
@@ -190,8 +421,8 @@
   justify-content: center;
   gap: 0.5em;
   min-height: 48px;
-  border: 2px solid var(--v2-heading);
   border-radius: var(--v2-radius-pill);
+  background: var(--v2-mint);
   color: var(--v2-heading);
   font-size: 1rem;
   font-weight: var(--weight-semibold);
@@ -199,14 +430,39 @@
 }
 
 .hours {
-  margin-top: 1.1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--v2-line);
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
   font-size: 0.9375rem;
 }
 
+.places .hours {
+  margin: 0;
+  padding: 0;
+}
+
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 14px;
+}
+
+.hours li span:last-child {
+  white-space: nowrap;
+}
+
+/* Set by src/v2/linksToday.ts. */
+.hours li[data-now] {
+  background: var(--v2-mint);
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
 .hours p {
-  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem 0.3rem;
   font-size: 0.875rem;
 }
 
@@ -220,584 +476,44 @@
 }
 
 .foot a {
+  padding-inline: 0.25rem;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 48px;
   min-height: 44px;
   color: var(--v2-heading);
 }
 
-/* ── A. Lakeside ───────────────────────────────────────── */
-.a {
-  background: var(--water);
-}
-
-/* More sky than the picture has, so the logo has its own space above the hills. */
-.lake {
-  position: relative;
-  height: 13.9rem;
-  overflow: hidden;
-  background: linear-gradient(to bottom, #dff1ef, #d6dfda 3rem);
-}
-
-.lake > img {
-  position: absolute;
-  top: 2.1rem;
-  left: 50%;
-  width: max(100%, 43rem);
-  height: auto;
-  transform: translateX(-68%); /* the two swans, right of the middle */
-  mask-image: linear-gradient(to bottom, transparent, #000 1.4rem);
-}
-
-/* The logo hangs from the top edge. */
-.tab {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 50%;
-  padding: 0.45rem 1.5rem 0.55rem;
-  border-radius: 0 0 var(--v2-radius-card) var(--v2-radius-card);
-  background: var(--v2-band);
-  transform: translateX(-50%);
-}
-
-.a .column {
-  position: relative;
-  margin-top: -2.4rem;
-  padding-top: 0;
-}
-
-.lakeCard {
-  padding: 1.15rem 0.9rem 0.9rem;
-  border-radius: var(--v2-radius-card);
-  background: var(--color-white);
-}
-
-.lakeCard h1 {
-  margin-bottom: 0.9rem;
-}
-
-.stack {
-  display: grid;
-  gap: 0.6rem;
-}
-
-.stackBook {
-  position: relative;
-}
-
-.stackBook img {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  pointer-events: none;
-}
-
-.stackBook a {
-  width: 100%;
-  min-height: 64px;
-  padding-inline: 64px 24px;
-}
-
-/* 320 px: closer letters, so the longer name stays on one line. */
-@media (max-width: 22rem) {
-  .stackBook a {
-    padding-inline: 62px 10px;
-    letter-spacing: 0.03em;
-  }
-}
-
-.a .foot,
-.a .foot a {
-  color: var(--v2-band);
-}
-
-/* ── B. Two towns ──────────────────────────────────────── */
-.b {
-  background: var(--color-white);
-}
-
-.towns .logo {
-  padding-block: 0.35rem;
-  background: var(--color-white);
-}
-
-/* Newburyport's harbor and Lynnfield's pond side by side, cut on a slant, in the same order as the buttons. */
-.view {
-  --slant: 2.2rem;
-  position: relative;
-  isolation: isolate; /* the sheet stays on top */
-  height: clamp(9.5rem, 30svh, 13rem);
-  overflow: hidden;
-  background: var(--color-white);
-}
-
-.view img {
-  position: absolute;
-  top: 0;
-  width: calc(50% + var(--slant) / 2 - 2px);
-  height: 100%;
-  object-fit: cover;
-}
-
-.view .newburyport {
-  left: 0;
-  object-position: 42% 50%;
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-}
-
-.view .lynnfield {
-  right: 0;
-  object-position: 53% 50%;
-  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.sheet {
-  position: relative;
-  margin-top: -1.9rem;
-  border-radius: var(--v2-radius-card) var(--v2-radius-card) 0 0;
-  background: var(--color-white);
-}
-
-.sheet .column {
-  padding-top: 1.15rem;
-}
-
-.b h1 {
-  margin-bottom: 0.9rem;
-}
-
-.choices {
-  display: grid;
-  gap: 0.7rem;
-}
-
-.choice {
-  position: relative;
-  display: grid;
-  grid-template-columns: 6.6rem 1fr auto;
-  align-items: center;
-  gap: 1rem;
-  overflow: hidden;
-  padding-right: 1.3rem;
-  border-radius: var(--v2-radius-card);
-  background: var(--v2-mint);
-  color: var(--v2-heading);
-}
-
-.choice img {
-  width: 100%;
-  height: 6.1rem;
-  object-fit: cover;
-}
-
-.choice h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.choice h2 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--v2-radius-card);
-}
-
-.choice p {
-  margin: 0;
-  color: var(--v2-body);
-  font-size: 0.9375rem;
-}
-
-.b .row,
-.b .card {
-  background: var(--v2-mint);
-}
-
-.b .featured {
-  background: var(--v2-heading);
-}
-
-.b .icon {
-  background: var(--color-white);
-}
-
-.b .actions a {
-  background: var(--color-white);
-}
-
-.b .hours {
-  border-color: var(--color-aqua-300);
-}
-
-.panel {
-  text-align: center;
-}
-
-.panel h2 {
-  font-size: clamp(1.7rem, 1.15rem + 2.6vw, 2.25rem);
-}
-
-.panel .card {
-  padding-top: 0.6rem;
-  text-align: left;
-}
-
-.panel h3 {
-  margin-bottom: 0.3rem;
-}
-
-.address {
-  margin: 0.2rem 0 0.9rem;
-  font-size: 0.9375rem;
-}
-
-.other {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  margin-top: 0.6rem;
-  color: var(--v2-heading);
-  font-weight: var(--weight-semibold);
-}
-
-@supports selector(:has(a)) {
-  .b:not(:has(.panel:target)) .panel,
-  .b:has(.panel:target) .choose,
-  .b:has(.panel:target) .panel:not(:target) {
-    display: none;
-  }
-
-  /* The logo and the town stay in view when a salon opens. */
-  .panel {
-    scroll-margin-top: 40rem;
-  }
-
-  /* The chosen salon's town, alone. */
-  .b:has(.panel[data-salon='newburyport']:target) .view .lynnfield,
-  .b:has(.panel[data-salon='lynnfield']:target) .view .newburyport {
-    display: none;
-  }
-
-  .b:has(.panel:target) .view img {
-    width: 100%;
-    clip-path: none;
-  }
-}
-
-/* ── C. Services first ─────────────────────────────────── */
-.c {
-  background: linear-gradient(to bottom, var(--v2-band) 16rem, var(--blush) 16rem);
-}
-
-.c > .column {
-  position: relative;
-  /* Room for the fixed bar. */
-  padding-bottom: 6rem;
-}
-
-.arch {
-  padding: 1.1rem 1rem 0;
-  background: var(--v2-band);
-}
-
-.archInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(8.6rem, 34vw);
-  align-items: center;
-  gap: 1rem;
-  max-width: 28rem;
-  margin-inline: auto;
-}
-
-.arch .logo {
-  justify-content: flex-start;
-}
-
-.arch h1 {
-  margin-top: 0.7rem;
-  color: var(--color-white);
-  font-size: clamp(1.55rem, 1rem + 2.8vw, 2.75rem);
-  text-align: left;
-}
-
-.archInner > img {
-  display: block;
-  width: 100%;
-  height: 10.4rem;
-  border-radius: 999px 999px 0 0;
-  object-fit: cover;
-  object-position: 50% 12%;
-}
-
-.c > .column {
-  padding-top: 0;
-}
-
-.tiles,
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.7rem;
-}
-
-.tile {
-  position: relative;
-  overflow: hidden;
-  padding-bottom: 0.7rem;
-  border-radius: var(--v2-radius-card);
-  background: var(--color-white);
-  font-size: 0.9375rem;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.tile img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  margin-bottom: 0.55rem;
-  object-fit: cover;
-}
-
-.tile a {
-  display: block;
-  padding-inline: 0.4rem;
-  color: var(--v2-heading);
-  font-size: 1rem;
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-}
-
-.tile a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--v2-radius-card);
-}
-
-.c .note {
-  color: var(--color-ink-900);
-}
-
+/* ── The Book bar ──────────────────────────────────────── */
 .bar {
   position: fixed;
   inset: auto 0 0;
   z-index: 5;
   padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom));
   background: var(--v2-band);
-}
-
-/* ── D. Poster ─────────────────────────────────────────── */
-.d {
-  background: var(--blush);
-}
-
-/* The first screen, less a little, so the next link shows there is more below. */
-.poster {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 27rem;
-  height: calc(100vh - 2.4rem);
-  height: calc(100svh - 2.4rem);
-  max-height: 46rem;
-  padding: 0.9rem 1rem 0;
-  overflow: hidden;
-}
-
-.poster > img {
-  position: absolute;
-  bottom: min(3.7rem, 7svh); /* the table legs end behind the bar */
-  left: 50%;
-  width: min(100%, 34rem);
-  max-width: none;
-  height: auto;
-  transform: translateX(-50%);
-  mask-image: linear-gradient(to bottom, transparent, #000 25%);
-}
-
-.chip {
-  position: relative;
-  padding: 0.15rem 1.4rem;
-  border-radius: var(--v2-radius-pill);
-  background: var(--v2-band);
-}
-
-.poster h1 {
-  position: relative;
-  max-width: 21rem;
-  margin-top: 0.85rem;
-  color: var(--v2-band);
-  font-size: clamp(1.6rem, 5.2svh, 2.75rem); /* grows with the empty wall on a tall phone */
-}
-
-.posterBook {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4.4rem;
-  padding: 0.55rem 0.75rem;
-  background: var(--v2-band);
-}
-
-.d .foot,
-.d .foot a {
-  color: var(--v2-band);
-}
-
-/* ── E. Two postcards ──────────────────────────────────── */
-.e {
-  background: linear-gradient(to bottom, #102f2e, var(--v2-band) 24rem);
-}
-
-.night {
-  padding: 0.7rem 1rem 0;
-}
-
-.night h1 {
-  margin-top: 0.75rem;
   color: var(--color-white);
 }
 
-.postcards {
-  display: grid;
-  gap: 0.8rem;
-}
-
-.postcard {
-  overflow: hidden;
-  border-radius: var(--v2-radius-card);
-  background: var(--color-white);
-}
-
-.postcard > img {
-  display: block;
-  width: 100%;
-  height: clamp(4.4rem, 15.5svh, 9rem);
-  object-fit: cover;
-  object-position: 50% 45%;
-}
-
-.postcard > div {
-  display: grid;
-  grid-template-columns: 1fr 48px 48px;
-  align-items: center;
-  gap: 0.15rem 0.5rem;
-  padding: 0.3rem 0.75rem 0.75rem 0.75rem;
-}
-
-.postcard h2 {
-  grid-column: 1;
-  padding-left: 0.35rem;
-}
-
-.postcard h2 a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--v2-heading);
-  text-decoration-thickness: 1px;
-}
-
-.postcard p {
-  grid-column: 2 / -1;
-  margin: 0;
+.bar p {
+  margin: 0 0 0.45rem;
   font-size: 0.875rem;
-  text-align: right;
-  white-space: nowrap;
-  justify-self: end;
+  line-height: 1.3;
+  text-align: center;
 }
 
-.postcard > div > a:first-of-type {
+.bar > div {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.bar a {
+  flex: 1;
+  max-width: 22rem;
   min-height: 52px;
   padding-inline: 0.5rem;
   font-size: 1rem;
   letter-spacing: 0;
   text-transform: none;
-}
-
-.round {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--v2-mint);
-  color: var(--v2-heading);
-}
-
-.e .foot,
-.e .foot a {
-  color: var(--color-white);
-}
-
-/* ── F. Profile ────────────────────────────────────────── */
-.f {
-  background: var(--v2-soft);
-}
-
-.profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-bottom: 0.2rem;
-  background: var(--color-white);
-}
-
-/* Both salons, joined on a slant. */
-.cover {
-  position: relative;
-  width: 100%;
-  height: clamp(7.5rem, 25svh, 12rem);
-  overflow: hidden;
-}
-
-.cover img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 56%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cover img + img {
-  right: 0;
-  left: auto;
-  clip-path: polygon(3.2rem 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.avatar {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 6rem;
-  height: 6rem;
-  margin: -3.3rem 0 0.55rem;
-  border: 5px solid var(--color-white);
-  border-radius: 50%;
-  background: var(--v2-band);
-}
-
-.profile h1 {
-  margin: 0.8rem 1rem 0.6rem;
-  font-size: clamp(1.3rem, 1rem + 1.5vw, 2rem);
-}
-
-.f .column {
-  padding-top: 0.7rem;
-}
-
-.page .grid {
-  margin-top: 0.7rem;
 }
 
 /* Pressed states: a finger has no hover. */
@@ -810,9 +526,15 @@
   .featured:hover {
     background: var(--v2-band);
   }
+
+  .service:hover .price a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 .row:not(.featured):active,
+.service:active .price,
 .actions a:active {
   background: var(--v2-mint-hover);
 }
@@ -821,135 +543,91 @@
   background: var(--v2-band);
 }
 
-/* ── The narrowest phones (320 px) ─────────────────────── */
-@media (max-width: 22rem) {
-  .choice {
-    grid-template-columns: 5rem 1fr auto;
-    gap: 0.75rem;
-    padding-right: 1rem;
-  }
-
-  .choice h2 {
-    font-size: 1.35rem;
-  }
-
-  .postcard p {
-    grid-column: 1 / -1;
-    margin: -0.5rem 0 0.35rem;
-    padding-left: 0.35rem;
-    justify-self: start;
-  }
-}
-
 /* ── Tablets and desktop ───────────────────────────────── */
 @media (min-width: 48rem) {
-  .lake {
-    height: 22rem;
-  }
-
-  .lake > img {
-    top: 1rem;
-    transform: translateX(-50%);
-  }
-
-  .a .column {
-    margin-top: -5rem;
-  }
-
-  .lakeCard {
-    padding: 1.75rem 1.5rem 1.5rem;
-  }
-
-  .view {
-    --slant: 6rem;
-    height: 20rem;
-  }
-
-  .b .sheet {
-    max-width: 58rem;
-    margin-inline: auto;
-  }
-
-  .sheet .column {
+  .column {
+    max-width: 62rem;
     padding-top: 2rem;
   }
 
-  .b h1 {
-    margin-bottom: 1.5rem;
+  .column h2 {
+    font-size: 1.9rem;
   }
 
-  .b .column:not(:has(.panel:target)),
-  .c .column {
-    max-width: 58rem;
+  .header h1 {
+    margin-top: 1.4rem;
   }
 
-  .choices,
-  .c .places,
-  .c .rows,
-  .postcards {
+  .header > p {
+    max-width: none;
+    font-size: 1.125rem;
+  }
+
+  .services {
+    margin-top: 2.2rem;
+  }
+
+  .arrows:not([hidden]) {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .arrows button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--v2-heading);
+    cursor: pointer;
+  }
+
+  .arrows button:hover {
+    background: var(--v2-mint-hover);
+  }
+
+  .arrows button:first-child svg {
+    rotate: 180deg;
+  }
+
+  .column .cards,
+  .column .quotes {
+    gap: 1.25rem;
+  }
+
+  .rows {
+    max-width: 30rem;
+    margin: 1.4rem auto 0;
+  }
+
+  .reviews,
+  .find {
+    margin-top: 3.5rem;
+  }
+
+  .gift {
+    max-width: 30rem;
+    margin: 3rem auto 0;
+  }
+
+  .column .places {
     grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
   }
 
-  .choice {
-    grid-template-columns: 11rem 1fr auto;
+  .places > li {
+    grid-template-columns: 11rem 1fr;
+    padding: 1rem;
   }
 
-  .choice img {
+  .places img {
     height: 9rem;
   }
 
-  .c {
-    background: linear-gradient(to bottom, var(--v2-band) 26rem, var(--blush) 26rem);
-  }
-
-  .archInner {
-    grid-template-columns: 1fr 15rem;
-    max-width: 56rem;
-  }
-
-  .archInner > img {
-    height: 17rem;
-  }
-
-  .c .tiles {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-  }
-
-  .c .rows {
+  .hours {
     margin-top: 1.25rem;
-  }
-
-  .c .featured {
-    grid-column: 1 / -1;
-  }
-
-  .d {
-    padding-top: 2rem;
-    background: #fbebe8;
-  }
-
-  .poster {
-    max-width: 34rem;
-    margin-inline: auto;
-    border-radius: var(--v2-radius-xl);
-    background: var(--blush);
-  }
-
-  .night {
-    padding-top: 2rem;
-  }
-
-  .e .column {
-    max-width: 58rem;
-  }
-
-  .cover {
-    height: 18rem;
-  }
-
-  .cover img + img {
-    clip-path: polygon(8rem 0, 100% 0, 100% 100%, 0 100%);
+    padding: 1rem;
   }
 }
