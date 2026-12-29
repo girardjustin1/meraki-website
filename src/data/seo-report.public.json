@@ -1,10 +1,10 @@
 {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-29",
   "sources": [
     {
       "tool": "Search Console",
       "measures": "How often the site shows up and gets clicked in Google Search, including AI Overviews, plus indexing and sitemaps.",
-      "lastPull": "2026-12-23",
+      "lastPull": "2026-12-29",
       "cost": "free",
       "feeds": [
         "google-search",
@@ -70,7 +70,7 @@
     {
       "tool": "Google Analytics",
       "measures": "Website visits and what visitors do, including Book and Call taps.",
-      "lastPull": "2026-12-23",
+      "lastPull": "2026-12-29",
       "cost": "free",
       "feeds": [
         "bookings-and-calls",
@@ -98,7 +98,7 @@
     {
       "tool": "Localo",
       "measures": "Google profile health score, weekly map rankings on its own tracked keywords, reviews and rivals' activity.",
-      "lastPull": "2026-12-23",
+      "lastPull": "2026-12-29",
       "cost": "free (included in the plan)",
       "feeds": [
         "google-maps",
@@ -396,56 +396,56 @@
     {
       "metric": "Clicks from Google Search (14 days)",
       "before": 844,
-      "after": 840,
+      "after": 1042,
       "unit": "clicks",
       "betterWhen": "higher",
       "beforeDate": "2026-11-11/2026-11-24",
-      "afterDate": "2026-11-30/2026-12-13",
-      "note": "Flat. New site live only since Dec 10.",
+      "afterDate": "2026-12-14/2026-12-27",
+      "note": "+23%. Includes Christmas week.",
       "private": false
     },
     {
       "metric": "Times shown in Google Search (14 days)",
       "before": 3112,
-      "after": 3452,
+      "after": 6853,
       "unit": "impressions",
       "betterWhen": "higher",
       "beforeDate": "2026-11-11/2026-11-24",
-      "afterDate": "2026-11-30/2026-12-13",
-      "note": "+11%",
+      "afterDate": "2026-12-14/2026-12-27",
+      "note": "+120%. The new pages show for many more searches.",
       "private": false
     },
     {
       "metric": "Non-brand searches showing the site (14 days)",
       "before": 769,
-      "after": 926,
+      "after": 1913,
       "unit": "impressions",
       "betterWhen": "higher",
       "beforeDate": "2026-11-11/2026-11-24",
-      "afterDate": "2026-11-30/2026-12-13",
-      "note": "Searches without the word Meraki. +20%",
+      "afterDate": "2026-12-14/2026-12-27",
+      "note": "Searches without the word Meraki. +149%",
       "private": false
     },
     {
       "metric": "Clicks from Google Search, weekly",
       "before": 414,
-      "after": 566,
+      "after": 476,
       "unit": "clicks per week",
       "betterWhen": "higher",
       "beforeDate": "2026-11-16/2026-11-22",
-      "afterDate": "2026-12-14/2026-12-20",
-      "note": "+37% on the Nov 16–22 week; best week so far.",
+      "afterDate": "2026-12-21/2026-12-27",
+      "note": "+15% on the Nov 16–22 week, even with Christmas in it. Best week so far: Dec 14–20, 566 clicks.",
       "private": false
     },
     {
       "metric": "Website visits per day",
-      "before": 151.3,
-      "after": 199.9,
+      "before": 159.7,
+      "after": 187.5,
       "unit": "sessions per day",
       "betterWhen": "higher",
-      "beforeDate": "2026-11-16/2026-11-22",
-      "afterDate": "2026-12-07/2026-12-13",
-      "note": "+32%",
+      "beforeDate": "2026-11-14/2026-12-09",
+      "afterDate": "2026-12-11/2026-12-27",
+      "note": "+17%. Every full day on the new site against the old site.",
       "private": false
     },
     {
@@ -466,41 +466,41 @@
       "unit": "%",
       "betterWhen": "higher",
       "beforeDate": "2026-11-29",
-      "afterDate": "2026-12-21",
+      "afterDate": "2026-12-28",
       "note": "Unchanged since Dec 14.",
       "private": false
     },
     {
       "metric": "Google profile health score, Newburyport (Localo)",
       "before": 39,
-      "after": 61,
+      "after": 65,
       "unit": "%",
       "betterWhen": "higher",
       "beforeDate": "2026-11-29",
-      "afterDate": "2026-12-20",
-      "note": "Unchanged since Dec 13.",
+      "afterDate": "2026-12-27",
+      "note": "Up from 61 on Dec 20, after new photos.",
       "private": false
     },
     {
       "metric": "Map rank for \"nails newburyport\" (Newburyport)",
       "before": 4,
-      "after": 3,
+      "after": 4,
       "unit": "rank among nearby salons",
       "betterWhen": "lower",
       "beforeDate": "2026-11-29",
-      "afterDate": "2026-12-23",
-      "note": "Was 2 on Dec 13; 3–4 since Dec 18. Rank among nearby competitors in Localo.",
+      "afterDate": "2026-12-27",
+      "note": "Moves between 3 and 4 since Dec 18; was 2 on Dec 13. Rank among nearby salons in Localo.",
       "private": false
     },
     {
       "metric": "Map rank for \"nail salon newburyport\" (Newburyport)",
       "before": 4,
-      "after": 3,
+      "after": 4,
       "unit": "rank among nearby salons",
       "betterWhen": "lower",
       "beforeDate": "2026-11-29",
-      "afterDate": "2026-12-23",
-      "note": "Was 2 on Dec 13; 3–4 since Dec 18. Rank among nearby competitors in Localo.",
+      "afterDate": "2026-12-27",
+      "note": "Moves between 3 and 4 since Dec 18; was 2 on Dec 13. Rank among nearby salons in Localo.",
       "private": false
     },
     {
@@ -510,8 +510,8 @@
       "unit": "rank among nearby salons",
       "betterWhen": "lower",
       "beforeDate": "2026-11-29",
-      "afterDate": "2026-12-23",
-      "note": "Was 2 on Dec 13; 3–4 since Dec 18. Rank among nearby competitors in Localo.",
+      "afterDate": "2026-12-27",
+      "note": "Unchanged on Dec 27. Rank among nearby salons in Localo.",
       "private": false
     },
     {
@@ -521,8 +521,8 @@
       "unit": "rank among nearby salons",
       "betterWhen": "lower",
       "beforeDate": "2026-11-29",
-      "afterDate": "2026-12-23",
-      "note": "Unchanged at 3 since Dec 11.",
+      "afterDate": "2026-12-28",
+      "note": "Unchanged at 3 since Dec 11. Rank among nearby salons in Localo.",
       "private": false
     },
     {
@@ -532,7 +532,7 @@
       "unit": "reviews (4.7★)",
       "betterWhen": "higher",
       "beforeDate": "2026-11-23",
-      "afterDate": "2026-12-12",
+      "afterDate": "2026-12-28",
       "note": "No new reviews since October.",
       "private": false
     },
@@ -543,7 +543,7 @@
       "unit": "reviews (4.2★)",
       "betterWhen": "higher",
       "beforeDate": "2026-11-23",
-      "afterDate": "2026-12-12",
+      "afterDate": "2026-12-27",
       "note": "No new reviews since October.",
       "private": false
     },
@@ -554,7 +554,7 @@
       "unit": "%",
       "betterWhen": "higher",
       "beforeDate": "2026-11-29",
-      "afterDate": "2026-12-14",
+      "afterDate": "2026-12-27",
       "note": "Approved replies not posted yet.",
       "private": false
     },
@@ -572,56 +572,56 @@
     {
       "metric": "Website visits per week",
       "before": 1147,
-      "after": 1451,
+      "after": 1278,
       "unit": "sessions per week",
       "betterWhen": "higher",
       "beforeDate": "2026-11-19/2026-12-09",
-      "afterDate": "2026-12-16/2026-12-22",
-      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +27%. Public website only.",
+      "afterDate": "2026-12-21/2026-12-27",
+      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +11%. After = Christmas week.",
       "private": false
     },
     {
       "metric": "New visitors per week",
       "before": 522,
-      "after": 739,
+      "after": 661,
       "unit": "new users per week",
       "betterWhen": "higher",
       "beforeDate": "2026-11-19/2026-12-09",
-      "afterDate": "2026-12-16/2026-12-22",
-      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +42%",
+      "afterDate": "2026-12-21/2026-12-27",
+      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +27%. After = Christmas week.",
       "private": false
     },
     {
-      "metric": "Visits from Google Search per week",
+      "metric": "Visits from search engines per week",
       "before": 595,
-      "after": 895,
+      "after": 709,
       "unit": "sessions per week",
       "betterWhen": "higher",
       "beforeDate": "2026-11-19/2026-12-09",
-      "afterDate": "2026-12-16/2026-12-22",
-      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +50%",
+      "afterDate": "2026-12-21/2026-12-27",
+      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +19%. After = Christmas week. All search engines; nearly all is Google.",
       "private": false
     },
     {
       "metric": "Clicks to book per week",
       "before": 634,
-      "after": 918,
+      "after": 711,
       "unit": "clicks per week",
       "betterWhen": "higher",
       "beforeDate": "2026-11-19/2026-12-09",
-      "afterDate": "2026-12-16/2026-12-22",
-      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. The later week is the one before Christmas. Corrected Dec 29: booking links only, on both sites.",
+      "afterDate": "2026-12-21/2026-12-27",
+      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. After = Christmas week. The week before had 855. Corrected Dec 29: booking links only, on both sites.",
       "private": false
     },
     {
       "metric": "Clicks from Google Search per day",
       "before": 56,
-      "after": 81,
+      "after": 68,
       "unit": "clicks per day",
       "betterWhen": "higher",
       "beforeDate": "2026-11-19/2026-12-09",
-      "afterDate": "2026-12-14/2026-12-20",
-      "note": "+44%. Uses Dec 14–20, the latest settled week; Dec 16–22 reads about 83 a day but Dec 22 was still being counted on Dec 23.",
+      "afterDate": "2026-12-21/2026-12-27",
+      "note": "Before = weekly average of Nov 19–25, Nov 26–Dec 2, Dec 3–9. +21%. After = Christmas week.",
       "private": false
     }
   ],
@@ -679,7 +679,7 @@
       "bookClicks": 749,
       "phoneClicks": 13,
       "sessions": 1371,
-      "note": "New site live from Dec 10; Google profile fixes live Dec 11. Visits now count the public website only (the earlier 1,399 included test hosts). Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links. Dec 10 mixes both sites."
+      "note": "New site live from Dec 10; Google profile fixes live Dec 11. Visits now count the public website only (the earlier 1,399 included test hosts). Clicks to book corrected Dec 29 (was 713): it now leaves out gift card links and includes guests the countdown sends on. Dec 10 mixes both sites."
     },
     {
       "weekStart": "2026-12-14",
@@ -690,7 +690,18 @@
       "bookClicks": 855,
       "phoneClicks": 33,
       "sessions": 1364,
-      "note": "First full week on the new site. Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links. Average position is pulled down by new non-brand showings, not lost brand rankings."
+      "note": "First full week on the new site. Average position is pulled down by new general searches, not lost brand rankings. Clicks to book corrected Dec 29 (was 749): it now leaves out gift card links and includes guests the countdown sends on."
+    },
+    {
+      "weekStart": "2026-12-21",
+      "weekEnd": "2026-12-27",
+      "clicks": 476,
+      "impressions": 3504,
+      "avgPosition": 10.9,
+      "bookClicks": 711,
+      "phoneClicks": 26,
+      "sessions": 1278,
+      "note": "Christmas week: Dec 24 and 25 brought 227 visits together, against about 210 a day on the other five days."
     }
   ],
   "monthly": [
@@ -712,17 +723,17 @@
     {
       "month": "2026-12",
       "start": "2026-12-01",
-      "end": "2026-12-13",
-      "days": 13,
-      "clicks": 792,
-      "impressions": 3242,
-      "avgPosition": 8.1,
-      "clicksPerDay": 60.9,
-      "bookClicks": 1260,
-      "bookClicksPerDay": 96.9,
-      "phoneClicks": 13,
-      "sessionsPerDay": 179.2,
-      "note": "Month to date, 13 days. Compare per-day figures."
+      "end": "2026-12-27",
+      "days": 27,
+      "clicks": 1834,
+      "impressions": 10095,
+      "avgPosition": 9.1,
+      "clicksPerDay": 67.9,
+      "bookClicks": 2826,
+      "bookClicksPerDay": 104.7,
+      "phoneClicks": 72,
+      "sessionsPerDay": 177.9,
+      "note": "Month to date, 27 days; the new site from Dec 10. Phone taps are counted from Dec 10. Clicks to book leave out gift card links. Compare per-day figures."
     }
   ],
   "keywords": [
@@ -1119,6 +1130,12 @@
           "rank_among_competitors": 1,
           "visibility_0_100": 22,
           "avg_map_position": 16.4
+        },
+        {
+          "date": "2026-12-28",
+          "rank_among_competitors": 1,
+          "visibility_0_100": 22,
+          "avg_map_position": 16.4
         }
       ]
     },
@@ -1160,6 +1177,12 @@
           "date": "2026-12-23",
           "rank_among_competitors": 1,
           "visibility_0_100": 25,
+          "avg_map_position": 16.1
+        },
+        {
+          "date": "2026-12-28",
+          "rank_among_competitors": 1,
+          "visibility_0_100": 24,
           "avg_map_position": 16.1
         }
       ]
@@ -1203,6 +1226,12 @@
           "rank_among_competitors": 3,
           "visibility_0_100": 79,
           "avg_map_position": 3.1
+        },
+        {
+          "date": "2026-12-28",
+          "rank_among_competitors": 3,
+          "visibility_0_100": 80,
+          "avg_map_position": 3.1
         }
       ]
     },
@@ -1245,6 +1274,12 @@
           "rank_among_competitors": 3,
           "visibility_0_100": 85,
           "avg_map_position": 3.5
+        },
+        {
+          "date": "2026-12-28",
+          "rank_among_competitors": 3,
+          "visibility_0_100": 86,
+          "avg_map_position": 3.35
         }
       ]
     },
@@ -1293,6 +1328,12 @@
           "rank_among_competitors": 3,
           "visibility_0_100": 38,
           "avg_map_position": 13.6
+        },
+        {
+          "date": "2026-12-27",
+          "rank_among_competitors": 3,
+          "visibility_0_100": 38,
+          "avg_map_position": 13.3
         }
       ]
     },
@@ -1340,6 +1381,12 @@
           "date": "2026-12-23",
           "rank_among_competitors": 3,
           "visibility_0_100": 80,
+          "avg_map_position": 3.6
+        },
+        {
+          "date": "2026-12-27",
+          "rank_among_competitors": 4,
+          "visibility_0_100": 78,
           "avg_map_position": 3.6
         }
       ]
@@ -1389,6 +1436,12 @@
           "rank_among_competitors": 3,
           "visibility_0_100": 79,
           "avg_map_position": 3.6
+        },
+        {
+          "date": "2026-12-27",
+          "rank_among_competitors": 4,
+          "visibility_0_100": 75,
+          "avg_map_position": 3.7
         }
       ]
     },
@@ -1437,6 +1490,12 @@
           "rank_among_competitors": 3,
           "visibility_0_100": 91,
           "avg_map_position": 3.1
+        },
+        {
+          "date": "2026-12-27",
+          "rank_among_competitors": 3,
+          "visibility_0_100": 91,
+          "avg_map_position": 3.2
         }
       ]
     },
@@ -1485,6 +1544,12 @@
           "rank_among_competitors": 4,
           "visibility_0_100": 78,
           "avg_map_position": 4
+        },
+        {
+          "date": "2026-12-27",
+          "rank_among_competitors": 2,
+          "visibility_0_100": 90,
+          "avg_map_position": 2.6
         }
       ]
     }
@@ -1529,23 +1594,43 @@
     {
       "date": "2026-12-11",
       "label": "Home page speed fix (score 100)"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "Salon pages’ Book buttons go straight to that salon"
+    },
+    {
+      "date": "2026-12-19",
+      "label": "Finished online bookings counted"
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Website and booking site linked in Google Analytics"
+    },
+    {
+      "date": "2026-12-26",
+      "label": "Prices and page wording updated"
+    },
+    {
+      "date": "2026-12-29",
+      "label": "Service list and touch-up window updated"
     }
   ],
   "next": [
     "Post the approved review replies, a few each day.",
     "Ask happy clients for new Google reviews; there have been none since October.",
-    "Post weekly on both Google profiles and add photos.",
-    "Fix the wrong business details found on other listing sites (old suite number, wrong address, massage).",
-    "Give the changes about four weeks, then measure again in early January."
+    "Post on both Google profiles and keep adding photos, Newburyport first.",
+    "Compare a normal week with Christmas week: Jan 4–10 is the first full one without a holiday.",
+    "Repeat the map scans in early January, once approved."
   ],
   "caveats": [
-    "The new site has been live only since Dec 10, so the 'after' numbers cover 3–4 days.",
-    "Search data starts Nov 11 and visit data Nov 13, so both months are partial; compare per day.",
-    "Google's profile numbers lag 2–3 days and the profile fixes need weeks to show; the first fair check is around Jan 8, 2027.",
-    "Booking and phone goals only exist from Dec 11; the earlier numbers are outbound clicks to Meevo.",
+    "The “after” numbers start Dec 11 and include the holiday rush and Christmas week. Give the new site a normal January before judging it.",
+    "Search data starts Nov 11 and visit data Nov 13, so November is partial; compare per day.",
+    "Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links.",
+    "Finished online bookings are a minimum, because some visitors block tracking.",
+    "Google’s profile numbers lag 2–3 days and the profile fixes need weeks to show; the first fair check is around Jan 8, 2027.",
     "Average position drops when new pages start showing for new searches, even if nothing got worse.",
-    "Mid-December holiday traffic swings for reasons unrelated to SEO.",
-    "Fresh map-grid scans and new keyword data need paid credits and are on hold until Justin approves them."
+    "Fresh Local Falcon map scans and new keyword data need paid credits and wait for approval."
   ],
   "whereWeShowUp": {
     "title": "Where we show up",
@@ -2097,56 +2182,53 @@
     "title": "Conversions (booking and phone taps)",
     "private": false,
     "windows": {
-      "prevWeek": "2026-11-30/2026-12-06 (old site)",
-      "thisWeek": "2026-12-07/2026-12-14 (mixed: new site from Dec 10)",
-      "newSiteOnly": "2026-12-11/2026-12-13",
-      "latestWeek": "2026-12-14/2026-12-20 (new site, full week)"
+      "oldSite": "2026-11-14/2026-12-09 (old site)",
+      "newSite": "2026-12-11/2026-12-27 (new site)",
+      "prevWeek": "2026-12-14/2026-12-20 (new site)",
+      "thisWeek": "2026-12-21/2026-12-27 (new site, Christmas week)",
+      "newSiteOnly": "2026-12-11/2026-12-27",
+      "latestWeek": "2026-12-21/2026-12-27 (Christmas week)"
     },
     "pctChange": [
       {
-        "metric": "Book taps per day",
-        "change": "+35%",
-        "compare": "Dec 14–20 vs Dec 11–13 (new site both)"
+        "metric": "Website visits per day",
+        "change": "+17%",
+        "compare": "188 a day (Dec 11–27) vs 160 (Nov 14–Dec 9)"
+      },
+      {
+        "metric": "Book taps, week",
+        "change": "−17%",
+        "compare": "711 (Dec 21–27, Christmas week) vs 855 (Dec 14–20)"
       },
       {
         "metric": "Phone taps, week",
-        "change": "+154%",
-        "compare": "33 (Dec 14–20) vs 13 (Dec 7–13, tracked from Dec 11)"
+        "change": "−21%",
+        "compare": "26 (Dec 21–27) vs 33 (Dec 14–20)"
       },
       {
-        "metric": "Website visits per day",
-        "change": "+19%",
-        "compare": "new site Dec 11–13 vs old site Nov 30–Dec 6"
-      },
-      {
-        "metric": "Website visits, week total",
-        "change": "+28%",
-        "compare": "Dec 7–13 vs Nov 30–Dec 6"
-      },
-      {
-        "metric": "Phone taps",
+        "metric": "Finished online bookings",
         "change": "new",
-        "compare": "tracked since Dec 11, so there is no earlier number to compare"
+        "compare": "At least 245 in Dec 21–27. Tracking of finished bookings starts Dec 19, so there is no full week before it."
       },
       {
-        "metric": "Gift card purchases",
-        "change": "not measurable",
-        "compare": "sold inside Meevo; Google Analytics sees only the link tap"
+        "metric": "Gift card link taps",
+        "change": "new",
+        "compare": "counted since Dec 25: 4 taps"
       }
     ],
     "bySalon": {
-      "newburyportShareOfBookTaps": "69%",
-      "lynnfieldShareOfBookTaps": "31%",
-      "window": "2026-12-14/2026-12-20",
-      "note": "Book taps 592 Newburyport, 263 Lynnfield. Phone taps 26 Newburyport, 7 Lynnfield."
+      "newburyportShareOfBookTaps": "68%",
+      "lynnfieldShareOfBookTaps": "32%",
+      "window": "2026-12-21/2026-12-27",
+      "note": "Book taps 482 Newburyport, 229 Lynnfield. Phone taps 19 Newburyport, 7 Lynnfield."
     },
     "byChannel": {
-      "gbpNewburyport": "83%",
-      "gbpLynnfield": "82%",
-      "googleOrganic": "64%",
-      "direct": "50%",
-      "window": "2026-12-14/2026-12-20",
-      "note": "Key events per visit (one visit can have more than one). Google profile Website links: Newburyport 261 of 314 visits, Lynnfield 123 of 150. Other Google Search visits 212 of 333; direct 264 of 524."
+      "gbpNewburyport": "74%",
+      "gbpLynnfield": "80%",
+      "googleOrganic": "66%",
+      "direct": "40%",
+      "window": "2026-12-21/2026-12-27",
+      "note": "Book and phone taps per visit (one visit can have more than one). Google profile Website links: Newburyport 185 from 249 visits, Lynnfield 99 from 124. Other search visits 222 from 336; direct 208 from 523."
     },
     "reconciliation": {
       "bookClickPerDay": 111.4,
@@ -2157,14 +2239,11 @@
     "likelyCause": "From Dec 11 to 27, 52% of visits to the new site left for the booking page: 98 a day. On the old site, from Nov 14 to Dec 9, it was 49%: 78 a day. The new dates include the holiday rush, so this isn’t a clean test of the redesign.",
     "nextStep": "The recheck of the Dec 14 change is done. In the first full week after salon pages’ Book buttons went straight to that salon, 57% of visits left for the booking page; in Christmas week, 50%. Next check: Jan 4–10, the first full week without a holiday.",
     "caveats": [
-      "Mid-December holiday traffic swings for reasons unrelated to the website.",
-      "Key events were switched on partway through Dec 11, so channel and page rates for Dec 11 undercount.",
-      "The internal-traffic filter went Active this week, so Justin's own visits are now excluded. Launch-week testing (Dec 8–10) may still be in this week's totals.",
-      "purchase, close_convert_lead and qualify_lead didn't fire in either week. They're left over from Wix. Gift cards and bookings complete inside Meevo, which Google Analytics can't see.",
-      "A tap isn't a completed booking. Completed bookings need a Meevo report.",
-      "From Dec 23 all website counts filter to the public website host; earlier figures included a few test-host visits.",
-      "Finished online bookings (meevoBookings) are a separate line from Book taps. Never add the two.",
-      "Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links."
+      "The new site’s numbers start Dec 11 and include the holiday rush and Christmas week.",
+      "Booking clicks were corrected on Dec 29. Both sites now count every guest who left for the booking page, without gift card links.",
+      "A tap isn’t a finished booking. Finished online bookings are a separate line; never add the two.",
+      "Phone taps count only taps on the website, not calls made straight from the Google profiles.",
+      "All website counts are for the public website only."
     ],
     "rawCounts": {
       "prev": {
@@ -2471,7 +2550,151 @@
           }
         ],
         "filter": "hostName = www.merakispainc.com"
-      }
+      },
+      "weekDec21to27": {
+        "sessions": 1278,
+        "bookTapEvents": 711,
+        "phoneTaps": 26,
+        "bookTapsBySalon": {
+          "newburyport": 482,
+          "lynnfield": 229
+        },
+        "phoneTapsBySalon": {
+          "newburyport": 19,
+          "lynnfield": 7
+        },
+        "sessionsByChannel": {
+          "Organic Search": 709,
+          "Direct": 523,
+          "AI Assistant": 10,
+          "Referral": 29,
+          "Organic Social": 4,
+          "Unassigned": 1
+        },
+        "keyEventsByChannel": {
+          "Organic Search": 506,
+          "Direct": 208
+        },
+        "daily": [
+          {
+            "date": "2026-12-21",
+            "bookTaps": 174,
+            "phoneTaps": 11,
+            "sessions": 266
+          },
+          {
+            "date": "2026-12-22",
+            "bookTaps": 123,
+            "phoneTaps": 3,
+            "sessions": 191
+          },
+          {
+            "date": "2026-12-23",
+            "bookTaps": 92,
+            "phoneTaps": 7,
+            "sessions": 210
+          },
+          {
+            "date": "2026-12-24",
+            "bookTaps": 44,
+            "phoneTaps": 0,
+            "sessions": 115
+          },
+          {
+            "date": "2026-12-25",
+            "bookTaps": 44,
+            "phoneTaps": 0,
+            "sessions": 111
+          },
+          {
+            "date": "2026-12-26",
+            "bookTaps": 123,
+            "phoneTaps": 2,
+            "sessions": 182
+          },
+          {
+            "date": "2026-12-27",
+            "bookTaps": 111,
+            "phoneTaps": 3,
+            "sessions": 199
+          }
+        ],
+        "landingPages": [
+          {
+            "page": "/",
+            "sessions": 670,
+            "engaged": 435,
+            "keyEvents": 398
+          },
+          {
+            "page": "/locations/newburyport/",
+            "sessions": 281,
+            "engaged": 237,
+            "keyEvents": 209
+          },
+          {
+            "page": "/locations/lynnfield/",
+            "sessions": 146,
+            "engaged": 118,
+            "keyEvents": 111
+          },
+          {
+            "page": "/book/",
+            "sessions": 32,
+            "engaged": 6,
+            "keyEvents": 5
+          },
+          {
+            "page": "/services/nails-and-pedicures/",
+            "sessions": 24,
+            "engaged": 9,
+            "keyEvents": 7
+          },
+          {
+            "page": "/services/",
+            "sessions": 18,
+            "engaged": 8,
+            "keyEvents": 4
+          },
+          {
+            "page": "/gift-cards/",
+            "sessions": 14,
+            "engaged": 4,
+            "keyEvents": 1
+          },
+          {
+            "page": "/journal/",
+            "sessions": 11,
+            "engaged": 0,
+            "keyEvents": 0
+          },
+          {
+            "page": "/about/",
+            "sessions": 5,
+            "engaged": 2,
+            "keyEvents": 1
+          },
+          {
+            "page": "/locations/",
+            "sessions": 5,
+            "engaged": 1,
+            "keyEvents": 1
+          }
+        ],
+        "filter": "public website only"
+      },
+      "oldSiteNov14toDec9": {
+        "sessions": 4152,
+        "visitsThatLeftForBooking": 2036,
+        "bookingClicks": 2311
+      },
+      "newSiteDec11to27": {
+        "sessions": 3187,
+        "visitsThatLeftForBooking": 1672,
+        "bookTapEvents": 1838,
+        "phoneTaps": 70
+      },
+      "note": "Outbound figures in the older week blocks include gift card links and miss guests sent on by the countdown; use the Nov 14–Dec 9 and Dec 11–27 blocks to compare the two sites."
     }
   },
   "bookAndCall": {
@@ -3309,83 +3532,83 @@
         {
           "name": "Clicks (14 days)",
           "before": 844,
-          "now": 840,
-          "change": "flat (−0.5%)",
+          "now": 1042,
+          "change": "+23%",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Times shown (14 days)",
           "before": 3112,
-          "now": 3452,
-          "change": "+11%",
+          "now": 6853,
+          "change": "+120%",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Click rate",
           "before": "27.1%",
-          "now": "24.3%",
-          "change": "−2.8 points",
+          "now": "15.2%",
+          "change": "−11.9 points",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13",
+          "nowDate": "2026-12-14/2026-12-27",
           "note": "More showings in AI Overviews and for non-brand searches, which get clicked less."
         },
         {
           "name": "Average position (week)",
           "before": 5.8,
-          "now": 8.3,
-          "change": "−2.5 (lower is better)",
+          "now": 10.9,
+          "change": "−5.1 (lower is better)",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-16/2026-11-22",
-          "nowDate": "2026-12-14/2026-12-20",
+          "nowDate": "2026-12-21/2026-12-27",
           "note": "Brand searches are at position 1–2; the average falls because the site now shows for more non-brand searches (waxing, lash and town searches) further down."
         },
         {
           "name": "Non-brand clicks (14 days)",
           "before": 68,
-          "now": 74,
-          "change": "+9%",
+          "now": 71,
+          "change": "+4%",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Non-brand times shown (14 days)",
           "before": 769,
-          "now": 926,
-          "change": "+20%",
+          "now": 1913,
+          "change": "+149%",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Brand clicks / times shown (14 days, now)",
           "before": null,
-          "now": "577 / 1,251",
+          "now": "713 / 1,645",
           "change": "n/a",
           "source": "Search Console",
           "private": false,
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Clicks / times shown (week)",
-          "before": "486 / 2,006",
-          "now": "566 / 3,349",
-          "change": "+16% clicks, +67% times shown",
+          "before": "566 / 3,349",
+          "now": "476 / 3,504",
+          "change": "−16% clicks, +5% times shown",
           "source": "Search Console",
           "private": false,
-          "beforeDate": "2026-12-07/2026-12-13",
-          "nowDate": "2026-12-14/2026-12-20",
+          "beforeDate": "2026-12-14/2026-12-20",
+          "nowDate": "2026-12-21/2026-12-27",
           "note": "Click rate 24.2% → 16.9%: many more showings for searches we don’t win yet."
         }
       ],
@@ -3401,19 +3624,23 @@
         {
           "date": "2026-12-11",
           "done": "llms.txt and plain-text page copies live"
+        },
+        {
+          "date": "2026-12-26",
+          "done": "Page descriptions, prices and wording updated"
         }
       ],
       "next": [
         {
-          "action": "Recheck “meraki lynnfield” brand search position",
+          "action": "Recheck “nail salon newburyport” after the holidays",
           "owner": "SEO"
         },
         {
-          "action": "Write the next 3 service pages from the Nov 30 questions once the owner answers",
-          "owner": "copywriter"
+          "action": "Recheck whether Google has added the waxing page",
+          "owner": "SEO"
         }
       ],
-      "nextCheck": "2026-12-21",
+      "nextCheck": "2027-01-04",
       "needsDecision": "None"
     },
     {
@@ -3705,6 +3932,10 @@
         {
           "date": "2026-12-11",
           "done": "Old 2019–2020 posts deleted; Lynnfield holiday gift-card post fixed"
+        },
+        {
+          "date": "2026-12-27",
+          "done": "Newburyport photos went from 14 to 23; its Localo score rose from 61% to 65%"
         }
       ],
       "next": [
@@ -3721,7 +3952,7 @@
           "owner": "Justin"
         }
       ],
-      "nextCheck": "2026-12-18",
+      "nextCheck": "2027-01-04",
       "needsDecision": "Service area towns (Justin's yes). Next Local Falcon re-scan about Jan 8 (490 credits, Justin's yes)"
     },
     {
@@ -3872,7 +4103,7 @@
           "owner": "copywriter"
         }
       ],
-      "nextCheck": "2026-12-21",
+      "nextCheck": "2027-01-04",
       "needsDecision": "How replies are signed (Justin)"
     },
     {
@@ -4023,7 +4254,7 @@
           "owner": "copywriter"
         }
       ],
-      "nextCheck": "2026-12-18",
+      "nextCheck": "2027-01-08",
       "needsDecision": "Service area (Justin's yes)"
     },
     {
@@ -4092,7 +4323,7 @@
           "owner": "SEO"
         }
       ],
-      "nextCheck": "2026-12-21",
+      "nextCheck": "2027-01-04",
       "needsDecision": "Next Local Falcon re-scan about Jan 8 (490 credits, Justin's yes)"
     },
     {
@@ -4201,7 +4432,7 @@
           "owner": "SEO"
         }
       ],
-      "nextCheck": "2026-12-18",
+      "nextCheck": "2027-01-04",
       "needsDecision": "None"
     },
     {
@@ -4221,13 +4452,13 @@
       "metrics": [
         {
           "name": "Book taps per day",
-          "before": 90.7,
-          "now": 122.1,
-          "change": "+35%",
+          "before": 122.1,
+          "now": 101.6,
+          "change": "−17%",
           "source": "Google Analytics",
           "private": false,
-          "beforeDate": "2026-12-11/2026-12-13",
-          "nowDate": "2026-12-14/2026-12-20",
+          "beforeDate": "2026-12-14/2026-12-20",
+          "nowDate": "2026-12-21/2026-12-27",
           "note": "Book-tap event on the new site, both weeks."
         },
         {
@@ -4243,20 +4474,20 @@
         },
         {
           "name": "Phone taps (week)",
-          "before": 13,
-          "now": 33,
-          "change": "+20 taps",
+          "before": 33,
+          "now": 26,
+          "change": "−7 taps",
           "source": "Google Analytics",
           "private": false,
-          "nowDate": "2026-12-14/2026-12-20",
-          "beforeDate": "2026-12-07/2026-12-13",
-          "note": "Tracked since Dec 11, so the earlier week is short. Newburyport 26, Lynnfield 7."
+          "nowDate": "2026-12-21/2026-12-27",
+          "beforeDate": "2026-12-14/2026-12-20",
+          "note": "Two full weeks. In Dec 14–20 it was Newburyport 26, Lynnfield 7. Christmas falls in the later week."
         },
         {
           "name": "Book-button deep link to each salon",
           "before": "not yet",
-          "now": "live Dec 14; measuring",
-          "change": "live",
+          "now": "live Dec 14",
+          "change": "done",
           "source": "Manual check",
           "private": false,
           "note": "Each location page’s Book button goes straight to that salon’s booking page since Dec 14 (14:52 UTC). Rechecked Dec 29: 57% of visits left for the booking page in Dec 14–20 and 50% in Christmas week. Next check: Jan 4–10.",
@@ -4264,14 +4495,14 @@
           "nowDate": "2026-12-14"
         },
         {
-          "name": "Online bookings finished in Meevo (Dec 19–22)",
+          "name": "Online bookings finished (Dec 21–27)",
           "before": null,
-          "now": 174,
+          "now": "at least 245",
           "change": "new",
           "source": "Google Analytics",
           "private": false,
-          "nowDate": "2026-12-19/2026-12-22",
-          "note": "Counted from Dec 19, when the booking site started reporting. Its own line: never add it to Book taps. See “Bookings finished in Meevo”."
+          "nowDate": "2026-12-21/2026-12-27",
+          "note": "A minimum, because visitors who block tracking are missing. Tracking of finished bookings starts Dec 19. Its own line: never add it to Book taps. See “Bookings finished in Meevo”."
         }
       ],
       "doneSoFar": [
@@ -4286,22 +4517,34 @@
         {
           "date": "2026-12-14",
           "done": "Book buttons on each location page go straight to that salon’s booking page (live 14:52 UTC)"
+        },
+        {
+          "date": "2026-12-25",
+          "done": "Website and booking site linked in Google Analytics, so a finished booking shows where the visit began"
+        },
+        {
+          "date": "2026-12-25",
+          "done": "Gift card taps counted separately"
+        },
+        {
+          "date": "2026-12-29",
+          "done": "Booking count corrected on both sites; share of visits rechecked after the Dec 14 change"
         }
       ],
       "next": [
         {
-          "action": "Compare a normal week, Jan 4–10, with the old site",
+          "action": "First bookings-by-source report, once there is a full week of linked data",
           "owner": "SEO"
         }
       ],
-      "nextCheck": "2026-12-21",
+      "nextCheck": "2027-01-04",
       "needsDecision": "None"
     },
     {
       "id": "listings",
       "name": "Listings and citations",
       "what": "Whether Yelp, Apple Maps, Bing, Nextdoor, Foursquare and Facebook show the same name, address and phone as Google.",
-      "status": "not started",
+      "status": "needs work",
       "dataFrom": [
         "Manual check"
       ],
@@ -4347,11 +4590,11 @@
         {
           "name": "Apple Maps / Bing claimed",
           "before": null,
-          "now": "no / no",
+          "now": "Apple verified, listings in review / Bing not confirmed",
           "change": "n/a",
           "source": "Manual check",
           "private": false,
-          "nowDate": "2026-12-08"
+          "nowDate": "2026-12-26"
         }
       ],
       "doneSoFar": [
@@ -4366,27 +4609,27 @@
         {
           "date": "2026-12-12",
           "done": "The owner approved all six listings (free only) and named the account email"
+        },
+        {
+          "date": "2026-12-26",
+          "done": "Apple verified both salons; the Nextdoor duplicate was merged; two old Giftly pages were removed; corrections sent to BestProsInTown"
         }
       ],
       "next": [
         {
-          "action": "Claim Bing Places first (10 minutes, imports from Google)",
+          "action": "Check that Apple has approved both listings",
           "owner": "Justin"
         },
         {
-          "action": "Fix the wrong Lynnfield address on BestProsInTown",
+          "action": "Claim Bing Places (imports from Google)",
           "owner": "Justin"
         },
         {
-          "action": "Send the Giftly removal request (draft ready)",
-          "owner": "The owner"
-        },
-        {
-          "action": "Re-check each listing 2 weeks after it's fixed",
+          "action": "Re-check each listing 2 weeks after it’s fixed",
           "owner": "SEO"
         }
       ],
-      "nextCheck": "2026-12-28",
+      "nextCheck": "2027-01-05",
       "needsDecision": "None"
     },
     {
@@ -4404,42 +4647,42 @@
         {
           "name": "Times shown in Google AI Overviews / AI Mode (14 days)",
           "before": 521,
-          "now": 762,
-          "change": "+46%",
+          "now": 1554,
+          "change": "+198%",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Clicks from Google AI features (14 days)",
           "before": 14,
-          "now": 14,
-          "change": "0",
+          "now": 23,
+          "change": "+64%",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Share of all Google showings that were AI",
           "before": "17%",
-          "now": "22%",
-          "change": "+5 points",
+          "now": "23%",
+          "change": "+6 points",
           "source": "Search Console",
           "private": false,
           "beforeDate": "2026-11-11/2026-11-24",
-          "nowDate": "2026-11-30/2026-12-13"
+          "nowDate": "2026-12-14/2026-12-27"
         },
         {
           "name": "Visits from ChatGPT per day",
           "before": 0.7,
-          "now": 1.5,
+          "now": 1.4,
           "change": "about 2×",
           "source": "Google Analytics",
           "private": false,
           "beforeDate": "2026-11-13/2026-12-09",
-          "nowDate": "2026-12-10/2026-12-13"
+          "nowDate": "2026-12-21/2026-12-27"
         },
         {
           "name": "llms.txt and .md page copies",
@@ -4477,15 +4720,11 @@
       ],
       "next": [
         {
-          "action": "Fix the BestProsInTown address (AI tools repeat it)",
-          "owner": "Justin"
-        },
-        {
           "action": "Repeat the free manual ChatGPT test after the listings fixes",
           "owner": "SEO"
         }
       ],
-      "nextCheck": "2026-12-28",
+      "nextCheck": "2027-01-11",
       "needsDecision": "Local Falcon AI visibility scan (credits; Justin's yes)",
       "reuses": [
         "campaignWatch",
@@ -26475,6 +26714,7 @@
     "summaryFields": "avgRankWhenFound averages only the points where we show up; avgRankAll counts a miss as 21; top3SharePct is the share of all points where we're 1–3; top1Leader is the business that's #1 on the most points.",
     "freshScanCost": "Done Dec 14: 10 like-for-like grids, 490 credits (on Justin's yes). The next one, about Jan 8, needs Justin's yes again.",
     "headline": [
+      "Localo ranks, Dec 27–28 (the point-by-point maps below are still Dec 23): Newburyport rose from #4 to #2 on “spa newburyport” and slipped from #3 to #4 on “nail salon newburyport” and “nails newburyport”. The other two didn’t move. Lynnfield is unchanged on all four searches.",
       "Localo, Dec 23: Lynnfield’s rank among nearby competitors is unchanged since Dec 11 on all four tracked searches (#1 for “nail salon near me” and “pedicure near me”, #3 for both town-name searches). The town-name maps still haven’t recovered the drop between Nov 29 and Dec 11: top-3 share on “lynnfield nail salon” was 87% on Nov 29, 36% on Dec 11 and 38% on Dec 23; on “nail salon lynnfield” 85%, 51%, then 58%.",
       "Localo, Dec 23: Newburyport is one place lower than on Dec 13 on all five searches (#3 on four, #4 for “spa newburyport”), but back up one on “nail salon newburyport” and “nails newburyport” from Dec 18–20. Top-3 share fell on the town-name maps since Dec 13 (“nails newburyport” 78% → 36%, “nail salon newburyport” 59% → 41%), still above Nov 29.",
       "Local Falcon re-scan (Dec 14 vs Nov 23, same settings): Lynnfield — On the nail searches: fewer top-3 spots for nail salon, pedicure; top-3 spots about the same but shown at fewer points for gel nails. The drops are in the same direction as Localo's town-name maps (Nov 29 → Dec 11), so this looks like a real dip, not just noise, but it's three days after the Google profile changes went live; recheck before acting. Newburyport — On the nail searches: more top-3 spots for nail salon; top-3 spots about the same but shown at fewer points for gel nails; about the same for pedicure."
@@ -28173,94 +28413,121 @@
     ],
     "measure": "After a page gets its answer, recheck the same queries 4 weeks later in Search Console (query filter, same page): position and clicks should move. First recheck 2027-01-18 for anything shipped by Dec 21.",
     "thisWeek": {
-      "window": "2026-12-14/2026-12-20",
+      "window": "2026-12-21/2026-12-27",
       "distinctQueries": 386,
-      "eightPlusWordsCount": 89,
+      "eightPlusWordsCount": 102,
       "eightPlusWords": [
         {
-          "query": "how long does facial hair have to be to wax",
+          "query": "how long does leg hair have to be to wax",
           "words": 10,
-          "impressions": 7,
-          "clicks": 0,
-          "avgPosition": 8.1,
+          "impressions": 14,
+          "clicks": 1,
+          "avgPosition": 9.5,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 8.1
+          "bestPagePosition": 9.5
         },
         {
-          "query": "how long should facial hair be to wax",
-          "words": 8,
-          "impressions": 7,
+          "query": "how long does pubic hair have to be to wax",
+          "words": 10,
+          "impressions": 10,
           "clicks": 0,
-          "avgPosition": 13.1,
+          "avgPosition": 8.6,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 13.1
+          "bestPagePosition": 8.6
         },
         {
           "query": "how long does hair have to be to wax",
           "words": 9,
-          "impressions": 6,
+          "impressions": 10,
           "clicks": 0,
-          "avgPosition": 13.7,
+          "avgPosition": 9.4,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 13.7
+          "bestPagePosition": 9.4
         },
         {
           "query": "how long does your hair have to be to wax",
           "words": 10,
-          "impressions": 5,
+          "impressions": 8,
           "clicks": 0,
-          "avgPosition": 4.4,
+          "avgPosition": 18.8,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 4.4
+          "bestPagePosition": 18.8
         },
         {
-          "query": "how long does armpit hair have to be to wax",
-          "words": 10,
-          "impressions": 5,
+          "query": "how long should pubic hair be before waxing",
+          "words": 8,
+          "impressions": 7,
           "clicks": 0,
-          "avgPosition": 7,
+          "avgPosition": 54.7,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 7
-        },
-        {
-          "query": "when waxing, the hair should not be longer than:",
-          "words": 9,
-          "impressions": 4,
-          "clicks": 0,
-          "avgPosition": 14.5,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 14.5
-        },
-        {
-          "query": "when waxing the hair should not be longer than",
-          "words": 9,
-          "impressions": 4,
-          "clicks": 0,
-          "avgPosition": 16.8,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 16.8
-        },
-        {
-          "query": "how long should the hair be for waxing to be effective?",
-          "words": 11,
-          "impressions": 4,
-          "clicks": 0,
-          "avgPosition": 18.2,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 18.2
+          "bestPagePosition": 54.7
         },
         {
           "query": "how long should armpit hair be to wax",
           "words": 8,
-          "impressions": 3,
+          "impressions": 5,
           "clicks": 0,
-          "avgPosition": 4.3,
+          "avgPosition": 6.2,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 4.3
+          "bestPagePosition": 6.2
         },
         {
-          "query": "how long does upper lip hair need to be to wax",
-          "words": 11,
+          "query": "how long must virgin hair be in order to remove it with waxing",
+          "words": 13,
+          "impressions": 5,
+          "clicks": 0,
+          "avgPosition": 6.8,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 6.8
+        },
+        {
+          "query": "how long does leg hair need to be to wax",
+          "words": 10,
+          "impressions": 5,
+          "clicks": 0,
+          "avgPosition": 7.6,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 7.6
+        },
+        {
+          "query": "how long does facial hair have to be to wax",
+          "words": 10,
+          "impressions": 5,
+          "clicks": 0,
+          "avgPosition": 8.4,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 8.4
+        },
+        {
+          "query": "how long should leg hair be to wax",
+          "words": 8,
+          "impressions": 5,
+          "clicks": 0,
+          "avgPosition": 17.4,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 17.4
+        },
+        {
+          "query": "how long does hair need to be to wax",
+          "words": 9,
+          "impressions": 4,
+          "clicks": 0,
+          "avgPosition": 21.8,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 21.8
+        },
+        {
+          "query": "how long does the hair have to be to wax",
+          "words": 10,
+          "impressions": 4,
+          "clicks": 0,
+          "avgPosition": 27,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 27
+        },
+        {
+          "query": "how long to grow out armpit hair before waxing",
+          "words": 9,
           "impressions": 3,
           "clicks": 0,
           "avgPosition": 5.7,
@@ -28268,80 +28535,89 @@
           "bestPagePosition": 5.7
         },
         {
-          "query": "how long does facial hair need to be to wax",
+          "query": "how long does lip hair have to be to wax",
           "words": 10,
           "impressions": 3,
           "clicks": 0,
-          "avgPosition": 6.7,
+          "avgPosition": 6,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 6.7
+          "bestPagePosition": 6
+        },
+        {
+          "query": "how long does my pubic hair need to be to wax",
+          "words": 11,
+          "impressions": 3,
+          "clicks": 0,
+          "avgPosition": 7.3,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 7.3
         },
         {
           "query": "how long does bikini hair have to be to wax",
           "words": 10,
           "impressions": 3,
           "clicks": 0,
-          "avgPosition": 8,
+          "avgPosition": 12.3,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 8
+          "bestPagePosition": 12.3
         },
         {
-          "query": "how long must virgin hair be in order to remove it with waxing",
-          "words": 13,
+          "query": "when waxing, the hair should not be longer than:",
+          "words": 9,
           "impressions": 3,
           "clicks": 0,
-          "avgPosition": 8,
+          "avgPosition": 16,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 8
+          "bestPagePosition": 16
+        },
+        {
+          "query": "how long should hair be for bikini wax",
+          "words": 8,
+          "impressions": 3,
+          "clicks": 0,
+          "avgPosition": 18.7,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 18.7
+        },
+        {
+          "query": "how long should your pubic hair be to wax",
+          "words": 9,
+          "impressions": 3,
+          "clicks": 0,
+          "avgPosition": 19.3,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 19.3
+        },
+        {
+          "query": "how long should chin hair be to wax",
+          "words": 8,
+          "impressions": 3,
+          "clicks": 0,
+          "avgPosition": 26.7,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 26.7
         },
         {
           "query": "how long should leg hair be for waxing",
           "words": 8,
-          "impressions": 3,
+          "impressions": 2,
           "clicks": 0,
-          "avgPosition": 9,
+          "avgPosition": 3,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 9
+          "bestPagePosition": 3
         },
         {
-          "query": "how long should you wait after shaving to wax",
-          "words": 9,
-          "impressions": 3,
+          "query": "how long does your facial hair have to be to wax",
+          "words": 11,
+          "impressions": 2,
           "clicks": 0,
-          "avgPosition": 9,
+          "avgPosition": 3.5,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 9
+          "bestPagePosition": 3.5
         },
         {
-          "query": "how long should my armpit hair be to wax",
-          "words": 9,
-          "impressions": 3,
-          "clicks": 0,
-          "avgPosition": 9.3,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 9.3
-        },
-        {
-          "query": "how long does hair need to be to wax",
-          "words": 9,
-          "impressions": 3,
-          "clicks": 0,
-          "avgPosition": 10,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 10
-        },
-        {
-          "query": "how long does chin hair have to be to wax",
+          "query": "how long does hair have to be to be waxed",
           "words": 10,
-          "impressions": 3,
-          "clicks": 0,
-          "avgPosition": 20.7,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 20.7
-        },
-        {
-          "query": "how long to wait after shaving to wax",
-          "words": 8,
           "impressions": 2,
           "clicks": 0,
           "avgPosition": 4,
@@ -28349,17 +28625,35 @@
           "bestPagePosition": 4
         },
         {
-          "query": "how long must virgin hair be in order to remove it with waxing?",
-          "words": 13,
+          "query": "how long do hairs need to be to wax",
+          "words": 9,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 6,
+          "avgPosition": 4.5,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 6
+          "bestPagePosition": 4.5
         },
         {
-          "query": "how long do pubes have to be to wax",
-          "words": 9,
+          "query": "how long does your hair have to be for waxing",
+          "words": 10,
+          "impressions": 2,
+          "clicks": 0,
+          "avgPosition": 5.5,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 5.5
+        },
+        {
+          "query": "how long should facial hair be to wax",
+          "words": 8,
+          "impressions": 2,
+          "clicks": 0,
+          "avgPosition": 5.5,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 5.5
+        },
+        {
+          "query": "how long does upper lip hair need to be to wax",
+          "words": 11,
           "impressions": 2,
           "clicks": 0,
           "avgPosition": 6.5,
@@ -28367,7 +28661,7 @@
           "bestPagePosition": 6.5
         },
         {
-          "query": "how long does hair have to be to be waxed",
+          "query": "how long does armpit hair have to be to wax",
           "words": 10,
           "impressions": 2,
           "clicks": 0,
@@ -28376,8 +28670,8 @@
           "bestPagePosition": 7
         },
         {
-          "query": "how long does underarm hair need to be to wax",
-          "words": 10,
+          "query": "how long should my armpit hair be to wax",
+          "words": 9,
           "impressions": 2,
           "clicks": 0,
           "avgPosition": 7,
@@ -28385,8 +28679,26 @@
           "bestPagePosition": 7
         },
         {
-          "query": "how long does lip hair have to be to wax",
+          "query": "how much does gel x cost at a salon",
+          "words": 9,
+          "impressions": 2,
+          "clicks": 0,
+          "avgPosition": 7,
+          "bestPage": "/services/gel-x-full-set/",
+          "bestPagePosition": 7
+        },
+        {
+          "query": "how long does hair have to be for bikini wax",
           "words": 10,
+          "impressions": 2,
+          "clicks": 0,
+          "avgPosition": 7.5,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 7.5
+        },
+        {
+          "query": "how long to let leg hair grow before waxing",
+          "words": 9,
           "impressions": 2,
           "clicks": 0,
           "avgPosition": 8,
@@ -28394,8 +28706,8 @@
           "bestPagePosition": 8
         },
         {
-          "query": "how long does my facial hair need to be to wax",
-          "words": 11,
+          "query": "how long does your hair need to be for a bikini wax",
+          "words": 12,
           "impressions": 2,
           "clicks": 0,
           "avgPosition": 8.5,
@@ -28403,8 +28715,8 @@
           "bestPagePosition": 8.5
         },
         {
-          "query": "how long is too long for hair to be waxed",
-          "words": 10,
+          "query": "can leg hair be too long to wax",
+          "words": 8,
           "impressions": 2,
           "clicks": 0,
           "avgPosition": 9,
@@ -28412,70 +28724,70 @@
           "bestPagePosition": 9
         },
         {
-          "query": "how long does pubic hair have to be to wax",
-          "words": 10,
+          "query": "what is the minimum length of hair on the body for waxing to be effective",
+          "words": 15,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 10,
+          "avgPosition": 9,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 10
+          "bestPagePosition": 9
         },
         {
-          "query": "how long do i need to stop shaving for so i can",
-          "words": 12,
-          "impressions": 2,
-          "clicks": 0,
-          "avgPosition": 11,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 11
-        },
-        {
-          "query": "how long does your hair need to be to wax it",
+          "query": "how long does hair have to be for a brazilian wax",
           "words": 11,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 15.5,
+          "avgPosition": 15,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 15.5
+          "bestPagePosition": 15
         },
         {
-          "query": "how long should hair be for brazilian wax",
-          "words": 8,
-          "impressions": 2,
-          "clicks": 0,
-          "avgPosition": 26.5,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 26.5
-        },
-        {
-          "query": "how long should your bikini hair be for waxing",
-          "words": 9,
-          "impressions": 2,
-          "clicks": 0,
-          "avgPosition": 26.5,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 26.5
-        },
-        {
-          "query": "how long does bikini hair need to be to wax",
+          "query": "how long does hair have to be to get waxed",
           "words": 10,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 33,
+          "avgPosition": 17,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 33
+          "bestPagePosition": 17
         },
         {
-          "query": "how long should underarm hair be to wax",
+          "query": "how long does chin hair need to be to wax",
+          "words": 10,
+          "impressions": 2,
+          "clicks": 0,
+          "avgPosition": 26,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 26
+        },
+        {
+          "query": "how long does chin hair have to be to wax",
+          "words": 10,
+          "impressions": 2,
+          "clicks": 0,
+          "avgPosition": 28,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 28
+        },
+        {
+          "query": "how long should bikini hair be to wax",
           "words": 8,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 33.5,
+          "avgPosition": 29.5,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 33.5
+          "bestPagePosition": 29.5
         },
         {
-          "query": "how long does underarm hair have to be to wax",
+          "query": "how long do leg hairs have to be to wax",
+          "words": 10,
+          "impressions": 2,
+          "clicks": 0,
+          "avgPosition": 30.5,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 30.5
+        },
+        {
+          "query": "how long does hair need to be for bikini wax",
           "words": 10,
           "impressions": 2,
           "clicks": 0,
@@ -28484,43 +28796,34 @@
           "bestPagePosition": 35
         },
         {
-          "query": "how long should i not shave before waxing",
-          "words": 8,
-          "impressions": 2,
-          "clicks": 0,
-          "avgPosition": 50,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 50
-        },
-        {
-          "query": "how long does leg hair have to be to wax",
+          "query": "how long does leg hair need to be for waxing",
           "words": 10,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 50.5,
+          "avgPosition": 52.5,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 50.5
+          "bestPagePosition": 52.5
         },
         {
-          "query": "how long does leg hair need to be to wax",
-          "words": 10,
+          "query": "how long should my hair be for brazilian wax",
+          "words": 9,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 69.5,
+          "avgPosition": 56,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 69.5
+          "bestPagePosition": 56
         },
         {
-          "query": "how long should leg hair be to wax",
-          "words": 8,
+          "query": "how long does hair need to be for brazilian",
+          "words": 9,
           "impressions": 2,
           "clicks": 0,
-          "avgPosition": 73,
+          "avgPosition": 62.5,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 73
+          "bestPagePosition": 62.5
         },
         {
-          "query": "for a bikini wax how long should hair be",
+          "query": "how long do hairs have to be to wax",
           "words": 9,
           "impressions": 1,
           "clicks": 0,
@@ -28529,26 +28832,8 @@
           "bestPagePosition": 1
         },
         {
-          "query": "how long do you have to wait to wax after shaving",
-          "words": 11,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 1,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 1
-        },
-        {
-          "query": "how long does hair need to be for brazilian wax",
+          "query": "how long is too long for hair to be waxed",
           "words": 10,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 1,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 1
-        },
-        {
-          "query": "how long does hair need to grow before you can wax again in the united states?",
-          "words": 16,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 1,
@@ -28565,71 +28850,53 @@
           "bestPagePosition": 1
         },
         {
-          "query": "how long should you wait to wax after shaving",
-          "words": 9,
+          "query": "is 14 days of pubic hair growth enough to get a brazilian wax",
+          "words": 13,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 1,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
           "bestPagePosition": 1
-        },
-        {
-          "query": "how many days after shaving can i wax",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 1,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 1
-        },
-        {
-          "query": "how many days after shaving can you wax",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 1,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 1
-        },
-        {
-          "query": "how often do gel nails need to be redone",
-          "words": 9,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 2,
-          "bestPage": "/journal/gel-manicure-aftercare/",
-          "bestPagePosition": 2
-        },
-        {
-          "query": "why are my nails burning after getting them done",
-          "words": 9,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 2,
-          "bestPage": "/journal/gel-manicure-aftercare/",
-          "bestPagePosition": 2
-        },
-        {
-          "query": "how much is a gel manicure near me",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 3,
-          "bestPage": "/journal/gel-manicure-aftercare/",
-          "bestPagePosition": 3
         },
         {
           "query": "lash lift and tint near me open now",
           "words": 8,
           "impressions": 1,
           "clicks": 0,
+          "avgPosition": 1,
+          "bestPage": "/locations/newburyport/",
+          "bestPagePosition": 1
+        },
+        {
+          "query": "can i put socks on after a gel pedicure",
+          "words": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 2,
+          "bestPage": "/journal/gel-manicure-aftercare/",
+          "bestPagePosition": 2
+        },
+        {
+          "query": "can you put socks and shoes on after gel pedicure",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 2,
+          "bestPage": "/journal/gel-manicure-aftercare/",
+          "bestPagePosition": 2
+        },
+        {
+          "query": "how long does leg hair have to be for waxing",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
           "avgPosition": 3,
-          "bestPage": "/locations/newburyport/?utm_source=google&utm_medium=organic&utm_campaign=gbp-website&utm_content=newburyport",
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
           "bestPagePosition": 3
         },
         {
-          "query": "how long do armpit hairs have to be to wax",
-          "words": 10,
+          "query": "how long do pubes have to be to wax",
+          "words": 9,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 4,
@@ -28637,8 +28904,8 @@
           "bestPagePosition": 4
         },
         {
-          "query": "how long does face hair need to be to wax",
-          "words": 10,
+          "query": "how long should your leg hair be to wax",
+          "words": 9,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 4,
@@ -28646,16 +28913,7 @@
           "bestPagePosition": 4
         },
         {
-          "query": "can hair be too long for bikini wax",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 5,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 5
-        },
-        {
-          "query": "how long does the hair have to be to wax",
+          "query": "how long do leg hairs need to be to wax",
           "words": 10,
           "impressions": 1,
           "clicks": 0,
@@ -28664,8 +28922,44 @@
           "bestPagePosition": 5
         },
         {
-          "query": "how long should armpit hair be before waxing",
+          "query": "how long is too long to wax hair",
           "words": 8,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 5,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 5
+        },
+        {
+          "query": "how long after gel nails can i wash my hands",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 6,
+          "bestPage": "/journal/gel-manicure-aftercare/",
+          "bestPagePosition": 6
+        },
+        {
+          "query": "how long does my facial hair need to be to wax",
+          "words": 11,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 6,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 6
+        },
+        {
+          "query": "how long does the hair need to be to wax",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 6,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 6
+        },
+        {
+          "query": "how long must virgin hair be in order to remove it with waxing?",
+          "words": 13,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 6,
@@ -28682,25 +28976,25 @@
           "bestPagePosition": 6
         },
         {
-          "query": "how long does chin hair need to be to wax",
-          "words": 10,
+          "query": "how much do gel x nails cost near me",
+          "words": 9,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 7,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPage": "/services/gel-x-full-set/",
           "bestPagePosition": 7
         },
         {
-          "query": "how much hair growth do you need for a wax",
-          "words": 10,
+          "query": "before waxing, trim any hair that is longer than __________ inch. select the correct response: 0.50 0.45 0.30 0.25",
+          "words": 19,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 7,
+          "avgPosition": 8,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 7
+          "bestPagePosition": 8
         },
         {
-          "query": "how long does hair need to be for a bikini wax",
+          "query": "how long does my leg hair have to be to wax",
           "words": 11,
           "impressions": 1,
           "clicks": 0,
@@ -28709,43 +29003,79 @@
           "bestPagePosition": 8
         },
         {
-          "query": "how long does my pubic hair need to be to wax",
+          "query": "how long should underarm hair be to wax",
+          "words": 8,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 8,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 8
+        },
+        {
+          "query": "how many weeks of hair growth before waxing",
+          "words": 8,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 8,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 8
+        },
+        {
+          "query": "how long does face hair have to be to wax",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 9,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 9
+        },
+        {
+          "query": "how long does hair need to be for brazilian wax",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 9,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 9
+        },
+        {
+          "query": "how long does my hair need to be to wax",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 9,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 9
+        },
+        {
+          "query": "how soon can i wash my hands after gel manicure",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 9,
+          "bestPage": "/journal/gel-manicure-aftercare/",
+          "bestPagePosition": 9
+        },
+        {
+          "query": "how long does hair have to be for wax",
+          "words": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 10,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 10
+        },
+        {
+          "query": "how long does my armpit hair need to be to wax",
           "words": 11,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 9,
+          "avgPosition": 10,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 9
+          "bestPagePosition": 10
         },
         {
-          "query": "how long should my hair be for a wax",
-          "words": 9,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 9,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 9
-        },
-        {
-          "query": "how long should the hair be to wax",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 9,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 9
-        },
-        {
-          "query": "how long should your hair be for brazilian wax",
-          "words": 9,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 9,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 9
-        },
-        {
-          "query": "can hair be too long to brazilian wax",
+          "query": "how long should my hair be to wax",
           "words": 8,
           "impressions": 1,
           "clicks": 0,
@@ -28754,79 +29084,97 @@
           "bestPagePosition": 10
         },
         {
-          "query": "how long after gel nails can i wash my hands",
+          "query": "how long should your hair be for a brazilian wax",
           "words": 10,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 10,
-          "bestPage": "/journal/gel-manicure-aftercare/",
-          "bestPagePosition": 10
-        },
-        {
-          "query": "how long should i wait after shaving to wax",
-          "words": 9,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 10,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
           "bestPagePosition": 10
         },
         {
-          "query": "how long to grow hair before brazilian wax",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 10,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 10
-        },
-        {
-          "query": "how long does hair have to be for bikini wax",
-          "words": 10,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 11,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 11
-        },
-        {
-          "query": "how long hair should be for bikini wax",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 11,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 11
-        },
-        {
-          "query": "how much hair growth is needed for waxing",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 12,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 12
-        },
-        {
-          "query": "for waxing to be effective, the hair should be at least how long?",
+          "query": "how long do i need to grow my hair for a brazilian wax",
           "words": 13,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 21,
+          "avgPosition": 11,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 21
+          "bestPagePosition": 11
         },
         {
-          "query": "how long should body hair be for waxing",
-          "words": 8,
+          "query": "how long does hair have to be to get a brazilian wax",
+          "words": 12,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 22,
+          "avgPosition": 11,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 22
+          "bestPagePosition": 11
         },
         {
-          "query": "how long to wait to wax after shaving",
+          "query": "how long does pubic hair need to be for waxing",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 11,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 11
+        },
+        {
+          "query": "how long does your hair need to be to wax",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 11,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 11
+        },
+        {
+          "query": "how much does a manicure and pedicure cost together",
+          "words": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 11,
+          "bestPage": "/services/nails-and-pedicures/",
+          "bestPagePosition": 11
+        },
+        {
+          "query": "how much hair do you need for a brazilian wax",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 11,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 11
+        },
+        {
+          "query": "when waxing the hair should not be longer than",
+          "words": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 16,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 16
+        },
+        {
+          "query": "how long does hair need to be to wax brazilian",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 26,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 26
+        },
+        {
+          "query": "how long should your hair be for a wax",
+          "words": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 26,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 26
+        },
+        {
+          "query": "how long hair need to be to wax",
           "words": 8,
           "impressions": 1,
           "clicks": 0,
@@ -28835,53 +29183,35 @@
           "bestPagePosition": 27
         },
         {
-          "query": "how long does hair need to be before waxing",
+          "query": "how long should my hair be for a wax",
           "words": 9,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 28,
+          "avgPosition": 30,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 28
+          "bestPagePosition": 30
         },
         {
-          "query": "how long should your hair be before waxing",
+          "query": "how long should my hair be before waxing",
           "words": 8,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 28,
+          "avgPosition": 35,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 28
+          "bestPagePosition": 35
         },
         {
-          "query": "how long should leg hair be before waxing",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 29,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 29
-        },
-        {
-          "query": "how long should your leg hair be to wax",
-          "words": 9,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 36,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 36
-        },
-        {
-          "query": "how long should hair be to wax bikini",
-          "words": 8,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 43,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 43
-        },
-        {
-          "query": "how long do leg hairs have to be to wax",
+          "query": "how long does hair have to be for a wax",
           "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 39,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 39
+        },
+        {
+          "query": "how long should your hair be for waxing",
+          "words": 8,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 46,
@@ -28889,17 +29219,35 @@
           "bestPagePosition": 46
         },
         {
-          "query": "how long does your hair need to be to wax",
+          "query": "how long should your hair be to wax",
+          "words": 8,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 46,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 46
+        },
+        {
+          "query": "how long does hair have to be for a brazilian",
           "words": 10,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 51,
+          "avgPosition": 47,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 51
+          "bestPagePosition": 47
         },
         {
-          "query": "how long should hair be for bikini wax",
+          "query": "how long to let hair grow before waxing",
           "words": 8,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 50,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 50
+        },
+        {
+          "query": "how long does your hair need to be for waxing",
+          "words": 10,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 54,
@@ -28907,8 +29255,44 @@
           "bestPagePosition": 54
         },
         {
-          "query": "how long should hair be before bikini wax",
+          "query": "how long should hair be for a brazilian wax",
+          "words": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 56,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 56
+        },
+        {
+          "query": "how long does bikini hair need to be to wax",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 57,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 57
+        },
+        {
+          "query": "how long does hair have to be to wax it",
+          "words": 10,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 57,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 57
+        },
+        {
+          "query": "how long should pubic hair be for waxing",
           "words": 8,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 57,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 57
+        },
+        {
+          "query": "how long does your hair have to be for a brazilian",
+          "words": 11,
           "impressions": 1,
           "clicks": 0,
           "avgPosition": 58,
@@ -28916,70 +29300,43 @@
           "bestPagePosition": 58
         },
         {
-          "query": "how long should your pubic hair be before waxing",
+          "query": "how long should your hair be for a brazilian",
           "words": 9,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 58,
+          "avgPosition": 59,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 58
+          "bestPagePosition": 59
         },
         {
-          "query": "how long does hair have to be to wax legs",
-          "words": 10,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 60,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 60
-        },
-        {
-          "query": "brazilian wax how long does hair have to be",
-          "words": 9,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 62,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 62
-        },
-        {
-          "query": "how long does pubic hair need to be to wax",
-          "words": 10,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 62,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 62
-        },
-        {
-          "query": "how long does armpit hair need to be to wax",
-          "words": 10,
-          "impressions": 1,
-          "clicks": 0,
-          "avgPosition": 69,
-          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 69
-        },
-        {
-          "query": "how long should chin hair be to wax",
+          "query": "how long must leg hair be to wax",
           "words": 8,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 79,
+          "avgPosition": 62,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 79
+          "bestPagePosition": 62
         },
         {
-          "query": "how long does your hair have to be for waxing",
-          "words": 10,
+          "query": "how long does hair have to be for brazilian",
+          "words": 9,
           "impressions": 1,
           "clicks": 0,
-          "avgPosition": 93,
+          "avgPosition": 66,
           "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
-          "bestPagePosition": 93
+          "bestPagePosition": 66
+        },
+        {
+          "query": "how long to let hair grow before bikini wax",
+          "words": 9,
+          "impressions": 1,
+          "clicks": 0,
+          "avgPosition": 66,
+          "bestPage": "/journal/how-long-should-hair-be-before-waxing/",
+          "bestPagePosition": 66
         }
       ],
-      "note": "Search Console only lists queries with enough searches; long questions are a sample. Most are “how long should hair be to wax” variants landing on the waxing journal article."
+      "note": "59 of these 102 long searches weren’t in the week before. Most ask how long hair should be before waxing, which the waxing article answers. Google hides rare searches, so the real number is higher."
     }
   },
   "servicePages": {
@@ -32639,9 +32996,9 @@
   "campaignWatch": {
     "what": "Every tagged (UTM) link we expect to bring visitors, and the first day Google Analytics showed each one. A link that stays 'not seen yet' after its owner says it's done is either not live or mistyped.",
     "source": "Google Analytics: sessions by session source, medium, campaign and ad content, by day.",
-    "window": "2026-12-10/2026-12-22",
-    "dataThrough": "2026-12-22",
-    "retrieved": "2026-12-23",
+    "window": "2026-12-10/2026-12-28",
+    "dataThrough": "2026-12-28",
+    "retrieved": "2026-12-29",
     "checkCadence": "Daily while any expected link is 'not seen yet' and its owner has said done; otherwise with the Monday report.",
     "expected": [
       {
@@ -32660,17 +33017,17 @@
         "owner": "Justin",
         "status": "seen",
         "firstSeen": "2026-12-10",
-        "lastSeen": "2026-12-22",
-        "daysSeen": 13,
+        "lastSeen": "2026-12-28",
+        "daysSeen": 19,
         "contentSeen": [
           "lynnfield",
           "newburyport"
         ],
         "setUp": "2026-12-10",
-        "sessions": 801,
+        "sessions": 1029,
         "sessionsByContent": {
-          "newburyport": 549,
-          "lynnfield": 252
+          "newburyport": 702,
+          "lynnfield": 327
         }
       },
       {
@@ -32689,15 +33046,18 @@
         "owner": "Justin",
         "status": "seen",
         "firstSeen": "2026-12-11",
-        "lastSeen": "2026-12-21",
-        "daysSeen": 9,
+        "lastSeen": "2026-12-25",
         "contentSeen": [
           "lynnfield",
           "newburyport"
         ],
         "setUp": "2026-12-10",
         "note": "Stays on /services/ for the whole A/B test (Justin, Dec 14), so it keeps feeding the test.",
-        "sessions": 16
+        "sessions": 18,
+        "sessionsByContent": {
+          "newburyport": 4,
+          "lynnfield": 14
+        }
       },
       {
         "id": "gbp-post-lynnfield",
@@ -32719,12 +33079,11 @@
         "owner": "Justin",
         "status": "seen",
         "firstSeen": "2026-12-11",
-        "lastSeen": "2026-12-22",
-        "daysSeen": 5,
+        "lastSeen": "2026-12-25",
         "contentSeen": [],
         "setUp": "2026-12-11",
-        "note": "One link per post, told apart by utm_content (holiday-gift-bonus, then holiday-gel-nails, review-go-to-salon, new-year-pedicure, facials-hydrafacials, acrylic-prices). Each post goes up only after the owner OKs its wording. The one live post (the gift card offer) carries utm_content=holiday-gift-bonus; its link was checked on Dec 23 and loads with every tag intact. The 8 visits seen Dec 11–22 all arrived without utm_content (4 landed on the home page, 1 on /gift-cards), so most probably came from an older link, not the current offer. Too few visits to act on.",
-        "sessions": 8
+        "note": "The live post is the gift card offer. All 12 visits arrived without the tag that names the post, so most probably came from an older link. Too few to act on.",
+        "sessions": 12
       },
       {
         "id": "gbp-post-newburyport",
@@ -32749,7 +33108,7 @@
         "daysSeen": 0,
         "contentSeen": [],
         "expectedFrom": null,
-        "note": "First Newburyport posts. utm_content per post: christmas-nails, last-minute-gift-cards, classic-lash-extensions, pedicure-review, what-to-expect. Each post goes up only after the owner OKs its wording. No live post yet: Newburyport posts have been on hold since Dec 15, so zero visits is expected, not a tracking problem."
+        "note": "No live post yet, so zero visits is expected. Each post goes up only after the owner OKs its wording."
       },
       {
         "id": "gbp-appointment",
@@ -32767,15 +33126,18 @@
         "owner": "Justin",
         "status": "seen",
         "firstSeen": "2026-12-15",
-        "lastSeen": "2026-12-21",
-        "daysSeen": 6,
+        "lastSeen": "2026-12-26",
         "contentSeen": [
           "lynnfield",
           "newburyport"
         ],
         "setUp": "2026-12-14",
         "note": "Edit profile, Booking, Links to your online booking tools (not Contact). Both salons switched from Meevo to the tagged /book/ link on Dec 14; the page opens with that salon already chosen. Seen from Dec 15, both salons.",
-        "sessions": 15
+        "sessions": 16,
+        "sessionsByContent": {
+          "newburyport": 13,
+          "lynnfield": 3
+        }
       },
       {
         "id": "instagram-bio",
@@ -32790,11 +33152,15 @@
         },
         "linksTo": "/",
         "owner": "The owner",
-        "status": "not seen yet",
-        "firstSeen": null,
-        "lastSeen": null,
-        "daysSeen": 0,
-        "contentSeen": []
+        "status": "seen",
+        "firstSeen": "2026-12-18",
+        "lastSeen": "2026-12-27",
+        "daysSeen": 5,
+        "contentSeen": [
+          "link_in_bio"
+        ],
+        "sessions": 5,
+        "note": "Seen with the tag Instagram adds by itself (ig / social / link_in_bio), not the tag we planned (instagram / social / profile / bio-link). The visits are counted either way."
       },
       {
         "id": "facebook-button",
@@ -32891,8 +33257,8 @@
       }
     ],
     "summary": {
-      "seen": 4,
-      "notSeenYet": 5,
+      "seen": 5,
+      "notSeenYet": 4,
       "planned": 2,
       "total": 11
     },
@@ -43069,12 +43435,12 @@
   },
   "meevoBookings": {
     "title": "Online bookings finished in Meevo",
-    "what": "Bookings completed on the Meevo booking site, reported into the same Google Analytics property since Dec 19. A Book tap on the website is someone starting to book; this is someone finishing.",
+    "what": "Bookings finished on the online booking site, counted in Google Analytics since Dec 19. A Book tap on the website is someone starting to book; this is someone finishing.",
     "source": "Google Analytics (booking-site host, “purchase” key event)",
     "private": false,
     "from": "2026-12-19",
-    "dataThrough": "2026-12-22",
-    "retrieved": "2026-12-23",
+    "dataThrough": "2026-12-28",
+    "retrieved": "2026-12-29",
     "daily": [
       {
         "date": "2026-12-19",
@@ -43091,11 +43457,36 @@
       {
         "date": "2026-12-22",
         "bookings": 42
+      },
+      {
+        "date": "2026-12-23",
+        "bookings": 35
+      },
+      {
+        "date": "2026-12-24",
+        "bookings": 20
+      },
+      {
+        "date": "2026-12-25",
+        "bookings": 18
+      },
+      {
+        "date": "2026-12-26",
+        "bookings": 45
+      },
+      {
+        "date": "2026-12-27",
+        "bookings": 30
+      },
+      {
+        "date": "2026-12-28",
+        "bookings": 26
       }
     ],
     "totals": {
-      "dec19to20": 77,
-      "dec19to22": 174
+      "dec19to27": 322,
+      "dec21to27": 245,
+      "dec19to28": 348
     },
     "sessions": {
       "window": "2026-12-19/2026-12-20",
@@ -43105,67 +43496,68 @@
       "googleOrganic": 2
     },
     "caveats": [
-      "Separate line: never add to website Book taps.",
-      "The booking site and the website aren’t linked as one site in Google Analytics yet, so booking visits show as coming from the website instead of the original source (Google, a profile link, etc.).",
-      "No salon split yet: the booking event doesn’t carry the salon.",
-      "Dec 22 may still rise slightly as late data arrives."
+      "A separate line: never add it to Book taps.",
+      "A minimum: visitors who block tracking are missing.",
+      "The website and the booking site have been linked in Google Analytics since the afternoon of Dec 25, so from Dec 26 a booking shows where the visit began, such as Google or a profile link. Before that, most show as coming from the website.",
+      "There is no salon split for finished bookings. Book taps, phone taps and the hand-off screen do have one.",
+      "Dec 28 may still rise slightly as late data arrives."
     ]
   },
   "weekReport": {
-    "window": "2026-12-14/2026-12-20",
-    "compareTo": "2026-12-07/2026-12-13",
+    "window": "2026-12-21/2026-12-27",
+    "compareTo": "2026-12-14/2026-12-20",
     "source": "Search Console",
     "private": false,
     "totals": {
       "clicks": [
-        486,
-        566
+        566,
+        476
       ],
       "impressions": [
-        2006,
-        3349
+        3349,
+        3504
       ],
       "clickRatePct": [
-        24.2,
-        16.9
+        16.9,
+        13.6
       ]
     },
     "byDevice": [
       {
         "device": "mobile",
         "clicks": [
-          367,
-          453
+          453,
+          383
         ],
         "impressions": [
-          1352,
-          2412
+          2412,
+          2442
         ]
       },
       {
         "device": "desktop",
         "clicks": [
-          116,
-          106
+          106,
+          91
         ],
         "impressions": [
-          636,
-          914
+          914,
+          1045
         ],
         "avgPosition": [
-          11.7,
-          15.4
+          15.4,
+          23.3
         ]
       },
       {
         "device": "tablet",
         "clicks": [
-          3,
-          7
+          7,
+          2
         ],
         "impressions": [
-          18,
-          23
+          23,
+          17
         ]
       }
     ],
@@ -43173,245 +43565,292 @@
       {
         "query": "meraki newburyport",
         "clicks": [
-          98,
-          101
+          101,
+          72
         ]
       },
       {
         "query": "meraki",
         "clicks": [
-          55,
-          73
+          73,
+          69
         ]
       },
       {
         "query": "meraki nails",
         "clicks": [
-          53,
-          63
+          63,
+          45
+        ]
+      },
+      {
+        "query": "meraki spa",
+        "clicks": [
+          34,
+          32
         ]
       },
       {
         "query": "meraki lynnfield",
         "clicks": [
-          19,
-          27
-        ],
-        "avgPosition": [
-          7.3,
-          1
+          27,
+          21
         ]
       },
       {
         "query": "meraki spa newburyport",
         "clicks": [
-          20,
-          25
+          25,
+          16
         ]
       },
       {
-        "query": "merakispa",
+        "query": "meraki spa lynnfield",
         "clicks": [
-          2,
-          5
+          12,
+          8
         ]
       },
       {
-        "query": "meraki nails lynnfield",
+        "query": "meraki newburyport ma",
         "clicks": [
-          0,
-          6
-        ],
-        "note": "new"
+          8,
+          10
+        ]
       },
       {
-        "query": "maraki spa",
+        "query": "meraki nails newburyport",
         "clicks": [
-          0,
-          3
-        ],
-        "note": "new misspelling"
+          6,
+          8
+        ]
+      },
+      {
+        "query": "meraki lynnfield ma",
+        "clicks": [
+          3,
+          7
+        ]
       }
     ],
     "watch": [
       {
         "query": "nail salon newburyport",
         "clicks": [
-          11,
-          7
+          7,
+          3
         ],
         "impressions": [
-          35,
-          50
+          50,
+          62
         ],
         "avgPosition": [
-          2.5,
-          2.9
+          2.9,
+          17.3
         ],
-        "note": "Shown more but clicked less; recheck Dec 28."
+        "note": "Shown more, but much lower on average. One week over Christmas; recheck Jan 4."
+      },
+      {
+        "query": "nails newburyport",
+        "clicks": [
+          7,
+          2
+        ],
+        "avgPosition": [
+          13.3,
+          8.3
+        ],
+        "note": "Higher on average, but fewer clicks."
       }
     ],
     "profileLinkShift": {
-      "what": "Google is replacing the old Wix home page with the tagged profile links in results.",
+      "what": "Most clicks come through the website links on the two Google profiles. The old site’s addresses are fading from results.",
       "pages": [
-        {
-          "page": "http://merakispainc.com/ (old)",
-          "clicksChange": -155
-        },
-        {
-          "page": "http://www.merakispainc.com/ (old)",
-          "clicksChange": -59
-        },
         {
           "page": "/locations/newburyport/ (profile Website link)",
           "clicks": [
-            124,
-            291
+            291,
+            230
+          ],
+          "impressions": [
+            810,
+            687
           ]
         },
         {
           "page": "/locations/lynnfield/ (profile Website link)",
           "clicks": [
-            50,
-            133
+            133,
+            102
+          ],
+          "impressions": [
+            457,
+            433
           ]
         },
         {
           "page": "/ (home)",
           "clicks": [
-            95,
-            121
+            121,
+            88
+          ],
+          "impressions": [
+            1390,
+            1319
           ]
         },
         {
-          "page": "/book/?location=newburyport (profile Booking link)",
+          "page": "/services/ (all services)",
           "clicks": [
             0,
-            5
+            1
           ],
           "impressions": [
-            0,
-            272
+            86,
+            457
+          ]
+        },
+        {
+          "page": "/nails (old address)",
+          "clicks": [
+            3,
+            0
+          ],
+          "impressions": [
+            568,
+            303
           ]
         }
       ]
     },
-    "note": "Pairs are [Dec 7–13, Dec 14–20]."
+    "note": "Pairs are [Dec 14–20, Dec 21–27]. Christmas falls in the later week."
   },
   "geo": {
     "title": "Where website visitors are",
-    "window": "2026-12-14/2026-12-20",
+    "window": "2026-12-21/2026-12-27",
     "source": "Google Analytics (city)",
     "private": false,
     "rows": [
       {
         "city": "Boston",
-        "sessions": 390,
-        "keyEvents": 260,
+        "sessions": 372,
+        "keyEvents": 220,
         "flag": "Google often labels the whole metro area as Boston"
       },
       {
         "city": "(not set)",
-        "sessions": 262,
-        "keyEvents": 138,
+        "sessions": 271,
+        "keyEvents": 137,
         "flag": "location not reported"
       },
       {
         "city": "Newburyport",
-        "sessions": 100,
-        "keyEvents": 90
-      },
-      {
-        "city": "Ashburn",
-        "sessions": 50,
-        "keyEvents": 30,
-        "flag": "data-center location (likely bots or cloud traffic)"
-      },
-      {
-        "city": "New Haven",
-        "sessions": 42,
-        "keyEvents": 32,
-        "flag": "far from both salons; likely network routing"
-      },
-      {
-        "city": "Alexandria",
-        "sessions": 31,
-        "keyEvents": 21,
-        "flag": "often a data-center or network location"
+        "sessions": 55,
+        "keyEvents": 39
       },
       {
         "city": "Singapore",
-        "sessions": 30,
+        "sessions": 51,
         "keyEvents": 0,
         "flag": "far away, no key events: likely bots"
       },
       {
-        "city": "Nashua",
-        "sessions": 24,
-        "keyEvents": 22
+        "city": "Ashburn",
+        "sessions": 43,
+        "keyEvents": 25,
+        "flag": "data-center location (likely bots or cloud traffic)"
+      },
+      {
+        "city": "Alexandria",
+        "sessions": 39,
+        "keyEvents": 24,
+        "flag": "often a data-center or network location"
+      },
+      {
+        "city": "New Haven",
+        "sessions": 28,
+        "keyEvents": 19,
+        "flag": "far from both salons; likely network routing"
+      },
+      {
+        "city": "Amesbury",
+        "sessions": 20,
+        "keyEvents": 16
       },
       {
         "city": "New York",
-        "sessions": 21,
-        "keyEvents": 14,
+        "sessions": 19,
+        "keyEvents": 13,
         "flag": "far from both salons; likely network routing"
       },
       {
         "city": "Newark",
-        "sessions": 21,
-        "keyEvents": 17,
+        "sessions": 18,
+        "keyEvents": 14,
         "flag": "far from both salons; likely network routing"
       },
       {
-        "city": "Lynnfield",
-        "sessions": 18,
-        "keyEvents": 19
+        "city": "Lynn",
+        "sessions": 15,
+        "keyEvents": 10
       },
       {
-        "city": "Newbury",
-        "sessions": 17,
-        "keyEvents": 16
-      },
-      {
-        "city": "Amesbury",
+        "city": "Beverly",
         "sessions": 14,
         "keyEvents": 14
       },
       {
-        "city": "Beverly",
-        "sessions": 13,
-        "keyEvents": 8
-      },
-      {
-        "city": "Lynn",
-        "sessions": 13,
-        "keyEvents": 7
-      },
-      {
-        "city": "West Newbury",
-        "sessions": 13,
-        "keyEvents": 10
-      },
-      {
-        "city": "Haverhill",
-        "sessions": 12,
-        "keyEvents": 6
-      },
-      {
-        "city": "Everett",
-        "sessions": 11,
-        "keyEvents": 4
-      },
-      {
-        "city": "Torrington",
-        "sessions": 10,
-        "keyEvents": 8,
+        "city": "Hartford",
+        "sessions": 14,
+        "keyEvents": 10,
         "flag": "far from both salons; likely network routing"
       },
       {
-        "city": "Peabody",
+        "city": "Lynnfield",
+        "sessions": 14,
+        "keyEvents": 13
+      },
+      {
+        "city": "Newbury",
+        "sessions": 12,
+        "keyEvents": 16
+      },
+      {
+        "city": "Haverhill",
+        "sessions": 10,
+        "keyEvents": 2
+      },
+      {
+        "city": "Nashua",
+        "sessions": 10,
+        "keyEvents": 8
+      },
+      {
+        "city": "West Newbury",
+        "sessions": 9,
+        "keyEvents": 10
+      },
+      {
+        "city": "Chicago",
+        "sessions": 8,
+        "keyEvents": 0,
+        "flag": "far away, no key events: likely bots"
+      },
+      {
+        "city": "Everett",
+        "sessions": 8,
+        "keyEvents": 2
+      },
+      {
+        "city": "Manchester",
         "sessions": 8,
         "keyEvents": 5
+      },
+      {
+        "city": "Miami",
+        "sessions": 8,
+        "keyEvents": 0,
+        "flag": "far away, no key events: likely bots"
       }
     ],
     "caveats": [
@@ -43423,12 +43862,12 @@
     "title": "Google profile checks (Localo audit)",
     "source": "Localo",
     "private": false,
-    "retrieved": "2026-12-23",
+    "retrieved": "2026-12-29",
     "salons": [
       {
         "salon": "lynnfield",
         "score": 65,
-        "auditDate": "2026-12-21",
+        "auditDate": "2026-12-28",
         "baseline": {
           "score": 44,
           "date": "2026-11-29"
@@ -43446,7 +43885,7 @@
           },
           {
             "check": "New reviews per month",
-            "value": "0 (nearby rivals 5.8)",
+            "value": "0 (nearby rivals 8.3)",
             "status": "error"
           },
           {
@@ -43503,8 +43942,8 @@
       },
       {
         "salon": "newburyport",
-        "score": 61,
-        "auditDate": "2026-12-20",
+        "score": 65,
+        "auditDate": "2026-12-27",
         "baseline": {
           "score": 39,
           "date": "2026-11-29"
@@ -43537,13 +43976,13 @@
           },
           {
             "check": "Photos",
-            "value": "14 (target 37)",
-            "status": "error"
+            "value": "23 (target 40)",
+            "status": "warning"
           },
           {
             "check": "New photos per month",
-            "value": "0",
-            "status": "error"
+            "value": "4",
+            "status": "ok"
           },
           {
             "check": "Posts",
@@ -43580,94 +44019,94 @@
     ],
     "ignored": "Localo also suggests keywords in the business name and categories for services the salons don’t offer. Those are left out on purpose.",
     "competitorActivity": {
-      "window": "last 12 days to 2026-12-23",
+      "window": "to 2026-12-29",
       "note": "Rank = position among nearby businesses Localo tracks; arrows are old → new.",
       "lynnfield": [
         {
+          "name": "Faith Nails Lynnfield",
+          "rank": "2 → 1",
+          "change": "reviews 69 → 70"
+        },
+        {
           "name": "MiniLuxe Lynnfield",
-          "rank": "1",
-          "change": "reviews 287 → 290"
+          "rank": "1 → 2",
+          "change": "reviews 290 → 295"
         },
         {
           "name": "Indulgence Nails",
-          "rank": "3 → 4"
+          "rank": "4 → 3",
+          "change": "reviews 199 → 200"
         },
         {
           "name": "Elysian Nail Bar",
-          "rank": "5"
+          "rank": "5",
+          "change": "reviews 446 → 447"
         },
         {
           "name": "Sen Nails Saugus",
-          "rank": "6"
+          "rank": "6",
+          "change": "reviews 874 → 873"
         },
         {
           "name": "Faith Spa",
-          "rank": "8 → 7"
-        },
-        {
-          "name": "Four Seasons Nails & Spa",
-          "rank": "14 → 9"
+          "rank": "7"
         },
         {
           "name": "Savy Nails & Lashes",
-          "rank": "12 → 10"
+          "rank": "10 → 8"
         },
         {
-          "name": "Nails & Spa ARIA",
-          "rank": "20 → 17"
+          "name": "Beautique",
+          "rank": "16 → 12"
         },
         {
-          "name": "Lovely Nails",
-          "rank": "7 → 19"
-        },
-        {
-          "name": "Bella Nails & Spa",
-          "rank": "25 → 22"
+          "name": "Lacquer Nail Lounge",
+          "rank": "37 → 15",
+          "change": "reviews 4 → 11"
         }
       ],
       "newburyport": [
         {
-          "name": "Paradise Spa",
-          "rank": "3",
-          "change": "+7 photos"
-        },
-        {
-          "name": "INTERLOCKS Salon",
-          "rank": "40 → 8"
-        },
-        {
-          "name": "Mane Salon & Spa",
-          "rank": "9 → 10"
-        },
-        {
-          "name": "Vicki’s Nail Spa",
-          "rank": "17 → 12"
-        },
-        {
-          "name": "Golden Nails 2",
-          "rank": "15 → 13"
-        },
-        {
-          "name": "Essence Nails",
-          "rank": "25 → 16"
-        },
-        {
-          "name": "Chloe’s Nail Studio",
-          "rank": "27 → 17"
+          "name": "Fantasy nail&spa",
+          "rank": "1",
+          "change": "reviews 95 → 96"
         },
         {
           "name": "Ciao Bella Advanced Aesthetics",
-          "rank": "46 → 19",
-          "change": "added Eyebrow bar and Eyelash salon categories"
+          "rank": "19 → 13"
+        },
+        {
+          "name": "Vicki’s Nail Spa",
+          "rank": "12 → 14"
+        },
+        {
+          "name": "Golden Nails 2",
+          "rank": "13 → 15"
+        },
+        {
+          "name": "Chloe’s Nail Studio",
+          "rank": "17"
+        },
+        {
+          "name": "Essence Nails",
+          "rank": "16 → 18"
+        },
+        {
+          "name": "American Nails Style",
+          "rank": "25 → 19"
         },
         {
           "name": "Verra Nail Lounge Seabrook",
           "rank": "20",
-          "change": "reviews 497 → 504"
+          "change": "reviews 504 → 505"
         },
         {
           "name": "Star Nails",
-          "rank": "24 → 22"
+          "rank": "22 → 23"
+        },
+        {
+          "name": "Mani Q",
+          "rank": "28 → 30"
         }
       ]
     }
@@ -43677,7 +44116,14 @@
     "clickSources": "2026-12-10/2026-12-13",
     "sankey": "2026-12-10/2026-12-13",
     "pageHealth": "2026-12-10/2026-12-13",
-    "note": "Not refreshed in the Dec 23 update."
+    "bookAndCall": "2026-12-10/2026-12-14",
+    "googleSearch": "2026-11-30/2026-12-13",
+    "keywords": "2026-11-30/2026-12-13",
+    "questionThemes": "2026-12-14/2026-12-14",
+    "competitors": "2026-12-14/2026-12-14",
+    "mapGridsLocalo": "2026-12-23/2026-12-23",
+    "mapGridsLocalFalcon": "2026-12-14/2026-12-14",
+    "note": "Not refreshed in the Dec 29 update."
   },
   "brandSearch": {
     "title": "Brand search: “Meraki”",

@@ -4,7 +4,7 @@ import { AsOf } from '../charts';
 import { QuestionImpactEffort, QuestionMethod, QuestionPriorityList, QuestionSummary, QuestionThemeCards } from '../questions';
 import { WordsOnThisPage } from '../words';
 import { RealQuestionsBlock } from '../depth';
-import { ThisWeeksQuestions } from '../weekly';
+import { NotRefreshed, ThisWeeksQuestions } from '../weekly';
 
 <Meta title="SEO progress/Google Search (website)/What people ask" />
 
@@ -47,6 +47,8 @@ Searches of eight words or more, or that start with a question word, are usually
 ## Every topic, and where we answer it today
 
 Each card shows how much people search for the topic, whether that interest is rising, and the page that answers it best today. Use the buttons to see only the topics we don’t answer yet.
+
+<NotRefreshed section="questionThemes" />
 
 <QuestionThemeCards />
 

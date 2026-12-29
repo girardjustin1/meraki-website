@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 29 · SEO report, week of Dec 21–27',
+            ['Docs', 'Edits'],
             'Dec 29 · Booking counts corrected',
             ['Docs', 'Edits'],
             'Dec 29 · Five-day touch-ups',

@@ -82,6 +82,9 @@ const hasCount = (note: string) =>
       .replace(/\b\d+ days?\b/g, ''),
   );
 
+/** The two booking counts carry no verdict: the new dates include the holiday rush (SEO, Dec 29, 2026). */
+const noVerdict = (item: BeforeAfter) => /left for the booking page|clicks to book/i.test(item.metric);
+
 function BeforeAfterCard({ item }: { item: BeforeAfter }) {
   const { before, after } = item;
   if (before === null || after === null) return null;
@@ -107,10 +110,12 @@ function BeforeAfterCard({ item }: { item: BeforeAfter }) {
           {unit && <span className={s.cardUnit}>{unit}</span>}
         </div>
       )}
-      <span className={`${s.badge} ${s[dir]}`}>
-        <span aria-hidden="true">{arrows[dir]}</span>
-        {words[dir]}
-      </span>
+      {!noVerdict(item) && (
+        <span className={`${s.badge} ${s[dir]}`}>
+          <span aria-hidden="true">{arrows[dir]}</span>
+          {words[dir]}
+        </span>
+      )}
       <p className={s.cardNote}>
         {dates(item.beforeDate)} → {dates(item.afterDate)}
         {item.note && !(hide && hasCount(item.note)) ? `. ${item.note}` : ''}
@@ -126,13 +131,16 @@ export function BeforeAfterCards({ data, beforeDate }: Props & { beforeDate?: st
   if (!r) return <NoData what="Before and after" />;
   const shown = r.beforeAfter.filter((b) => b.before !== null && b.after !== null && (!beforeDate || b.beforeDate === beforeDate));
   if (!shown.length) return <NoData what="Before and after" />;
-  const tally = (d: Direction) => shown.filter((b) => direction(b.before!, b.after!, b.betterWhen) === d).length;
+  const judged = shown.filter((b) => !noVerdict(b));
+  const bookings = shown.length - judged.length;
+  const tally = (d: Direction) => judged.filter((b) => direction(b.before!, b.after!, b.betterWhen) === d).length;
   return (
     <div className={s.root}>
       <p className={s.takeaway}>
         <strong>
-          {tally('better')} of {shown.length} measures are better than before, {tally('same')} are about the same and {tally('worse')} {tally('worse') === 1 ? 'is' : 'are'} worse.
+          {tally('better')} of {judged.length} measures are better than before, {tally('same')} are about the same and {tally('worse')} {tally('worse') === 1 ? 'is' : 'are'} worse.
         </strong>
+        {bookings > 0 && ` The booking ${bookings === 1 ? 'count isn’t' : 'counts aren’t'} rated, because the new dates include the holiday rush.`}
       </p>
       <div className={s.cards}>
         {shown.map((item) => (
