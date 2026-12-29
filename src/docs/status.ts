@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Free touch-ups for gel polish and Dazzle Dry now run 5 days instead of 3, the same as nail enhancements. Regular polish stays the same day. The policies, the FAQs, the Lynnfield page and the gel aftercare article all say so.',
-    where: 'On a branch, not on the site yet. Waiting for the SEO check.',
+    where: 'Live on the site and in the online library since Dec 29, 2026. Justin OK’d it.',
     links: [
       ['Spa policies', story(`${NOV15}/About & visit`, 'Policies Touch Ups Dec 29')],
       ['What changed', docs('Project record/Dec 29 · Five-day touch-ups')],
@@ -57,7 +57,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Five one-line descriptions now match what the owner corrected on Dec 12: the Express, Signature and Seasonal Spa Manicures, and the Signature and Seasonal Spa Pedicures. The Signature Pedicure page and one question on the nails page say the same.',
-    where: 'On a branch, not on the site yet. Waiting for the SEO check.',
+    where: 'Live on the site and in the online library since Dec 29, 2026. Justin OK’d it.',
     links: [
       ['Express Manicure', story(services, 'Service Detail Express Manicure Line Dec 29')],
       ['Signature Pedicure', story(services, 'Service Detail Signature Pedicure Line Dec 29')],
@@ -69,7 +69,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The Clarifying HydraFacial is no longer offered, so its page and every mention on the site are gone, and its old address leads to the HydraFacials page. Three junior and mini services now show a time: Mini toe polish 10 min, Junior Gel Manicure 30 min and Junior Gel Pedicure 45 min.',
-    where: 'On a branch, not on the site yet. Waiting for the SEO check.',
+    where: 'Live on the site and in the online library since Dec 29, 2026. Justin OK’d it.',
     links: [
       ['HydraFacials', story(services, 'Family Hub Hydra Facials Two Tiers Dec 29')],
       ['Junior and mini', story(services, 'Service Detail Junior Mini Times Dec 29')],
