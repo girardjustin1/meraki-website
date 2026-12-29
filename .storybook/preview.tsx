@@ -82,6 +82,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 29 · Five-day touch-ups',
+            ['Docs', 'Edits'],
             'Dec 29 · Manicure and pedicure descriptions',
             ['Docs', 'Edits'],
             'Dec 29 · HydraFacial tiers and junior times',

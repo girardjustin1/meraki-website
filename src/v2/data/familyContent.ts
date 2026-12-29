@@ -302,7 +302,7 @@ const nails: FamilyContent = {
     'Wear gloves for dishes and cleaning to help your color last.',
     'Use cuticle oil and hand cream daily to keep nails and skin from drying out.',
     'Do not pick or peel gel, dip or enhancements. Book a removal so the natural nail stays healthy.',
-    'If a nail chips or lifts, contact us with a photo: the same day for regular polish, within 3 days for gel and Dazzle Dry, within 5 days for enhancements.',
+    'If a nail chips or lifts, contact us with a photo: the same day for regular polish, or within 5 days for gel, Dazzle Dry and enhancements.',
   ],
   faqs: [
     {
@@ -315,7 +315,7 @@ const nails: FamilyContent = {
     },
     {
       question: 'How long does a gel manicure last?',
-      answer: 'Gel polish typically stays glossy for around two weeks, depending on your nails and how you use your hands. Gloves for cleaning and daily cuticle oil help. If a gel nail chips or lifts within 3 days of your visit, send us a photo and we will touch it up at no charge.',
+      answer: 'Gel polish typically stays glossy for around two weeks, depending on your nails and how you use your hands. Gloves for cleaning and daily cuticle oil help. If a gel nail chips or lifts within 5 days of your visit, send us a photo and we will touch it up at no charge.',
     },
     // The owner's Dec 14 answers, wording approved Dec 15, 2026. Prices are read from the menu.
     {

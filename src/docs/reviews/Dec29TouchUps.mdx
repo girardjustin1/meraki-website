@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 29 · Five-day touch-ups" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 29, 2026"
+  title={<>Five-day <em>touch-ups</em></>}
+  lead="If a nail chips or lifts, Meraki touches it up free. For gel polish and Dazzle Dry, guests now have 5 days to say so instead of 3."
+  chips={['Dec 29, 2026', 'Policies', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 29 · Manicure and pedicure descriptions')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## The windows
+
+<DocTable>
+
+| Service | Before | Now |
+| --- | --- | --- |
+| Regular polish | The same day | The same day |
+| Gel polish and Dazzle Dry | 3 days | 5 days |
+| Nail enhancements | 5 days | 5 days |
+
+</DocTable>
+
+## Where the site says it
+
+<DocTable>
+
+| Page | Where to see it |
+| --- | --- |
+| Spa policies | [Policies](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--policies-touch-ups-dec-29), [on a phone](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--policies-touch-ups-mobile-dec-29) |
+| FAQs | [FAQs](?path=/story/prototypes-nov-15-2026-·-new-site-about-visit--faqs-touch-ups-dec-29) |
+| Lynnfield salon | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--lynnfield-touch-ups-dec-29) |
+| Gel aftercare article, three places | [The article, shortened](?path=/story/prototypes-nov-15-2026-·-new-site-journal--aftercare-touch-ups-dec-29) |
+
+</DocTable>
+
+The text copies and the data search engines read say the same.
+
+</Page>

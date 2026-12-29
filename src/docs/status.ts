@@ -42,6 +42,17 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 29 Five-day touch-ups',
+    status: 'in-review',
+    detail:
+      'Free touch-ups for gel polish and Dazzle Dry now run 5 days instead of 3, the same as nail enhancements. Regular polish stays the same day. The policies, the FAQs, the Lynnfield page and the gel aftercare article all say so.',
+    where: 'On a branch, not on the site yet. Waiting for the SEO check.',
+    links: [
+      ['Spa policies', story(`${NOV15}/About & visit`, 'Policies Touch Ups Dec 29')],
+      ['What changed', docs('Project record/Dec 29 · Five-day touch-ups')],
+    ],
+  },
+  {
     title: 'Dec 29 Manicure and pedicure descriptions',
     status: 'in-review',
     detail:

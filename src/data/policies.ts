@@ -51,10 +51,10 @@ export const policies = [
       'All services, sales and gift card purchases are final. Unused retail items in their original packaging can be refunded with a receipt within 14 days of purchase.',
   },
   {
-    // "Chips or lifts": the owner, Nov 30, 2026 (gels 3 days, enhancements 5 days, no charge).
+    // "Chips or lifts": the owner, Nov 30, 2026 (no charge). Dec 16: 5 days for gel polish, Dazzle Dry and enhancements; regular polish stays the same day.
     question: 'Nail care after your service',
     answer:
-      'If a nail chips or lifts, contact us by phone, text or email (info@merakispainc.com) with a photo, and we will touch up the affected nails at no charge within the window for your service: regular polish the same day, gel polish and Dazzle Dry within 3 days, and nail enhancements within 5 days. Repairs outside these windows are charged at the menu price.',
+      'If a nail chips or lifts, contact us by phone, text or email (info@merakispainc.com) with a photo, and we will touch up the affected nails at no charge within the window for your service: regular polish the same day, and gel polish, Dazzle Dry and nail enhancements within 5 days. Repairs outside these windows are charged at the menu price.',
   },
   {
     question: 'If you are sick',

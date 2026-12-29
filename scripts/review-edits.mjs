@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec29TouchUps.mdx', title: 'Project record/Dec 29 · Five-day touch-ups', status: 'in-review' },
   { file: 'Dec29NailDescriptions.mdx', title: 'Project record/Dec 29 · Manicure and pedicure descriptions', status: 'in-review' },
   { file: 'Dec29ServiceList.mdx', title: 'Project record/Dec 29 · HydraFacial tiers and junior times', status: 'in-review' },
   { file: 'Dec26MorePrices.mdx', title: 'Project record/Dec 26 · Three more prices match the booking system', status: 'in-review' },

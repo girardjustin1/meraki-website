@@ -201,3 +201,9 @@ export const LynnfieldNarrowDec26: Story = {
   globals: narrow,
   render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
 };
+/** Dec 29: the touch-up answer says 5 days for gel and Dazzle Dry (the owner). */
+export const LynnfieldTouchUpsDec29: Story = {
+  tags: ['in-review'],
+  name: 'Lynnfield · Gel touch-ups within 5 days (Dec 29)',
+  render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
+};

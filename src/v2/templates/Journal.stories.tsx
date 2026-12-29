@@ -52,7 +52,7 @@ const article = () => (
       'Gel is cured before you leave, so there’s no drying time.',
       'Cuticle oil daily and gloves for wet chores cover most of it.',
       'Picking or peeling gel can take the top layer of your nail with it.',
-      'Chipped in the first three days? Send a photo and we’ll touch it up free.',
+      'Chipped in the first five days? Send a photo and we’ll touch it up free.',
     ]}
     faq={[
       {
@@ -88,7 +88,7 @@ const article = () => (
     </ul>
     <h2 id="what-if-a-nail-chips-or-lifts">What if a nail chips or lifts?</h2>
     <p>
-      Don’t pull at it. If a gel nail chips or lifts within three days of your service, send us a photo and we’ll touch up the affected nails at no charge. The details are in our{' '}
+      Don’t pull at it. If a gel nail chips or lifts within five days of your service, send us a photo and we’ll touch up the affected nails at no charge. The details are in our{' '}
       <a href="/policies/">spa policies</a>.
     </p>
     <h2 id="when-to-book-your-next-visit">When to book your next visit</h2>
@@ -367,3 +367,5 @@ export const GelArticleDipLampDec26: Story = {
     </>,
   ),
 };
+/** Dec 29: a chipped gel nail is touched up free within five days, up from three (the owner). */
+export const AftercareTouchUpsDec29: Story = { tags: ['in-review'], name: 'Gel aftercare article · Touch-ups within five days (Dec 29)', render: article };

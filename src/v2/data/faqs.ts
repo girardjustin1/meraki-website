@@ -267,7 +267,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What if my nails chip after my appointment?',
-        answer: `Contact us by phone, text or email (${email}) with a photo. We touch up the affected nails at no charge within the window for your service: regular polish the same day, gel polish and Dazzle Dry within 3 days, and nail enhancements within 5 days. After that, repairs are charged at the menu price.`,
+        answer: `Contact us by phone, text or email (${email}) with a photo. We touch up the affected nails at no charge within the window for your service: regular polish the same day, and gel polish, Dazzle Dry and nail enhancements within 5 days. After that, repairs are charged at the menu price.`,
       },
       {
         question: 'Are there health reasons you might not be able to treat me?',
