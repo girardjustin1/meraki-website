@@ -306,19 +306,20 @@ export function WeeklyVisits({ data }: Props) {
   const say = (k: 'sessions' | 'bookClicks') =>
     changeWords(base[k] as number, lastW[k] as number) + (PRIVATE_COUNTS_CLEARED ? ` (${num(base[k] as number)} → ${num(lastW[k] as number)} a week)` : '');
   const baseName = span(base.weekStart, base.weekEnd);
+  /* Clicks to book show as counts, never as a percentage: the later weeks include the holiday rush (SEO, Dec 29, 2026). */
   return (
     <Figure
       title={title}
       takeaway={
         <strong>
-          In {span(lastW.weekStart, lastW.weekEnd)}, visits were {say('sessions')} and clicks to book {say('bookClicks')}, compared with {baseName}.
+          In {span(lastW.weekStart, lastW.weekEnd)}, visits were {say('sessions')} compared with {baseName}. Clicks to book went from {num(base.bookClicks as number)} to {num(lastW.bookClicks as number)} a week.
         </strong>
       }
       caption={
         <>
           Shown as a change, so the two lines share one scale: 100 is the week of {baseName}, so 130 means 30% more.
-          {PRIVATE_COUNTS_CLEARED ? ' Point at a week for its counts.' : ' The counts themselves stay private until it is agreed they can be public.'} Clicks to book count every
-          click that leaves the site for the booking system.
+          {PRIVATE_COUNTS_CLEARED ? ' Point at a week for its counts.' : ' The counts themselves stay private until it is agreed they can be public.'} Clicks to book count
+          every guest who left for the booking page, without gift card links.
         </>
       }
     >
@@ -357,8 +358,9 @@ export function WeeklyVisits({ data }: Props) {
                   <circle key={i} cx={px} cy={py} r={hover === i ? 5.5 : 4} fill={sr.color} stroke="var(--surface)" strokeWidth={2} />
                 ))}
                 <text className={s.labelText} x={end[0] + 10} y={end[1] + 4}>
-                  {sr.name.replace(' to the site', '')} {endValue >= 100 ? '+' : '−'}
-                  {Math.abs(Math.round(endValue - 100))}%
+                  {sr.key === 'bookClicks'
+                    ? `${sr.name}: ${num(lastW.bookClicks as number)}`
+                    : `${sr.name.replace(' to the site', '')} ${endValue >= 100 ? '+' : '−'}${Math.abs(Math.round(endValue - 100))}%`}
                 </text>
               </g>
             );
@@ -458,10 +460,13 @@ export function MonthTiles({ data }: Props) {
                   </>
                 )}
               </div>
-              <span className={`${s.badge} ${s[dir]}`}>
-                <span aria-hidden="true">{arrows[dir]}</span>
-                {hide ? words[dir] : `${words[dir]}, ${changeWords(before, after)}`}
-              </span>
+              {/* No verdict or percentage for clicks to book: December includes the holiday rush (SEO, Dec 29, 2026). */}
+              {mm.key !== 'bookClicksPerDay' && (
+                <span className={`${s.badge} ${s[dir]}`}>
+                  <span aria-hidden="true">{arrows[dir]}</span>
+                  {hide ? words[dir] : `${words[dir]}, ${changeWords(before, after)}`}
+                </span>
+              )}
               <p className={s.cardNote}>
                 {monthName(prev.month)} → {monthName(cur.month)} to {day(cur.end)}
               </p>

@@ -181,3 +181,14 @@ export const SearchesToPagesDec28: Story = {
     </div>
   ),
 };
+
+/** Dec 29: the same page with the corrected booking counts, and the new site's window grown to Dec 11–27 (17 days). */
+export const BookingBeforeAfterDec29: Story = {
+  name: 'Bookings and calls, before vs after, booking counts corrected (Dec 29)',
+  tags: ['in-review'],
+  render: () => (
+    <div style={wide}>
+      <BookingBeforeAfter />
+    </div>
+  ),
+};
