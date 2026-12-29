@@ -32735,7 +32735,7 @@
       },
       {
         "q": "How many Book taps become finished Meevo bookings?",
-        "answer": "Known only in part. Finished online bookings have been counted in Google Analytics since Dec 19, as a minimum and without a salon split.",
+        "answer": "Known only in part. Finished online bookings have been counted in Google Analytics since Dec 19, by salon, as a minimum.",
         "status": "needs Meevo",
         "need": "A weekly Meevo report of online bookings by location, to compare with Book taps by salon. Later, a Google Ads offline conversion import."
       },
@@ -37687,12 +37687,12 @@
             "The owner"
           ],
           "whatToChange": "Once a week, export online bookings by salon with first-time vs returning guests.",
-          "why": "It would show finished bookings by salon, and first-time against returning guests. Google Analytics can’t split finished bookings by salon.",
+          "why": "It would show the online bookings Google Analytics misses, and first-time against returning guests.",
           "measure": "Bookings by salon, matched to book taps each week.",
           "evidence": [
             {
               "url": "Google Analytics",
-              "saw": "Book taps are tracked. Finished bookings have been counted since Dec 19, as a minimum and without a salon split."
+              "saw": "Book taps are tracked. Finished bookings have been counted since Dec 19, as a minimum: 232 at Newburyport and 116 at Lynnfield by Dec 28."
             }
           ],
           "inFlight": null,
@@ -39937,12 +39937,12 @@
             "The owner"
           ],
           "whatToChange": "Once a week, export online bookings by salon with first-time vs returning guests.",
-          "why": "It would show finished bookings by salon, and first-time against returning guests. Google Analytics can’t split finished bookings by salon.",
+          "why": "It would show the online bookings Google Analytics misses, and first-time against returning guests.",
           "measure": "Bookings by salon, matched to book taps each week.",
           "evidence": [
             {
               "url": "Google Analytics",
-              "saw": "Book taps are tracked. Finished bookings have been counted since Dec 19, as a minimum and without a salon split."
+              "saw": "Book taps are tracked. Finished bookings have been counted since Dec 19, as a minimum: 232 at Newburyport and 116 at Lynnfield by Dec 28."
             }
           ],
           "inFlight": null,
@@ -43519,7 +43519,7 @@
       "A separate line: never add it to Book taps.",
       "A minimum: visitors who block tracking are missing.",
       "The website and the booking site have been linked in Google Analytics since the afternoon of Dec 25, so from Dec 26 a booking shows where the visit began, such as Google or a profile link. Before that, most show as coming from the website.",
-      "There is no salon split for finished bookings. Book taps, phone taps and the hand-off screen do have one.",
+      "By salon, Dec 19–28: at least 232 at Newburyport and 116 at Lynnfield.",
       "Dec 28 may still rise slightly as late data arrives."
     ]
   },

@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The SEO progress pages now cover Christmas week, next to the week before: 476 clicks from Google (566 the week before) and 3,504 times shown (3,349 the week before). Map ranks, Google profile scores, visitor cities, long questions, tagged links and finished online bookings are updated too. Parts that keep an earlier date say so. Nothing changes on the website.',
-    where: 'Live in the online library since Dec 29, 2026.',
+    where: 'Live in the online library since Dec 29, 2026. Approved for release.',
     links: [
       ['The Overview', docs('SEO progress/Start here/Overview')],
       ['What changed', docs('Project record/Dec 29 · SEO report, week of Dec 21–27')],
@@ -57,7 +57,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Visits that left for the booking page were 78 a day on the old site (49% of visits) and 98 a day on the new site, Dec 11 to 27 (52%). The earlier figures were counted wrong. The new dates include the holiday rush, so no percentage is shown. Nothing changes on the website.',
-    where: 'Live in the online library since Dec 29, 2026. Justin OK’d it.',
+    where: 'Live in the online library since Dec 29, 2026. Approved for release.',
     links: [
       ['The page', docs('SEO progress/Results/Before vs after the redesign')],
       ['What changed', docs('Project record/Dec 29 · Booking counts corrected')],
@@ -68,7 +68,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Free touch-ups for gel polish and Dazzle Dry now run 5 days instead of 3, the same as nail enhancements. Regular polish stays the same day. The policies, the FAQs, the Lynnfield page and the gel aftercare article all say so.',
-    where: 'Live on the site and in the online library since Dec 29, 2026. Justin OK’d it.',
+    where: 'Live on the site and in the online library since Dec 29, 2026. Approved for release.',
     links: [
       ['Spa policies', story(`${NOV15}/About & visit`, 'Policies Touch Ups Dec 29')],
       ['What changed', docs('Project record/Dec 29 · Five-day touch-ups')],
@@ -79,7 +79,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Five one-line descriptions now match what the owner corrected on Dec 12: the Express, Signature and Seasonal Spa Manicures, and the Signature and Seasonal Spa Pedicures. The Signature Pedicure page and one question on the nails page say the same.',
-    where: 'Live on the site and in the online library since Dec 29, 2026. Justin OK’d it.',
+    where: 'Live on the site and in the online library since Dec 29, 2026. Approved for release.',
     links: [
       ['Express Manicure', story(services, 'Service Detail Express Manicure Line Dec 29')],
       ['Signature Pedicure', story(services, 'Service Detail Signature Pedicure Line Dec 29')],
@@ -91,7 +91,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The Clarifying HydraFacial is no longer offered, so its page and every mention on the site are gone, and its old address leads to the HydraFacials page. Three junior and mini services now show a time: Mini toe polish 10 min, Junior Gel Manicure 30 min and Junior Gel Pedicure 45 min.',
-    where: 'Live on the site and in the online library since Dec 29, 2026. Justin OK’d it.',
+    where: 'Live on the site and in the online library since Dec 29, 2026. Approved for release.',
     links: [
       ['HydraFacials', story(services, 'Family Hub Hydra Facials Two Tiers Dec 29')],
       ['Junior and mini', story(services, 'Service Detail Junior Mini Times Dec 29')],
@@ -103,7 +103,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'A new SEO progress page: a flow chart of which Google searches bring clicks to which pages, Dec 11 to 26. A second, larger chart shows only the general searches, and a table lists every number. Nothing changes on the website.',
-    where: 'Live in the online library since Dec 29, 2026. Justin OK’d it.',
+    where: 'Live in the online library since Dec 29, 2026. Approved for release.',
     links: [
       ['The page', docs('SEO progress/Google Search (website)/Searches to pages')],
       ['What changed', docs('Project record/Dec 28 · Searches to pages')],
@@ -114,7 +114,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Every service in the booking system was compared with the site. Three prices change at both salons: brow tinting is $25 (the site said $20), waxing half the back is $45 (it said $40) and gel removal without another service is $15 (it said $10).',
-    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Approved for release.',
     links: [
       ['Brow tinting', story(services, 'Service Detail Brow Tinting Price Dec 26')],
       ['Body waxing', story(services, 'Service Detail Body Waxing Half Back Price Dec 26')],
@@ -126,7 +126,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'When the site and the booking system show different prices, the booking system’s price is the right one. Three change: a structured gel refill is $70 (the site said $60), a dip powder fill is $65 (it said $60) and brow lamination is $80 (it said $85). The owner OK’d them on Dec 26.',
-    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Approved for release.',
     links: [
       ['Structured gel', story(services, 'Service Detail Structured Gel Refill Price Dec 26')],
       ['Brow lamination', story(services, 'Service Detail Brow Lamination Price Dec 26')],
@@ -138,7 +138,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The wording the owner OK’d on Dec 16 and 17: steps for seven service pages, a short intro for three menus, one Google review line with no stars, and fixes to the FAQs, two articles and four journal topics.',
-    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Approved for release.',
     links: [
       ['Lash lift', story(services, 'Service Detail Lash Lift Steps Dec 26')],
       ['Home', story(`${NOV15}/Home`, 'Review Line Dec 26')],
@@ -150,7 +150,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Brow waxing is $20 at both salons (the site said $18), and a Liquid Gel full set is $90 (it said $80). The owner confirmed both on Dec 17. The Privacy Policy loses one sentence, about what guests enter after they leave our site, and its effective date moves to December 26. The Terms keep December 11.',
-    where: 'Live on the site and in the online library since Dec 26, 2026. Justin OK’d it.',
+    where: 'Live on the site and in the online library since Dec 26, 2026. Approved for release.',
     links: [
       ['Facial waxing', story(services, 'Service Detail Facial Waxing Price Dec 26')],
       ['Liquid Gel', story(services, 'Service Detail Liquid Gel Price Dec 26')],
@@ -184,7 +184,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Every page has a plain-text copy for the tools that read websites. In 14 of them a list showed only its numbers or bullets, such as “In this article” on the journal pages. The lists have their words again, and each build now checks for it. The pages guests see do not change.',
-    where: 'Live on the site (the text copies) and in the online library since Dec 26, 2026. Justin OK’d it.',
+    where: 'Live on the site (the text copies) and in the online library since Dec 26, 2026. Approved for release.',
     links: [
       ['Article', story('Site pages/Journal/Article', 'Desktop')],
       ['What changed', docs('Project record/Dec 25 · Empty lists in the text copies')],
@@ -195,7 +195,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Taps on “Buy a gift card” get a count of their own in Google Analytics, with the button and the campaign that brought the guest. They were counted by Google’s automatic outbound clicks, which leave Meevo out since the site and Meevo were joined in Analytics on Dec 25. Book taps also send a clean link again. Nothing on the site looks or works differently.',
-    where: 'Live on the site (every “Buy a gift card” button) and in the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
+    where: 'Live on the site (every “Buy a gift card” button) and in the online library since Dec 25, 2026. Approved for release.',
     links: [
       ['Gift card taps', story('Components/Site components/Analytics events', 'Gift Card Taps Dec 25')],
       ['What changed', docs('Project record/Dec 25 · Gift card taps')],
@@ -206,7 +206,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Some neighboring words had no space between them in the code, such as “Book nowSee the menu” or a price followed by the next service. People see them apart; a search engine or an AI tool may not. Every page now has the spaces. No page looks different and no wording changes.',
-    where: 'Live on the site (every page) and in the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
+    where: 'Live on the site (every page) and in the online library since Dec 25, 2026. Approved for release.',
     links: [
       ['Buttons, links and stars', story('Components/Site components/UI primitives', 'Separate Words Dec 25')],
       ['Home page', story(`${NOV15}/Home`, 'Neighbor Spacing Dec 25')],
@@ -219,7 +219,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'The before vs after page now counts the new site from Dec 11 to 23 (13 days, was 8). Corrected Dec 29: visits that left for the booking page were 78 a day on the old site (49% of visits) and 106 a day on the new site, Dec 11 to 23 (54%). The new dates include the holiday rush. The Meevo appointments section still ends Dec 18 and now says so. Nothing changes on the website.',
-    where: 'In the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
+    where: 'In the online library since Dec 25, 2026. Approved for release.',
     links: [
       ['The page', docs('SEO progress/Results/Before vs after the redesign')],
       ['The page block', story('SEO progress/Channel blocks', 'Booking Before After Dec 25')],
@@ -231,7 +231,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Google is asked not to quote the menus, the Call list or the ticker’s repeats in search results. A space now separates each salon from its phone number and each home page tile from its price in the code. The home page’s search-engine data says more clearly that the site is Meraki Spa. No page looks different and no wording changes.',
-    where: 'Live on the site (every page’s header, and the home page) and in the online library since Dec 25, 2026. Justin OK’d it on Dec 25.',
+    where: 'Live on the site (every page’s header, and the home page) and in the online library since Dec 25, 2026. Approved for release.',
     links: [
       ['Header, marked', story('Components/Site components/Page shell', 'Header No Snippet Dec 25')],
       ['Home tiles', story(`${NOV15}/Home`, 'Tile Spacing Dec 25')],
