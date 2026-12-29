@@ -28,7 +28,7 @@ export const sampleArticles: ArticleSummary[] = [
   {
     slug: 'your-first-hydrafacial',
     title: 'Your first HydraFacial: *what to expect.*',
-    description: 'The three HydraFacial tiers, how long each takes, and how to prepare for your visit in Lynnfield.',
+    description: 'The two HydraFacial tiers, how long each takes, and how to prepare for your visit in Lynnfield.',
     category: 'Skin',
     published: '2026-11-17',
     readingMinutes: 4,

@@ -295,7 +295,7 @@ export const locationFaqs = (location: LocationV2): Faq[] => {
         : []),
       {
         question: 'What if a nail chips or lifts after my visit?',
-        answer: "Tell us within the window, with a photo, and we’ll touch it up free: polish the same day, gel and Dazzle Dry within 3 days, enhancements within 5.",
+        answer: "Tell us within the window, with a photo, and we’ll touch it up free: regular polish the same day, and gel, Dazzle Dry and enhancements within 5 days.",
       },
       {
         question: 'What if I need to cancel or reschedule?',
