@@ -27,6 +27,7 @@ const rounds = [
   { file: 'Dec29TouchUps.mdx', title: 'Project record/Dec 29 · Five-day touch-ups', status: 'in-review' },
   { file: 'Dec29NailDescriptions.mdx', title: 'Project record/Dec 29 · Manicure and pedicure descriptions', status: 'in-review' },
   { file: 'Dec29ServiceList.mdx', title: 'Project record/Dec 29 · HydraFacial tiers and junior times', status: 'in-review' },
+  { file: 'Dec28SearchesToPages.mdx', title: 'Project record/Dec 28 · Searches to pages', status: 'in-review' },
   { file: 'Dec26MorePrices.mdx', title: 'Project record/Dec 26 · Three more prices match the booking system', status: 'in-review' },
   { file: 'Dec26BookingPrices.mdx', title: 'Project record/Dec 26 · Three prices match the booking system', status: 'in-review' },
   { file: 'Dec26OwnerWording.mdx', title: 'Project record/Dec 26 · The owner’s wording, page by page', status: 'in-review' },

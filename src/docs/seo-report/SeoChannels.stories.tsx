@@ -4,6 +4,7 @@ import { CompetitorPricesReport } from './competitorprices';
 import { CompetitorNotes, SalonCompetitors } from './competitors';
 import { BookingBeforeAfter, MeevoBookings } from './beforeafter';
 import { GbpChecklist } from './gbpchecklist';
+import { BookTapsByFirstPage, GeneralSearchesToPages, SearchPageTable, SearchesToPages } from './searchflow';
 import { DemandByTown, MapGridSummary, SearchByTown, TownGaps, TownPositions } from './geo';
 
 /**
@@ -163,6 +164,20 @@ export const BookingBeforeAfterDec25: Story = {
   render: () => (
     <div style={wide}>
       <BookingBeforeAfter />
+    </div>
+  ),
+};
+
+/** Dec 28: which Google searches bring clicks to which pages, as a flow chart, with a closer look at the general searches. Reads src/data/search-pages.public.json (npm run seo:searches). */
+export const SearchesToPagesDec28: Story = {
+  name: 'Searches to pages (Dec 28)',
+  tags: ['in-review'],
+  render: () => (
+    <div style={wide}>
+      <SearchesToPages />
+      <GeneralSearchesToPages />
+      <BookTapsByFirstPage />
+      <SearchPageTable />
     </div>
   ),
 };

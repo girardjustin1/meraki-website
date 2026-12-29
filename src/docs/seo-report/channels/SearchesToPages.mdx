@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, Page, PageHeader, docs } from '../../components';
+import { BookTapsByFirstPage, GeneralSearchesToPages, SearchFlowNotes, SearchPageTable, SearchesToPages, searchFlowChips } from '../searchflow';
+import { WordsOnThisPage } from '../words';
+
+<Meta title="SEO progress/Google Search (website)/Searches to pages" />
+
+<Page>
+
+<PageHeader
+  eyebrow="SEO progress · Google Search"
+  title={
+    <>
+      Searches <em>to pages</em>
+    </>
+  }
+  lead="Which Google searches bring people to which pages of the site. Searches are on the left, pages on the right."
+  chips={searchFlowChips()}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('SEO progress/Google Search (website)/Google Search')}>
+        Google Search
+      </Cta>
+      <Cta href={docs('SEO progress/Google Search (website)/Brand search')}>Brand search</Cta>
+    </CtaRow>
+  }
+/>
+
+<SearchesToPages />
+
+<GeneralSearchesToPages />
+
+## Taps on Book
+
+<BookTapsByFirstPage />
+
+## How to read the numbers
+
+<SearchFlowNotes />
+
+<SearchPageTable />
+
+<WordsOnThisPage />
+
+</Page>

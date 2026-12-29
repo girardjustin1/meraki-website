@@ -48,6 +48,7 @@ export const SEO_PAGE_GROUPS: Record<string, string> = {
   'Priority plan': 'Start here',
   'By tool': 'Start here',
   'Google Search': 'Google Search (website)',
+  'Searches to pages': 'Google Search (website)',
   'Brand search': 'Google Search (website)',
   'What people ask': 'Google Search (website)',
   'Website health': 'Google Search (website)',
