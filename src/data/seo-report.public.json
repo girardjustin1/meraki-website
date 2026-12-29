@@ -79,7 +79,7 @@
       "metrics": [
         {
           "channel": "bookings-and-calls",
-          "metric": "Book taps per day"
+          "metric": "Book taps per day, Christmas week"
         },
         {
           "channel": "bookings-and-calls",
@@ -331,7 +331,7 @@
         },
         {
           "channel": "listings",
-          "metric": "Listings cards done (of 6)"
+          "metric": "Listings updated or sent in (of 6)"
         },
         {
           "channel": "listings",
@@ -689,7 +689,7 @@
       "avgPosition": 8.3,
       "bookClicks": 855,
       "phoneClicks": 33,
-      "sessions": 1364,
+      "sessions": 1366,
       "note": "First full week on the new site. Average position is pulled down by new general searches, not lost brand rankings. Clicks to book corrected Dec 29 (was 749): it now leaves out gift card links and includes guests the countdown sends on."
     },
     {
@@ -1621,7 +1621,7 @@
     "Ask happy clients for new Google reviews; there have been none since October.",
     "Post on both Google profiles and keep adding photos, Newburyport first.",
     "Compare a normal week with Christmas week: Jan 4–10 is the first full one without a holiday.",
-    "Repeat the map scans in early January, once approved."
+    "Repeat the map scans in early January, if they’re OK’d."
   ],
   "caveats": [
     "The “after” numbers start Dec 11 and include the holiday rush and Christmas week. Give the new site a normal January before judging it.",
@@ -1630,7 +1630,7 @@
     "Finished online bookings are a minimum, because some visitors block tracking.",
     "Google’s profile numbers lag 2–3 days and the profile fixes need weeks to show; the first fair check is around Jan 8, 2027.",
     "Average position drops when new pages start showing for new searches, even if nothing got worse.",
-    "Fresh Local Falcon map scans and new keyword data need paid credits and wait for approval."
+    "Fresh Local Falcon map scans and new keyword data need paid credits, so they wait for an OK."
   ],
   "whereWeShowUp": {
     "title": "Where we show up",
@@ -2363,7 +2363,7 @@
         ]
       ],
       "weekDec14to20": {
-        "sessions": 1364,
+        "sessions": 1366,
         "bookTapEvents": 855,
         "phoneTaps": 33,
         "outboundByDomain": {
@@ -3609,7 +3609,7 @@
           "private": false,
           "beforeDate": "2026-12-14/2026-12-20",
           "nowDate": "2026-12-21/2026-12-27",
-          "note": "Click rate 24.2% → 16.9%: many more showings for searches we don’t win yet."
+          "note": "Click rate 16.9% → 13.6%: more showings for broader searches, and fewer searches for Meraki by name in Christmas week."
         }
       ],
       "doneSoFar": [
@@ -3888,11 +3888,12 @@
             {
               "name": "Photos",
               "before": 14,
-              "now": 14,
-              "change": "0 (4 approved, waiting to upload)",
-              "source": "Manual check",
+              "now": 23,
+              "change": "+9",
+              "source": "Localo",
               "private": false,
-              "beforeDate": "2026-11-23"
+              "beforeDate": "2026-11-23",
+              "nowDate": "2026-12-27"
             },
             {
               "name": "Posts (live)",
@@ -3934,13 +3935,13 @@
           "done": "Old 2019–2020 posts deleted; Lynnfield holiday gift-card post fixed"
         },
         {
-          "date": "2026-12-27",
-          "done": "Newburyport photos went from 14 to 23; its Localo score rose from 61% to 65%"
+          "date": "2026-12-25",
+          "done": "Four salon photos added to the Newburyport profile"
         }
       ],
       "next": [
         {
-          "action": "Upload the 4 approved Newburyport photos, one every few days",
+          "action": "Add photos of nail work to the Newburyport profile",
           "owner": "Justin"
         },
         {
@@ -4379,12 +4380,12 @@
         {
           "name": "Key pages indexed (of 6 checked)",
           "before": null,
-          "now": "4 of 6",
+          "now": "5 of 6",
           "change": "n/a",
           "source": "Search Console",
           "private": false,
-          "nowDate": "2026-12-14",
-          "note": "/services/ is in the sitemap but not yet known to Google. /book/ is noindex on purpose."
+          "nowDate": "2026-12-29",
+          "note": "/services/ is now indexed. The sixth, /book/, is kept out on purpose. The body waxing page, not one of the six, isn’t indexed yet."
         },
         {
           "name": "Redirects from old Wix URLs",
@@ -4420,8 +4421,8 @@
       ],
       "next": [
         {
-          "action": "Request indexing for /services/ in Search Console (free)",
-          "owner": "Justin"
+          "action": "Check whether the body waxing page is indexed (requested Dec 25)",
+          "owner": "SEO"
         },
         {
           "action": "Remove the old Wix sitemap.xml from Search Console once old URLs drop out",
@@ -4451,7 +4452,7 @@
       ],
       "metrics": [
         {
-          "name": "Book taps per day",
+          "name": "Book taps per day, Christmas week",
           "before": 122.1,
           "now": 101.6,
           "change": "−17%",
@@ -4550,14 +4551,14 @@
       ],
       "metrics": [
         {
-          "name": "Listings cards done (of 6)",
+          "name": "Listings updated or sent in (of 6)",
           "before": 0,
-          "now": 0,
-          "change": "0",
-          "source": "Manual check",
+          "now": 5,
+          "change": "+5",
+          "source": "Our records",
           "private": false,
-          "nowDate": "2026-12-14",
-          "note": "Yelp, Apple Maps, Bing Places, Nextdoor, Foursquare, Facebook: all six approved by the owner on Dec 12 (free only); setup is on our list."
+          "nowDate": "2026-12-26",
+          "note": "From our records, not a fresh check. Yelp updated, Nextdoor merged, Bing Places published, Apple Maps in review, Foursquare sent in but not checked. Facebook is partly done, so it isn’t counted."
         },
         {
           "name": "Directories with the old suite number",
@@ -4590,9 +4591,9 @@
         {
           "name": "Apple Maps / Bing claimed",
           "before": null,
-          "now": "Apple verified, listings in review / Bing not confirmed",
+          "now": "Apple in review / Bing published",
           "change": "n/a",
-          "source": "Manual check",
+          "source": "Our records",
           "private": false,
           "nowDate": "2026-12-26"
         }
@@ -4617,11 +4618,11 @@
       ],
       "next": [
         {
-          "action": "Check that Apple has approved both listings",
+          "action": "Check that both Apple listings are live",
           "owner": "Justin"
         },
         {
-          "action": "Claim Bing Places (imports from Google)",
+          "action": "Finish the Facebook pages and check that the Foursquare claims went through",
           "owner": "Justin"
         },
         {
@@ -37445,20 +37446,20 @@
   },
   "pageSolutions": {
     "overview": {
-      "checkedOn": "2026-12-14",
-      "headline": "Google shows us more often and the new site is fast; the weak spots are the Lynnfield map and getting new reviews.",
-      "whatChanged": "All Google showings are up 11% (searches without our name up 20%) and AI showings up 46%, but no new Google reviews have come in since Oct 20 and Lynnfield slipped on the map.",
+      "checkedOn": "2026-12-29",
+      "headline": "Google shows us more than twice as often as in mid-November; the weak spots are the Lynnfield map and getting new reviews.",
+      "whatChanged": "Google showed us 6,853 times in Dec 14–27, up from 3,112 in Nov 11–24. Searches without our name rose 149%. No new Google reviews have come in since Oct 20, and Lynnfield slipped on the map between Nov 23 and Dec 14.",
       "whyItMatters": "Reviews and the Google profile decide most map rankings, and the map is where most new guests find a salon.",
       "next": "Start asking every happy guest for a review, post the approved replies, and set the ads budget.",
       "stats": [
         {
           "label": "Non-brand times shown (14 days)",
-          "value": 926,
-          "change": "+20%",
-          "changePct": 20,
+          "value": 1913,
+          "change": "+149%",
+          "changePct": 149,
           "good": true,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         },
         {
           "label": "Map top-3 share, “nail salon”, Lynnfield",
@@ -37480,12 +37481,12 @@
         },
         {
           "label": "Times shown in Google AI features (14 days)",
-          "value": 762,
-          "change": "+46%",
-          "changePct": 46,
+          "value": 1554,
+          "change": "+198%",
+          "changePct": 198,
           "good": true,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         }
       ],
       "opportunities": [
@@ -37799,47 +37800,47 @@
       }
     },
     "google-search": {
-      "checkedOn": "2026-12-14",
-      "headline": "More people see us in Google searches that don’t use our name, and clicks from them are up 9%.",
-      "whatChanged": "Non-brand showings rose 20% in two weeks; average position dipped because we now appear for more, broader searches.",
+      "checkedOn": "2026-12-29",
+      "headline": "Google shows us about two and a half times as often in searches that don’t use our name, but clicks from them have barely moved.",
+      "whatChanged": "Showings in searches without our name went from 769 to 1,913, and clicks from 68 to 71. The site now appears for more, broader searches, often lower down the page.",
       "whyItMatters": "Non-brand searches are new guests who don’t know Meraki yet.",
-      "next": "Say how structured gel and builder gel differ, and turn the owner’s Dec 14 answers into FAQ copy.",
+      "next": "Say how structured gel and builder gel differ once the owner has OK’d the wording, and check click rates again after Jan 4.",
       "stats": [
         {
           "label": "Non-brand clicks (14 days)",
-          "value": 74,
-          "change": "+9%",
-          "changePct": 9,
+          "value": 71,
+          "change": "+4%",
+          "changePct": 4,
           "good": true,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         },
         {
           "label": "Non-brand times shown (14 days)",
-          "value": 926,
-          "change": "+20%",
-          "changePct": 20,
+          "value": 1913,
+          "change": "+149%",
+          "changePct": 149,
           "good": true,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         },
         {
           "label": "All clicks (14 days)",
-          "value": 840,
-          "change": "flat (−0.5%)",
-          "changePct": 0,
-          "good": null,
+          "value": 1042,
+          "change": "+23%",
+          "changePct": 23,
+          "good": true,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         },
         {
           "label": "Click rate",
-          "value": "24.3%",
-          "change": "−2.8 points",
-          "changePct": -10,
+          "value": "15.2%",
+          "change": "−11.9 points",
+          "changePct": -44,
           "good": false,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         }
       ],
       "opportunities": [
@@ -38243,7 +38244,7 @@
       "headline": "Newburyport is gaining on the map; Lynnfield lost ground for “nail salon” since late November.",
       "whatChanged": "Lynnfield’s top-3 share for “nail salon” fell from 26.5% to 14.3%; Newburyport rose from 18.4% to 26.5%.",
       "whyItMatters": "Most new guests choose from the top three on the map.",
-      "next": "Weekly posts, fresh photos and more reviews, then a free recheck Dec 18–20.",
+      "next": "Weekly posts, fresh photos and more reviews. The next map scan is planned for early January, if it’s OK’d.",
       "stats": [
         {
           "label": "Map top-3 share, “nail salon”, Lynnfield",
@@ -38337,20 +38338,20 @@
         },
         {
           "id": "newburyport-photos",
-          "title": "Upload the 4 approved Newburyport photos",
+          "title": "Add photos of nail work to the Newburyport profile",
           "area": "gbp",
           "impact": 3,
           "effort": 1,
           "owner": [
             "Justin"
           ],
-          "whatToChange": "Add the four approved photos to the Newburyport profile, one every few days.",
+          "whatToChange": "Four salon photos (front desk, lobby, polish wall and pedicure row) went up on Dec 25. There are still no photos of nail work. Add real ones, one every few days.",
           "why": "Fresh owner photos are a simple sign of an active, real salon.",
           "measure": "Photo views in the Google profile; Localo photo count.",
           "evidence": [
             {
-              "url": "Localo",
-              "saw": "Four Newburyport photos approved Dec 8, not uploaded yet."
+              "url": "Newburyport Google profile",
+              "saw": "Four salon photos added Dec 25; no photos of nail work yet (checked Dec 29)."
             }
           ],
           "inFlight": null,
@@ -38426,7 +38427,7 @@
             "SEO",
             "Justin"
           ],
-          "whatToChange": "Localo free scans Lynnfield about Dec 18 and Newburyport about Dec 20; the next Local Falcon re-scan (about Jan 8, 490 credits) only on Justin’s yes.",
+          "whatToChange": "Localo’s latest free scans ran on Dec 27 (Newburyport) and Dec 28 (Lynnfield). The next Local Falcon scan, about Jan 8, is paid and runs only if it’s OK’d.",
           "why": "Tells us whether the Lynnfield drop is lasting before money is spent.",
           "measure": "Same keywords and grid as before; Local Falcon and Localo kept separate.",
           "evidence": [
@@ -38493,7 +38494,7 @@
           },
           {
             "id": "newburyport-photos",
-            "label": "Upload the 4 approved Newburyport photos",
+            "label": "Add photos of nail work to the Newburyport profile",
             "x": 1,
             "y": 3,
             "quadrant": "quick win",
@@ -38550,38 +38551,38 @@
       }
     },
     "ai-search": {
-      "checkedOn": "2026-12-14",
-      "headline": "Google’s AI answers show Meraki far more often than two weeks ago.",
-      "whatChanged": "Times shown in Google AI features rose 46%; visits from ChatGPT roughly doubled.",
+      "checkedOn": "2026-12-29",
+      "headline": "Google’s AI answers show Meraki about three times as often as in mid-November.",
+      "whatChanged": "Times shown in Google AI features went from 521 to 1,554, with 23 clicks in Dec 14–27; visits from ChatGPT roughly doubled, from a small number.",
       "whyItMatters": "More people ask AI tools for a salon; clear facts on our site are what they quote.",
       "next": "Add short facts to llms.txt as the owner confirms them.",
       "stats": [
         {
           "label": "Times shown in Google AI features (14 days)",
-          "value": 762,
-          "change": "+46%",
-          "changePct": 46,
+          "value": 1554,
+          "change": "+198%",
+          "changePct": 198,
           "good": true,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         },
         {
           "label": "Share of Google showings that were AI",
-          "value": "22%",
-          "change": "+5 points",
-          "changePct": 29,
+          "value": "23%",
+          "change": "+6 points",
+          "changePct": 35,
           "good": true,
           "source": "Search Console",
-          "period": "2026-11-11/2026-11-24 → 2026-11-30/2026-12-13"
+          "period": "2026-11-11/2026-11-24 → 2026-12-14/2026-12-27"
         },
         {
           "label": "Visits from ChatGPT",
-          "value": 1.5,
+          "value": 1.4,
           "change": "about 2×",
           "changePct": 100,
           "good": true,
           "source": "Google Analytics",
-          "period": "2026-11-13/2026-12-09 → 2026-12-10/2026-12-13",
+          "period": "2026-11-13/2026-12-09 → 2026-12-21/2026-12-27",
           "unit": "per day"
         }
       ],
@@ -38660,7 +38661,7 @@
           "evidence": [
             {
               "url": "Search Console",
-              "saw": "Times shown in Google AI features up 46% in 14 days."
+              "saw": "Times shown in Google AI features: 521 (Nov 11–24) to 1,554 (Dec 14–27)."
             }
           ],
           "inFlight": null,
@@ -39039,20 +39040,20 @@
       }
     },
     "listings": {
-      "checkedOn": "2026-12-14",
-      "headline": "Listings outside Google still have old or wrong details, and none of the fixes have started.",
-      "whatChanged": "The owner approved all six listings on Dec 12; the step-by-step fixes are ready.",
+      "checkedOn": "2026-12-26",
+      "headline": "The first listing fixes are done, but some directories may still show old details.",
+      "whatChanged": "Our records to Dec 26: Yelp was updated, the duplicate Nextdoor page was merged, Bing Places was published, and Apple Maps and Foursquare were sent in. Facebook is partly done.",
       "whyItMatters": "Wrong addresses and old suite numbers confuse guests and AI tools.",
-      "next": "Claim Bing and fix the wrong address first.",
+      "next": "Finish Facebook, check Foursquare and Apple Maps, then check the directories that had the old suite number.",
       "stats": [
         {
-          "label": "Listing fixes done (of 6)",
-          "value": 0,
-          "change": "0",
+          "label": "Listings updated or sent in (of 6)",
+          "value": 5,
+          "change": "n/a",
           "changePct": null,
           "good": null,
-          "source": "Manual check",
-          "period": "2026-12-14"
+          "source": "Our records",
+          "period": "2026-12-26"
         },
         {
           "label": "Directories with the old suite number",
@@ -39065,12 +39066,12 @@
         },
         {
           "label": "Apple Maps / Bing claimed",
-          "value": "no / no",
+          "value": "Apple in review / Bing published",
           "change": "n/a",
           "changePct": null,
-          "good": false,
-          "source": "Manual check",
-          "period": "2026-12-08"
+          "good": null,
+          "source": "Our records",
+          "period": "2026-12-26"
         }
       ],
       "opportunities": [
@@ -39083,13 +39084,13 @@
           "owner": [
             "Justin"
           ],
-          "whatToChange": "Claim both salons on Bing Places; it imports from the Google profile in about 10 minutes.",
+          "whatToChange": "Done: both salons were published on Bing Places when we checked on Dec 26. They sync from the Google profiles.",
           "why": "Bing powers several assistants and map apps; unclaimed listings can show old details.",
           "measure": "Bing listing shows correct name, address, phone and hours.",
           "evidence": [
             {
-              "url": "Manual check, Dec 8",
-              "saw": "Bing not claimed."
+              "url": "Our records, Dec 26",
+              "saw": "Both salons published."
             }
           ],
           "inFlight": null,
@@ -39106,7 +39107,7 @@
           "owner": [
             "Justin"
           ],
-          "whatToChange": "Correct the Lynnfield listing that shows another town’s address.",
+          "whatToChange": "Correction sent by Dec 26. Check that the Lynnfield listing now shows the right address.",
           "why": "AI tools repeat this listing; a wrong address sends people to the wrong place.",
           "measure": "Listing corrected; repeat the free ChatGPT test after.",
           "evidence": [
@@ -39129,13 +39130,13 @@
           "owner": [
             "Justin"
           ],
-          "whatToChange": "Claim both salons in Apple Business Connect and match name, address, phone and hours to Google.",
+          "whatToChange": "Sent in: Apple verified both salons by Dec 26 and the listings are in review, not live yet. Check that both go live.",
           "why": "iPhone users see Apple Maps first.",
           "measure": "Apple Maps listing matches Google.",
           "evidence": [
             {
-              "url": "Manual check, Dec 8",
-              "saw": "Apple Maps not claimed."
+              "url": "Our records, Dec 26",
+              "saw": "Both salons verified; listings in review."
             }
           ],
           "inFlight": null,
@@ -39157,8 +39158,8 @@
           "measure": "Listings cards started.",
           "evidence": [
             {
-              "url": "Manual check, Dec 14",
-              "saw": "All six approved Dec 12; 0 of 6 set up yet."
+              "url": "Our records, Dec 26",
+              "saw": "5 of 6 updated or sent in; Facebook partly done."
             }
           ],
           "inFlight": {
@@ -39224,7 +39225,7 @@
           "owner": [
             "The owner"
           ],
-          "whatToChange": "Decide whether the Giftly listing stays; gift cards now sell through Meraki’s own page.",
+          "whatToChange": "Done Dec 26: two old Giftly pages were removed. Gift cards sell through Meraki’s own page.",
           "why": "Avoids two gift-card routes.",
           "measure": "Decision recorded.",
           "evidence": [
@@ -39538,11 +39539,11 @@
       }
     },
     "website-health": {
-      "checkedOn": "2026-12-14",
-      "headline": "The website is fast and Google can read it; one key page still needs to be indexed.",
+      "checkedOn": "2026-12-29",
+      "headline": "The website is fast and Google can read it; the body waxing page still needs to be indexed.",
       "whatChanged": "Home page speed on phones went from 79 to 100; the sitemap has 76 pages and no errors; holiday hours and a price range went into each salon’s structured data on Dec 14.",
       "whyItMatters": "Fast, readable pages rank better and keep visitors.",
-      "next": "Request indexing for /services/; holiday hours went into the schema on Dec 14.",
+      "next": "Check whether Google has indexed the body waxing page. Indexing was requested on Dec 25.",
       "stats": [
         {
           "label": "Home page speed (phones)",
@@ -39573,12 +39574,12 @@
         },
         {
           "label": "Key pages indexed (of 6)",
-          "value": "4 of 6",
+          "value": "5 of 6",
           "change": "n/a",
           "changePct": null,
           "good": null,
           "source": "Search Console",
-          "period": "2026-12-14"
+          "period": "2026-12-29"
         }
       ],
       "opportunities": [
@@ -39591,7 +39592,7 @@
           "owner": [
             "Justin"
           ],
-          "whatToChange": "Request indexing for /services/ in Search Console (free).",
+          "whatToChange": "Done: Google has indexed /services/ (checked Dec 29). The body waxing page is found but not indexed yet; indexing was requested on Dec 25.",
           "why": "Google doesn’t know the page yet, and the Google profile Menu link points to it.",
           "measure": "URL Inspection shows indexed (Dec 18).",
           "evidence": [
