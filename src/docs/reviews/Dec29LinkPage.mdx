@@ -1,0 +1,81 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../components';
+
+<Meta title="Project record/Dec 29 · Instagram link page" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 29, 2026"
+  title={<>Instagram link <em>page</em></>}
+  lead="A page of our own for the link in the Instagram profile, in place of a service such as Linktree. Three versions to choose from. They carry the same main links and get to booking in different ways."
+  chips={['Dec 29, 2026', 'New page', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 29 · SEO report, week of Dec 21–27')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## Side by side
+
+Each one is the live page in a phone window, 375 by 667. Scroll and tap inside it.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
+  <StoryFrame id="site-pages-instagram-links-link-page--version-a" title="Version A" width={375} height={667} caption="A · One stack (our pick)" />
+  <StoryFrame id="site-pages-instagram-links-link-page--version-b" title="Version B" width={375} height={667} caption="B · Salon first" />
+  <StoryFrame id="site-pages-instagram-links-link-page--version-c" title="Version C" width={375} height={667} caption="C · Services first" />
+</div>
+
+**Our pick is A:** both salons can be booked with one tap from the first screen, and every other link is one short scroll away.
+
+## How they differ
+
+<DocTable>
+
+| Version | How it works | Taps to the booking screen | Best for | Trade-off |
+| --- | --- | --- | --- | --- |
+| A · One stack, our pick | A short stack of buttons, Book first | 1 | Someone ready to book | Shows the least of the salons and services |
+| B · Salon first | Choose a salon, then see only its links | 2 | A guest who wants one salon’s phone, hours and directions together | One more tap for everyone |
+| C · Services first | Service pictures with prices; Book stays at the bottom of the screen | 1 | Someone still looking | The longest page; calling and directions are far down |
+
+</DocTable>
+
+The booking screen is the same short “You’re heading to our booking page” screen as on the rest of the site.
+
+## See each one
+
+<DocTable>
+
+| Version | Phone | Desktop |
+| --- | --- | --- |
+| A · One stack | [Phone](?path=/story/site-pages-instagram-links-link-page--version-a) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-a) |
+| B · Salon first | [Phone](?path=/story/site-pages-instagram-links-link-page--version-b), [Newburyport chosen](?path=/story/site-pages-instagram-links-link-page--version-b-chosen) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-b) |
+| C · Services first | [Phone](?path=/story/site-pages-instagram-links-link-page--version-c) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-c) |
+
+</DocTable>
+
+[All three on one screen](?path=/story/site-pages-instagram-links-link-page--three-side-by-side).
+
+## The same in all three
+
+<DocTable>
+
+| Link | Goes to |
+| --- | --- |
+| Book, for each salon | That salon’s own online booking |
+| The service menu | The services page |
+| Buy a gift card | The online gift card shop |
+| Call and Directions, for each salon | The salon’s phone number and its map |
+| Locations and hours | Each salon’s page |
+| The logo and Privacy | The home page and the Privacy Policy |
+
+</DocTable>
+
+- **Wording:** every word is already on the live site.
+- **A seasonal link:** there is a place for one featured link. It is empty now and takes no room. [See it filled](?path=/story/site-pages-instagram-links-link-page--featured), with an example.
+- **Search engines:** the page asks not to be listed and is not in the sitemap, because it is for people coming from Instagram.
+- **Counting taps:** Book, Call and gift card taps use the counts the site already has. Nothing new is tracked.
+
+</Page>

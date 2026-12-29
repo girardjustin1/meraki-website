@@ -44,7 +44,7 @@ const meta = (html, attr, value) => html.match(new RegExp(`<meta[^>]*${attr}="${
 const canonicalOf = (html) => html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/)?.[1];
 
 // Pages that stay noindex even in production, on purpose.
-const alwaysNoindex = (page) => page === '/404.html' || page === '/book/index.html' || page.startsWith('/journal/topic/') || /draft/.test(page);
+const alwaysNoindex = (page) => page === '/404.html' || page === '/book/index.html' || page === '/links/index.html' || page.startsWith('/journal/topic/') || /draft/.test(page);
 
 for (const [target, dir] of Object.entries(dirs)) {
   if (!existsSync(dir)) {

@@ -75,6 +75,7 @@ export type BookButtonSource =
   | 'service-page'
   | 'article'
   | 'not-found'
+  | 'links-page'
   | 'book-chooser'
   | 'book-chooser-review'
   | 'book-chooser-mobile-bar';

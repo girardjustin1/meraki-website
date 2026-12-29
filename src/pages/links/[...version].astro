@@ -1,0 +1,28 @@
+---
+// The page behind the link in the Instagram profile. It is for people who tap that link, not for
+// search, so it is noindex and out of the sitemap (astro.config.mjs).
+//
+// The three versions also have an address each for review: /links/a/, /links/b/ and /links/c/. The
+// production build leaves those out and has only /links/ with the chosen one (LINKS_VERSION).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LINKS_VERSION, type LinksVersion } from '../../v2/data/linksPage';
+import { LinksV2 } from '../../v2/templates/LinksV2';
+
+export function getStaticPaths() {
+  const review: [string, LinksVersion][] = [
+    ['a', 'stack'],
+    ['b', 'salon'],
+    ['c', 'services'],
+  ];
+  return [
+    { params: { version: undefined }, props: { version: LINKS_VERSION } },
+    ...(import.meta.env.PUBLIC_SITE_ENV === 'production' ? [] : review.map(([path, version]) => ({ params: { version: path }, props: { version } }))),
+  ];
+}
+
+const { version } = Astro.props as { version: LinksVersion };
+---
+
+<BaseLayout title="Our two salons" description="Addresses, hours and directions for Lynnfield and Newburyport." noindex>
+  <LinksV2 version={version} />
+</BaseLayout>

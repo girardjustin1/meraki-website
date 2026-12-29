@@ -1,0 +1,457 @@
+/*
+ * The Instagram link page (/links/), three versions. Drawn for the smallest
+ * window it opens in: Instagram's own browser on a small phone, about 375 x 550
+ * with its bars. The way to book must sit inside that without scrolling.
+ */
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--v2-mint);
+}
+
+.column {
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: 0.8rem 1rem 2rem;
+}
+
+.column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+}
+
+.logo a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.column h1 {
+  margin: 0.3rem 0 1rem;
+  font-size: clamp(1.7rem, 1.15rem + 2.6vw, 2.75rem);
+  text-align: center;
+}
+
+.column h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.page .wide {
+  width: 100%;
+  min-height: 56px;
+}
+
+.note {
+  margin: 0.7rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* ── The other links ───────────────────────────────────── */
+.column .rows {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.row {
+  position: relative; /* the link covers the whole row */
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: 60px;
+  padding: 0.4rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--color-white);
+  color: var(--v2-heading);
+  text-align: center;
+}
+
+.row > a {
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.row > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--v2-radius-pill);
+}
+
+.row > svg {
+  justify-self: center;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--v2-mint);
+  color: var(--v2-heading);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Deep teal, not cobalt: cobalt is kept for booking. */
+.featured {
+  background: var(--v2-heading);
+  color: var(--color-white);
+}
+
+/* ── Call, directions, hours ───────────────────────────── */
+.card {
+  margin-top: 1rem;
+  padding: 1.25rem 1.15rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+}
+
+.places {
+  display: grid;
+  gap: 1rem;
+}
+
+.places h3,
+.panel h3 {
+  margin: 0.4rem 0 0;
+  font-size: 1.0625rem;
+}
+
+.places h3 a,
+.panel h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--v2-heading);
+}
+
+.places p {
+  margin: 0 0 0.6rem;
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  border: 2px solid var(--v2-heading);
+  border-radius: var(--v2-radius-pill);
+  color: var(--v2-heading);
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.hours {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--v2-line);
+  font-size: 0.9375rem;
+}
+
+.hours p {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  font-size: 0.875rem;
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--v2-heading);
+}
+
+/* ── A. One stack ──────────────────────────────────────── */
+.stack .stack {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.stackBook {
+  position: relative;
+}
+
+.stackBook img {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.stackBook a {
+  width: 100%;
+  min-height: 64px;
+  padding-inline: 66px;
+}
+
+/* 320 px: the label sits right of the photo, not centered on the button. */
+@media (max-width: 22rem) {
+  .stackBook a {
+    padding-inline: 64px 14px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ── B. Salon first ────────────────────────────────────── */
+.choices {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  overflow: hidden;
+  padding-right: 1.4rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+  color: var(--v2-heading);
+}
+
+.choice img {
+  grid-column: 1 / -1;
+  width: calc(100% + 1.4rem);
+  max-width: none;
+  height: 6.75rem;
+  object-fit: cover;
+}
+
+.choice > div {
+  padding: 0.65rem 1.1rem 0.75rem;
+}
+
+.choice h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.choice h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--v2-radius-card);
+}
+
+.choice p {
+  margin: 0;
+  color: var(--v2-body);
+  font-size: 0.9375rem;
+}
+
+.panel {
+  padding-top: 0.4rem;
+  text-align: center;
+}
+
+.panel h2 {
+  font-size: clamp(1.7rem, 1.15rem + 2.6vw, 2.25rem);
+}
+
+.panel .card {
+  padding-top: 0.6rem;
+  text-align: left;
+}
+
+.panel h3 {
+  margin-bottom: 0.3rem;
+}
+
+.address {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 0.9375rem;
+}
+
+.other {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 0.6rem;
+  color: var(--v2-heading);
+  font-weight: var(--weight-semibold);
+}
+
+@supports selector(:has(a)) {
+  .switcher:not(:has(.panel:target)) .panel,
+  .switcher:has(.panel:target) .choose,
+  .switcher:has(.panel:target) .panel:not(:target) {
+    display: none;
+  }
+
+  /* The logo stays in view when a salon opens. */
+  .panel {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* ── C. Services first ─────────────────────────────────── */
+.services .column {
+  /* Room for the fixed bar. */
+  padding-bottom: 6rem;
+}
+
+.services .column h1 {
+  font-size: clamp(1.5rem, 1.05rem + 2.2vw, 2.5rem);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 0.7rem;
+  border-radius: var(--v2-radius-card);
+  background: var(--color-white);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 0.55rem;
+  object-fit: cover;
+}
+
+.tile a {
+  display: block;
+  padding-inline: 0.4rem;
+  color: var(--v2-heading);
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.tile a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--v2-radius-card);
+}
+
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom));
+  background: var(--v2-band);
+}
+
+.bar a {
+  flex: 1;
+  max-width: 22rem;
+  min-height: 52px;
+  padding-inline: 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Pressed states: a finger has no hover. */
+@media (hover: hover) {
+  .row:not(.featured):hover,
+  .actions a:hover {
+    background: var(--v2-mint-hover);
+  }
+
+  .featured:hover {
+    background: var(--v2-band);
+  }
+}
+
+.row:not(.featured):active,
+.actions a:active {
+  background: var(--v2-mint-hover);
+}
+
+.featured:active {
+  background: var(--v2-band);
+}
+
+/* ── Tablets and desktop ───────────────────────────────── */
+@media (min-width: 48rem) {
+  .column {
+    padding-top: 2rem;
+  }
+
+  .salon .choose,
+  .services .column {
+    max-width: 58rem;
+  }
+
+  .salon .column:has(.choose):not(:has(.panel:target)) {
+    max-width: 58rem;
+  }
+
+  .choices,
+  .services .places {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .choice img {
+    height: 15rem;
+  }
+
+  .services .tiles {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .services .rows {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1.25rem;
+  }
+
+  .services .featured {
+    grid-column: 1 / -1;
+  }
+}

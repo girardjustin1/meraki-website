@@ -46,6 +46,8 @@ const excluded = (path) =>
   path === '/team/' ||
   path === '/404/' ||
   path === '/book/' ||
+  // The Instagram link page: for people coming from the bio, not for search.
+  path.startsWith('/links/') ||
   (path === '/journal/' && !journalIndexIndexable) ||
   articles.some((a) => a.draft && path === `/journal/${a.slug}/`) ||
   (path.startsWith('/journal/topic/') && !liveTopics.has(path)) ||
