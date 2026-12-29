@@ -129,7 +129,7 @@ export const CampaignExamples: Story = {
   render: () => (
     <Canvas title="The layouts carrying a campaign" note="HydraFacial in Lynnfield, new guests for nails, and gift cards. Every price, time and review is read from the site data.">
       <Sheet columns={3}>
-        <PortraitCapsuleAd format="feedPortrait" fitHeight={false} headline="Your HydraFacial, *in Lynnfield*" subline="Three tiers, each with its price and time up front." image={portraits.hydraGlow} tone="blush" location="lynnfield" priceLine={priceLine(service('signature-hydrafacial'))} />
+        <PortraitCapsuleAd format="feedPortrait" fitHeight={false} headline="Your HydraFacial, *in Lynnfield*" subline="Two tiers, each with its price and time up front." image={portraits.hydraGlow} tone="blush" location="lynnfield" priceLine={priceLine(service('signature-hydrafacial'))} />
         <MenuPriceAd format="feedPortrait" fitHeight={false} service="platinum-hydrafacial" tone="mint" />
         <ReviewCardAd format="feedPortrait" fitHeight={false} review={creativeReviews[2]} tone="white" />
         <PortraitCapsuleAd format="feedSquare" fitHeight={false} headline="Fresh nails, *no surprises*" subline="Sterilized tools for every guest. Book online in minutes." priceLine={priceLine(service('signature-manicure'))} />

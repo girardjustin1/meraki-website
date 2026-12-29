@@ -29,7 +29,6 @@ export const DraftRussianVolumeNov30 = { ...reshow(ServicesStories, 'DraftRussia
 export const DraftLashLiftNov30 = { ...reshow(ServicesStories, 'DraftLashLiftNov30'), name: 'Draft copy · ElleeBana lash lift (Nov 30)', tags: ['!completed', 'waiting-on-client'] };
 export const DraftBrowLaminationNov30 = { ...reshow(ServicesStories, 'DraftBrowLaminationNov30'), name: 'Draft copy · Brow lamination (Nov 30)', tags: ['!completed', 'waiting-on-client'] };
 export const DraftSignatureHydraFacialDec8 = { ...reshow(ServicesStories, 'DraftSignatureHydraFacialDec8'), name: 'Draft copy · Signature HydraFacial (Dec 8)', tags: ['!completed', 'waiting-on-client'] };
-export const DraftClarifyingHydraFacialDec8 = { ...reshow(ServicesStories, 'DraftClarifyingHydraFacialDec8'), name: 'Draft copy · Clarifying HydraFacial (Dec 8)', tags: ['!completed', 'waiting-on-client'] };
 export const DraftPlatinumHydraFacialDec8 = { ...reshow(ServicesStories, 'DraftPlatinumHydraFacialDec8'), name: 'Draft copy · Platinum HydraFacial, two questions open (Dec 8)', tags: ['!completed', 'waiting-on-client'] };
 export const ServiceDetailBrowLaminationLynnfieldDec8 = { ...reshow(ServicesStories, 'ServiceDetailBrowLaminationLynnfieldDec8'), name: 'Service detail · Brow lamination, Lynnfield only (Dec 8)', tags: ['completed'] };
 export const FamilyHubBrowsDec8 = { ...reshow(ServicesStories, 'FamilyHubBrowsDec8'), name: 'Family hub · Brows, lamination in Lynnfield only (Dec 8)', tags: ['completed'] };

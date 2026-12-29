@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 29 HydraFacial tiers and junior times',
+    status: 'in-review',
+    detail:
+      'The Clarifying HydraFacial is no longer offered, so its page and every mention on the site are gone, and its old address leads to the HydraFacials page. Three junior and mini services now show a time: Mini toe polish 10 min, Junior Gel Manicure 30 min and Junior Gel Pedicure 45 min.',
+    where: 'On a branch, not on the site yet. Waiting for the SEO check.',
+    links: [
+      ['HydraFacials', story(services, 'Family Hub Hydra Facials Two Tiers Dec 29')],
+      ['Junior and mini', story(services, 'Service Detail Junior Mini Times Dec 29')],
+      ['What changed', docs('Project record/Dec 29 · HydraFacial tiers and junior times')],
+    ],
+  },
+  {
     title: 'Dec 26 Three more prices match the booking system',
     status: 'in-review',
     detail:
@@ -556,7 +568,6 @@ export const statusItems: StatusItem[] = [
       ['Lash lift', story(services, 'Draft Lash Lift Nov 30')],
       ['Brow lamination', story(services, 'Draft Brow Lamination Nov 30')],
       ['Signature HydraFacial', story(services, 'Draft Signature Hydra Facial Dec 8')],
-      ['Clarifying HydraFacial', story(services, 'Draft Clarifying Hydra Facial Dec 8')],
       ['Platinum HydraFacial', story(services, 'Draft Platinum Hydra Facial Dec 8')],
     ],
   },

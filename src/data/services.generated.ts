@@ -223,19 +223,6 @@ export const serviceRecords: ServiceRecord[] = [
     ]
   },
   {
-    "slug": "clarifying-hydrafacial",
-    "name": "Meraki Clarifying HydraFacial",
-    "family": "hydrafacials",
-    "type": "service",
-    "options": [
-      {
-        "name": "Meraki Clarifying HydraFacial",
-        "price": 210,
-        "minutes": 50
-      }
-    ]
-  },
-  {
     "slug": "platinum-hydrafacial",
     "name": "Meraki Platinum HydraFacial",
     "family": "hydrafacials",
@@ -572,17 +559,18 @@ export const serviceRecords: ServiceRecord[] = [
       },
       {
         "name": "Mini toe polish",
-        "price": 18
+        "price": 18,
+        "minutes": 10
       },
       {
         "name": "Junior Gel Manicure",
         "price": 40,
-        "printedMenuOnly": true
+        "minutes": 30
       },
       {
         "name": "Junior Gel Pedicure",
         "price": 60,
-        "printedMenuOnly": true
+        "minutes": 45
       }
     ]
   },

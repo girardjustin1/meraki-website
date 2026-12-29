@@ -131,7 +131,6 @@ export const DraftBrowLaminationNov30: Story = { tags: ['waiting-on-client'], na
  * (Dec 2), so the names can be used. Draft copy from the copywriter (Dec 4), staging and Storybook only.
  */
 export const DraftSignatureHydraFacialDec8: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Signature HydraFacial (Dec 8)', render: detail('signature-hydrafacial') };
-export const DraftClarifyingHydraFacialDec8: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Clarifying HydraFacial (Dec 8)', render: detail('clarifying-hydrafacial') };
 /** Still open with the owner: what the Platinum's added steps are, and anything to know about the hours after one. */
 export const DraftPlatinumHydraFacialDec8: Story = { tags: ['waiting-on-client'], name: 'Draft copy · Platinum HydraFacial, two questions open (Dec 8)', render: detail('platinum-hydrafacial') };
 /** Dec 8: brow lamination is offered in Lynnfield only (the owner, Dec 2). The page, its title and its FAQ say so, and it cannot be booked for Newburyport. */
@@ -203,7 +202,6 @@ export const ServiceDetailDipAboutDec16: Story = { tags: ['in-review'], name: 'S
 export const ServiceDetailLashLiftAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Lash lift, about this treatment (Dec 16)', render: detail('elleebana-lash-lift') };
 export const ServiceDetailBrowLaminationAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Brow lamination, about this treatment (Dec 16)', render: detail('brow-lamination') };
 export const ServiceDetailSignatureHydraFacialAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Signature HydraFacial, about this treatment (Dec 16)', render: detail('signature-hydrafacial') };
-export const ServiceDetailClarifyingHydraFacialAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Clarifying HydraFacial, about this treatment (Dec 16)', render: detail('clarifying-hydrafacial') };
 export const ServiceDetailPlatinumHydraFacialAboutDec16: Story = { tags: ['in-review'], name: 'Service detail · Platinum HydraFacial, about this treatment (Dec 16)', render: detail('platinum-hydrafacial') };
 export const FamilyHubLashesTableDec16: Story = { tags: ['in-review'], name: 'Family hub · Lash extensions, heading, comparison table and hybrid (Dec 16)', render: hub('lashes') };
 export const FamilyHubLashesTableMobileDec16: Story = { tags: ['in-review'], name: 'Family hub · Lash extensions, comparison table (Dec 16, mobile)', globals: mobile, render: hub('lashes') };
@@ -265,3 +263,12 @@ export const ServiceDetailStepsLinkManicureDec26: Story = { tags: ['in-review'],
 /** Dec 26: at 320 pixels wide the prices and one long button ran off the right side. They fit now. */
 export const ServiceDetailGelXNarrowDec26: Story = { tags: ['in-review'], name: 'Service detail · Gel X, the prices fit a narrow phone (Dec 26, 320)', globals: narrow, render: detail('gel-x-full-set') };
 export const FamilyHubBrowsNarrowDec26: Story = { tags: ['in-review'], name: 'Family hub · Brows, the guides button fits a narrow phone (Dec 26, 320)', globals: narrow, render: hub('brows') };
+
+/** Dec 29: the Clarifying HydraFacial is no longer offered (the owner, Dec 27), so its page, menu rows and mentions are gone. Its old address leads to the HydraFacials page. */
+export const FamilyHubHydraFacialsTwoTiersDec29: Story = { tags: ['in-review'], name: 'Family hub · HydraFacials, two tiers (Dec 29)', render: hub('hydrafacials') };
+export const FamilyHubHydraFacialsTwoTiersMobileDec29: Story = { tags: ['in-review'], name: 'Family hub · HydraFacials, two tiers (Dec 29, mobile)', globals: mobile, render: hub('hydrafacials') };
+export const ServicesIndexTwoTiersDec29: Story = { tags: ['in-review'], name: 'Services index · HydraFacials, two tiers (Dec 29)', render: index };
+export const ServiceDetailPlatinumTwoTiersDec29: Story = { tags: ['in-review'], name: 'Service detail · Platinum HydraFacial, the fuller of two (Dec 29)', render: detail('platinum-hydrafacial') };
+/** Dec 29: three times the owner gave on Dec 27. Mini toe polish 10 minutes, Junior Gel Manicure 30, Junior Gel Pedicure 45. */
+export const ServiceDetailJuniorMiniTimesDec29: Story = { tags: ['in-review'], name: 'Service detail · Junior and mini, three times added (Dec 29)', render: detail('junior-mini-nail-care') };
+export const ServiceDetailJuniorMiniTimesMobileDec29: Story = { tags: ['in-review'], name: 'Service detail · Junior and mini, three times added (Dec 29, mobile)', globals: mobile, render: detail('junior-mini-nail-care') };

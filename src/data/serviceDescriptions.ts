@@ -19,7 +19,6 @@ export const serviceDescriptions: Record<string, string> = {
   'meraki-purifying-facial': 'A deep-cleansing facial for congested or breakout-prone skin.',
   'meraki-luminous-facial': 'A brightening facial for uneven tone and a radiant finish.',
   'signature-hydrafacial': 'Cleanses, exfoliates, extracts and hydrates in one HydraFacial treatment.',
-  'clarifying-hydrafacial': 'A HydraFacial focused on clearing congested, blemish-prone skin.',
   'platinum-hydrafacial': 'Our most complete HydraFacial, with added steps for deeper results.',
   'facial-waxing': 'Brows, lip, chin and more, shaped and smoothed with warm wax.',
   'body-waxing': 'Underarms, arms, legs, back and more for smooth skin that lasts.',

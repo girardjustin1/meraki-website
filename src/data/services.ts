@@ -68,8 +68,8 @@ const familyList: ServiceFamily[] = [
   {
     slug: 'hydrafacials',
     name: 'HydraFacials',
-    headline: 'Three tiers of *glow.*',
-    summary: 'Signature, Clarifying and Platinum HydraFacial treatments.',
+    headline: 'Two tiers of *glow.*',
+    summary: 'Signature and Platinum HydraFacial treatments.',
     image: images.hydraStill,
   },
   {

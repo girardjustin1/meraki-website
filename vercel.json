@@ -32,6 +32,10 @@
     { "source": "/massage", "destination": "/services/massage/", "statusCode": 301 },
     { "source": "/massage/", "destination": "/services/massage/", "statusCode": 301 },
 
+    { "source": "/services/clarifying-hydrafacial", "destination": "/services/hydrafacials/", "statusCode": 301 },
+    { "source": "/services/clarifying-hydrafacial/", "destination": "/services/hydrafacials/", "statusCode": 301 },
+    { "source": "/services/clarifying-hydrafacial.md", "destination": "/services/hydrafacials.md", "statusCode": 301 },
+
     { "source": "/review/lynnfield", "destination": "https://search.google.com/local/writereview?placeid=ChIJV3XXNqMN44kRC-YSbyTcjQI", "statusCode": 302 },
     { "source": "/review/lynnfield/", "destination": "https://search.google.com/local/writereview?placeid=ChIJV3XXNqMN44kRC-YSbyTcjQI", "statusCode": 302 },
     { "source": "/review/newburyport", "destination": "https://search.google.com/local/writereview?placeid=ChIJl9sAvH7h4okRlAH5k5C1Xv0", "statusCode": 302 },

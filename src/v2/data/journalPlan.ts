@@ -114,7 +114,7 @@ export const journalTopics: JournalTopic[] = [
       { text: 'Lynnfield salon', href: '/locations/lynnfield/' },
       '.',
     ],
-    description: 'Your first HydraFacial at Meraki Spa Lynnfield: what happens during the treatment, which of our three tiers to choose and how to get ready.',
+    description: 'Your first HydraFacial at Meraki Spa Lynnfield: what happens during the treatment, which of our two tiers to choose and how to get ready.',
     book: { service: 'facials', location: 'lynnfield' },
     cta: { title: 'Your skin, *looked after*', body: 'Facials and HydraFacials are offered at our Lynnfield salon. Choose a treatment and a time.' },
     careCta: { title: 'Keep the *glow going*', body: 'Book your next facial in Lynnfield whenever it suits you.' },
@@ -234,7 +234,7 @@ export const plannedArticles: PlannedArticle[] = [
 
   // Skin (facials and HydraFacials, Lynnfield)
   { title: 'What Is a HydraFacial? How It Works and What to Expect', topic: 'skin', format: 'explainer', status: 'drafted', slug: 'your-first-hydrafacial' },
-  { title: 'Signature vs. Clarifying vs. Platinum HydraFacial: Which Fits Your Skin?', topic: 'skin', format: 'comparison', status: 'planned' },
+  { title: 'Signature vs. Platinum HydraFacial: Which Fits Your Skin?', topic: 'skin', format: 'comparison', status: 'planned' },
   { title: 'HydraFacial vs. a Classic Facial: Which Is Better for You?', topic: 'skin', format: 'comparison', status: 'planned' },
   { title: "How Often Should You Get a Facial? An Esthetician’s Guide", topic: 'skin', format: 'decision', status: 'planned' },
   { title: 'How Long Do HydraFacial Results Last?', topic: 'skin', format: 'explainer', status: 'seed', note: 'Seed pick: covers keeping results going, so the HydraFacials hub has its own care link.' },

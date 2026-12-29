@@ -304,16 +304,16 @@ export const hydrafacialCarousel: CarouselContent = {
   tone: 'blush',
   cover: {
     kicker: 'Lynnfield only',
-    headline: 'Three HydraFacials, *one glow*',
+    headline: 'Two HydraFacials, *one glow*',
     subline: 'Swipe to compare the tiers, with prices and times.',
     image: portraits.hydraGlow,
     focus: '50% 30%',
   },
   slides: [
     {
-      title: 'Signature and *Clarifying*',
-      body: `Both take ${service('signature-hydrafacial').minutes} minutes. Signature cleanses, exfoliates, extracts and hydrates. Clarifying focuses on congested, blemish-prone skin.`,
-      rows: [serviceRow('signature-hydrafacial', ''), serviceRow('clarifying-hydrafacial', '')],
+      title: 'Signature, *the core treatment*',
+      body: `It cleanses, exfoliates, extracts and hydrates. It takes ${service('signature-hydrafacial').minutes} minutes.`,
+      rows: [serviceRow('signature-hydrafacial', '')],
       image: service('signature-hydrafacial').image,
     },
     {

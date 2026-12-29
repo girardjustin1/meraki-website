@@ -59,8 +59,8 @@ export const ComparisonGuide: Story = {
 
 export const VisitGuide: Story = {
   render: () => (
-    <ArticlePage article={sampleArticles[2]} relatedServices={[getService('signature-hydrafacial')!, getService('clarifying-hydrafacial')!, getService('platinum-hydrafacial')!]}>
-      <p>HydraFacials are offered in three tiers at our Lynnfield location. Here is how they differ and how to prepare.</p>
+    <ArticlePage article={sampleArticles[2]} relatedServices={[getService('signature-hydrafacial')!, getService('platinum-hydrafacial')!]}>
+      <p>HydraFacials are offered in two tiers at our Lynnfield location. Here is how they differ and how to prepare.</p>
       <h2>Before your visit</h2>
       <ul>
         <li>Arrive a few minutes early to settle in.</li>

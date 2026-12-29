@@ -32,7 +32,6 @@ const sceneFor: Record<string, string> = {
   'meraki-luminous-facial': 'service-scenes/facial-serum',
   // HydraFacials: no machine is drawn
   'signature-hydrafacial': 'service-scenes/skin-consultation',
-  'clarifying-hydrafacial': 'journal/first-facial',
   'platinum-hydrafacial': 'service-scenes/skin-reveal',
   // Waxing
   'facial-waxing': 'service-scenes/wax-face',

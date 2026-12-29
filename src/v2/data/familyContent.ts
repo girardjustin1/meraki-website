@@ -769,9 +769,9 @@ const hydrafacials: FamilyContent = {
   slug: 'hydrafacials',
   noun: 'HydraFacials',
   h1: 'HydraFacials at *Meraki Spa*',
-  intro: 'A HydraFacial cleanses, exfoliates, extracts and hydrates in one treatment, using a handheld wand in place of manual steps. Choose from three tiers, Signature, Clarifying and Platinum, at our Lynnfield salon, with boosters for what your skin needs.',
+  intro: 'A HydraFacial cleanses, exfoliates, extracts and hydrates in one treatment, using a handheld wand in place of manual steps. Choose from two tiers, Signature and Platinum, at our Lynnfield salon, with boosters for what your skin needs.',
   bullets: [
-    'Three tiers: Signature, Clarifying and Platinum',
+    'Two tiers: Signature and Platinum',
     `${familyFacts('hydrafacials').shortest} to ${familyFacts('hydrafacials').longest} minutes, priced from ${formatPrice(familyFacts('hydrafacials').low)}`,
     'Boosters and LED light therapy to [add on](/services/add-ons/)',
     'Offered at our [Lynnfield salon](/locations/lynnfield/)',
@@ -781,13 +781,13 @@ const hydrafacials: FamilyContent = {
     title: 'One treatment, *several steps*',
     paragraphs: [
       'A HydraFacial is a facial done with a device. A handheld wand moves across the skin, lifting away dead cells and debris while it delivers serums. Because the steps happen together, a lot fits into one appointment. Your esthetician stays with you throughout and adjusts the treatment to how your skin responds.',
-      'We offer three tiers. The Meraki Signature HydraFacial covers the core steps. The Clarifying HydraFacial is focused on congested, blemish-prone skin. The Platinum HydraFacial is the most complete, with added steps and a longer appointment.',
+      'We offer two tiers. The Meraki Signature HydraFacial covers the core steps. The Platinum HydraFacial is the more complete of the two, with added steps and a longer appointment.',
       'Boosters, LED light therapy and a neck and décolletage treatment can be added. If you would rather have a treatment done by hand, see our [classic facials](/services/facials/).',
     ],
   },
   menu: {
     title: 'HydraFacial menu and *prices*',
-    lead: 'Three tiers at our Lynnfield salon, each with its price and time. Boosters and other add-ons are priced separately.',
+    lead: 'Two tiers at our Lynnfield salon, each with its price and time. Boosters and other add-ons are priced separately.',
   },
   expect: {
     title: 'What is the HydraFacial *process like?*',
@@ -817,7 +817,7 @@ const hydrafacials: FamilyContent = {
   touch: {
     lead: 'A HydraFacial is a considered purchase. We make the choice clear and the appointment calm.',
     bullets: [
-      { label: 'Three clear tiers', text: 'Signature, Clarifying and Platinum each list a price and a time, so you can choose without pressure.' },
+      { label: 'Two clear tiers', text: 'Signature and Platinum each list a price and a time, so you can choose without pressure.' },
       { label: 'Guided choices', text: 'Your esthetician explains which boosters suit your skin, and you can always say no.' },
       { label: 'One-to-one time', text: 'Your appointment is reserved just for you, in one of the treatment rooms at our Lynnfield salon.' },
       { label: 'Honest advice', text: 'Tell us about health conditions, allergies or pregnancy and we will tailor the treatment, or suggest a different one.' },
@@ -836,11 +836,11 @@ const hydrafacials: FamilyContent = {
   faqs: [
     {
       question: 'How much does a HydraFacial cost at Meraki Spa?',
-      answer: `A Meraki Signature HydraFacial is ${price('signature-hydrafacial')}. The Clarifying HydraFacial is ${price('clarifying-hydrafacial')} and the Platinum HydraFacial is ${price('platinum-hydrafacial')}. Boosters and other add-ons are priced separately, from ${price('hydrafacial-add-ons')}.`,
+      answer: `A Meraki Signature HydraFacial is ${price('signature-hydrafacial')}, and the Platinum HydraFacial is ${price('platinum-hydrafacial')}. Boosters and other add-ons are priced separately, from ${price('hydrafacial-add-ons')}.`,
     },
     {
       question: 'How long does a HydraFacial take?',
-      answer: `The Signature and Clarifying HydraFacials are each booked for ${time('signature-hydrafacial')}. The Platinum HydraFacial is booked for ${time('platinum-hydrafacial')}. Add-ons with a listed time, such as LED light therapy at ${optionMinutes('hydrafacial-add-ons', 'HydraFacial LED Light Therapy')} minutes, extend your appointment.`,
+      answer: `The Signature HydraFacial is booked for ${time('signature-hydrafacial')}, and the Platinum HydraFacial for ${time('platinum-hydrafacial')}. Add-ons with a listed time, such as LED light therapy at ${optionMinutes('hydrafacial-add-ons', 'HydraFacial LED Light Therapy')} minutes, extend your appointment.`,
     },
     {
       question: 'Does a HydraFacial hurt?',
@@ -855,8 +855,8 @@ const hydrafacials: FamilyContent = {
       answer: `There is no fixed rule. Your esthetician can suggest a schedule for your skin and goals. Booking your next visit before you leave is the easiest way to keep the time you want.`,
     },
     {
-      question: 'What’s the difference between the Signature, Clarifying and Platinum HydraFacial?',
-      answer: `The Signature HydraFacial covers the core steps: cleanse, exfoliate, extract and hydrate. The Clarifying HydraFacial is focused on congested, blemish-prone skin. The Platinum HydraFacial is the most complete, with added steps and a longer appointment of ${time('platinum-hydrafacial')}.`,
+      question: 'What’s the difference between the Signature and Platinum HydraFacial?',
+      answer: `The Signature HydraFacial covers the core steps: cleanse, exfoliate, extract and hydrate. The Platinum HydraFacial is the more complete of the two, with added steps and a longer appointment of ${time('platinum-hydrafacial')}.`,
     },
     {
       question: 'What’s the difference between a HydraFacial and a classic facial?',

@@ -80,14 +80,9 @@ export const servicePageCopy = {
     'It suits you if you want skin that looks brighter and smoother, or a regular reset alongside your skin care at home. You can add a booster or LED light therapy when you book, so we can allow the time.',
     'HydraFacials are offered at our Lynnfield salon only. Our esthetician’s appointments are limited each week, so book ahead for the day you want. Tell us about the skin care products you use when you arrive.',
   ],
-  'clarifying-hydrafacial': [
-    'The Clarifying HydraFacial is a HydraFacial for congested, blemish-prone skin. It follows the same cleanse, exfoliation, extraction and hydration steps as our Signature HydraFacial, with products chosen to target those concerns.',
-    'It suits you if you’re dealing with clogged pores, breakouts or oily areas. Tell your esthetician about the skin care products you use and any recent treatments, so they can plan your visit around your skin.',
-    'HydraFacials are offered at our Lynnfield salon only, and appointments are limited, so book ahead. Not sure whether Signature or Clarifying is right for you? Book the closer match and ask your esthetician at your visit.',
-  ],
   'platinum-hydrafacial': [
-    'The Platinum HydraFacial is the fullest of our three HydraFacials. It includes the cleanse, exfoliation, extraction and hydration of our Signature HydraFacial, with added steps for a deeper, longer treatment.',
-    'It suits you if you want more time and care in one visit, before an event or as a seasonal treat. Your appointment is longer than the Signature or Clarifying, so plan time to relax.',
+    'The Platinum HydraFacial is the fuller of our two HydraFacials. It includes the cleanse, exfoliation, extraction and hydration of our Signature HydraFacial, with added steps for a deeper, longer treatment.',
+    'It suits you if you want more time and care in one visit, before an event or as a seasonal treat. Your appointment is longer than the Signature, so plan time to relax.',
     'The Platinum is offered at our Lynnfield salon only. Appointments with our esthetician are limited, so if you have an event in mind, book a few days ahead. Tell us about the skin care you use when you arrive.',
   ],
   // Approved Dec 15, 2026. This page is where the January pedicure ads land.
@@ -141,7 +136,6 @@ export const SERVICE_COPY_FIRST = [
   'elleebana-lash-lift',
   'brow-lamination',
   'signature-hydrafacial',
-  'clarifying-hydrafacial',
   'platinum-hydrafacial',
 ];
 
