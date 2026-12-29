@@ -45,11 +45,11 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 29 Instagram link page',
     status: 'in-review',
     detail:
-      'A page of our own for the link in the Instagram profile. Three versions to choose from, with the same main links: one stack of buttons, salon first, or services first. All the wording is already on the site.',
+      'A page of our own for the link in the Instagram profile. Six versions to choose from, with the same main links. Round 2 adds a header picture and a background to each, all from the site. All the wording is already on the site.',
     where: 'On a branch, not on the site or in the online library yet. Waiting for a version to be chosen.',
     links: [
-      ['All three, side by side', story('Site pages/Instagram links/Link page', 'Three Side By Side')],
-      ['How they differ', docs('Project record/Dec 29 · Instagram link page')],
+      ['All six, side by side', story('Site pages/Instagram links/Link page', 'Side By Side')],
+      ['The idea behind each, and round 1', docs('Project record/Dec 29 · Instagram link page')],
     ],
   },
   {

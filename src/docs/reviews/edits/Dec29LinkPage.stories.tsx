@@ -14,12 +14,18 @@ export default {
   tags: ['in-review'],
 } satisfies Meta;
 
-export const VersionA = { ...reshow(LinksStories, 'VersionA'), name: 'A · One stack', tags: ['in-review'] };
+export const VersionA = { ...reshow(LinksStories, 'VersionA'), name: 'A · Lakeside', tags: ['in-review'] };
 export const DesktopA = { ...reshow(LinksStories, 'DesktopA'), name: 'A · Desktop', tags: ['in-review'] };
-export const VersionB = { ...reshow(LinksStories, 'VersionB'), name: 'B · Salon first', tags: ['in-review'] };
+export const VersionB = { ...reshow(LinksStories, 'VersionB'), name: 'B · Two towns', tags: ['in-review'] };
 export const VersionBChosen = { ...reshow(LinksStories, 'VersionBChosen'), name: 'B · Newburyport chosen', tags: ['in-review'] };
 export const DesktopB = { ...reshow(LinksStories, 'DesktopB'), name: 'B · Desktop', tags: ['in-review'] };
 export const VersionC = { ...reshow(LinksStories, 'VersionC'), name: 'C · Services first', tags: ['in-review'] };
 export const DesktopC = { ...reshow(LinksStories, 'DesktopC'), name: 'C · Desktop', tags: ['in-review'] };
-export const ThreeSideBySide = { ...reshow(LinksStories, 'ThreeSideBySide'), name: 'Link page · All three, side by side', tags: ['in-review'] };
+export const VersionD = { ...reshow(LinksStories, 'VersionD'), name: 'D · Poster', tags: ['in-review'] };
+export const DesktopD = { ...reshow(LinksStories, 'DesktopD'), name: 'D · Desktop', tags: ['in-review'] };
+export const VersionE = { ...reshow(LinksStories, 'VersionE'), name: 'E · Two postcards', tags: ['in-review'] };
+export const DesktopE = { ...reshow(LinksStories, 'DesktopE'), name: 'E · Desktop', tags: ['in-review'] };
+export const VersionF = { ...reshow(LinksStories, 'VersionF'), name: 'F · Profile', tags: ['in-review'] };
+export const DesktopF = { ...reshow(LinksStories, 'DesktopF'), name: 'F · Desktop', tags: ['in-review'] };
+export const SideBySide = { ...reshow(LinksStories, 'SideBySide'), name: 'Link page · All six, side by side', tags: ['in-review'] };
 export const Featured = { ...reshow(LinksStories, 'Featured'), name: 'A · Featured link filled (example)', tags: ['in-review'] };

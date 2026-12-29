@@ -8,8 +8,8 @@ import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../co
 <PageHeader
   eyebrow="Working round · Dec 29, 2026"
   title={<>Instagram link <em>page</em></>}
-  lead="A page of our own for the link in the Instagram profile, in place of a service such as Linktree. Three versions to choose from. They carry the same main links and get to booking in different ways."
-  chips={['Dec 29, 2026', 'New page', 'In review']}
+  lead="A page of our own for the link in the Instagram profile, in place of a service such as Linktree. Six versions to choose from. Round 2 gives A, B and C a proper header and background, and adds D, E and F."
+  chips={['Dec 29, 2026', 'New page', 'Round 2', 'In review']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
@@ -18,31 +18,52 @@ import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../co
   }
 />
 
-## Side by side
+## Round 2, side by side
 
 Each one is the live page in a phone window, 375 by 667. Scroll and tap inside it.
 
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
-  <StoryFrame id="site-pages-instagram-links-link-page--version-a" title="Version A" width={375} height={667} caption="A · One stack (our pick)" />
-  <StoryFrame id="site-pages-instagram-links-link-page--version-b" title="Version B" width={375} height={667} caption="B · Salon first" />
+  <StoryFrame id="site-pages-instagram-links-link-page--version-a" title="Version A" width={375} height={667} caption="A · Lakeside (our pick)" />
+  <StoryFrame id="site-pages-instagram-links-link-page--version-b" title="Version B" width={375} height={667} caption="B · Two towns" />
   <StoryFrame id="site-pages-instagram-links-link-page--version-c" title="Version C" width={375} height={667} caption="C · Services first" />
+  <StoryFrame id="site-pages-instagram-links-link-page--version-d" title="Version D" width={375} height={667} caption="D · Poster" />
+  <StoryFrame id="site-pages-instagram-links-link-page--version-e" title="Version E" width={375} height={667} caption="E · Two postcards" />
+  <StoryFrame id="site-pages-instagram-links-link-page--version-f" title="Version F" width={375} height={667} caption="F · Profile" />
 </div>
 
-**Our pick is A:** both salons can be booked with one tap from the first screen, and every other link is one short scroll away.
+**Our pick is A:** it opens on the lake from the foot of every page, both salons can be booked with one tap from the first screen, and it is the simplest to use.
 
-## How they differ
+## The idea behind each
 
 <DocTable>
 
-| Version | How it works | Taps to the booking screen | Best for | Trade-off |
+| Version | The idea | Header and background | Taps to the booking screen | Trade-off |
 | --- | --- | --- | --- | --- |
-| A · One stack, our pick | A short stack of buttons, Book first | 1 | Someone ready to book | Shows the least of the salons and services |
-| B · Salon first | Choose a salon, then see only its links | 2 | A guest who wants one salon’s phone, hours and directions together | One more tap for everyone |
-| C · Services first | Service pictures with prices; Book stays at the bottom of the screen | 1 | Someone still looking | The longest page; calling and directions are far down |
+| A · Lakeside, our pick | A white card over the lake, then one stack of buttons | The site’s lake scene, carried on in the color of the water | 1 | Says the least about the services |
+| B · Two towns | Choose a salon; the view changes to its town | Newburyport’s harbor and Lynnfield’s pond, on white | 2 | One more tap for everyone |
+| C · Services first | Service pictures with prices; Book stays at the bottom of the screen | A deep teal header with a portrait in an arch, on blush | 1 | The longest page |
+| D · Poster | One picture fills the first screen, like an Instagram story | The lash scene with the headline on its wall, on blush | 1 | The other links are all below the first screen |
+| E · Two postcards | One card per salon: book, call and directions together | Each town’s picture on a deep teal page | 1 | Call and Directions are icons without words |
+| F · Profile | Laid out like an Instagram profile, then a grid | Real photos of both salons, with a round logo | 1 | Uses photos where the others use the painted scenes |
 
 </DocTable>
 
 The booking screen is the same short “You’re heading to our booking page” screen as on the rest of the site.
+
+## What changed from round 1
+
+- **The logo and the headline are apart.** They now sit on different surfaces, or have clear space between them.
+- **Every page has a header picture and a background**, in place of flat mint. All the pictures are already on the site.
+- **The logo keeps its own color.** It is always on white or deep teal, never straight on a picture, so it stays easy to read.
+- **Booking did not move off the first screen**, even on a small phone.
+
+## Round 1, for comparison
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-a" title="Round 1, version A" width={375} height={667} caption="Round 1 · A" />
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-b" title="Round 1, version B" width={375} height={667} caption="Round 1 · B" />
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-c" title="Round 1, version C" width={375} height={667} caption="Round 1 · C" />
+</div>
 
 ## See each one
 
@@ -50,15 +71,18 @@ The booking screen is the same short “You’re heading to our booking page” 
 
 | Version | Phone | Desktop |
 | --- | --- | --- |
-| A · One stack | [Phone](?path=/story/site-pages-instagram-links-link-page--version-a) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-a) |
-| B · Salon first | [Phone](?path=/story/site-pages-instagram-links-link-page--version-b), [Newburyport chosen](?path=/story/site-pages-instagram-links-link-page--version-b-chosen) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-b) |
+| A · Lakeside | [Phone](?path=/story/site-pages-instagram-links-link-page--version-a) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-a) |
+| B · Two towns | [Phone](?path=/story/site-pages-instagram-links-link-page--version-b), [Newburyport chosen](?path=/story/site-pages-instagram-links-link-page--version-b-chosen) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-b) |
 | C · Services first | [Phone](?path=/story/site-pages-instagram-links-link-page--version-c) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-c) |
+| D · Poster | [Phone](?path=/story/site-pages-instagram-links-link-page--version-d) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-d) |
+| E · Two postcards | [Phone](?path=/story/site-pages-instagram-links-link-page--version-e) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-e) |
+| F · Profile | [Phone](?path=/story/site-pages-instagram-links-link-page--version-f) | [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop-f) |
 
 </DocTable>
 
-[All three on one screen](?path=/story/site-pages-instagram-links-link-page--three-side-by-side).
+[All six on one screen](?path=/story/site-pages-instagram-links-link-page--side-by-side).
 
-## The same in all three
+## The same in all six
 
 <DocTable>
 

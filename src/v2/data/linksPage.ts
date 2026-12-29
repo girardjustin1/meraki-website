@@ -10,15 +10,18 @@ import type { IconName } from '../components/LineIcon';
 import { locationsV2, mainFamilies, type LocationSlug } from './site';
 
 /**
- * Three versions to choose from (Dec 29, 2026). They carry the same main links and differ in how they work.
- *   stack     A. One stack of buttons, the two salons' Book buttons first.
- *   salon     B. Choose a salon, then see only that salon's links.
- *   services  C. Service pictures first, with both Book buttons fixed at the bottom.
+ * Six versions to choose from (round 2, Dec 29, 2026). They carry the same main links and differ in how they look and work.
+ *   a  Lakeside          The lake from the foot of every page; one stack of buttons, the two Book buttons first.
+ *   b  Two towns         The harbor and the pond as one view; choose a salon, then see only that salon's links.
+ *   c  Services first    A deep teal header with a portrait; service pictures, and both Book buttons fixed at the bottom.
+ *   d  Poster            One picture fills the first screen, with both Book buttons across the bottom.
+ *   e  Two postcards     A dark page with one postcard per salon: book, call and directions together.
+ *   f  Profile           Laid out like an Instagram profile: cover, round logo, name, then a grid.
  */
-export type LinksVersion = 'stack' | 'salon' | 'services';
+export type LinksVersion = 'a' | 'b' | 'c' | 'd' | 'e' | 'f';
 
-/** The version /links/ shows. The other two are built for review only (src/pages/links/[...version].astro). */
-export const LINKS_VERSION: LinksVersion = 'stack';
+/** The version /links/ shows. The others are built for review only (src/pages/links/[...version].astro). */
+export const LINKS_VERSION: LinksVersion = 'a';
 
 /** The salon buttons, in this order. Newburyport first: it takes about twice as many online bookings (Dec 19–28, 2026). */
 const order: LocationSlug[] = ['newburyport', 'lynnfield'];

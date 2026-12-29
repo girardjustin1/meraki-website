@@ -62,7 +62,7 @@ const preview: Preview = {
             'Booking',
             ['Book'],
             'Instagram links',
-            ['Link page'],
+            ['Link page', 'Round 1'],
             'States & options',
             ['Home', 'Services', 'Locations', 'About & visit', 'Journal', 'Booking'],
           ],
