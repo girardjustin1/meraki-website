@@ -46,7 +46,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'Visits that left for the booking page were 78 a day on the old site (49% of visits) and 98 a day on the new site, Dec 11 to 27 (52%). The earlier figures were counted wrong. The new dates include the holiday rush, so no percentage is shown. Nothing changes on the website.',
-    where: 'On a branch, not in the online library yet. Waiting for the SEO check.',
+    where: 'Live in the online library since Dec 29, 2026. Justin OK’d it.',
     links: [
       ['The page', docs('SEO progress/Results/Before vs after the redesign')],
       ['What changed', docs('Project record/Dec 29 · Booking counts corrected')],
