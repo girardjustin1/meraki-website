@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 29 Manicure and pedicure descriptions',
+    status: 'in-review',
+    detail:
+      'Five one-line descriptions now match what the owner corrected on Dec 12: the Express, Signature and Seasonal Spa Manicures, and the Signature and Seasonal Spa Pedicures. The Signature Pedicure page and one question on the nails page say the same.',
+    where: 'On a branch, not on the site yet. Waiting for the SEO check.',
+    links: [
+      ['Express Manicure', story(services, 'Service Detail Express Manicure Line Dec 29')],
+      ['Signature Pedicure', story(services, 'Service Detail Signature Pedicure Line Dec 29')],
+      ['What changed', docs('Project record/Dec 29 · Manicure and pedicure descriptions')],
+    ],
+  },
+  {
     title: 'Dec 29 HydraFacial tiers and junior times',
     status: 'in-review',
     detail:

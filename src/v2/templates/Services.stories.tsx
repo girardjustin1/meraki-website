@@ -272,3 +272,12 @@ export const ServiceDetailPlatinumTwoTiersDec29: Story = { tags: ['in-review'], 
 /** Dec 29: three times the owner gave on Dec 27. Mini toe polish 10 minutes, Junior Gel Manicure 30, Junior Gel Pedicure 45. */
 export const ServiceDetailJuniorMiniTimesDec29: Story = { tags: ['in-review'], name: 'Service detail · Junior and mini, three times added (Dec 29)', render: detail('junior-mini-nail-care') };
 export const ServiceDetailJuniorMiniTimesMobileDec29: Story = { tags: ['in-review'], name: 'Service detail · Junior and mini, three times added (Dec 29, mobile)', globals: mobile, render: detail('junior-mini-nail-care') };
+
+/** Dec 29: five one-line descriptions, corrected by the owner on Dec 12. */
+export const ServiceDetailExpressManicureLineDec29: Story = { tags: ['in-review'], name: 'Service detail · Express Manicure, corrected description (Dec 29)', render: detail('express-manicure') };
+export const ServiceDetailSignatureManicureLineDec29: Story = { tags: ['in-review'], name: 'Service detail · Signature Manicure, corrected description (Dec 29)', render: detail('signature-manicure') };
+export const ServiceDetailSignaturePedicureLineDec29: Story = { tags: ['in-review'], name: 'Service detail · Signature Pedicure, corrected description (Dec 29)', render: detail('signature-pedicure') };
+export const ServiceDetailSignaturePedicureLineMobileDec29: Story = { tags: ['in-review'], name: 'Service detail · Signature Pedicure, corrected description (Dec 29, mobile)', globals: mobile, render: detail('signature-pedicure') };
+export const ServiceDetailSeasonalManicureLineDec29: Story = { tags: ['in-review'], name: 'Service detail · Seasonal Spa Manicure, corrected description (Dec 29)', render: detail('seasonal-spa-manicure') };
+export const ServiceDetailSeasonalPedicureLineDec29: Story = { tags: ['in-review'], name: 'Service detail · Seasonal Spa Pedicure, corrected description (Dec 29)', render: detail('seasonal-spa-pedicure') };
+export const ServiceHubNailsMensFaqDec29: Story = { tags: ['in-review'], name: 'Service hub · Nails, the men’s question (Dec 29)', render: nails(false) };

@@ -87,7 +87,7 @@ export const servicePageCopy = {
   ],
   // Approved Dec 15, 2026. This page is where the January pedicure ads land.
   'signature-pedicure': [
-    'The Signature Pedicure is our full pedicure, offered at both our Lynnfield and Newburyport salons. It starts with a warm soak, followed by nail and cuticle care, a callus buff and a massage, and finishes with polish in the color you choose.',
+    'The Signature Pedicure is our full pedicure, offered at both our Lynnfield and Newburyport salons. It starts with a warm soak, followed by nail and cuticle care, an orange scrub, a callus buff and a massage, and finishes with polish in the color you choose.',
     'Every pedicure gets a fresh, single-use liner in a pipeless basin, and we spray disinfectant between guests. Metal tools are sterilized in a medical-grade autoclave, and files and buffers are single-use, thrown away after your service.',
     'The Signature Pedicure is for everyone, and it’s the pedicure we suggest for men. For extra care on your heels, add a Callus Foot Treatment. Prefer gel polish on your toes? Book a Gel Pedicure instead.',
   ],

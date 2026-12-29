@@ -344,7 +344,7 @@ const nails: FamilyContent = {
     },
     {
       question: 'Do you offer men’s manicures and pedicures?',
-      answer: `Yes. Our manicures and pedicures are for everyone. For men, we suggest the Signature Manicure (${price('signature-manicure')}): shaping, cuticle care, a relaxing hand massage and polish. Or try the Signature Pedicure (${price('signature-pedicure')}): a warm soak, nail and cuticle care, a callus buff, massage and polish.`,
+      answer: `Yes. Our manicures and pedicures are for everyone. For men, we suggest the Signature Manicure (${price('signature-manicure')}): shaping, cuticle care including trimming, a relaxing hand massage and polish. Or try the Signature Pedicure (${price('signature-pedicure')}): a warm soak, nail and cuticle care, an orange scrub, a callus buff, massage and polish.`,
     },
     {
       question: 'Can I get a manicure or pedicure while pregnant?',
