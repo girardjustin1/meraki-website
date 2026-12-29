@@ -185,7 +185,6 @@ const giftCards: Campaign = {
 const hydraCampaign = 'hydrafacial-lynnfield';
 const hydraTarget: BookTarget = { location: 'lynnfield', service: 'hydrafacials' };
 const signature = service('signature-hydrafacial');
-const clarifying = service('clarifying-hydrafacial');
 const platinum = service('platinum-hydrafacial');
 const boosters = service('hydrafacial-add-ons')
   .options.filter((o) => typeof o.price === 'number' && !o.printedMenuOnly)
@@ -201,19 +200,18 @@ const hydrafacial: Campaign = {
     'People near Lynnfield searching for a HydraFacial',
     'Newburyport guests willing to travel for a treatment that salon does not offer',
   ],
-  keyMessage: 'Three HydraFacial tiers in Lynnfield, each with its price and time up front. Book online in minutes.',
+  keyMessage: 'Two HydraFacial tiers in Lynnfield, each with its price and time up front. Book online in minutes.',
   proof: [
     { claim: `Signature, $${signature.fromPrice}, ${signature.minutes} minutes`, source: 'src/data/services.ts: signature-hydrafacial' },
-    { claim: `Clarifying, $${clarifying.fromPrice}, ${clarifying.minutes} minutes`, source: 'src/data/services.ts: clarifying-hydrafacial' },
     { claim: `Platinum, $${platinum.fromPrice}, ${platinum.minutes} minutes`, source: 'src/data/services.ts: platinum-hydrafacial' },
     { claim: 'HydraFacials are offered in Lynnfield only', source: 'src/data/locations.ts: unavailableFamilies' },
     { claim: `${lynnfield.rating.toFixed(1)} from ${lynnfield.reviewCount} Google reviews in Lynnfield`, source: 'src/v2/data/reviews.json' },
   ],
   channels: [
     { channel: 'Instagram and Facebook, paid', role: 'Reach people within driving distance of Lynnfield', creatives: 'Menu price for each tier; portrait capsule for the family' },
-    { channel: 'Instagram, organic', role: 'Explain the three tiers', creatives: 'Carousel: HydraFacial tiers; service spotlight' },
+    { channel: 'Instagram, organic', role: 'Explain the two tiers', creatives: 'Carousel: HydraFacial tiers; service spotlight' },
     { channel: 'Google Business Profile, Lynnfield', role: 'Show the service and its price on the profile', creatives: 'Menu price post, 1200 × 900' },
-    { channel: 'Email', role: 'Introduce HydraFacial to nail and lash guests', creatives: 'Newsletter block with the three price rows' },
+    { channel: 'Email', role: 'Introduce HydraFacial to nail and lash guests', creatives: 'Newsletter block with the two price rows' },
     { channel: 'In the Lynnfield salon', role: 'Guests waiting or mid-pedicure', creatives: 'Table card with a QR code to the Lynnfield HydraFacial booking link' },
   ],
   dates: 'Evergreen. Proposed first flight: four weeks from a start date Meraki chooses.',
@@ -241,7 +239,7 @@ const hydrafacial: Campaign = {
   landing: {
     label: 'Lynnfield only',
     title: 'Your HydraFacial, *in Lynnfield*',
-    lead: 'Choose Signature, Clarifying or Platinum. Every tier lists its price and time, and you can book online in minutes.',
+    lead: 'Choose Signature or Platinum. Each tier lists its price and time, and you can book online in minutes.',
     heroLeft: portraits.hydraGlow,
     heroRight: lookImage(portraits.glow, 'people/team-serum'),
     primary: { kind: 'book', target: hydraTarget },
@@ -249,13 +247,13 @@ const hydrafacial: Campaign = {
     points: [`From $${signature.fromPrice}`, `${signature.minutes} or ${platinum.minutes} minutes`, 'Open seven days'],
     benefitsTitle: 'Simple to choose, *simple to book*',
     benefits: [
-      { icon: 'price', title: 'Prices up front', body: `Signature is $${signature.fromPrice}, Clarifying $${clarifying.fromPrice} and Platinum $${platinum.fromPrice}. No surprises at the desk.` },
-      { icon: 'clock', title: 'Time you can plan around', body: `Signature and Clarifying take ${signature.minutes} minutes. Platinum takes ${platinum.minutes}.` },
+      { icon: 'price', title: 'Prices up front', body: `Signature is $${signature.fromPrice} and Platinum is $${platinum.fromPrice}. No surprises at the desk.` },
+      { icon: 'clock', title: 'Time you can plan around', body: `Signature takes ${signature.minutes} minutes. Platinum takes ${platinum.minutes}.` },
       { icon: 'calendar', title: 'Reserved for you', body: 'Your appointment time is yours alone. Book online and choose the day that suits you.' },
     ],
-    menuTitle: 'Three tiers of *glow*',
-    menuLead: 'All three are offered at Meraki Spa Lynnfield.',
-    menu: [serviceRow('signature-hydrafacial'), serviceRow('clarifying-hydrafacial'), serviceRow('platinum-hydrafacial')],
+    menuTitle: 'Two tiers of *glow*',
+    menuLead: 'Both are offered at Meraki Spa Lynnfield.',
+    menu: [serviceRow('signature-hydrafacial'), serviceRow('platinum-hydrafacial')],
     menuNote: 'Prices are base prices. Gratuity is not included.',
     menuLink: { label: 'About HydraFacials', href: '/services/hydrafacials/' },
     reviewsTitle: 'Why people love *Meraki Lynnfield*',
@@ -267,11 +265,11 @@ const hydrafacial: Campaign = {
     faqs: [
       {
         question: 'Which HydraFacial should I choose?',
-        answer: `${signature.description} ${clarifying.description} ${platinum.description} Tell us about your skin when you book or before your service, and we will tailor it to you.`,
+        answer: `${signature.description} ${platinum.description} Tell us about your skin when you book or before your service, and we will tailor it to you.`,
       },
       {
         question: 'How long does it take, and what does it cost?',
-        answer: `Signature is $${signature.fromPrice} and takes ${signature.minutes} minutes. Clarifying is $${clarifying.fromPrice} and takes ${clarifying.minutes} minutes. Platinum is $${platinum.fromPrice} and takes ${platinum.minutes} minutes. Gratuity is not included.`,
+        answer: `Signature is $${signature.fromPrice} and takes ${signature.minutes} minutes. Platinum is $${platinum.fromPrice} and takes ${platinum.minutes} minutes. Gratuity is not included.`,
       },
       {
         question: 'Where are HydraFacials offered?',

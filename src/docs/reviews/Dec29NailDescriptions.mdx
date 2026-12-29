@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 29 · Manicure and pedicure descriptions" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 29, 2026"
+  title={<>Manicure and pedicure <em>descriptions</em></>}
+  lead="The owner corrected what five nail services include on Dec 12. The site’s descriptions now say the same."
+  chips={['Dec 29, 2026', 'Services', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 29 · HydraFacial tiers and junior times')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## The one-line descriptions
+
+They show under each service’s name, on the menus and in the text copies.
+
+<DocTable>
+
+| Service | What the line now says | Where to see it |
+| --- | --- | --- |
+| Express Manicure | Cuticles are pushed back but not trimmed | [Express Manicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-express-manicure-line-dec-29) |
+| Signature Manicure | Cuticle care includes trimming | [Signature Manicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-manicure-line-dec-29) |
+| Signature Pedicure | An orange scrub | [Signature Pedicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-pedicure-line-dec-29), [on a phone](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-pedicure-line-mobile-dec-29) |
+| Seasonal Spa Manicure | An extended massage | [Seasonal Spa Manicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-seasonal-manicure-line-dec-29) |
+| Seasonal Spa Pedicure | An extended massage | [Seasonal Spa Pedicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-seasonal-pedicure-line-dec-29) |
+
+</DocTable>
+
+## Two sentences that say the same
+
+<DocTable>
+
+| Where | What changed | Where to see it |
+| --- | --- | --- |
+| Signature Pedicure page, “About this treatment” | An orange scrub, between the cuticle care and the callus buff | [Signature Pedicure](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-detail-signature-pedicure-line-dec-29) |
+| Nails page, the question on men’s manicures and pedicures | Cuticle trimming and the orange scrub | [Nails and pedicures](?path=/story/prototypes-nov-15-2026-·-new-site-services--service-hub-nails-mens-faq-dec-29) |
+
+</DocTable>
+
+</Page>

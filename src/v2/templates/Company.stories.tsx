@@ -225,3 +225,7 @@ export const NotFound: Story = { name: '404', render: () => <NotFoundV2 /> };
 export const AboutHeroPictureMobileDec11: Story = { tags: ['completed'], name: 'About · Hero picture loads first (Dec 11, mobile)', globals: mobile, render: () => <AboutV2 /> };
 /** Dec 26: the walk-ins answer names both salons. */
 export const FaqsWalkInsBothSalonsDec26: Story = { tags: ['in-review'], name: 'FAQs · Walk-ins at both salons (Dec 26)', render: () => <FaqsV2 /> };
+/** Dec 29: free touch-ups for gel polish and Dazzle Dry run 5 days, up from 3 (the owner). Regular polish stays the same day. */
+export const PoliciesTouchUpsDec29: Story = { tags: ['in-review'], name: 'Spa policies · Gel touch-ups within 5 days (Dec 29)', render: () => <PoliciesV2 /> };
+export const PoliciesTouchUpsMobileDec29: Story = { tags: ['in-review'], name: 'Spa policies · Gel touch-ups within 5 days (Dec 29, mobile)', globals: mobile, render: () => <PoliciesV2 /> };
+export const FaqsTouchUpsDec29: Story = { tags: ['in-review'], name: 'FAQs · Gel touch-ups within 5 days (Dec 29)', render: () => <FaqsV2 /> };

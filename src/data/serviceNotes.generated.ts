@@ -122,11 +122,6 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
       }
     }
   },
-  "clarifying-hydrafacial": {
-    "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
-    "source": "https://www.merakispainc.com/beauty-1",
-    "options": {}
-  },
   "platinum-hydrafacial": {
     "availabilityNote": "The website says facial services are currently unavailable in Newburyport. Confirm the current Lynnfield offering and whether this notice also covers the chosen HydraFacial or add-on.",
     "source": "https://www.merakispainc.com/beauty-1",
@@ -237,13 +232,13 @@ export const serviceNoteRecords: Record<string, ServiceNotes> = {
     "source": "https://www.merakispainc.com/nails",
     "options": {
       "Mini toe polish": {
-        "note": "Time not separately published."
+        "note": "Meraki confirmed 10 minutes (the owner, Dec 27, 2026)."
       },
       "Junior Gel Manicure": {
-        "note": "PDF-only full-service entry."
+        "note": "Meraki confirmed 30 minutes (the owner, Dec 27, 2026)."
       },
       "Junior Gel Pedicure": {
-        "note": "PDF-only full-service entry."
+        "note": "Meraki confirmed 45 minutes (the owner, Dec 27, 2026)."
       }
     }
   },
