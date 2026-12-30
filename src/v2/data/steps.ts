@@ -16,7 +16,7 @@ export const stepArt: Record<string, string[]> = {
   lashes: ['consult', 'lashes-cleanse', 'lashes-pads', 'lashes-apply', 'lashes-check', 'lashes-refill'],
   brows: ['consult', 'brows-shade', 'brows-prep', 'brows-tint', 'brows-shape', 'aftercare'],
   facials: ['consult', 'facial-cleanse', 'facial-exfoliate', 'facial-mask', 'facial-moisturize', 'aftercare'],
-  hydrafacials: ['consult', 'hydra-cleanse', 'hydra-extract', 'hydra-hydrate', 'hydra-boosters', 'aftercare'],
+  hydrafacials: ['consult', 'hydra-cleanse', 'hydra-extract', 'hydra-hydrate', 'facial-moisturize', 'aftercare'],
   waxing: ['consult', 'wax-prep', 'wax-apply', 'wax-remove', 'wax-soothe', 'aftercare'],
 };
 

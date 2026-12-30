@@ -83,7 +83,7 @@ const familyList: ServiceFamily[] = [
     slug: 'add-ons',
     name: 'Add-ons',
     headline: 'A little *extra.*',
-    summary: 'Nail finishes, nail art, masks and boosters to add to any visit.',
+    summary: 'Nail finishes, nail art and masks to add to any visit.',
     image: images.facialRitual,
   },
   {

@@ -58,7 +58,7 @@ export const photoLookImages = {
   "services/polish-trims-removals": gen("services/polish-trims-removals", "A row of pink, nude, red and aqua polish bottles on a shelf.", 1200, 903),
   "services/gel-manicure-pedicure": gen("services/gel-manicure-pedicure", "A matching coral gel manicure and pedicure.", 1200, 904),
   "services/skin-care-add-ons": gen("services/skin-care-add-ons", "Green and pink jelly masks in glass bowls with serum ampoules.", 1200, 903),
-  "services/hydrafacial-add-ons": gen("services/hydrafacial-add-ons", "Serum booster vials on a clear glass tray.", 1200, 903),
+  "services/hydrafacial-add-ons": gen("services/hydrafacial-add-ons", "Serum vials on a clear glass tray.", 1200, 903),
   "services/nail-spa-upgrades": gen("services/nail-spa-upgrades", "Warm basalt stones, massage oil and a top coat on a white towel.", 1200, 903),
   "services/signature-facial-packages": gen("services/signature-facial-packages", "Folded towels and skincare bottles on a facial room shelf.", 1200, 903),
   "services/signature-hydrafacial-packages": gen("services/signature-hydrafacial-packages", "A hydradermabrasion machine beside a facial bed.", 1200, 903),
@@ -80,6 +80,8 @@ type Key = keyof typeof photoLookImages;
 /** Painted stand-ins that are not simply `stills/<service>`: scenes with people, and 4:5 versions for the family pages. */
 const paintedFor: Partial<Record<Key, string>> = {
   'services/manicure-pedicure-combinations': 'scenes/friends',
+  // Dec 31, 2026: boosters are no longer offered, so the add-ons no longer show a tray of booster vials.
+  'services/hydrafacial-add-ons': 'stills/clarifying-hydrafacial',
   'home/self-care-hero': 'swan/with-customer',
   'families/nails-and-pedicures': 'scenes/tall-manicure',
   'families/lashes': 'scenes/tall-lashes',

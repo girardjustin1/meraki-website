@@ -77,7 +77,7 @@ export const servicePageCopy = {
   ],
   'signature-hydrafacial': [
     'The Signature HydraFacial is our core HydraFacial treatment. In one visit, your esthetician cleanses, exfoliates, extracts and hydrates your skin, step by step, using a HydraFacial device and serums.',
-    'It suits you if you want skin that looks brighter and smoother, or a regular reset alongside your skin care at home. You can add a booster or LED light therapy when you book, so we can allow the time.',
+    'It suits you if you want skin that looks brighter and smoother, or a regular reset alongside your skin care at home. You can add LED light therapy when you book, so we can allow the time.',
     'HydraFacials are offered at our Lynnfield salon only. Our esthetician’s appointments are limited each week, so book ahead for the day you want. Tell us about the skin care products you use when you arrive.',
   ],
   'platinum-hydrafacial': [

@@ -153,7 +153,7 @@ export function ServicesIndexV2({ finder, articles = [] }: ServicesIndexV2Props)
       />
 
       <section className={cx('container', t.section)} aria-labelledby="extras">
-        <SectionIntro id="extras" title="Add a little *extra*" lead="Small extras to add to a service: masks and boosters for skin, and finishes and upgrades for nails." />
+        <SectionIntro id="extras" title="Add a little *extra*" lead="Small extras to add to a service: masks for skin, and finishes and upgrades for nails." />
         <div className={t.extras}>
           {extras().map((f) => (
             <ExtraCard key={f.slug} family={f} />

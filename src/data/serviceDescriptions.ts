@@ -45,7 +45,7 @@ export const serviceDescriptions: Record<string, string> = {
   'polish-trims-removals': 'Polish changes, nail trims and gel or acrylic removal.',
   'gel-manicure-pedicure': 'A full manicure finished in gel: a soak, cuticle care, shaping, gel polish, a hot towel and a massage.',
   'skin-care-add-ons': 'Masks and ampoules to boost any facial.',
-  'hydrafacial-add-ons': 'Targeted boosters to customize your HydraFacial.',
+  'hydrafacial-add-ons': 'Extras for your HydraFacial, such as LED light therapy.',
   'nail-spa-upgrades': 'Dazzle Dry, hot stones or extra massage time for your nail service.',
   'signature-facial-packages': 'A series of Signature Facials at a package price.',
   'signature-hydrafacial-packages': 'A series of Signature HydraFacials at a package price.',

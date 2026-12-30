@@ -826,21 +826,6 @@ export const serviceRecords: ServiceRecord[] = [
     "type": "add-on",
     "options": [
       {
-        "name": "Britenol Booster",
-        "price": 45,
-        "minutes": 10
-      },
-      {
-        "name": "DermaBuilder Booster",
-        "price": 40,
-        "minutes": 10
-      },
-      {
-        "name": "RegenGF Booster",
-        "price": 95,
-        "minutes": 10
-      },
-      {
         "name": "HydraFacial LED Light Therapy",
         "price": 20,
         "minutes": 10
