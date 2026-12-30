@@ -1,10 +1,12 @@
 /**
  * Old Storybook links that still have to open the right page.
  *
- * Story links never need an entry: every story file pins its `id`, so a story
- * keeps its URL when its sidebar title moves. Docs pages cannot pin an id, so a
- * docs page that moved is listed here, old id → new id (both without the
- * `--docs` ending). manager.ts rewrites the URL before Storybook reads it.
+ * A story that moves needs no entry: every story file pins its `id`, so it
+ * keeps its URL when its sidebar title changes. Docs pages cannot pin an id, so
+ * a docs page that moved is listed in `movedDocs`, old id → new id (both without
+ * the `--docs` ending). A story that was listed twice and lost one of its
+ * listings is in `movedStories`, by full id. manager.ts rewrites the URL before
+ * Storybook reads it.
  */
 export const movedDocs: Record<string, string> = {
   'seo-progress-keywords-and-maps': 'seo-progress-google-search-website-google-search',
@@ -57,8 +59,18 @@ export const movedDocs: Record<string, string> = {
   'start-here-style-guide': 'brand-style-guide',
 };
 
+export const movedStories: Record<string, string> = {
+  // Dec 30: the Instagram profile has its own folder, so the link page's Edits no longer repeat it.
+  'reviews-dec-29-·-instagram-link-page-edits--try-it': 'dec-30-instagram-profile--try-it',
+  'reviews-dec-29-·-instagram-link-page-edits--step-by-step': 'dec-30-instagram-profile--step-by-step',
+  'reviews-dec-29-·-instagram-link-page-edits--profile': 'dec-30-instagram-profile--profile',
+};
+
 /** The new `path` for an old one, or undefined when nothing moved. */
 export function redirectedPath(path: string | null): string | undefined {
+  const storyId = path?.match(/^\/story\/(.+)$/)?.[1];
+  const nextStory = storyId && movedStories[decodeURIComponent(storyId)];
+  if (nextStory) return `/story/${nextStory}`;
   const match = path?.match(/^\/(docs|story)\/(.+)--docs$/);
   if (!match) return undefined;
   const next = movedDocs[decodeURIComponent(match[2])];

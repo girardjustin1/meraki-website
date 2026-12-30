@@ -14,8 +14,7 @@ const preview: Preview = {
     docs: { theme: merakiTheme },
     options: {
       storySort: {
-        // Ten folders, top to bottom, and "Dec 30" near the top while the Instagram
-        // profile is in review. The finished work comes first, then how it
+        // Ten folders, top to bottom. The finished work comes first, then how it
         // is built, then the record of how the project was run:
         //   Start Here      what this is and what is inside, for someone new to it
         //   SEO progress    how people find the salons on Google, week by week, in plain words
@@ -31,8 +30,6 @@ const preview: Preview = {
         order: [
           'Start Here',
           ['Overview', 'What’s inside'],
-          'Dec 30',
-          ['Instagram profile'],
           'SEO progress',
           [
             'Start here',
@@ -87,6 +84,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Dec 30 · Instagram profile',
+            ['Try it', 'Step by step', 'Profile'],
             'Dec 29 · Instagram link page',
             ['Docs', 'Edits'],
             'Dec 29 · SEO report, week of Dec 21–27',

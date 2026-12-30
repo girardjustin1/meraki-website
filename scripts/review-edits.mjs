@@ -154,6 +154,8 @@ function linksIn(round) {
         console.warn(`  ! ${round.file} links to a story that does not exist: ${id}`);
         continue;
       }
+      // A story with its own folder in Project record is listed there, and only there.
+      if (stories.get(id).title.startsWith('Project record/')) continue;
       if (!groups.has(key)) groups.set(key, []);
       if (!groups.get(key).includes(id)) groups.get(key).push(id);
     }

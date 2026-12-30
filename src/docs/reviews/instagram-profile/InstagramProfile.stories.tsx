@@ -7,7 +7,9 @@ import { ProfileOnly, Steps, TryIt as TryItPhone } from './InstagramProfile';
  * for photos of Meraki's own nails.
  */
 const meta = {
-  title: 'Dec 30/Instagram profile',
+  title: 'Project record/Dec 30 · Instagram profile',
+  // Pinned to the folder's first sidebar path ("Dec 30/…"), so links to these stories still work.
+  id: 'dec-30-instagram-profile',
   tags: ['in-review'],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;

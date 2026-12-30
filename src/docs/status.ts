@@ -39,6 +39,8 @@ export interface StatusItem {
 const roundPage = 'Project record/Nov 23 · Launch readiness';
 const round = 'Reviews/Nov 23 · Launch readiness';
 const services = `${NOV15}/Services`;
+/** The path the Instagram profile stories are pinned to. They sit in Project record today. */
+const instagramProfile = 'Dec 30/Instagram profile';
 
 export const statusItems: StatusItem[] = [
   {
@@ -48,8 +50,8 @@ export const statusItems: StatusItem[] = [
       'A mock-up of the Instagram profile that goes with the link page, headline 1: the profile, its five links, the page and the screen before booking. It needs the owner’s OK on the wording, and photos of Meraki’s own nails.',
     where: 'On a branch, not in the online library yet. A mock-up only: nothing on Instagram or the site has changed.',
     links: [
-      ['Try it', story('Dec 30/Instagram profile', 'Try It')],
-      ['Step by step', story('Dec 30/Instagram profile', 'Step By Step')],
+      ['Try it', story(instagramProfile, 'Try It')],
+      ['Step by step', story(instagramProfile, 'Step By Step')],
       ['The wording', docs('Project record/Dec 29 · Instagram link page')],
     ],
   },
