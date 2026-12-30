@@ -13,7 +13,20 @@ import { BookButton, Chevron, PhoneIcon, PinIcon, Stars } from '../components/ui
 import { familyFromPrice } from '../data/fromPrice';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { giftArt } from '../data/images';
-import { featuredLink, giftRow, linkCards, linkHeadlines, linkReviews, linkSalons, LINKS_HEADLINE, menuRow, todayText, type LinkRow, type LinksHeadline } from '../data/linksPage';
+import {
+  featuredLink,
+  giftRow,
+  linkCards,
+  linkHeadlines,
+  linkReviews,
+  linkSalons,
+  LINKS_HEADLINE,
+  menuRow,
+  oneOffDays,
+  todayText,
+  type LinkRow,
+  type LinksHeadline,
+} from '../data/linksPage';
 import { hoursRows } from '../data/locationContent';
 import { enhance } from '../enhance';
 import { showToday, type TodayData } from '../linksToday';
@@ -30,12 +43,16 @@ type Salon = (typeof linkSalons)[number];
 
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-/** Both salons keep the same hours today, so they are shown once; if they ever differ, each salon shows its own and "Both salons today" goes. */
+/** Both salons keep the same hours, so the list is shown once; if they ever differ, each salon shows its own. */
 const sharedHours = linkSalons.every((l) => l.hours?.join() === linkSalons[0].hours?.join());
 
 const todayData: TodayData = {
-  week: WEEK.map((day) => hoursRows(linkSalons[0]).find((r) => r.dayOfWeek.includes(day))?.hours ?? null),
-  holidays: linkSalons[0].holidays?.days ?? [],
+  salons: linkSalons.map((l) => ({
+    name: l.name,
+    week: WEEK.map((day) => hoursRows(l).find((r) => r.dayOfWeek.includes(day))?.hours ?? null),
+    holidays: l.holidays?.days ?? [],
+    oneOff: oneOffDays[l.slug],
+  })),
   ...todayText,
 };
 
@@ -224,7 +241,7 @@ export function LinksV2({ headline = LINKS_HEADLINE, featured = featuredLink }: 
         </footer>
       </main>
       <div className={s.bar}>
-        {sharedHours && <p data-today={JSON.stringify(todayData)} hidden />}
+        <p data-today={JSON.stringify(todayData)} hidden />
         <div>
           {linkSalons.map((l) => (
             <BookButton key={l.slug} location={l.slug} label={`Book ${l.name}`} button="links-page" />

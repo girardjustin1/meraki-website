@@ -6,6 +6,7 @@
  */
 import { site } from '../../data/site';
 import type { IconName } from '../components/LineIcon';
+import type { OneOffDay } from '../linksToday';
 import { allReviews } from './reviews';
 import { locationsV2, mainFamilies, type LocationSlug } from './site';
 
@@ -76,5 +77,20 @@ export const linkCards = cards.map((card) => ({ ...card, family: mainFamilies.fi
 /** Short guest reviews that are already on other pages, both salons in turn (ids in reviews.json). */
 export const linkReviews = ['lyn-21', 'nbp-08', 'lyn-45', 'nbp-21'].map((id) => allReviews.find((r) => r.id === id)).filter((r) => r !== undefined);
 
-/** Today's hours, worked out in the browser (src/v2/linksToday.ts). `{hours}` is filled in there. */
-export const todayText = { open: 'Both salons today: {hours}', closed: 'Both salons are closed today. Book online any time.' };
+/**
+ * Today's hours, worked out in the browser (src/v2/linksToday.ts), which fills in the words in braces.
+ * `oneClosed` is for a day when only one salon is closed. It has no approved wording yet, so the line is left out on such a day.
+ */
+export const todayText: { open: string; closed: string; oneClosed: string | null } = {
+  open: 'Both salons today: {hours}',
+  closed: 'Both salons are closed today. Book online any time.',
+  oneClosed: null,
+};
+
+/**
+ * Days one salon is closed, or keeps other hours, outside the holidays in src/data/locations.ts. Only
+ * dates the owner has confirmed, and the site has to be released again for a change to show. For example:
+ *   newburyport: [{ date: '2027-02-10' }]                                     closed all day
+ *   newburyport: [{ date: '2027-02-10', opens: '12:00', closes: '17:00' }]    short day
+ */
+export const oneOffDays: Record<LocationSlug, OneOffDay[]> = { newburyport: [], lynnfield: [] };
