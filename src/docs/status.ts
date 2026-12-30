@@ -44,6 +44,18 @@ const instagramProfile = 'Dec 30/Instagram profile';
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 31 Client Rewards and the call',
+    status: 'in-progress',
+    detail:
+      'Three ideas for the rewards page, with client journeys. Then where Client Rewards goes on the site, how clients see their points, emails, texts, posts and signs. Also a before and after for the HydraFacial boosters, quick answers and branded booking emails.',
+    where: 'In the online library since Dec 30, 2026, as drafts. Approved for release there only: the owner has not approved the wording, and nothing on the site has changed. The booster change is in its own pull request.',
+    links: [
+      ['All the pieces', docs('Project record/Dec 31')],
+      ['Rewards page ideas', story('Dec 31 rewards ideas', 'Compare')],
+      ['Rewards on the site', story('Dec 31 rewards website', 'Where it goes')],
+    ],
+  },
+  {
     title: 'Dec 30 Instagram profile',
     status: 'in-review',
     detail:

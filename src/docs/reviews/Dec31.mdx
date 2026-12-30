@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs, story } from '../components';
+
+<Meta title="Project record/Dec 31" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 31, 2026"
+  title={<>Client Rewards, and <em>everything from the call</em></>}
+  lead="Client Rewards comes first: where it goes on the website, how clients see their points, and the emails, texts, posts and signs that announce it. Then the other items from the call."
+  chips={['Dec 31, 2026', 'In progress', 'Draft, not approved']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story('Dec 31 rewards website', 'Where it goes')}>Start with rewards on the website</Cta>
+      <Cta href={docs('Project record/Status board')}>Where it stands</Cta>
+    </CtaRow>
+  }
+/>
+
+<Callout tone="caution" title="Draft, not approved">
+  Nothing here is on the website, sent, posted or printed. The wording and the new pictures are drafts, and they wait for the owner’s OK.
+</Callout>
+
+## Three ideas for the rewards page
+
+One simple program, free levels, or a paid membership. **Start with one program:** it is the only one that is set up for January.
+
+<DocTable>
+
+| H. Rewards page ideas | On a phone | What it shows |
+| --- | --- | --- |
+| [Ways to earn, by points](?path=/story/dec-31-rewards-ideas--ways-to-earn) | [Phone](?path=/story/dec-31-rewards-ideas--ways-to-earn-phone) | Tap 5, 10, 30 or 50 to see what earns those points |
+| [Version 1. One program](?path=/story/dec-31-rewards-ideas--version-1) | [Phone](?path=/story/dec-31-rewards-ideas--version-1-phone) | The program as it is: 300 points for $30 off. Recommended |
+| [Version 2. Free levels](?path=/story/dec-31-rewards-ideas--version-2) | [Phone](?path=/story/dec-31-rewards-ideas--version-2-phone) | The same, plus three levels. Names, numbers and extras are examples |
+| [Version 3. Paid membership](?path=/story/dec-31-rewards-ideas--version-3) | [Phone](?path=/story/dec-31-rewards-ideas--version-3-phone) | For later: membership is paused. No prices |
+| [Compare the three](?path=/story/dec-31-rewards-ideas--compare) | | What the client gets, what the desk does, what is ready, what the owner decides |
+| [Client journey, one program](?path=/story/dec-31-rewards-ideas--journey-one-program) | | From seeing a sign to $30 off |
+| [Client journey, with levels](?path=/story/dec-31-rewards-ideas--journey-with-levels) | | The same, with moving up a level |
+| [Client account](?path=/story/dec-31-rewards-ideas--client-account) | | An idea: what a client sees after signing in |
+| [Salon side](?path=/story/dec-31-rewards-ideas--salon-side) | | An idea: what the desk and the owner see. It only shows points |
+
+</DocTable>
+
+## Client Rewards
+
+The rule in one line: 300 points = $30 off. A client earns 30 points each time they spend $30 or more on services in one transaction, plus bonus points. It starts January 1, 2027.
+
+<DocTable>
+
+| Page | What it shows | Status |
+| --- | --- | --- |
+| [A. On the website](?path=/story/dec-31-rewards-website--where-it-goes) | Six places on the real pages. First: the rewards page and one line on the home page | Draft ready |
+| [B. Tracking points](?path=/story/dec-31-tracking--how-clients-see-their-points) | Clients ask at the front desk, or log in to online booking | Draft ready |
+| [C. Email and text](?path=/story/dec-31-email-text--email-and-text) | The announcement, one line in the reminder, and a text for each salon | Draft ready |
+| [D. Social](?path=/story/dec-31-social--instagram) | An Instagram post, a story in three parts and a carousel | Draft ready |
+| [E. Print and in-salon](?path=/story/dec-31-print--in-the-salon) | Counter card, mirror sign, checkout card and what the desk says | Not for print |
+
+</DocTable>
+
+**Still to confirm before any of it goes out:** if exactly $30 earns points, points for buying a gift card, when points expire, what the $30 off can be used on, and old stamp cards. Birthday points are on hold for now.
+
+## The other items from the call
+
+<DocTable>
+
+| Item | What it is | Status |
+| --- | --- | --- |
+| [F1. HydraFacial boosters](?path=/story/dec-31-boosters--before-and-after) | A correction: the three boosters come off the site. HydraFacials stay | In its own pull request, waiting for the owner |
+| [F2. Quick answers](?path=/story/dec-31-quick-answers--the-idea) | An idea: the questions people phone about, answered on the booking page | Draft ready |
+| [F3. Branded emails](?path=/story/dec-31-booking-emails--booking-emails) | An idea: booking emails in Meraki’s look, with two versions of the follow-up | Concept ready |
+| Valentine’s | Offers and pieces for February | Handled separately |
+| Google posts | Posts for both salons | Handled separately |
+| Google profile name | The name shown on the profiles | Handled separately |
+| TikTok | The channel | Handled separately |
+| Phones | Calls to the salons | Handled separately |
+| Website photos | Real photos in place of illustrations | Handled separately |
+
+</DocTable>
+
+The booster change is the only one that touches the site’s own pages. It is in its own pull request, so the site and the rest of this library still show today’s menu.
+
+</Page>
