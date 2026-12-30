@@ -79,12 +79,13 @@ export const linkReviews = ['lyn-21', 'nbp-08', 'lyn-45', 'nbp-21'].map((id) => 
 
 /**
  * Today's hours, worked out in the browser (src/v2/linksToday.ts), which fills in the words in braces.
- * `oneClosed` is for a day when only one salon is closed. It has no approved wording yet, so the line is left out on such a day.
+ * The last two are for a day when the salons differ: a line each, the open salon first.
  */
-export const todayText: { open: string; closed: string; oneClosed: string | null } = {
+export const todayText = {
   open: 'Both salons today: {hours}',
   closed: 'Both salons are closed today. Book online any time.',
-  oneClosed: null,
+  oneOpen: '{salon} today: {hours}',
+  oneClosed: '{salon} is closed today',
 };
 
 /**

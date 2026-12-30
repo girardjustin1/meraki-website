@@ -37,6 +37,8 @@ export interface LinksV2Props {
   headline?: LinksHeadline;
   /** The featured link; the site uses the one in src/v2/data/linksPage.ts. */
   featured?: LinkRow | null;
+  /** Closed or short days outside the holidays; the site uses the ones in src/v2/data/linksPage.ts. */
+  oneOff?: typeof oneOffDays;
 }
 
 type Salon = (typeof linkSalons)[number];
@@ -46,15 +48,15 @@ const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 /** Both salons keep the same hours, so the list is shown once; if they ever differ, each salon shows its own. */
 const sharedHours = linkSalons.every((l) => l.hours?.join() === linkSalons[0].hours?.join());
 
-const todayData: TodayData = {
+const todayData = (oneOff: typeof oneOffDays): TodayData => ({
   salons: linkSalons.map((l) => ({
     name: l.name,
     week: WEEK.map((day) => hoursRows(l).find((r) => r.dayOfWeek.includes(day))?.hours ?? null),
     holidays: l.holidays?.days ?? [],
-    oneOff: oneOffDays[l.slug],
+    oneOff: oneOff[l.slug],
   })),
   ...todayText,
-};
+});
 
 /** One link across the column. */
 const Row = ({ row, featured = false }: { row: LinkRow; featured?: boolean }) => (
@@ -206,7 +208,7 @@ const FindUs = () => (
  * so booking either salon is on the first screen and stays there. Book goes straight to the salon's own
  * Meevo booking, through the usual "You're heading to our booking page" screen.
  */
-export function LinksV2({ headline = LINKS_HEADLINE, featured = featuredLink }: LinksV2Props) {
+export function LinksV2({ headline = LINKS_HEADLINE, featured = featuredLink, oneOff = oneOffDays }: LinksV2Props) {
   // Storybook only: Astro pages are static HTML and run both from the page.
   useEffect(() => {
     enhance();
@@ -241,7 +243,7 @@ export function LinksV2({ headline = LINKS_HEADLINE, featured = featuredLink }: 
         </footer>
       </main>
       <div className={s.bar}>
-        <p data-today={JSON.stringify(todayData)} hidden />
+        <p data-today={JSON.stringify(todayData(oneOff))} hidden />
         <div>
           {linkSalons.map((l) => (
             <BookButton key={l.slug} location={l.slug} label={`Book ${l.name}`} button="links-page" />

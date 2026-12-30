@@ -14,6 +14,7 @@ export default {
   tags: ['in-review'],
 } satisfies Meta;
 
+export const OneSalonClosed = { ...reshow(LinksStories, 'OneSalonClosed'), name: 'Link page · One salon closed today (example)', tags: ['in-review'] };
 export const Featured = { ...reshow(LinksStories, 'Featured'), name: 'Link page · Featured link filled (example)', tags: ['in-review'] };
 export const Headline1 = { ...reshow(LinksStories, 'Headline1'), name: 'Headline 1 · Saw something you like?', tags: ['in-review'] };
 export const Headline2 = { ...reshow(LinksStories, 'Headline2'), name: 'Headline 2 · From your feed to our chair', tags: ['in-review'] };

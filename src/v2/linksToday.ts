@@ -28,8 +28,9 @@ export interface TodayData {
   open: string;
   /** Both closed. */
   closed: string;
-  /** One closed: `{closed}` and `{open}` are the salons, `{hours}` the open one's. Null leaves the line out. */
-  oneClosed: string | null;
+  /** A line per salon, when they differ that day: `{salon}` and `{hours}`. */
+  oneOpen: string;
+  oneClosed: string;
 }
 
 /** "09:30" as "9:30 AM", "17:00" as "5 PM". */
@@ -45,15 +46,16 @@ function hoursOn({ week, holidays, oneOff }: TodaySalon, today: string): { hours
   return { hours: special.opens && special.closes ? `${clock(special.opens)} to ${clock(special.closes)}` : null, regular: false };
 }
 
-/** The line for a day, or null for none: when the salons' hours differ in a way there is no wording for, it says nothing. */
-export function todayLine({ salons, open, closed, oneClosed }: TodayData, today = todayInMassachusetts()): { text: string | null; regular: boolean } {
+/** The words for a day: one line when the salons keep the same hours, otherwise a line each, the open salon first. */
+export function todayLine({ salons, open, closed, oneOpen, oneClosed }: TodayData, today = todayInMassachusetts()): { text: string; regular: boolean } {
   const days = salons.map((salon) => ({ name: salon.name, ...hoursOn(salon, today) }));
   const regular = days.every((d) => d.regular);
-  if (days.every((d) => d.hours === days[0].hours)) return { text: days[0].hours ? open.replace('{hours}', days[0].hours) : closed, regular };
-  const shut = days.filter((d) => !d.hours);
-  const other = days.filter((d) => d.hours);
-  if (!oneClosed || shut.length !== 1 || other.length !== 1) return { text: null, regular };
-  return { text: oneClosed.replace('{closed}', shut[0].name).replace('{open}', other[0].name).replace('{hours}', other[0].hours!), regular };
+  const same = days.every((d) => d.hours === days[0].hours);
+  if (same) return { text: days[0].hours ? open.replace('{hours}', days[0].hours) : closed, regular };
+  const lines = [...days.filter((d) => d.hours), ...days.filter((d) => !d.hours)].map((d) =>
+    (d.hours ? oneOpen.replace('{hours}', d.hours) : oneClosed).replace('{salon}', d.name),
+  );
+  return { text: lines.join('\n'), regular };
 }
 
 export function showToday(root: ParentNode = document) {
@@ -62,10 +64,8 @@ export function showToday(root: ParentNode = document) {
   try {
     const today = todayInMassachusetts();
     const line = todayLine(JSON.parse(el.dataset.today!), today);
-    if (line.text) {
-      el.textContent = line.text;
-      el.hidden = false;
-    }
+    el.textContent = line.text;
+    el.hidden = false;
     // Today's row in the hours list, on a day when both salons keep it. Holiday hours are in the sentence under the list.
     if (line.regular) root.querySelectorAll<HTMLElement>('[data-days]').forEach((row) => row.toggleAttribute('data-now', row.dataset.days!.includes(String(weekday(today)))));
   } catch {

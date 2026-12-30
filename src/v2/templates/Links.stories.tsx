@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { todayInMassachusetts } from '../../data/holidayDates';
 import { StoryFrame } from '../../docs/components';
 import { LinksV2 } from './LinksV2';
 
@@ -29,6 +30,13 @@ export const Featured: Story = {
   name: 'Featured link filled (example)',
   globals: mobile,
   render: () => <LinksV2 featured={{ title: 'HydraFacial in Lynnfield', href: '/services/hydrafacials/', icon: 'calendar' }} />,
+};
+
+/** A day when one salon is closed and the other is open. An example: neither salon has such a day set. */
+export const OneSalonClosed: Story = {
+  name: 'One salon closed today (example)',
+  globals: mobile,
+  render: () => <LinksV2 oneOff={{ newburyport: [{ date: todayInMassachusetts() }], lynnfield: [] }} />,
 };
 
 const id = 'site-pages-instagram-links-link-page';
