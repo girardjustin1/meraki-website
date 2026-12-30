@@ -208,7 +208,8 @@
   text-wrap: balance;
 }
 
-.menu li > span {
+.menu li > span,
+.menu p span {
   white-space: nowrap;
 }
 

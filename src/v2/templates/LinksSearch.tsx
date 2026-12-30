@@ -66,7 +66,10 @@ const Salons = ({ oneOff }: { oneOff: typeof oneOffDays }) => (
   </ul>
 );
 
-const Booked = () => (
+/** Keeps a word such as "chip-resistant" on one line. */
+const unsplit = (text: string) => text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i}>{part}</span> : part));
+
+const Popular = () => (
   <section className={s.section} aria-labelledby="links-booked">
     <h2 id="links-booked">
       <Accent text={searchText.booked} />
@@ -79,7 +82,7 @@ const Booked = () => (
             <img src={image.src} {...responsive(image, { sizes: '6rem' })} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
             <div>
               <a href={url(`/services/${service.slug}/`)}>{name}</a>
-              <p>{line}</p>
+              <p>{unsplit(line)}</p>
             </div>{' '}
             <span>
               {from && 'from '}
@@ -149,7 +152,7 @@ export function LinksSearch({ offer = searchOffer, oneOff = oneOffDays }: LinksS
         </header>
         {offer && <Offer offer={offer} />}
         <Salons oneOff={oneOff} />
-        <Booked />
+        <Popular />
         <GiftCard />
         <Others />
         <Reviews />
