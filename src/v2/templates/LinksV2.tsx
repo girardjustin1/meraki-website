@@ -46,7 +46,7 @@ export type Salon = (typeof linkSalons)[number];
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** Both salons keep the same hours, so the list is shown once; if they ever differ, each salon shows its own. */
-const sharedHours = linkSalons.every((l) => l.hours?.join() === linkSalons[0].hours?.join());
+export const sharedHours = linkSalons.every((l) => l.hours?.join() === linkSalons[0].hours?.join());
 
 const salonDays = (l: Salon, oneOff: typeof oneOffDays): TodaySalon => ({
   name: l.name,
@@ -166,7 +166,7 @@ export const GiftCard = () => (
   </section>
 );
 
-const Hours = ({ salon }: { salon: Salon }) => (
+export const Hours = ({ salon }: { salon: Salon }) => (
   <div className={s.hours}>
     <ul>
       {hoursRows(salon).map((r) => (

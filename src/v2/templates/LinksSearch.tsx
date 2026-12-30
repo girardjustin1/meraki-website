@@ -15,7 +15,7 @@ import { giftRow, linkSalons, menuRow, oneOffDays } from '../data/linksPage';
 import { bookedServices, otherServices, searchOffers, searchText, type DatedOffer } from '../data/linksSearch';
 import { enhance } from '../enhance';
 import { linksSearch } from '../linksSearch';
-import { GiftCard, Reviews, Row, salonTodayData } from './LinksV2';
+import { GiftCard, Hours, Reviews, Row, salonTodayData, sharedHours } from './LinksV2';
 import page from './links.module.css';
 import s from './linksSearch.module.css';
 
@@ -101,6 +101,18 @@ const Others = () => (
   </section>
 );
 
+/** The whole week and the holidays, as on /links/: once while both salons keep the same hours. */
+const WeekHours = () => (
+  <div className={s.section}>
+    {(sharedHours ? linkSalons.slice(0, 1) : linkSalons).map((l) => (
+      <div key={l.slug}>
+        {!sharedHours && <h2>{l.name}</h2>}
+        <Hours salon={l} />
+      </div>
+    ))}
+  </div>
+);
+
 /**
  * The search-led version of the Instagram link page, to compare with /links/ (LinksV2). Same look and
  * parts; the order follows what people who find the salons on Google open: the salons, then nails and
@@ -130,6 +142,7 @@ export function LinksSearch({ offer = searchOffers.lynnfield, oneOff = oneOffDay
         <GiftCard />
         <Others />
         <Reviews />
+        <WeekHours />
         <footer className={page.foot}>
           <a href={url('/privacy/')}>Privacy</a>{' '}
           <span>
