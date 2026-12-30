@@ -17,22 +17,6 @@ export const searchText = {
   today: { open: 'Today: {hours}', closed: 'Closed today' },
 };
 
-/** Two short lines at most, so both salons' Book buttons stay on the first screen. */
-export interface DatedOffer {
-  title: string;
-  /** What it takes, which salon and the last day. */
-  line: string;
-  /** The last day it shows, in Massachusetts (YYYY-MM-DD). It leaves the page by itself after that. */
-  until: string;
-}
-
-/** Lynnfield only: online buyers choose Lynnfield and the bonus is added for them (Dec 11, 2026). */
-export const searchOffer: DatedOffer = {
-  title: 'Buy a gift card, get a bonus card',
-  line: 'From $50, Lynnfield only. Ends Dec 31.',
-  until: '2026-12-31',
-};
-
 interface MenuItem {
   /** The service page it opens. */
   slug: string;

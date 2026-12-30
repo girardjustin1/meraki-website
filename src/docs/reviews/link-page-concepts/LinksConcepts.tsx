@@ -16,12 +16,12 @@ import { familyFromPrice } from '../../../v2/data/fromPrice';
 import { TILE_FROM_SERVICE } from '../../../v2/data/homeSettings';
 import { giftArt } from '../../../v2/data/images';
 import { giftRow, linkCards, linkHeadlines, linkReviews, linkSalons, menuRow, oneOffDays, type LinkRow } from '../../../v2/data/linksPage';
-import { searchOffer, searchText } from '../../../v2/data/linksSearch';
+import { searchText } from '../../../v2/data/linksSearch';
 import { offersFamily } from '../../../v2/data/site';
 import { enhance } from '../../../v2/enhance';
 import { linksSearch } from '../../../v2/linksSearch';
 import { GiftCard, Reviews, Row, salonTodayData, type Salon } from '../../../v2/templates/LinksV2';
-import { Offer, Popular, Salons, WeekHours } from '../../../v2/templates/LinksSearch';
+import { Popular, Salons, WeekHours } from '../../../v2/templates/LinksSearch';
 import page from '../../../v2/templates/links.module.css';
 import search from '../../../v2/templates/linksSearch.module.css';
 import s from './linksConcepts.module.css';
@@ -175,9 +175,6 @@ const PickYourSalon = () => (
         </label>
       ))}
     </fieldset>
-    <div data-only="lynnfield">
-      <Offer offer={searchOffer} />
-    </div>
     <div data-salon-cards>
       {linkSalons.map((l) => (
         <section key={l.slug} className={s.salon} data-only={l.slug} data-salon={l.slug} aria-labelledby={`pick-${l.slug}`}>

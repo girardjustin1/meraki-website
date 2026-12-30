@@ -1,16 +1,11 @@
 /**
- * What the search-led link page (/links/seo/) works out in the browser: whether a dated offer is still on,
+ * What the search-led link page (/links/seo/) works out in the browser: today's hours,
  * and when to show the Book bar.
  */
-import { todayInMassachusetts } from '../data/holidayDates';
 import { showToday } from './linksToday';
 
 export function linksSearch(root: ParentNode = document) {
   showToday(root);
-  // A dated offer leaves after its last day. It starts hidden, so an old one never shows without JavaScript.
-  root.querySelectorAll<HTMLElement>('[data-until]').forEach((el) => {
-    el.hidden = todayInMassachusetts() > el.dataset.until!;
-  });
   // The salon cards have their own Book buttons, so the bar waits until they have scrolled away.
   const bar = root.querySelector<HTMLElement>('[data-late-bar]');
   const cards = root.querySelector('[data-salon-cards]');

@@ -19,8 +19,6 @@ const mobile = { viewport: { value: 'mobile', isRotated: false } };
 
 export const SearchLed: Story = { name: 'Search-led', globals: mobile, render: () => <LinksSearch /> };
 export const SearchLedDesktop: Story = { name: 'Desktop', render: () => <LinksSearch /> };
-/** From January 1: the dated offer has left by itself. */
-export const AfterTheOffer: Story = { name: 'After the offer ends', globals: mobile, render: () => <LinksSearch offer={null} /> };
 
 /** The three versions next to each other, live, each in a 375 x 667 phone window. */
 export const ThreeVersions: Story = {

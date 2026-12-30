@@ -9,10 +9,9 @@ import { url } from '../../lib/asset';
 import { formatPrice } from '../../lib/format';
 import { responsive } from '../../lib/responsive';
 import { HandoffDialog } from '../components/HandoffDialog';
-import { LineIcon } from '../components/LineIcon';
 import { BookButton, Chevron, PhoneIcon, PinIcon } from '../components/ui';
-import { giftRow, linkSalons, menuRow, oneOffDays } from '../data/linksPage';
-import { otherServices, popularServices, searchOffer, searchText, type DatedOffer } from '../data/linksSearch';
+import { linkSalons, menuRow, oneOffDays } from '../data/linksPage';
+import { otherServices, popularServices, searchText } from '../data/linksSearch';
 import { enhance } from '../enhance';
 import { linksSearch } from '../linksSearch';
 import { GiftCard, Hours, Reviews, Row, salonTodayData, sharedHours } from './LinksV2';
@@ -20,23 +19,8 @@ import page from './links.module.css';
 import s from './linksSearch.module.css';
 
 export interface LinksSearchProps {
-  /** The dated offer near the top; null leaves it out. */
-  offer?: DatedOffer | null;
   oneOff?: typeof oneOffDays;
 }
-
-export const Offer = ({ offer }: { offer: DatedOffer }) => (
-  <p className={s.offer} data-until={offer.until} hidden>
-    <LineIcon name="gift" />
-    <span>
-      <a href={url(giftRow.href)} rel="noopener" data-gift-button={giftRow.giftButton}>
-        {offer.title}
-      </a>{' '}
-      <span>{offer.line}</span>
-    </span>{' '}
-    <Chevron />
-  </p>
-);
 
 export const Salons = ({ oneOff }: { oneOff: typeof oneOffDays }) => (
   <ul className={s.salons} data-salon-cards>
@@ -135,7 +119,7 @@ export const WeekHours = () => (
  * parts; the order follows what people who find the salons on Google open: the salons, then nails and
  * pedicures, gift cards and the rest of the menu.
  */
-export function LinksSearch({ offer = searchOffer, oneOff = oneOffDays }: LinksSearchProps) {
+export function LinksSearch({ oneOff = oneOffDays }: LinksSearchProps) {
   // Storybook only: Astro pages are static HTML and run both from the page.
   useEffect(() => {
     enhance();
@@ -152,7 +136,6 @@ export function LinksSearch({ offer = searchOffer, oneOff = oneOffDays }: LinksS
             <Accent text={searchText.title} />
           </h1>
         </header>
-        {offer && <Offer offer={offer} />}
         <Salons oneOff={oneOff} />
         <Popular />
         <GiftCard />

@@ -15,54 +15,6 @@
   display: none;
 }
 
-/* ── The dated offer: a bold line and a small one ──────── */
-.page .offer {
-  position: relative; /* the link covers the whole row */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  min-height: 44px;
-  margin-top: 0.7rem;
-  padding: 0.35rem 1rem;
-  border-radius: var(--v2-radius-pill);
-  background: var(--v2-heading);
-  color: var(--color-white);
-  font-size: 0.9375rem;
-  line-height: 1.25;
-}
-
-.page .offer[hidden] {
-  display: none;
-}
-
-.offer svg {
-  flex: none;
-}
-
-.offer svg:first-child {
-  width: 24px;
-  height: 24px;
-}
-
-.offer span span {
-  display: block;
-  font-size: 0.8125rem;
-}
-
-.offer a {
-  color: inherit;
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-}
-
-.offer a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
 /* ── The two salons ────────────────────────────────────── */
 .page .salons {
   display: grid;
@@ -270,11 +222,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 1.25rem;
     margin-top: 1.6rem;
-  }
-
-  .page .offer {
-    max-width: 30rem;
-    margin: 1.4rem auto 0;
   }
 
   .section {
