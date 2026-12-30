@@ -112,6 +112,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overflow: clip; /* not a scroll area of its own, or the pictures could not follow the row */
   width: min(70vw, 18rem);
   border-radius: var(--v2-radius-card);
   background: var(--wall);
@@ -210,15 +211,18 @@
     height: 100%;
     border-radius: inherit;
     background: var(--v2-heading);
+    /* The timeline is a variable: written out, the site's build folds it into the line above and drops it. */
+    --by: --cards;
     animation: along linear both;
-    animation-timeline: --cards;
+    animation-timeline: var(--by);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     /* Each picture drifts a little as its card passes. */
     .service img {
+      --by: view(inline);
       animation: drift linear both;
-      animation-timeline: view(inline);
+      animation-timeline: var(--by);
     }
   }
 }
@@ -231,7 +235,7 @@
 
 @keyframes drift {
   from {
-    transform: scale(1.12) translateX(5%);
+    transform: scale(1.04) translateX(1.8%);
     transform-origin: bottom;
   }
   50% {
@@ -239,7 +243,7 @@
     transform-origin: bottom;
   }
   to {
-    transform: scale(1.12) translateX(-5%);
+    transform: scale(1.04) translateX(-1.8%);
     transform-origin: bottom;
   }
 }
