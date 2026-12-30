@@ -128,16 +128,16 @@ const Services = () => (
   </section>
 );
 
-export const Reviews = () => (
-  <section className={s.reviews} aria-labelledby="links-reviews" data-carousel>
+export const Reviews = ({ reviews = linkReviews, id = 'links-reviews' }: { reviews?: typeof linkReviews; id?: string }) => (
+  <section className={s.reviews} aria-labelledby={id} data-carousel>
     <div className={s.head}>
-      <h2 id="links-reviews">
+      <h2 id={id}>
         <Accent text="Why people love *Meraki*" />
       </h2>
       <Arrows what="review" />
     </div>
     <ul className={s.quotes} data-carousel-track>
-      {linkReviews.map((r) => (
+      {reviews.map((r) => (
         <li key={r.id} className={s.quote}>
           <Stars rating={r.rating} label={`${r.rating} out of 5 stars`} />
           <blockquote>{r.text}</blockquote>

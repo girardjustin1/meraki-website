@@ -25,7 +25,7 @@ export interface LinksSearchProps {
   oneOff?: typeof oneOffDays;
 }
 
-const Offer = ({ offer }: { offer: DatedOffer }) => (
+export const Offer = ({ offer }: { offer: DatedOffer }) => (
   <p className={s.offer} data-until={offer.until} hidden>
     <LineIcon name="gift" />
     <span>
@@ -38,7 +38,7 @@ const Offer = ({ offer }: { offer: DatedOffer }) => (
   </p>
 );
 
-const Salons = ({ oneOff }: { oneOff: typeof oneOffDays }) => (
+export const Salons = ({ oneOff }: { oneOff: typeof oneOffDays }) => (
   <ul className={s.salons} data-salon-cards>
     {linkSalons.map((l) => (
       <li key={l.slug} data-salon={l.slug}>
@@ -71,7 +71,7 @@ const Salons = ({ oneOff }: { oneOff: typeof oneOffDays }) => (
 /** Keeps a word such as "chip-resistant" on one line. */
 const unsplit = (text: string) => text.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i}>{part}</span> : part));
 
-const Popular = () => (
+export const Popular = () => (
   <section className={s.section} aria-labelledby="links-booked">
     <h2 id="links-booked">
       <Accent text={searchText.booked} />
@@ -119,7 +119,7 @@ const Others = () => (
 );
 
 /** The whole week and the holidays, as on /links/: once while both salons keep the same hours. */
-const WeekHours = () => (
+export const WeekHours = () => (
   <div className={s.section}>
     {(sharedHours ? linkSalons.slice(0, 1) : linkSalons).map((l) => (
       <div key={l.slug}>
