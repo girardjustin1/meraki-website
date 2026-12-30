@@ -55,10 +55,12 @@ const Salons = ({ oneOff }: { oneOff: typeof oneOffDays }) => (
         <div className={s.actions}>
           <BookButton location={l.slug} label={`Book ${l.name}`} button="links-page" />
           <a href={l.tel}>
-            <PhoneIcon /> Call<span className="visually-hidden"> {l.name}</span>
+            <PhoneIcon />
+            <span className="visually-hidden">Call Meraki Spa {l.name}</span>
           </a>{' '}
           <a href={l.directionsUrl} rel="noopener">
-            <PinIcon /> Directions<span className="visually-hidden"> to {l.name}</span>
+            <PinIcon />
+            <span className="visually-hidden">Directions to Meraki Spa {l.name}</span>
           </a>
         </div>
       </li>
