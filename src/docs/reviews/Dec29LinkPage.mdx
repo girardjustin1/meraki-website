@@ -1,0 +1,133 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../components';
+
+<Meta title="Project record/Dec 29 · Instagram link page" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 29, 2026"
+  title={<>Instagram link <em>page</em></>}
+  lead="A page of our own for the link in the Instagram profile, in place of a service such as Linktree. Round 3 starts from round 1, version C: it adds a headline, puts the services in a row you swipe, and speaks to people coming from Instagram."
+  chips={['Dec 29, 2026', 'New page', 'Round 3', 'Draft, not approved']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 29 · SEO report, week of Dec 21–27')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+<Callout tone="caution" title="Draft, not approved">
+  The owner hasn’t approved any of this wording yet. The page is not on the website, and nothing on Instagram has changed.
+</Callout>
+
+## Round 3: one page, three headlines
+
+The three are the same page with a different headline. Each one is live in a phone window, 375 by 667. Swipe, scroll and tap inside it.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
+  <StoryFrame id="site-pages-instagram-links-link-page--headline-1" title="Headline 1" width={375} height={667} caption="1 · Saw something you like? (our pick)" />
+  <StoryFrame id="site-pages-instagram-links-link-page--headline-2" title="Headline 2" width={375} height={667} caption="2 · From your feed to our chair" />
+  <StoryFrame id="site-pages-instagram-links-link-page--headline-3" title="Headline 3" width={375} height={667} caption="3 · An hour that belongs to you" />
+</div>
+
+**Our pick is 1.** It starts from the post the guest has just seen, it fits every service, and the line under it answers what it costs and how to book.
+
+## The Instagram profile that goes with it (Dec 30)
+
+A mock-up of the way in, for headline 1: the profile, its five links, the page and the screen before booking. Tap through it here, or [open it on its own](?path=/story/dec-30-instagram-profile--try-it). It has its own folder in Project record, “Dec 30 · Instagram profile”.
+
+<div style={{ maxWidth: 390 }}>
+  <StoryFrame id="dec-30-instagram-profile--try-it" title="Try the Instagram profile" width={390} height={844} caption="Tap the link under the bio, then a link, then Book" />
+</div>
+
+- [Step by step](?path=/story/dec-30-instagram-profile--step-by-step): the same four screens next to each other
+- [The profile on its own](?path=/story/dec-30-instagram-profile--profile)
+
+The search check on the profile’s wording is done. The owner has not approved it yet. The plain tiles are places for photos of Meraki’s own nails, and the three numbers at the top are left blank. Nothing in the mock-up leaves the library: it stops before Meevo, and no tap is counted.
+
+<DocTable>
+
+| Where | Wording |
+| --- | --- |
+| Name | Meraki Spa \| Nail Salon |
+| Bio | Nail & beauty salon in Newburyport & Lynnfield / Nails, lashes, brows & waxing / Facials in Lynnfield only / Open seven days. Book here 👇 |
+| Link 1, this page | Book, prices & directions |
+| Link 2 | 💅 Book Newburyport |
+| Link 3 | 💅 Book Lynnfield |
+| Link 4 | Nail & pedicure prices |
+| Link 5 | Buy a gift card |
+| Highlights | Services, Nail Art, Newburyport, Lynnfield, Reviews |
+
+</DocTable>
+
+## What changed from round 1, version C
+
+<DocTable>
+
+| Part | Round 1 | Round 3 |
+| --- | --- | --- |
+| Top of the page | A small heading that named the services | A headline and one line for people coming from Instagram, with clear space under the logo |
+| Services | Six small pictures in a grid | Six large, colorful cards in a row you swipe, each with a line and a “from” price |
+| Only in Lynnfield | One note under the grid | Said on the Facials and HydraFacials cards, and on Brows for lamination |
+| Book buttons | Fixed at the bottom | The same, with today’s hours above them |
+| Below the services | Links in a list | The service menu, a row of guest reviews, a gift card picture, then a photo card for each salon |
+| Hours | A list | Today is marked |
+
+</DocTable>
+
+## How it works
+
+- **Booking is one tap to the booking screen**, for either salon, from anywhere on the page.
+- **Today’s hours follow the calendar**, in Massachusetts time, with the holiday hours. On December 31 they say 9:30 AM to 5 PM, and on New Year’s Day that both salons are closed. If only one salon is closed, each salon gets its own line. [See an example](?path=/story/site-pages-instagram-links-link-page--one-salon-closed).
+- **A closed day outside the holidays has to be entered by hand**, and shows once the site is updated. The page can’t know about it otherwise.
+- **Each service card has its own address.** A story about lashes can link to `/links/#lashes`, and the page opens on that card.
+- **A seasonal link:** there is a place for one featured link. It is empty now and takes no room. [See it filled](?path=/story/site-pages-instagram-links-link-page--featured), with an example.
+- **Search engines:** the page asks not to be listed and is not in the sitemap, because it is for people coming from Instagram.
+- **Counting taps:** Book, Call and gift card taps use the counts the site already has. Nothing new is tracked.
+- **The link in the profile is the plain address**, www.merakispainc.com/links/. Instagram adds its own tags, so ours would split Instagram into two sources. The marketing kit’s link list changes to it when the page goes live.
+- **Pictures and reviews:** all of them are already on the site.
+
+## New wording
+
+The search check is done. The owner’s approval comes next.
+
+<DocTable>
+
+| Where | Wording |
+| --- | --- |
+| Headline 1 | Saw something you *like*? See what we do and what it costs, then book online in minutes. |
+| Headline 2 | From your feed to *our chair*. Book online any time. Open seven days, with weekday evenings until 7. |
+| Headline 3 | An hour that *belongs to you*. Choose a service, pick a time, and leave the rest to us. |
+| Services heading | Find your service |
+| Nails & pedicures | Manicures, gel, dip, Gel X and acrylics. |
+| Lashes | A tint, a lift or a full set of extensions. |
+| Brows | Brow tints. Lamination in Lynnfield only. |
+| Facials | Tailored to your skin. Lynnfield only. |
+| HydraFacials | Cleanse, extract, hydrate. Lynnfield only. |
+| Waxing | A lip or brow tidy, up to full legs. |
+| On every card | See prices |
+| Above the Book buttons | Both salons today: 9:30 AM to 7 PM |
+| On a day both are closed | Both salons are closed today. Book online any time. |
+| When the salons differ that day | Lynnfield today: 9:30 AM to 7 PM / Newburyport is closed today |
+
+</DocTable>
+
+## See more
+
+- Phone: [headline 1](?path=/story/site-pages-instagram-links-link-page--headline-1), [headline 2](?path=/story/site-pages-instagram-links-link-page--headline-2), [headline 3](?path=/story/site-pages-instagram-links-link-page--headline-3)
+- [Desktop](?path=/story/site-pages-instagram-links-link-page--desktop)
+- [All three on one screen](?path=/story/site-pages-instagram-links-link-page--side-by-side)
+
+## Round 1, for comparison
+
+Round 3 starts from version C. Round 2 tried painted headers and is no longer in the library.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(15rem, 1fr))', gap: 24 }}>
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-c" title="Round 1, version C" width={375} height={667} caption="Round 1 · C, the starting point" />
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-a" title="Round 1, version A" width={375} height={667} caption="Round 1 · A" />
+  <StoryFrame id="site-pages-instagram-links-round-1--round-one-b" title="Round 1, version B" width={375} height={667} caption="Round 1 · B" />
+</div>
+
+</Page>

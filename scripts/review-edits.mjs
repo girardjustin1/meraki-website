@@ -24,6 +24,7 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec29LinkPage.mdx', title: 'Project record/Dec 29 · Instagram link page', status: 'in-review' },
   { file: 'Dec29SeoReport.mdx', title: 'Project record/Dec 29 · SEO report, week of Dec 21–27', status: 'in-review' },
   { file: 'Dec29BookingCounts.mdx', title: 'Project record/Dec 29 · Booking counts corrected', status: 'in-review' },
   { file: 'Dec29TouchUps.mdx', title: 'Project record/Dec 29 · Five-day touch-ups', status: 'in-review' },
@@ -153,6 +154,8 @@ function linksIn(round) {
         console.warn(`  ! ${round.file} links to a story that does not exist: ${id}`);
         continue;
       }
+      // A story with its own folder in Project record is listed there, and only there.
+      if (stories.get(id).title.startsWith('Project record/')) continue;
       if (!groups.has(key)) groups.set(key, []);
       if (!groups.get(key).includes(id)) groups.get(key).push(id);
     }

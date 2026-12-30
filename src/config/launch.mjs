@@ -96,6 +96,16 @@ export const JOURNAL_HOMEPAGE_THREE = ['your-first-hydrafacial', 'your-first-vis
  */
 export const CAREERS_LIVE = false;
 
+/**
+ * THE INSTAGRAM LINK PAGE, /links/. NEEDS THE OWNER'S APPROVAL of its wording (Dec 30, 2026).
+ *   false  The default. Staging and Storybook show it for review, marked as a draft.
+ *          The production build leaves it out, so the address is a 404 on the live site.
+ *   true   The owner has approved it: production builds /links/, noindex and out of the
+ *          sitemap (it is for people coming from Instagram), and the marketing kit gives
+ *          its address for the Instagram bio.
+ */
+export const LINKS_LIVE = false;
+
 /** Whether the site links to the Journal at all (menu, footer, help links, article rows). */
 export const journalVisible = JOURNAL_LAUNCH !== 'hidden';
 

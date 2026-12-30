@@ -12,10 +12,11 @@ import { Accent, stripAccent } from '../../lib/Accent';
 import { asset, url } from '../../lib/asset';
 import { formatPrice } from '../../lib/format';
 import type { MapPin } from '../enhance';
+import { familyFromPrice } from '../data/fromPrice';
 import { TILE_FROM_SERVICE } from '../data/homeSettings';
 import { OFFER_ENABLED, firstTimeOffer, type Offer } from '../data/offer';
 import { reviewMonth, reviewsFetched, type Review } from '../data/reviews';
-import { bookLink, locationsV2, offersFamily, serviceAtSalon, totalReviewCount, type LocationV2 } from '../data/site';
+import { bookLink, locationsV2, offersFamily, totalReviewCount, type LocationV2 } from '../data/site';
 import { BookButton, CheckChip, Chevron, ClientTodo, MaskedImage, Pill, Rich, SectionIntro, Stars, TextLink, responsive } from './ui';
 import { useLaunchView } from '../../lib/launchView';
 import s from './sections.module.css';
@@ -104,22 +105,7 @@ export function HeroV2({ title, lead, actions, left, right, above, below, strip 
 
 /* ── Service family tiles ─────────────────────────────── */
 
-/**
- * The "from" price for a family: the named service's price when one is given
- * (TILE_FROM_SERVICE in src/v2/data/homeSettings.ts), otherwise the lowest base
- * price in the family. Null when no service lists one. With `at`, only the
- * services that salon offers count, so a salon never quotes a price for
- * something it does not do (brow lamination is Lynnfield only, Dec 2, 2026).
- */
-export const familyFromPrice = (slug: string, fromService?: string, at?: LocationV2['slug']) => {
-  const inFamily = servicesInFamily(slug).filter((sv) => !at || serviceAtSalon(sv.slug, at));
-  const quoted = fromService ? inFamily.find((sv) => sv.slug === fromService)?.fromPrice : undefined;
-  if (quoted !== undefined && quoted !== null) return quoted;
-  const prices = inFamily
-    .map((sv) => sv.fromPrice)
-    .filter((p): p is number => p !== null);
-  return prices.length ? Math.min(...prices) : null;
-};
+export { familyFromPrice };
 
 /**
  * Quick links to each family hub, straight under the hero. `withPrices` (the

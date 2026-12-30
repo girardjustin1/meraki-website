@@ -14,7 +14,7 @@
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { CAREERS_LIVE, PRODUCTION_ORIGIN, GA4_ID } from '../src/config/launch.mjs';
+import { CAREERS_LIVE, LINKS_LIVE, PRODUCTION_ORIGIN, GA4_ID } from '../src/config/launch.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const dirs = { staging: join(root, 'dist-staging'), production: join(root, 'dist-production') };
@@ -44,7 +44,7 @@ const meta = (html, attr, value) => html.match(new RegExp(`<meta[^>]*${attr}="${
 const canonicalOf = (html) => html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/)?.[1];
 
 // Pages that stay noindex even in production, on purpose.
-const alwaysNoindex = (page) => page === '/404.html' || page === '/book/index.html' || page.startsWith('/journal/topic/') || /draft/.test(page);
+const alwaysNoindex = (page) => page === '/404.html' || page === '/book/index.html' || page === '/links/index.html' || page.startsWith('/journal/topic/') || /draft/.test(page);
 
 for (const [target, dir] of Object.entries(dirs)) {
   if (!existsSync(dir)) {
@@ -105,6 +105,12 @@ for (const [target, dir] of Object.entries(dirs)) {
       }
     }
     console.log(`careers: ${CAREERS_LIVE ? 'live' : 'not built for production (CAREERS_LIVE is false)'}`);
+    // The Instagram link page stays off the live site until the owner approves it (LINKS_LIVE, Dec 30, 2026).
+    // Once live it is one page, never a review version, and never in the sitemap.
+    const linkPages = pages.map((file) => `/${relative(dir, file)}`).filter((page) => page.startsWith('/links/'));
+    if (linkPages.join() !== (LINKS_LIVE ? '/links/index.html' : '')) fail(`production: LINKS_LIVE is ${LINKS_LIVE}, but the build has ${linkPages.join(', ') || 'no /links/ page'}`);
+    if (locs.some((l) => l.includes('/links/'))) fail('production: sitemap lists a /links/ page');
+    console.log(`links: ${LINKS_LIVE ? 'live' : 'not built for production (LINKS_LIVE is false)'}`);
     const robots = readFileSync(join(dir, 'robots.txt'), 'utf8');
     if (!robots.includes(`Sitemap: ${PRODUCTION_ORIGIN}/sitemap-index.xml`)) fail('production: robots.txt does not point at the production sitemap');
 

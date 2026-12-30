@@ -1,0 +1,14 @@
+.mark {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: var(--color-ink-900);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mark strong {
+  color: inherit;
+}
