@@ -647,6 +647,12 @@
   "width": 1400,
   "height": 1045
  },
+ "stills/hydrafacial-tray": {
+  "src": "/images/system/stills/hydrafacial-tray.webp",
+  "alt": "Painted tray with a folded towel, two serum vials and water droplets.",
+  "width": 1400,
+  "height": 1045
+ },
  "stills/clarifying-hydrafacial": {
   "src": "/images/system/stills/clarifying-hydrafacial.webp",
   "alt": "Painted tray with a folded towel, two serum vials and water droplets.",

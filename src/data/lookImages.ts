@@ -81,7 +81,7 @@ type Key = keyof typeof photoLookImages;
 const paintedFor: Partial<Record<Key, string>> = {
   'services/manicure-pedicure-combinations': 'scenes/friends',
   // Dec 31, 2026: boosters are no longer offered, so the add-ons no longer show a tray of booster vials.
-  'services/hydrafacial-add-ons': 'stills/clarifying-hydrafacial',
+  'services/hydrafacial-add-ons': 'stills/hydrafacial-tray',
   'home/self-care-hero': 'swan/with-customer',
   'families/nails-and-pedicures': 'scenes/tall-manicure',
   'families/lashes': 'scenes/tall-lashes',
