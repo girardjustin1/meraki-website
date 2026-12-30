@@ -42,6 +42,18 @@ const services = `${NOV15}/Services`;
 
 export const statusItems: StatusItem[] = [
   {
+    title: 'Dec 30 Instagram profile',
+    status: 'in-review',
+    detail:
+      'A mock-up of the Instagram profile that goes with the link page, headline 1: the profile, its five links, the page and the screen before booking. It needs the owner’s OK on the wording, and photos of Meraki’s own nails.',
+    where: 'On a branch, not in the online library yet. A mock-up only: nothing on Instagram or the site has changed.',
+    links: [
+      ['Try it', story('Dec 30/Instagram profile', 'Try It')],
+      ['Step by step', story('Dec 30/Instagram profile', 'Step By Step')],
+      ['The wording', docs('Project record/Dec 29 · Instagram link page')],
+    ],
+  },
+  {
     title: 'Dec 29 Instagram link page',
     status: 'in-review',
     detail:

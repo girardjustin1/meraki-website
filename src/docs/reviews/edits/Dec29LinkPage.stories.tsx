@@ -1,5 +1,6 @@
 // Written by scripts/review-edits.mjs from the story links in src/docs/reviews/Dec29LinkPage.mdx. Do not edit by hand.
 import type { Meta } from '@storybook/react-vite';
+import * as InstagramProfileStories from '../instagram-profile/InstagramProfile.stories';
 import * as LinksStories from '../../../v2/templates/Links.stories';
 import { reshow } from '../../components/reshow';
 
@@ -14,6 +15,9 @@ export default {
   tags: ['in-review'],
 } satisfies Meta;
 
+export const TryIt = { ...reshow(InstagramProfileStories, 'TryIt'), name: 'Instagram profile · Try it', tags: ['in-review'] };
+export const StepByStep = { ...reshow(InstagramProfileStories, 'StepByStep'), name: 'Instagram profile · Step by step', tags: ['in-review'] };
+export const Profile = { ...reshow(InstagramProfileStories, 'Profile'), name: 'Instagram profile · Profile', tags: ['in-review'] };
 export const OneSalonClosed = { ...reshow(LinksStories, 'OneSalonClosed'), name: 'Link page · One salon closed today (example)', tags: ['in-review'] };
 export const Featured = { ...reshow(LinksStories, 'Featured'), name: 'Link page · Featured link filled (example)', tags: ['in-review'] };
 export const Headline1 = { ...reshow(LinksStories, 'Headline1'), name: 'Headline 1 · Saw something you like?', tags: ['in-review'] };
