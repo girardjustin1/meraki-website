@@ -12,7 +12,7 @@ import { HandoffDialog } from '../components/HandoffDialog';
 import { LineIcon } from '../components/LineIcon';
 import { BookButton, Chevron, PhoneIcon, PinIcon } from '../components/ui';
 import { giftRow, linkSalons, menuRow, oneOffDays } from '../data/linksPage';
-import { bookedServices, otherServices, searchOffers, searchText, type DatedOffer } from '../data/linksSearch';
+import { otherServices, popularServices, searchOffer, searchText, type DatedOffer } from '../data/linksSearch';
 import { enhance } from '../enhance';
 import { linksSearch } from '../linksSearch';
 import { GiftCard, Hours, Reviews, Row, salonTodayData, sharedHours } from './LinksV2';
@@ -50,7 +50,7 @@ const Salons = ({ oneOff }: { oneOff: typeof oneOffDays }) => (
           <p>
             {l.street}, {l.city}
           </p>
-          <p className={s.today} data-today={JSON.stringify(salonTodayData(l, oneOff))} hidden />
+          <p className={s.today} data-today={JSON.stringify(salonTodayData(l, oneOff, searchText.today))} hidden />
         </div>
         <div className={s.actions}>
           <BookButton location={l.slug} label={`Book ${l.name}`} button="links-page" />
@@ -72,12 +72,20 @@ const Booked = () => (
       <Accent text={searchText.booked} />
     </h2>
     <ul className={s.menu}>
-      {bookedServices.map(({ service, name, price }) => {
+      {popularServices.map(({ service, name, line, from, price }) => {
         const image = serviceScene(service.slug) ?? service.image;
         return (
           <li key={name}>
             <img src={image.src} {...responsive(image, { sizes: '6rem' })} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
-            <a href={url(`/services/${service.slug}/`)}>{name}</a> <span>{formatPrice(price)}</span> <Chevron />
+            <div>
+              <a href={url(`/services/${service.slug}/`)}>{name}</a>
+              <p>{line}</p>
+            </div>{' '}
+            <span>
+              {from && 'from '}
+              {formatPrice(price)}
+            </span>{' '}
+            <Chevron />
           </li>
         );
       })}
@@ -122,7 +130,7 @@ const WeekHours = () => (
  * parts; the order follows what people who find the salons on Google open: the salons, then nails and
  * pedicures, gift cards and the rest of the menu.
  */
-export function LinksSearch({ offer = searchOffers.lynnfield, oneOff = oneOffDays }: LinksSearchProps) {
+export function LinksSearch({ offer = searchOffer, oneOff = oneOffDays }: LinksSearchProps) {
   // Storybook only: Astro pages are static HTML and run both from the page.
   useEffect(() => {
     enhance();
@@ -138,7 +146,6 @@ export function LinksSearch({ offer = searchOffers.lynnfield, oneOff = oneOffDay
           <h1>
             <Accent text={searchText.title} />
           </h1>
-          {searchText.line && <p>{searchText.line}</p>}
         </header>
         {offer && <Offer offer={offer} />}
         <Salons oneOff={oneOff} />

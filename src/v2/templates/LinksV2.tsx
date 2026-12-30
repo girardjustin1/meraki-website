@@ -57,12 +57,11 @@ const salonDays = (l: Salon, oneOff: typeof oneOffDays): TodaySalon => ({
 
 const todayData = (oneOff: typeof oneOffDays): TodayData => ({ salons: linkSalons.map((l) => salonDays(l, oneOff)), ...todayText });
 
-/** The same for one salon, in its own words: "Lynnfield today: 9:30 AM to 7 PM". */
-export const salonTodayData = (l: Salon, oneOff: typeof oneOffDays): TodayData => ({
+/** The same for one salon, in the words given. */
+export const salonTodayData = (l: Salon, oneOff: typeof oneOffDays, words: { open: string; closed: string }): TodayData => ({
   salons: [salonDays(l, oneOff)],
   ...todayText,
-  open: todayText.oneOpen.replace('{salon}', l.name),
-  closed: todayText.oneClosed.replace('{salon}', l.name),
+  ...words,
 });
 
 /** One link across the column. */

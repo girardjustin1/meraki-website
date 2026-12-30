@@ -3,21 +3,18 @@
  * the review build. It puts first what people who find the salons on Google look for. The page /links/
  * shows is in src/v2/data/linksPage.ts.
  *
- * Wording marked PENDING is waiting for the copywriter and the search check. Prices and names come from the menu.
+ * The wording has passed the search check. The owner has not approved it yet. Names and prices come from the menu.
  */
 import { availabilityLabel, getService } from '../../data/services';
 
-/** Shown in brackets on the review page, so a gap is never mistaken for wording. */
-const PENDING = (what: string) => `[${what}]`;
-
 export const searchText = {
-  title: PENDING('headline: nail salon, Newburyport and Lynnfield'),
-  /** Empty leaves the line out. */
-  line: '',
+  title: 'Nail salons in *Newburyport & Lynnfield*',
   booked: 'Popular nail services',
-  bookedNote: PENDING('note: removing old gel or dip'),
-  nailPrices: PENDING('link: nail and pedicure prices'),
-  more: PENDING('heading: other services'),
+  bookedNote: 'Removing old gel or dip costs extra.',
+  nailPrices: 'All nail & pedicure prices',
+  more: 'Other services',
+  /** Inside a salon's own card, so without its name. */
+  today: { open: 'Today: {hours}', closed: 'Closed today' },
 };
 
 /** Two short lines at most, so both salons' Book buttons stay on the first screen. */
@@ -29,22 +26,34 @@ export interface DatedOffer {
   until: string;
 }
 
-export const searchOffers = {
-  lynnfield: { title: PENDING('gift card bonus'), line: PENDING('amount, Lynnfield only, ends Dec 31'), until: '2026-12-31' },
-  both: { title: PENDING('gift card bonus'), line: PENDING('amount, both salons, ends Dec 31'), until: '2026-12-31' },
-} satisfies Record<string, DatedOffer>;
+/** Lynnfield only: online buyers choose Lynnfield and the bonus is added for them (Dec 11, 2026). */
+export const searchOffer: DatedOffer = {
+  title: 'Buy a gift card, get a bonus card',
+  line: 'From $50, Lynnfield only. Ends Dec 31.',
+  until: '2026-12-31',
+};
 
-/** One line of the menu: the service page it opens, and the option whose name and price it shows. Dazzle Dry Manicure is left out until its price is confirmed. */
-const menuItems: { slug: string; option: string }[] = [
-  { slug: 'signature-pedicure', option: 'Signature Pedicure' },
-  { slug: 'dip-powder', option: 'Dip Powder' },
-  { slug: 'gel-manicure-pedicure', option: 'Gel Manicure' },
-  { slug: 'express-pedicure', option: 'Express Pedicure' },
+interface MenuItem {
+  /** The service page it opens. */
+  slug: string;
+  /** The option whose name and price it shows. */
+  option: string;
+  line: string;
+  /** Other options cost more, so the price reads "from". */
+  from?: true;
+}
+
+/** Dazzle Dry Manicure is left out until its price is confirmed. */
+const menuItems: MenuItem[] = [
+  { slug: 'signature-pedicure', option: 'Signature Pedicure', line: 'Soak, orange scrub, callus buff and massage.' },
+  { slug: 'dip-powder', option: 'Dip Powder', line: 'Strong, glossy, chip-resistant color.', from: true },
+  { slug: 'gel-manicure-pedicure', option: 'Gel Manicure', line: 'A soak, gel polish, hot towel and massage.' },
+  { slug: 'express-pedicure', option: 'Express Pedicure', line: 'A quick soak, nail shaping and polish.' },
 ];
 
-export const bookedServices = menuItems.map(({ slug, option }) => {
+export const popularServices = menuItems.map(({ slug, option, line, from }) => {
   const service = getService(slug)!;
-  return { service, name: option, price: service.options.find((o) => o.name === option)!.price };
+  return { service, name: option, line, from, price: service.options.find((o) => o.name === option)!.price };
 });
 
 /** The rest of the menu, as small links. Massage first: its page gets more visits from search than the others (Dec 29, 2026). */
