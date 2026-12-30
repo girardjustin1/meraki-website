@@ -1,15 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { todayInMassachusetts } from '../../data/holidayDates';
-import { StoryFrame } from '../../docs/components';
+import { StoryFrame, draftDecorator } from '../../docs/components';
 import { LinksV2 } from './LinksV2';
 
 /**
  * /links/, the page behind the link in the Instagram profile (Dec 29, 2026, round 3).
+ * The owner has not approved it, so it is not on the site (LINKS_LIVE in src/config/launch.mjs).
  * One page with three headlines to choose from. What it lists is in src/v2/data/linksPage.ts.
  */
 const meta = {
   title: 'Site pages/Instagram links/Link page',
   tags: ['in-review'],
+  decorators: [draftDecorator],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { StoryFrame } from '../../docs/components';
+import { StoryFrame, draftDecorator } from '../../docs/components';
 import { LinksSearch } from './LinksSearch';
 
 /**
@@ -9,6 +9,7 @@ import { LinksSearch } from './LinksSearch';
 const meta = {
   title: 'Site pages/Instagram links/Search-led version',
   tags: ['in-review'],
+  decorators: [draftDecorator],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;
 

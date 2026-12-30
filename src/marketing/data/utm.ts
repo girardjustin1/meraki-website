@@ -4,6 +4,7 @@
  * and the exact creative. The naming convention is documented in
  * Marketing/Overview; keep this file and that page in step.
  */
+import { LINKS_LIVE } from '../../config/launch.mjs';
 import { bookHref, type BookTarget } from '../../v2/data/site';
 
 /** The live domain. Printed URLs and QR codes must be absolute. */
@@ -61,7 +62,10 @@ export const channelTags: ChannelTag[] = [
   { channel: 'Instagram feed ad', source: 'instagram', medium: 'paid-social', content: 'feed-1080x1350-portrait-capsule' },
   { channel: 'Facebook feed or link ad', source: 'facebook', medium: 'paid-social', content: 'link-1200x628-menu-price' },
   { channel: 'Instagram or Facebook story ad', source: 'instagram', medium: 'paid-social', content: 'story-1080x1920-review-card' },
-  { channel: 'Instagram story link', source: 'instagram', medium: 'social', content: 'story-link', note: 'Organic posts cannot carry a link. The bio link takes no tags: Instagram adds its own.' },
+  // The bio link goes without tags once /links/ is live; until then it is the tagged home page (see trackedLinks).
+  LINKS_LIVE
+    ? { channel: 'Instagram story link', source: 'instagram', medium: 'social', content: 'story-link', note: 'Organic posts cannot carry a link. The bio link takes no tags: Instagram adds its own.' }
+    : { channel: 'Instagram organic (link in bio, story link)', source: 'instagram', medium: 'social', content: 'bio-link', note: 'Organic posts cannot carry a link; tag the bio link and story link stickers.' },
   { channel: 'Facebook organic post', source: 'facebook', medium: 'social', content: 'post-service-spotlight' },
   { channel: 'TikTok', source: 'tiktok', medium: 'social', content: 'cover-menu-price', note: 'Use paid-social when the video runs as an ad.' },
   { channel: 'Google Business Profile post', source: 'google', medium: 'organic', content: 'gbp-post-menu-price', note: 'Tagging the post button separates profile clicks from ordinary search visits.' },
@@ -111,11 +115,17 @@ export const trackedLinks: TrackedLink[] = [
     place: `Review stand QR code to the site, if a stand has one (${salon === 'lynnfield' ? 'Lynnfield' : 'Newburyport'})`,
     url: utmUrl(`/locations/${salon}/`, { source: 'print', medium: 'qr', campaign: 'review-stand', content: salon }),
   })),
-  {
-    place: 'Instagram bio link',
-    url: `${SITE_ORIGIN}/links/`,
-    note: 'Paste it as it is, with no tags. Instagram adds its own (ig / social, link_in_bio), and a second set would split Instagram into two sources. For when the page is live.',
-  },
+  LINKS_LIVE
+    ? {
+        place: 'Instagram bio link',
+        url: `${SITE_ORIGIN}/links/`,
+        note: 'Paste it as it is, with no tags. Instagram adds its own (ig / social, link_in_bio), and a second set would split Instagram into two sources.',
+      }
+    : {
+        place: 'Instagram bio link',
+        url: utmUrl('/', { source: 'instagram', medium: 'social', campaign: 'profile', content: 'bio-link' }),
+        note: 'Source “instagram”, not “ig”: Instagram’s in-app browser already sends “ig / social”, so the tag keeps bio clicks apart.',
+      },
   { place: 'Facebook page, Website button', url: utmUrl('/', { source: 'facebook', medium: 'social', campaign: 'profile', content: 'page-button' }) },
   {
     place: 'Careers: Indeed post',

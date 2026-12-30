@@ -1,23 +1,25 @@
 ---
 // Versions of the Instagram link page to compare with /links/ (Dec 29, 2026), on the review build only:
 // /links/seo/ is the search-led one, /links/c/ is round 1, version C, and /links/d/ to /links/f/ are three more
-// concepts. The production build has none of them.
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { LinksConcepts, type LinksConcept } from '../../docs/reviews/link-page-concepts/LinksConcepts';
-import { LinksRound1 } from '../../docs/reviews/link-page-round1/LinksRound1';
-import { LinksSearch } from '../../v2/templates/LinksSearch';
+// concepts. src/integrations/links-page.mjs adds them; the production build has none.
+import { DraftMark } from '../docs/components/DraftMark';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LinksConcepts, type LinksConcept } from '../docs/reviews/link-page-concepts/LinksConcepts';
+import { LinksRound1 } from '../docs/reviews/link-page-round1/LinksRound1';
+import { LinksSearch } from '../v2/templates/LinksSearch';
 
 export function getStaticPaths() {
-  return import.meta.env.PUBLIC_SITE_ENV === 'production' ? [] : ['seo', 'c', 'd', 'e', 'f'].map((review) => ({ params: { review } }));
+  return ['seo', 'c', 'd', 'e', 'f'].map((review) => ({ params: { review } }));
 }
 
 const { review } = Astro.params;
 ---
 
 <BaseLayout title="Our two salons" description="Addresses, hours and directions for Lynnfield and Newburyport." noindex>
+  <DraftMark />
   {review === 'seo' ? <LinksSearch /> : review === 'c' ? <LinksRound1 version="services" /> : <LinksConcepts concept={review as LinksConcept} />}
   <script>
-    import { linksSearch } from '../../v2/linksSearch';
+    import { linksSearch } from '../v2/linksSearch';
     linksSearch();
   </script>
 </BaseLayout>

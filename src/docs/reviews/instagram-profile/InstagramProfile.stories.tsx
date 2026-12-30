@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { draftDecorator } from '../../components';
 import { ProfileOnly, Steps, TryIt as TryItPhone } from './InstagramProfile';
 
 /**
@@ -11,6 +12,7 @@ const meta = {
   // Pinned to the folder's first sidebar path ("Dec 30/…"), so links to these stories still work.
   id: 'dec-30-instagram-profile',
   tags: ['in-review'],
+  decorators: [draftDecorator],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;
 

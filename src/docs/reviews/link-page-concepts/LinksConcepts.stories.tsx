@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { draftDecorator } from '../../components';
 import { LinksConcepts } from './LinksConcepts';
 
 /**
@@ -9,6 +10,7 @@ import { LinksConcepts } from './LinksConcepts';
 const meta = {
   title: 'Site pages/Instagram links/Concepts D to F',
   tags: ['in-review'],
+  decorators: [draftDecorator],
   parameters: { layout: 'fullscreen' },
   globals: { viewport: { value: 'mobile', isRotated: false } },
 } satisfies Meta;

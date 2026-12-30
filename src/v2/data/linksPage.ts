@@ -22,7 +22,7 @@ export const linkHeadlines = {
 
 export type LinksHeadline = keyof typeof linkHeadlines;
 
-/** The one /links/ shows. The others are built for review only (src/pages/links/[...version].astro). */
+/** The one /links/ shows. The others are built for review only (src/links/LinkPage.astro). */
 export const LINKS_HEADLINE: LinksHeadline = '1';
 
 /** The salon buttons, in this order. Newburyport first: it takes about twice as many online bookings (Dec 19–28, 2026). */

@@ -1,0 +1,34 @@
+---
+// The page behind the link in the Instagram profile. It is for people who tap that link, not for
+// search, so it is noindex and out of the sitemap (astro.config.mjs).
+//
+// src/integrations/links-page.mjs adds it to the site. Until the owner approves it (LINKS_LIVE in
+// src/config/launch.mjs), only the review build has it, marked as a draft. The three headlines also
+// have an address each for review: /links/1/ to /links/3/. Production never has those, only /links/
+// with the chosen one (LINKS_HEADLINE).
+import { LINKS_LIVE } from '../config/launch.mjs';
+import { DraftMark } from '../docs/components/DraftMark';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS_HEADLINE, linkHeadlines, type LinksHeadline } from '../v2/data/linksPage';
+import { LinksV2 } from '../v2/templates/LinksV2';
+
+export function getStaticPaths() {
+  const production = import.meta.env.PUBLIC_SITE_ENV === 'production';
+  const review = Object.keys(linkHeadlines) as LinksHeadline[];
+  return [
+    { params: { version: undefined }, props: { headline: LINKS_HEADLINE } },
+    ...(production ? [] : review.map((headline) => ({ params: { version: headline }, props: { headline } }))),
+  ];
+}
+
+const { headline } = Astro.props as { headline: LinksHeadline };
+---
+
+<BaseLayout title="Our two salons" description="Addresses, hours and directions for Lynnfield and Newburyport." noindex>
+  {!LINKS_LIVE && <DraftMark />}
+  <LinksV2 headline={headline} />
+  <script>
+    import { showToday } from '../v2/linksToday';
+    showToday();
+  </script>
+</BaseLayout>

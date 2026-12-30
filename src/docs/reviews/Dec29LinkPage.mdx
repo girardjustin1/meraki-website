@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../components';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../components';
 
 <Meta title="Project record/Dec 29 · Instagram link page" />
 
@@ -9,7 +9,7 @@ import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../co
   eyebrow="Working round · Dec 29, 2026"
   title={<>Instagram link <em>page</em></>}
   lead="A page of our own for the link in the Instagram profile, in place of a service such as Linktree. Round 3 starts from round 1, version C: it adds a headline, puts the services in a row you swipe, and speaks to people coming from Instagram."
-  chips={['Dec 29, 2026', 'New page', 'Round 3', 'In review']}
+  chips={['Dec 29, 2026', 'New page', 'Round 3', 'Draft, not approved']}
   actions={
     <CtaRow>
       <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
@@ -17,6 +17,10 @@ import { Cta, CtaRow, DocTable, Page, PageHeader, StoryFrame, docs } from '../co
     </CtaRow>
   }
 />
+
+<Callout tone="caution" title="Draft, not approved">
+  The owner hasn’t approved any of this wording yet. The page is not on the website, and nothing on Instagram has changed.
+</Callout>
 
 ## Round 3: one page, three headlines
 
@@ -82,7 +86,7 @@ The search check on the profile’s wording is done. The owner has not approved 
 - **A seasonal link:** there is a place for one featured link. It is empty now and takes no room. [See it filled](?path=/story/site-pages-instagram-links-link-page--featured), with an example.
 - **Search engines:** the page asks not to be listed and is not in the sitemap, because it is for people coming from Instagram.
 - **Counting taps:** Book, Call and gift card taps use the counts the site already has. Nothing new is tracked.
-- **The link in the profile is the plain address**, www.merakispainc.com/links/. Instagram adds its own tags, so ours would split Instagram into two sources. The marketing kit’s link list now says so.
+- **The link in the profile is the plain address**, www.merakispainc.com/links/. Instagram adds its own tags, so ours would split Instagram into two sources. The marketing kit’s link list changes to it when the page goes live.
 - **Pictures and reviews:** all of them are already on the site.
 
 ## New wording

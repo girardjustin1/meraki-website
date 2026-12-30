@@ -48,7 +48,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'A mock-up of the Instagram profile that goes with the link page, headline 1: the profile, its five links, the page and the screen before booking. It needs the owner’s OK on the wording, and photos of Meraki’s own nails.',
-    where: 'On a branch, not in the online library yet. A mock-up only: nothing on Instagram or the site has changed.',
+    where: 'On a branch, not in the online library yet. A draft the owner has not approved. Nothing on Instagram or the site has changed.',
     links: [
       ['Try it', story(instagramProfile, 'Try It')],
       ['Step by step', story(instagramProfile, 'Step By Step')],
@@ -60,7 +60,7 @@ export const statusItems: StatusItem[] = [
     status: 'in-review',
     detail:
       'A page of our own for the link in the Instagram profile. Round 3 starts from round 1, version C: a new headline, the services in a row you swipe, and wording for people coming from Instagram. Three headlines to choose from.',
-    where: 'On a branch, not on the site or in the online library yet. Waiting for a headline to be chosen.',
+    where: 'On a branch, not in the online library yet. A draft the owner has not approved, so it is not on the site.',
     links: [
       ['All three, side by side', story('Site pages/Instagram links/Link page', 'Side By Side')],
       ['What changed, the wording and round 1', docs('Project record/Dec 29 · Instagram link page')],
