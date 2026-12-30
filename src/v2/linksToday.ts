@@ -59,16 +59,16 @@ export function todayLine({ salons, open, closed, oneOpen, oneClosed }: TodayDat
 }
 
 export function showToday(root: ParentNode = document) {
-  const el = root.querySelector<HTMLElement>('[data-today]');
-  if (!el) return;
-  try {
-    const today = todayInMassachusetts();
-    const line = todayLine(JSON.parse(el.dataset.today!), today);
-    el.textContent = line.text;
-    el.hidden = false;
-    // Today's row in the hours list, on a day when both salons keep it. Holiday hours are in the sentence under the list.
-    if (line.regular) root.querySelectorAll<HTMLElement>('[data-days]').forEach((row) => row.toggleAttribute('data-now', row.dataset.days!.includes(String(weekday(today)))));
-  } catch {
-    // Leave the line out.
-  }
+  root.querySelectorAll<HTMLElement>('[data-today]').forEach((el) => {
+    try {
+      const today = todayInMassachusetts();
+      const line = todayLine(JSON.parse(el.dataset.today!), today);
+      el.textContent = line.text;
+      el.hidden = false;
+      // Today's row in the hours list, on a day when both salons keep it. Holiday hours are in the sentence under the list.
+      if (line.regular) root.querySelectorAll<HTMLElement>('[data-days]').forEach((row) => row.toggleAttribute('data-now', row.dataset.days!.includes(String(weekday(today)))));
+    } catch {
+      // Leave the line out.
+    }
+  });
 }

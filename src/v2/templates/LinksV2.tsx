@@ -29,7 +29,7 @@ import {
 } from '../data/linksPage';
 import { hoursRows } from '../data/locationContent';
 import { enhance } from '../enhance';
-import { showToday, type TodayData } from '../linksToday';
+import { showToday, type TodayData, type TodaySalon } from '../linksToday';
 import s from './links.module.css';
 
 export interface LinksV2Props {
@@ -41,25 +41,32 @@ export interface LinksV2Props {
   oneOff?: typeof oneOffDays;
 }
 
-type Salon = (typeof linkSalons)[number];
+export type Salon = (typeof linkSalons)[number];
 
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** Both salons keep the same hours, so the list is shown once; if they ever differ, each salon shows its own. */
 const sharedHours = linkSalons.every((l) => l.hours?.join() === linkSalons[0].hours?.join());
 
-const todayData = (oneOff: typeof oneOffDays): TodayData => ({
-  salons: linkSalons.map((l) => ({
-    name: l.name,
-    week: WEEK.map((day) => hoursRows(l).find((r) => r.dayOfWeek.includes(day))?.hours ?? null),
-    holidays: l.holidays?.days ?? [],
-    oneOff: oneOff[l.slug],
-  })),
+const salonDays = (l: Salon, oneOff: typeof oneOffDays): TodaySalon => ({
+  name: l.name,
+  week: WEEK.map((day) => hoursRows(l).find((r) => r.dayOfWeek.includes(day))?.hours ?? null),
+  holidays: l.holidays?.days ?? [],
+  oneOff: oneOff[l.slug],
+});
+
+const todayData = (oneOff: typeof oneOffDays): TodayData => ({ salons: linkSalons.map((l) => salonDays(l, oneOff)), ...todayText });
+
+/** The same for one salon, in its own words: "Lynnfield today: 9:30 AM to 7 PM". */
+export const salonTodayData = (l: Salon, oneOff: typeof oneOffDays): TodayData => ({
+  salons: [salonDays(l, oneOff)],
   ...todayText,
+  open: todayText.oneOpen.replace('{salon}', l.name),
+  closed: todayText.oneClosed.replace('{salon}', l.name),
 });
 
 /** One link across the column. */
-const Row = ({ row, featured = false }: { row: LinkRow; featured?: boolean }) => (
+export const Row = ({ row, featured = false }: { row: LinkRow; featured?: boolean }) => (
   <p className={featured ? `${s.row} ${s.featured}` : s.row}>
     <span className={s.icon}>
       <LineIcon name={row.icon} />
@@ -122,7 +129,7 @@ const Services = () => (
   </section>
 );
 
-const Reviews = () => (
+export const Reviews = () => (
   <section className={s.reviews} aria-labelledby="links-reviews" data-carousel>
     <div className={s.head}>
       <h2 id="links-reviews">
@@ -144,7 +151,7 @@ const Reviews = () => (
   </section>
 );
 
-const GiftCard = () => (
+export const GiftCard = () => (
   <section className={s.gift}>
     <img
       src={giftArt.friends.src}
