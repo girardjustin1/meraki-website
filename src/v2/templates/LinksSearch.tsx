@@ -28,9 +28,12 @@ export interface LinksSearchProps {
 const Offer = ({ offer }: { offer: DatedOffer }) => (
   <p className={s.offer} data-until={offer.until} hidden>
     <LineIcon name="gift" />
-    <a href={url(giftRow.href)} rel="noopener" data-gift-button={giftRow.giftButton}>
-      {offer.title}
-    </a>{' '}
+    <span>
+      <a href={url(giftRow.href)} rel="noopener" data-gift-button={giftRow.giftButton}>
+        {offer.title}
+      </a>{' '}
+      <span>{offer.line}</span>
+    </span>{' '}
     <Chevron />
   </p>
 );
@@ -79,6 +82,7 @@ const Booked = () => (
         );
       })}
     </ul>
+    <p className={s.note}>{searchText.bookedNote}</p>
     <div className={page.rows}>
       <Row row={{ title: searchText.nailPrices, href: '/services/nails-and-pedicures/', icon: 'price' }} />
       <Row row={menuRow} />

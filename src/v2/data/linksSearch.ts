@@ -15,20 +15,23 @@ export const searchText = {
   /** Empty leaves the line out. */
   line: '',
   booked: 'Popular nail services',
+  bookedNote: PENDING('note: removing old gel or dip'),
   nailPrices: PENDING('link: nail and pedicure prices'),
   more: PENDING('heading: other services'),
 };
 
-/** One slim line, so both salons stay on the first screen. */
+/** Two short lines at most, so both salons' Book buttons stay on the first screen. */
 export interface DatedOffer {
   title: string;
+  /** What it takes, which salon and the last day. */
+  line: string;
   /** The last day it shows, in Massachusetts (YYYY-MM-DD). It leaves the page by itself after that. */
   until: string;
 }
 
 export const searchOffers = {
-  lynnfield: { title: PENDING('gift card bonus, Lynnfield, to Dec 31'), until: '2026-12-31' },
-  both: { title: PENDING('gift card bonus, both salons, to Dec 31'), until: '2026-12-31' },
+  lynnfield: { title: PENDING('gift card bonus'), line: PENDING('amount, Lynnfield only, ends Dec 31'), until: '2026-12-31' },
+  both: { title: PENDING('gift card bonus'), line: PENDING('amount, both salons, ends Dec 31'), until: '2026-12-31' },
 } satisfies Record<string, DatedOffer>;
 
 /** One line of the menu: the service page it opens, and the option whose name and price it shows. Dazzle Dry Manicure is left out until its price is confirmed. */
