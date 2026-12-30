@@ -61,7 +61,7 @@ export const channelTags: ChannelTag[] = [
   { channel: 'Instagram feed ad', source: 'instagram', medium: 'paid-social', content: 'feed-1080x1350-portrait-capsule' },
   { channel: 'Facebook feed or link ad', source: 'facebook', medium: 'paid-social', content: 'link-1200x628-menu-price' },
   { channel: 'Instagram or Facebook story ad', source: 'instagram', medium: 'paid-social', content: 'story-1080x1920-review-card' },
-  { channel: 'Instagram organic (link in bio, story link)', source: 'instagram', medium: 'social', content: 'bio-link', note: 'Organic posts cannot carry a link; tag the bio link and story link stickers.' },
+  { channel: 'Instagram story link', source: 'instagram', medium: 'social', content: 'story-link', note: 'Organic posts cannot carry a link. The bio link takes no tags: Instagram adds its own.' },
   { channel: 'Facebook organic post', source: 'facebook', medium: 'social', content: 'post-service-spotlight' },
   { channel: 'TikTok', source: 'tiktok', medium: 'social', content: 'cover-menu-price', note: 'Use paid-social when the video runs as an ad.' },
   { channel: 'Google Business Profile post', source: 'google', medium: 'organic', content: 'gbp-post-menu-price', note: 'Tagging the post button separates profile clicks from ordinary search visits.' },
@@ -113,8 +113,8 @@ export const trackedLinks: TrackedLink[] = [
   })),
   {
     place: 'Instagram bio link',
-    url: utmUrl('/', { source: 'instagram', medium: 'social', campaign: 'profile', content: 'bio-link' }),
-    note: 'Source “instagram”, not “ig”: Instagram’s in-app browser already sends “ig / social”, so the tag keeps bio clicks apart.',
+    url: `${SITE_ORIGIN}/links/`,
+    note: 'Paste it as it is, with no tags. Instagram adds its own (ig / social, link_in_bio), and a second set would split Instagram into two sources. For when the page is live.',
   },
   { place: 'Facebook page, Website button', url: utmUrl('/', { source: 'facebook', medium: 'social', campaign: 'profile', content: 'page-button' }) },
   {

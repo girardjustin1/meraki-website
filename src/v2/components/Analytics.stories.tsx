@@ -214,9 +214,9 @@ function GiftCardTaps() {
 /** Dec 25: gift card taps get a count of their own, with the button and the landing campaign. The buttons look and work the same. */
 export const GiftCardTapsDec25: Story = { tags: ['in-review'], name: 'Gift card taps · Counted on their own (Dec 25)', render: () => <GiftCardTaps /> };
 
-/** Landing addresses to try, from the tagged links in src/marketing/data/utm.ts. */
+/** Landing addresses to try: the tagged links in src/marketing/data/utm.ts, and the tags Instagram adds to the bio link by itself. */
 const landings = [
-  { label: 'Instagram bio', search: '?utm_source=instagram&utm_medium=social&utm_campaign=profile&utm_content=bio-link' },
+  { label: 'Instagram bio', search: '?utm_source=ig&utm_medium=social&utm_content=link_in_bio' },
   { label: 'Google profile, Website button', search: '?utm_source=google&utm_medium=organic&utm_campaign=gbp-website&utm_content=lynnfield' },
   { label: 'Google Ads, gclid only', search: '?gclid=TEST' },
   { label: 'Google Ads, gclid and Final URL suffix', search: '?utm_source=google&utm_medium=cpc&utm_campaign=pedi-q1-newburyport&utm_term=pedicure&gclid=TEST' },
