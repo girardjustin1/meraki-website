@@ -56,12 +56,12 @@ export const popularServices = menuItems.map(({ slug, option, line, from }) => {
   return { service, name: option, line, from, price: service.options.find((o) => o.name === option)!.price };
 });
 
-/** The rest of the menu, as small links. Massage first: its page gets more visits from search than the others (Dec 29, 2026). */
+/** The rest of the menu, as small links. Massage stays last until guests can book it. */
 export const otherServices: { slug: string; note?: string }[] = [
-  { slug: 'massage', note: availabilityLabel('massage') },
   { slug: 'lashes' },
   { slug: 'brows', note: 'Lamination in Lynnfield only' },
   { slug: 'waxing' },
   { slug: 'facials', note: availabilityLabel('facials') },
   { slug: 'hydrafacials', note: availabilityLabel('hydrafacials') },
+  { slug: 'massage', note: availabilityLabel('massage') },
 ];
