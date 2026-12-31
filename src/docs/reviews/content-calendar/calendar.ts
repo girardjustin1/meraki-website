@@ -161,7 +161,7 @@ const plan: Post[] = [
   }),
   social('2027-01-12', 'Reel', 'First visit: how to find us', 'A short video from the car to the door, at each salon.', { photoAt: 'both' }),
   social('2027-01-14', 'Carousel', 'First visit, step by step', 'The front desk, a sealed tool pouch and a manicure in progress.'),
-  social('2027-01-16', 'Photo', 'Facials and HydraFacials, at Lynnfield only', 'The hallway to the Lynnfield treatment rooms. Already on the website.', {
+  social('2027-01-16', 'Photo', 'Facials and HydraFacials, in Lynnfield only', 'The hallway to the Lynnfield treatment rooms. Already on the website.', {
     salon: 'lynnfield',
     image: treatmentHall,
     better: 'The Lynnfield treatment room, made up and ready, with no client in it.',
@@ -300,7 +300,7 @@ const plan: Post[] = [
     photo: 'One real brow lamination done in Lynnfield, brows only, with no filter.',
     photoAt: 'lynnfield',
   }),
-  social('2027-02-23', 'Reel', 'Brow lamination, at Lynnfield only', 'Brows before, during and after, in the same light.', { salon: 'lynnfield', photoAt: 'lynnfield' }),
+  social('2027-02-23', 'Reel', 'Brow lamination, in Lynnfield only', 'Brows before, during and after, in the same light.', { salon: 'lynnfield', photoAt: 'lynnfield' }),
   social('2027-02-25', 'Carousel', 'Gel manicure looks', 'Four real gel manicures in different colors.'),
   social('2027-02-27', 'Question', 'What would you like to see in March?', 'A relaxed photo of either salon, in daylight.'),
 ];
