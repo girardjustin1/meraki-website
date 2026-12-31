@@ -118,10 +118,39 @@ export const UtilityBarMobileNov24: Story = {
 };
 
 /**
- * Dec 31, 2026. There is 34px under the buttons in the phone bar (it was 10px),
- * so they clear the iPhone's swipe bar when the site is opened from Instagram.
- * The list behind Call moved up with it, and the footer's last line, which the
- * bar used to cover, now shows above it.
+ * Dec 31, 2026. On phones, Book now and Call sit in a floating pill in place of
+ * the solid bar across the bottom of the screen. It is clear of the iPhone's
+ * swipe bar, and the page shows around it.
+ */
+export const MobileBarPillDec31: Story = {
+  name: 'Phone bar · Floating pill (Dec 31)',
+  tags: ['completed'],
+  globals: mobile,
+  render: () => <ShellV2 currentPath="/">{body()}</ShellV2>,
+};
+
+/** Dec 31, 2026. The pill over the footer, which is the same dark green: a light ring keeps it visible, and the last line stays clear above it. */
+export const MobileBarPillFooterDec31: Story = {
+  name: 'Phone bar · Floating pill, end of the page (Dec 31)',
+  tags: ['completed'],
+  globals: mobile,
+  render: () => <ShellV2 currentPath="/">{body()}</ShellV2>,
+  play: () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
+};
+
+/** Dec 31, 2026. The booking page before a salon is chosen: Call on its own. Once one is chosen, Book now joins it. */
+export const MobileBarPillCallOnlyDec31: Story = {
+  name: 'Phone bar · Floating pill, Call only (Dec 31)',
+  tags: ['completed'],
+  globals: mobile,
+  render: () => <ShellV2 currentPath="/book/">{body()}</ShellV2>,
+};
+
+/**
+ * Dec 31, 2026, replaced the same day by the floating pill, which is what this
+ * story now shows. The solid bar had 34px under its buttons (it was 10px), so
+ * they cleared the iPhone's swipe bar when the site is opened from Instagram.
+ * The footer's last line, which the bar used to cover, shows above it.
  */
 export const MobileBarRoomDec31: Story = {
   name: 'Phone bar · Room under the buttons (Dec 31)',
