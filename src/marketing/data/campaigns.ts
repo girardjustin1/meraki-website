@@ -186,7 +186,7 @@ const hydraCampaign = 'hydrafacial-lynnfield';
 const hydraTarget: BookTarget = { location: 'lynnfield', service: 'hydrafacials' };
 const signature = service('signature-hydrafacial');
 const platinum = service('platinum-hydrafacial');
-const boosters = service('hydrafacial-add-ons')
+const hydraAddOns = service('hydrafacial-add-ons')
   .options.filter((o) => typeof o.price === 'number' && !o.printedMenuOnly)
   .map((o) => `${o.name.replace('HydraFacial ', '')} ($${o.price})`);
 
@@ -277,7 +277,7 @@ const hydrafacial: Campaign = {
       },
       {
         question: 'Can I add to my treatment?',
-        answer: `Yes. Add-ons include ${boosters.join(', ')}. Ask your esthetician which suits your skin.`,
+        answer: `Yes. Add-ons include ${hydraAddOns.join(', ')}. Ask your esthetician which suits your skin.`,
       },
     ],
     closing: 'An hour for your skin, *booked in minutes.*',

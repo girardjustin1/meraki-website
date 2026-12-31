@@ -769,11 +769,11 @@ const hydrafacials: FamilyContent = {
   slug: 'hydrafacials',
   noun: 'HydraFacials',
   h1: 'HydraFacials at *Meraki Spa*',
-  intro: 'A HydraFacial cleanses, exfoliates, extracts and hydrates in one treatment, using a handheld wand in place of manual steps. Choose from two tiers, Signature and Platinum, at our Lynnfield salon, with boosters for what your skin needs.',
+  intro: 'A HydraFacial cleanses, exfoliates, extracts and hydrates in one treatment, using a handheld wand in place of manual steps. Choose from two tiers, Signature and Platinum, at our Lynnfield salon.',
   bullets: [
     'Two tiers: Signature and Platinum',
     `${familyFacts('hydrafacials').shortest} to ${familyFacts('hydrafacials').longest} minutes, priced from ${formatPrice(familyFacts('hydrafacials').low)}`,
-    'Boosters and LED light therapy to [add on](/services/add-ons/)',
+    'LED light therapy to [add on](/services/add-ons/)',
     'Offered at our [Lynnfield salon](/locations/lynnfield/)',
   ],
   hero: [portraits.glow, portraits.relaxed],
@@ -782,12 +782,12 @@ const hydrafacials: FamilyContent = {
     paragraphs: [
       'A HydraFacial is a facial done with a device. A handheld wand moves across the skin, lifting away dead cells and debris while it delivers serums. Because the steps happen together, a lot fits into one appointment. Your esthetician stays with you throughout and adjusts the treatment to how your skin responds.',
       'We offer two tiers. The Meraki Signature HydraFacial covers the core steps. The Platinum HydraFacial is the more complete of the two, with added steps and a longer appointment.',
-      'Boosters, LED light therapy and a neck and décolletage treatment can be added. If you would rather have a treatment done by hand, see our [classic facials](/services/facials/).',
+      'LED light therapy and a neck and décolletage treatment can be added. If you would rather have a treatment done by hand, see our [classic facials](/services/facials/).',
     ],
   },
   menu: {
     title: 'HydraFacial menu and *prices*',
-    lead: 'Two tiers at our Lynnfield salon, each with its price and time. Boosters and other add-ons are priced separately.',
+    lead: 'Two tiers at our Lynnfield salon, each with its price and time. Add-ons are priced separately.',
   },
   expect: {
     title: 'What is the HydraFacial *process like?*',
@@ -796,7 +796,7 @@ const hydrafacials: FamilyContent = {
     items: [
       {
         label: 'Consultation',
-        detail: 'Your esthetician asks about your skin, your routine and any recent treatments, then helps you choose a tier and any boosters.',
+        detail: 'Your esthetician asks about your skin, your routine and any recent treatments, then helps you choose a tier and any add-ons.',
       },
       {
         label: 'Cleanse and exfoliate',
@@ -805,8 +805,8 @@ const hydrafacials: FamilyContent = {
       { label: 'Extraction', detail: 'Gentle suction clears congestion from pores, without manual squeezing.' },
       { label: 'Hydration', detail: 'Serums are delivered into the skin as the wand passes, leaving it feeling hydrated.' },
       {
-        label: 'Boosters and extras',
-        detail: 'If you have added a booster, LED light therapy or the neck and décolletage treatment, it is included at this stage.',
+        label: 'Extras',
+        detail: 'If you have added LED light therapy or the neck and décolletage treatment, it is included at this stage.',
       },
       {
         label: 'Finish and aftercare',
@@ -818,7 +818,7 @@ const hydrafacials: FamilyContent = {
     lead: 'A HydraFacial is a considered purchase. We make the choice clear and the appointment calm.',
     bullets: [
       { label: 'Two clear tiers', text: 'Signature and Platinum each list a price and a time, so you can choose without pressure.' },
-      { label: 'Guided choices', text: 'Your esthetician explains which boosters suit your skin, and you can always say no.' },
+      { label: 'Guided choices', text: 'Your esthetician explains which add-ons suit your skin, and you can always say no.' },
       { label: 'One-to-one time', text: 'Your appointment is reserved just for you, in one of the treatment rooms at our Lynnfield salon.' },
       { label: 'Honest advice', text: 'Tell us about health conditions, allergies or pregnancy and we will tailor the treatment, or suggest a different one.' },
     ],
@@ -836,7 +836,7 @@ const hydrafacials: FamilyContent = {
   faqs: [
     {
       question: 'How much does a HydraFacial cost at Meraki Spa?',
-      answer: `A Meraki Signature HydraFacial is ${price('signature-hydrafacial')}, and the Platinum HydraFacial is ${price('platinum-hydrafacial')}. Boosters and other add-ons are priced separately, from ${price('hydrafacial-add-ons')}.`,
+      answer: `A Meraki Signature HydraFacial is ${price('signature-hydrafacial')}, and the Platinum HydraFacial is ${price('platinum-hydrafacial')}. Add-ons are priced separately, from ${price('hydrafacial-add-ons')}.`,
     },
     {
       question: 'How long does a HydraFacial take?',
@@ -1036,10 +1036,10 @@ const addOns: FamilyContent = {
   slug: 'add-ons',
   noun: 'add-ons',
   h1: 'Add-ons at *Meraki Spa*',
-  intro: 'A little extra for the service you are already having. Add a mask or ampoule to a facial, a booster to a HydraFacial, or a French finish, nail art, a gel polish finish, hot stones, paraffin wax or Dazzle Dry to a manicure or pedicure.',
+  intro: 'A little extra for the service you are already having. Add a mask or ampoule to a facial, LED light therapy to a HydraFacial, or a French finish, nail art, a gel polish finish, hot stones, paraffin wax or Dazzle Dry to a manicure or pedicure.',
   bullets: [
     'Masks, ampoules and eye treatments for [facials](/services/facials/)',
-    'Boosters and LED light therapy for [HydraFacials](/services/hydrafacials/)',
+    'LED light therapy for [HydraFacials](/services/hydrafacials/)',
     `Finishes, nail art and upgrades for [manicures and pedicures](/services/nails-and-pedicures/), from ${formatPrice(familyFacts('add-ons').low)}`,
     'Choose add-ons when you book, so we can allow the time',
   ],

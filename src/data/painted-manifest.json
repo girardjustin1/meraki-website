@@ -307,7 +307,7 @@
  },
  "steps/hydra-boosters": {
   "src": "/images/system/steps/hydra-boosters.webp",
-  "alt": "Three small booster vials in a row.",
+  "alt": "Three small serum vials in a row.",
   "width": 560,
   "height": 560
  },
@@ -647,6 +647,12 @@
   "width": 1400,
   "height": 1045
  },
+ "stills/hydrafacial-tray": {
+  "src": "/images/system/stills/hydrafacial-tray.webp",
+  "alt": "Painted tray with a folded towel, two serum vials and water droplets.",
+  "width": 1400,
+  "height": 1045
+ },
  "stills/clarifying-hydrafacial": {
   "src": "/images/system/stills/clarifying-hydrafacial.webp",
   "alt": "Painted tray with a folded towel, two serum vials and water droplets.",
@@ -787,7 +793,7 @@
  },
  "stills/hydrafacial-add-ons": {
   "src": "/images/system/stills/hydrafacial-add-ons.webp",
-  "alt": "Four small painted booster vials on a deep teal tray.",
+  "alt": "Four small painted serum vials on a deep teal tray.",
   "width": 1400,
   "height": 1045
  },

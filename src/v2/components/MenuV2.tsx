@@ -28,6 +28,14 @@ export const priceSummary = (service: Service) => {
   return `${prices.size > 1 && service.fromPrice !== null ? 'From ' : ''}${formatPrice(service.fromPrice)}`;
 };
 
+/** An option's name inside a line: "HydraFacial LED Light Therapy" becomes "LED light therapy". */
+const midSentence = (label: string) =>
+  label
+    .replace(/^HydraFacial /, '')
+    .split(' ')
+    .map((word) => (/^[A-Z]{2,}$/.test(word) ? word : word.toLowerCase()))
+    .join(' ');
+
 /** One time when every option agrees, a range when they differ, and an honest note when some are unpublished. */
 export const timeSummary = (service: Service) => {
   const timed = service.options.filter((o) => o.minutes);
@@ -35,11 +43,11 @@ export const timeSummary = (service: Service) => {
     if (service.timeRange) return formatMinutesRange(service.timeRange.low, service.timeRange.high);
     // One option with a confirmed range, named: "45 min to 1 hr (builder gel refill)".
     const [known] = Object.entries(service.optionTimes ?? {});
-    return known ? `${formatMinutesRange(known[1].low, known[1].high)} (${optionLabel(service, known[0]).toLowerCase()})` : 'Confirmed when you book';
+    return known ? `${formatMinutesRange(known[1].low, known[1].high)} (${midSentence(optionLabel(service, known[0]))})` : 'Confirmed when you book';
   }
   const all = timed.map((o) => o.minutes!);
   const [low, high] = [Math.min(...all), Math.max(...all)];
-  if (timed.length < service.options.length) return `${formatMinutes(timed[0].minutes)} (${optionLabel(service, timed[0].name).toLowerCase()})`;
+  if (timed.length < service.options.length) return `${formatMinutes(timed[0].minutes)} (${midSentence(optionLabel(service, timed[0].name))})`;
   return low === high ? formatMinutes(low) : `${formatMinutes(low)} to ${formatMinutes(high)}`;
 };
 
