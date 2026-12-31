@@ -170,7 +170,7 @@ export const wording: Record<string, Words> = {
     photo: 'The three finished sets, one after another, each with its name on the screen.',
   },
   'social 2027-02-11': {
-    text: 'Not sure what they’d like? Let them choose.\n\nA Meraki gift card is good for any service on our menu, at either salon. Buy it online and send it by email in minutes.\n\nThe link is in our bio.',
+    text: 'Not sure what they’d like? Let them choose.\n\nA Meraki gift card is good for any service on our menu, at either salon. Buy it online and send it in minutes.\n\nThe link is in our bio.',
     photo: 'A real gift card with a finished manicure beside it.',
   },
   'nextdoor 2027-02-12': {
