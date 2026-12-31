@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 31 · Home page photo" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 31, 2026"
+  title={
+    <>
+      A real photo <em>for Google to show</em>
+    </>
+  }
+  lead="Google can show a small photo beside a search result. The home page now suggests a real photo of the Lynnfield salon. Before, it suggested an illustration."
+  chips={['Dec 31, 2026', 'No new words', 'Live']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where                              | Before                                              | Now                                                                         | See it                                                                                                                                                                       |
+| ---------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The photo for Google and for links | The swan illustration                               | The Lynnfield nail stations, with the leaf mural and pedicure chairs        | [The photo and its crops](?path=/story/prototypes-nov-15-2026-·-new-site-home--search-photo-dec-31)                                                                          |
+| “The Meraki difference”            | The Lynnfield manicure bar                          | The same nail stations photo, so guests see what the search result may show | [Computer](?path=/story/prototypes-nov-15-2026-·-new-site-home--salon-photo-dec-31), [phone](?path=/story/prototypes-nov-15-2026-·-new-site-home--salon-photo-mobile-dec-31) |
+| The search-engine data             | Named no main picture                               | Names the same photo                                                        | With the crops                                                                                                                                                               |
+| This library                       | The lake behind the closing band was missing online | It loads. The website always showed it correctly                            | The foot of any page                                                                                                                                                         |
+
+</DocTable>
+
+The words on the home page stay the same.
+
+## Tried, and left off
+
+A wide salon photo under the hero. It would push the service tiles further down, so the home page stays as it is. [Computer](?path=/story/prototypes-nov-15-2026-·-new-site-home--photo-band-dec-31), [phone](?path=/story/prototypes-nov-15-2026-·-new-site-home--photo-band-mobile-dec-31).
+
+<Callout title="Google decides">These are suggestions. Google picks the picture itself, and may show another one or none.</Callout>
+
+</Page>

@@ -50,3 +50,15 @@
   font-size: 0.9375rem;
   line-height: 1.5;
 }
+
+/* A wide salon photo under the hero (HOME_PHOTO_BAND, Dec 31). A phone shows the whole photo. */
+.photoBand {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 40rem) {
+  .photoBandImage {
+    /* The ratio is set inline by MaskedImage. */
+    aspect-ratio: 3 / 2 !important;
+  }
+}
