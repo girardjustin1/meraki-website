@@ -5,7 +5,6 @@
  */
 .page {
   --side: 1rem;
-  --under-buttons: 0.65rem; /* below the Book buttons; more on phones, at the end of this file */
   min-height: 100vh;
   min-height: 100svh;
   background: var(--v2-mint);
@@ -14,8 +13,8 @@
 .column {
   max-width: 30rem;
   margin-inline: auto;
-  /* Room for the fixed bar at the end. */
-  padding: 0.8rem var(--side) calc(8.35rem + var(--under-buttons));
+  /* Room for the fixed bar at the end; phones have their own, at the end of this file. */
+  padding: 0.8rem var(--side) 9rem;
 }
 
 .column ul {
@@ -493,7 +492,7 @@
   position: fixed;
   inset: auto 0 0;
   z-index: 5;
-  padding: 0.65rem 0.75rem max(var(--under-buttons), calc(0.65rem + env(safe-area-inset-bottom)));
+  padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom));
   background: var(--v2-band);
   color: var(--color-white);
 }
@@ -639,11 +638,46 @@
 }
 
 /*
- * Phones, on their side too: Instagram's browser runs the page under the iPhone's
- * swipe bar (34px) and reports no safe area, so the space is a fixed one.
+ * Phones, on their side too: the Book bar floats as a card, like the booking pill on the
+ * other pages (shell.module.css, Dec 31, 2026). It sits a fixed 20px off the bottom, because
+ * Instagram's browser runs the page under the iPhone's swipe bar and reports no safe area.
  */
 @media (max-width: 48rem), (hover: none) {
-  .page {
-    --under-buttons: 2.125rem;
+  /* The card is up to 117px high, with two lines of hours. */
+  .column {
+    padding-bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 8.75rem);
+  }
+
+  .bar {
+    inset: auto 0.75rem max(1.25rem, env(safe-area-inset-bottom));
+    max-width: 28rem;
+    margin-inline: auto;
+    padding: 0.5rem;
+    border-radius: 2.25rem;
+    /* The light ring keeps the card visible over the dark review cards. */
+    box-shadow:
+      0 0 0 1.5px rgb(255 255 255 / 0.55),
+      0 8px 24px rgb(23 38 46 / 0.35);
+  }
+
+  .bar p {
+    margin: 0.25rem 0.5rem 0.5rem;
+  }
+
+  .bar > div {
+    gap: 0.5rem;
+  }
+
+  /* Cobalt is hard to see on the dark card. */
+  .bar a:focus-visible {
+    outline-color: var(--color-aqua-500);
+  }
+}
+
+/* Small phones: both labels fit on one line. */
+@media (max-width: 370px) {
+  .bar a {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
   }
 }
