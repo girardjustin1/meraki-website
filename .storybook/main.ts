@@ -35,6 +35,9 @@ const config: StorybookConfig = {
     // maplibre-gl loads its worker with a relative URL, which breaks once Vite pre-bundles it.
     viteConfig.optimizeDeps = { ...viteConfig.optimizeDeps, exclude: [...(viteConfig.optimizeDeps?.exclude ?? []), 'maplibre-gl'] };
     viteConfig.plugins = [...(viteConfig.plugins ?? []), emitMapWorker()];
+    // Vite copies ../public by default, at the same moment as staticDirs above. Now and then both made the same
+    // folder at once and the build stopped (EEXIST, Dec 31, 2026), so only staticDirs copies it.
+    viteConfig.build = { ...viteConfig.build, copyPublicDir: false };
     return viteConfig;
   },
 };
