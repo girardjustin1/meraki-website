@@ -10,7 +10,7 @@
  * These pages are public, so people are named by role (the owner, the client)
  * and tools by what they are for (the approvals board).
  */
-import { NOV15, docs, story } from './components/links';
+import { NOV15, SITE_KIT, docs, story } from './components/links';
 
 export type WorkStatus = 'in-progress' | 'in-review' | 'waiting-on-client' | 'on-hold' | 'completed';
 
@@ -73,6 +73,16 @@ export const statusItems: StatusItem[] = [
       ['Compare the two', story('Dec 31 customer profile', 'Compare versions')],
       ['What we ask, and why', story('Dec 31 customer profile', 'What we ask')],
       ['Privacy policy, revised', story('Dec 31 customer profile', 'Privacy policy')],
+    ],
+  },
+  {
+    title: 'Dec 31 Room under the phone bar',
+    status: 'completed',
+    detail: 'On phones, the bar with Book now and Call has more room under its buttons, so they clear the iPhone’s swipe bar when the site is opened from Instagram. The copyright line at the end of the footer, which the bar used to cover, shows again. Layout only.',
+    where: 'Live on the site since Dec 31, 2026. Approved for release.',
+    links: [
+      ['What changed', docs('Project record/Dec 31 · Room under the phone bar')],
+      ['The bar', story(`${SITE_KIT}/Page shell`, 'Mobile Bar Room Dec 31')],
     ],
   },
   {

@@ -505,8 +505,17 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    /*
+     * At least 34px under the buttons: Instagram's browser runs the page under the
+     * iPhone's swipe bar and reports no safe area (Dec 31, 2026; same on /links/).
+     */
+    padding: 0.6rem 0.75rem max(2.125rem, calc(0.6rem + env(safe-area-inset-bottom)));
     background: var(--v2-band);
+  }
+
+  /* Opens just above the bar. */
+  .callSheet {
+    bottom: 7.025rem;
   }
 
   .mobileBook {
@@ -602,11 +611,6 @@
   .navPill {
     min-height: 56px;
   }
-
-  /* Leave room so the fixed bar never covers the last line of the footer. */
-  .footer {
-    padding-bottom: 5.5rem;
-  }
 }
 
 /* ── Closing band ──────────────────────────────────────── */
@@ -685,6 +689,16 @@
   background: var(--v2-band);
   color: var(--color-white);
   padding-bottom: 2rem;
+}
+
+/*
+ * Phones: room for the fixed bar, so it never covers the last line. It has to come
+ * after the rule above, which used to win and left the line covered (Dec 31, 2026).
+ */
+@media (max-width: 48rem) {
+  .footer {
+    padding-bottom: 7.025rem;
+  }
 }
 
 .footer a {
