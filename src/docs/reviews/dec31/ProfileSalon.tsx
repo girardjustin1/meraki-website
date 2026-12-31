@@ -460,7 +460,7 @@ const choices = [
     ],
   },
   {
-    name: 'C. One points bonus for finishing',
+    name: 'C. One bonus for finishing',
     rows: [
       `${bonus} points, about $5 toward $30 off`,
       'Nothing until all seven steps are done',
@@ -520,7 +520,7 @@ export const PointsOrCoupon = () => (
         </Frame>
       </Frames>
     </Section>
-    <Section title="C. One points bonus for finishing">
+    <Section title="C. One bonus for finishing">
       <Frames>
         <Frame name="Start">
           <StillStart reward="bonus" />
@@ -536,7 +536,10 @@ export const PointsOrCoupon = () => (
     <Section title="Adding points by hand, for A and C">
       <ul className={o.notes}>
         <li>The front desk can add points by hand, one client at a time, with a reason. Not tested yet.</li>
-        <li>To decide: when the points expire. The desk has to pick a date each time, so there needs to be a rule, for example 18 months from the day they’re added.</li>
+        <li>
+          To decide: when these points expire. The desk has to pick a date each time. The plan for other Client Rewards points is 18 months without activity, but the owner hasn’t
+          confirmed it. We also need to check whether points added by hand can follow the same rule.
+        </li>
         <li>We expect clients to see these points when they log in to online booking, but we haven’t seen it yet.</li>
       </ul>
     </Section>
@@ -547,8 +550,8 @@ export const PointsOrCoupon = () => (
         <li>To decide: what happens to the points or coupon if a client deletes their profile.</li>
       </ul>
       <p className={o.pick}>
-        <strong>Our pick: C.</strong> It’s one entry for the desk, and it matches the other bonuses in Client Rewards, so there’s no new kind of reward to explain. Try adding
-        points for one client first.
+        <strong>Our pick: C.</strong> It’s one entry for the desk, and it matches the other bonuses in Client Rewards, so there’s no new kind of reward to explain. It’s fair only
+        if clients can finish without sharing their town, Instagram or Facebook. Try adding points for one client first.
       </p>
     </Section>
   </Board>

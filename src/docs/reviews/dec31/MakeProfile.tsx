@@ -17,7 +17,8 @@ import {
   each,
   earned,
   founds,
-  isDone,
+  instead,
+  isFinished,
   left,
   lengths,
   list,
@@ -46,6 +47,15 @@ const flip = (items: string[], item: string) => (items.includes(item) ? items.fi
 
 /* ── What each step asks ───────────────────────────────── */
 
+/** Finishes the step without a detail. Tap again to undo. */
+const Instead = ({ step, a, onPick }: { step: StepKey; a: Answers; onPick: (none: StepKey[]) => void }) => (
+  <p className={p.choices}>
+    <button type="button" aria-pressed={a.none.includes(step)} onClick={() => onPick(flip(a.none, step) as StepKey[])}>
+      {instead[step]}
+    </button>
+  </p>
+);
+
 function Inspires({ a, set }: { a: Answers; set: Set }) {
   const [typed, setTyped] = useState('');
   const add = () => {
@@ -62,7 +72,14 @@ function Inspires({ a, set }: { a: Answers; set: Set }) {
           add();
         }}
       >
-        <Field label="Type a name or @handle" value={typed} onText={setTyped} />
+        <Field
+          label="Type a name or @handle"
+          value={typed}
+          onText={(text) => {
+            setTyped(text);
+            if (text) set({});
+          }}
+        />
         <button type="submit" className={p.quiet}>
           Add
         </button>
@@ -79,11 +96,21 @@ function Inspires({ a, set }: { a: Answers; set: Set }) {
           ))}
         </ul>
       )}
+      <Instead
+        step="inspires"
+        a={a}
+        onPick={(none) => {
+          setTyped('');
+          set({ inspires: [], none });
+        }}
+      />
     </>
   );
 }
 
-const Ask = ({ step, a, set }: { step: StepKey; a: Answers; set: Set }): ReactNode => {
+const Ask = ({ step, a, set: change }: { step: StepKey; a: Answers; set: Set }): ReactNode => {
+  /** Any detail takes back “I’d rather not”. */
+  const set: Set = (more) => change(step in instead ? { none: a.none.filter((one) => one !== step), ...more } : more);
   switch (step) {
     case 'you':
       return (
@@ -106,6 +133,7 @@ const Ask = ({ step, a, set }: { step: StepKey; a: Answers; set: Set }): ReactNo
         <>
           <Field label="Town or ZIP" value={a.town} onText={(town) => set({ town })} />
           <Choices legend="Or pick a town" options={towns} value={a.town} onPick={(town) => set({ town: a.town === town ? '' : town })} />
+          <Instead step="town" a={a} onPick={(none) => set({ town: '', none })} />
         </>
       );
     case 'nails':
@@ -151,6 +179,7 @@ const Ask = ({ step, a, set }: { step: StepKey; a: Answers; set: Set }): ReactNo
         <>
           <Field label="Instagram" value={a.instagram} onText={(instagram) => set({ instagram })} hint="Your @handle" />
           <Field label="Facebook" value={a.facebook} onText={(facebook) => set({ facebook })} hint="A link to your profile" />
+          <Instead step="social" a={a} onPick={(none) => set({ instagram: '', facebook: '', none })} />
           <p className={p.fine}>We use only what you type. This doesn’t connect your account.</p>
           <PolicyLink>How we use these</PolicyLink>
         </>
@@ -188,7 +217,7 @@ type Tag = 'h1' | 'h2' | 'h3';
 
 const Reached = ({ a, at, reward }: { a: Answers; at: number; reward: Reward }) => {
   const asked = steps.filter((step) => step.points);
-  const count = asked.filter((step) => isDone(step.key, a)).length;
+  const count = asked.filter((step) => isFinished(step.key, a)).length;
   return (
     <div className={p.reached}>
       <p>
@@ -199,7 +228,7 @@ const Reached = ({ a, at, reward }: { a: Answers; at: number; reward: Reward }) 
       </p>
       <span className={p.bar} aria-hidden="true">
         {steps.map((step, i) => (
-          <i key={step.key} data-state={i === at ? 'now' : i < at ? (isDone(step.key, a) ? 'done' : 'skipped') : undefined} />
+          <i key={step.key} data-state={i === at ? 'now' : i < at ? (isFinished(step.key, a) ? 'done' : 'skipped') : undefined} />
         ))}
       </span>
     </div>
@@ -224,7 +253,7 @@ const StepScreen = ({
   onBack?: () => void;
 }) => {
   const at = steps.indexOf(step);
-  const filled = isDone(step.key, a);
+  const filled = isFinished(step.key, a);
   return (
     <>
       <p className={s.top}>
@@ -250,7 +279,7 @@ const StepScreen = ({
         <button type="button" className={p.main} onClick={onNext}>
           {step.key === 'contact' ? 'Finish' : 'Next'}
         </button>
-        {step.points && !filled && (
+        {step.points && !filled && step.key !== 'you' && (
           <button type="button" className={p.back} onClick={onNext}>
             Skip
           </button>
@@ -258,7 +287,11 @@ const StepScreen = ({
         <p aria-live="polite">
           {!step.points ? (
             reward !== 'coupon' ? (
-              'This one doesn’t earn points, whatever you choose.'
+              reward === 'points' ? (
+                'This one doesn’t earn points, whatever you choose.'
+              ) : (
+                <Ph>{`This one doesn’t count toward your ${prize(reward)}, whatever you choose.`}</Ph>
+              )
             ) : (
               'This one doesn’t count toward your coupon, whatever you choose.'
             )
@@ -287,7 +320,7 @@ const Start = ({ reward, as: H = 'h3', onStart = () => {}, onSignIn = () => {} }
       </H>
       <p>Make a profile, and your technician can see what you have in mind.</p>
     </header>
-    <p className={p.offer}>{reward === 'points' ? <Ph>{`Earn up to ${allPoints} points`}</Ph> : <Ph>{`Finish it and get ${prize(reward)}`}</Ph>}</p>
+    <p className={p.offer}>{reward === 'points' ? <Ph>{`Earn up to ${allPoints} points`}</Ph> : <Ph>{`Fill in the first seven steps and get ${prize(reward)}`}</Ph>}</p>
     <ul className={p.promise}>
       <li>Eight short steps after you sign in, all optional</li>
       <li>Sign in with your mobile number, no password</li>
@@ -476,7 +509,12 @@ export function MakeProfile({ from = 'start', filled, reward = 'points', later }
     );
   }
   const at = steps.findIndex((step) => step.key === view);
-  const next = () => (editing ? go('profile') : go(steps[at + 1]?.key ?? 'end'));
+  const next = () => {
+    /** An empty first name still counts, once they move on. */
+    if (view === 'you' && !a.none.includes('you')) set({ none: [...a.none, 'you'] });
+    if (editing) go('profile');
+    else go(steps[at + 1]?.key ?? 'end');
+  };
   const back = () => (editing ? go('profile') : go(steps[at - 1]?.key ?? 'start'));
   return (
     <main className={`v2 ${p.stage}`} ref={box}>

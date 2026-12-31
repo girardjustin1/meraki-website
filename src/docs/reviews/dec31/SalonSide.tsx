@@ -259,7 +259,7 @@ export const SalonSide = () => (
     <Section title="Before anyone builds this">
       <ul className={s.beforeList}>
         <li>
-          <strong>Meevo’s connection.</strong> It needs approval and setup, and nothing has been tried yet.
+          <strong>A connection to the booking system.</strong> We haven’t tested one.
         </li>
         <li>
           <strong>Who can sign in.</strong> It shows clients’ contact details and visits, so decide what each person can see.

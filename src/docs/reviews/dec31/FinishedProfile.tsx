@@ -5,7 +5,7 @@ import { NextVisit, PointsCard, Tabs, sam } from './Account';
 import { Ph } from './kit';
 import { AskCard, ContactRows } from './PhoneAccount';
 import { Hand, Look, Tag, Tick } from './ProfileParts';
-import { adds, each, isDone, list, steps, type Answers, type StepKey } from './profile';
+import { adds, each, isDone, isFinished, list, steps, type Answers, type StepKey } from './profile';
 import { nailWords, OnTheWay, pointsFor, type Reward } from './MakeProfile';
 import s from './ideas.module.css';
 import p from './profile.module.css';
@@ -39,7 +39,7 @@ export function FinishedProfile({
   const AddThis = ({ step }: { step: StepKey }) => (
     <button type="button" className={p.addThis} onClick={() => onEdit(step)}>
       <span>{adds[step]}</span>
-      {reward === 'points' && <Ph>{`+${each}`}</Ph>}
+      {reward === 'points' && !isFinished(step, a) && <Ph>{`+${each}`}</Ph>}
     </button>
   );
   const Why = ({ step }: { step: StepKey }) => (

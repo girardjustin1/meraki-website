@@ -53,7 +53,7 @@ const Points = ({ points, deep }: { points: number; deep?: boolean }) => (
 
 /** Where each part of a screen would come from. Sits under the screen, never in it. */
 export type Note = ['today' | 'possible' | 'work' | 'open' | 'confirm', string];
-const noteNames = { today: 'In Meevo today', possible: 'Possible with Meevo’s connection', work: 'Possible, needs work', open: 'Not confirmed', confirm: 'To confirm' };
+const noteNames = { today: 'In Meevo today', possible: 'Needs a connection to the booking system', work: 'Possible, needs work', open: 'Not confirmed', confirm: 'To confirm' };
 export const Notes = ({ items }: { items: Note[] }) => (
   <ul className={s.notes}>
     {items.map(([kind, text]) => (
