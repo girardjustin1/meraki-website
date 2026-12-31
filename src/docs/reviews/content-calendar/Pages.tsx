@@ -9,6 +9,7 @@ import {
   promotions,
   promotionStatus,
   recommendations,
+  replies,
   salonNames,
   statuses,
   weekOf,
@@ -55,6 +56,15 @@ export function Overview() {
               Yelp
             </span>{' '}
             <strong>{yelpTasks.length} upkeep days</strong> <span>No posts</span>
+          </li>
+          <li>
+            <span className={s.tag} data-channel="google">
+              Google review replies
+            </span>{' '}
+            <strong>{replies.perDay} a day</strong>{' '}
+            <span>
+              Every day, {short(replies.from)} to {short(replies.until)}. No posts
+            </span>
           </li>
         </ul>
       </Section>

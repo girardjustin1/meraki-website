@@ -333,6 +333,12 @@ export const yelpTasks: YelpTask[] = [
   { date: '2027-02-24', text: 'Reply to new reviews, and check hours again' },
 ];
 
+/** Google review replies: something to do every day, not a post, so it isn't counted. To change the pace, change `perDay`. */
+export const replies = { perDay: '2 to 5', from: '2027-01-02', until: '2027-02-28' };
+export const replyText = `Reply to ${replies.perDay} Google reviews, newest first`;
+export const newReviewRule = 'A brand-new review goes to the front of the line.';
+export const repliesOn = (date: string) => date >= replies.from && date <= replies.until;
+
 /** On Facebook the captions are the same, except for the line about the link. */
 const onFacebook = (text: string) =>
   text.includes('The link is in our bio.')

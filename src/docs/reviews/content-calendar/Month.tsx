@@ -6,9 +6,12 @@ import {
   dayNotes,
   format,
   longDate,
+  newReviewRule,
   posts,
   promotions,
   promotionStatus,
+  repliesOn,
+  replyText,
   salonFilters,
   weeks,
   yelpTasks,
@@ -53,11 +56,13 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
   const withStories = ['all', 'instagram', 'facebook'].includes(channel);
   const storyDaysShown = withStories ? storyDays.filter((d) => d.startsWith(month)) : [];
   const newStoriesOn = (date: string) => (withStories ? storiesOn(date) : []);
+  const withReplies = channel === 'all' || channel === 'google';
   const busyDays = [...new Set([...shown, ...yelp, ...promos.filter((p) => !p.until)].map((p) => p.date).concat(storyDaysShown))].sort();
   const notCounted = [
     storyDaysShown.length && 'Stories',
     channel === 'all' && 'Apple Maps',
     channel === 'all' && 'Yelp',
+    withReplies && 'review replies',
     (channel === 'all' || promos.length) && 'promotions',
   ].filter((x) => typeof x === 'string');
 
@@ -132,6 +137,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                   const yelpList = yelpOn(date);
                   const stories = newStoriesOn(date);
                   const note = dayNotes[date];
+                  const reply = withReplies && repliesOn(date) && <span className={s.daily}>{replyText}</span>;
                   const top = (
                     <span className={s.date}>
                       <span className={s.dow}>{format(date, { weekday: 'short' })}</span> <b>{format(date, { day: 'numeric' })}</b>
@@ -140,9 +146,12 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                   const noteTag = note && <span className={cx(s.dayNote, note.due && s.due)}>{note.label}</span>;
                   if (!list.length && !promoList.length && !yelpList.length && !stories.length)
                     return (
-                      <li key={date} className={cx(s.day, !note && s.quiet)}>
+                      <li key={date} className={cx(s.day, !note && !reply && s.quiet)}>
                         {top}
-                        <span className={s.items}>{noteTag}</span>
+                        <span className={s.items}>
+                          {noteTag}
+                          {reply}
+                        </span>
                       </li>
                     );
                   return (
@@ -177,6 +186,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                               <span className={s.promoStatus}>{promotionStatus(p)}</span>
                             </span>
                           ))}
+                          {reply}
                         </span>
                       </button>
                     </li>
@@ -188,7 +198,17 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
         })}
       </div>
       {open && (
-        <DayDialog date={open} list={on(open)} stories={newStoriesOn(open)} promos={promosOn(open)} yelp={yelpOn(open)} days={busyDays} go={setOpen} close={() => setOpen(null)} />
+        <DayDialog
+          date={open}
+          list={on(open)}
+          stories={newStoriesOn(open)}
+          promos={promosOn(open)}
+          yelp={yelpOn(open)}
+          replies={withReplies && repliesOn(open)}
+          days={busyDays}
+          go={setOpen}
+          close={() => setOpen(null)}
+        />
       )}
     </Shell>
   );
@@ -252,6 +272,7 @@ function DayDialog({
   stories,
   promos,
   yelp,
+  replies,
   days,
   go,
   close,
@@ -261,6 +282,7 @@ function DayDialog({
   stories: Question[];
   promos: Promotion[];
   yelp: YelpTask[];
+  replies: boolean;
   days: string[];
   go: (date: string) => void;
   close: () => void;
@@ -317,6 +339,13 @@ function DayDialog({
               <p>{p.inSalons ? 'This happens at both front desks. It isn’t a post.' : 'A placeholder. The details come after the owner’s OK, and it replaces nothing for now.'}</p>
             </article>
           ))}
+          {replies && (
+            <article className={s.choreCard}>
+              <h3>{replyText}</h3>
+              <p className={s.meta}>Both salons · Every day, not a post</p>
+              <p>{newReviewRule} The owner approves each reply first.</p>
+            </article>
+          )}
         </div>
         <footer>
           <button type="button" disabled={at <= 0} onClick={() => go(days[at - 1])}>

@@ -1,4 +1,4 @@
-import { posts, weeks, yelpTasks, yelpText, type Channel, type Post } from '../../reviews/content-calendar/calendar';
+import { newReviewRule, posts, replies, repliesOn, replyText, weeks, yelpTasks, yelpText, type Channel, type Post } from '../../reviews/content-calendar/calendar';
 import { sharedOn, storiesOn } from '../../reviews/content-calendar/questions';
 
 /**
@@ -37,7 +37,7 @@ export const objectives: Objective[] = [
     title: 'Get new Google reviews at both salons, and answer every one',
     target: '4 new reviews at each salon by January 31. 8 is the stretch.',
     why: 'Busy nearby salons get about 4 to 8 a month.',
-    how: 'Ask every guest at checkout, and reply to every review.',
+    how: `Ask every guest at checkout, and reply to ${replies.perDay} reviews a day, newest first. ${newReviewRule}`,
   },
   {
     title: 'Great service at every visit',
@@ -69,7 +69,7 @@ const daily: Omit<Task, 'id'>[] = [
   { text: 'Offer the next appointment before the guest leaves.', who: ['Salons'], by: 'Front desk', where: 'both' },
   { text: 'Take one photo of finished work, with the guest’s OK.', who: ['Salons'], where: 'both' },
   { text: 'Check in with each guest before they leave. Fix problems on the spot, and tell the owner the same day.', who: ['Salons'], by: 'Front desk', where: 'both' },
-  { text: 'Check for new reviews and draft a reply. It’s posted after an OK.', who: ['Marketing'], where: 'both' },
+  { text: `Check for new reviews and draft a reply. ${newReviewRule}`, who: ['Marketing'], where: 'both' },
 ];
 
 /** The list starts fresh each day. On New Year's Day the salons are closed, so their part is left out. */
@@ -82,7 +82,7 @@ export const everyWeek: [string, string][] = [
   ['Thursday', 'Instagram and Facebook, 10 AM meeting.'],
   ['Friday', 'Photos and wording for next week.'],
   ['Saturday', 'Instagram and Facebook.'],
-  ['Sunday', 'The daily list only.'],
+  ['Sunday', 'Google review replies, as on every day, and the daily list.'],
 ];
 
 /** Apple Maps is left out: what counts here is the day a showcase is sent, and that is in `rest`. */
@@ -141,7 +141,6 @@ const rest: Record<number, Row[]> = {
     ['Owner', 'both', 'Decide the Valentine’s plans', false, '2027-01-30'],
     ['Marketing', 'newburyport', 'Add the new nail photos to Google', 'ok first'],
     ['Marketing', 'both', 'Send the owner answers to the common Google questions'],
-    ['Owner', 'both', 'Post review replies', 'ok first'],
     ['Marketing', 'both', 'Send the first Apple Maps showcases to Apple', 'ok first', '2027-01-11'],
   ],
   7: [meeting()],
@@ -170,7 +169,6 @@ const rest: Record<number, Row[]> = {
     ['Owner', 'lynnfield', 'Check the esthetician’s open times'],
   ],
   19: [meeting()],
-  20: [['Marketing', 'both', 'Check that every review has a reply']],
   21: [meeting()],
   22: [
     ['Owner', 'both', 'OK all the wording for February'],
@@ -203,8 +201,11 @@ const people: Record<Row[0], Who[]> = {
   'Justin and owner': ['Justin', 'Owner'],
 };
 
-export const tasksFor = (date: string): Task[] =>
-  [
+/** The id leaves out the number, so ticks stay if the pace changes. */
+const replyTask = (date: string): Task => ({ id: `${date} replies`, text: replyText, who: ['Owner'], where: 'both', okFirst: true });
+
+export const tasksFor = (date: string): Task[] => [
+  ...[
     ...posts.flatMap((p) => (p.date === date && p.channel !== 'apple' ? [postTask(p, names[p.channel])] : [])),
     ...storyTasks(date),
     ...(rest[Number(date.slice(8))] ?? []).map(([by, where, text, ok, day]): Omit<Task, 'id'> => ({
@@ -219,7 +220,9 @@ export const tasksFor = (date: string): Task[] =>
     ...yelpTasks
       .filter((t) => t.date === date)
       .map((t): Omit<Task, 'id'> => ({ text: yelpText(t), who: ['Marketing'], where: 'both', okFirst: t.okFirst, day: date, see: 'See calendar' })),
-  ].map((t) => ({ ...t, id: `${date} ${t.text}` }));
+  ].map((t) => ({ ...t, id: `${date} ${t.text}` })),
+  ...(repliesOn(date) ? [replyTask(date)] : []),
+];
 
 export const notes: Record<string, string> = { '2027-01-01': 'Both salons closed', '2027-01-18': 'Martin Luther King Jr. Day, regular hours' };
 
