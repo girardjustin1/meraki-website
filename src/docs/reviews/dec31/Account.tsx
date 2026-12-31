@@ -56,7 +56,7 @@ const cardLines = (points: number, brandNew?: boolean): [string, string] => {
 };
 
 type Tone = 'deep' | 'aqua' | 'blush';
-const PointsCard = ({
+export const PointsCard = ({
   points = sam.points,
   tone = 'deep',
   level,
@@ -149,10 +149,10 @@ const WayTiles = ({ items = ways }: { items?: Way[] }) => (
   </ul>
 );
 
-const tabs = ['Points', 'Visits', 'Gift cards'];
-const Tabs = ({ on }: { on: string }) => (
+const tabs = ['Points', 'Visits'];
+export const Tabs = ({ on, items = tabs }: { on: string; items?: string[] }) => (
   <p className={a.tabs}>
-    {tabs.map((name) => (
+    {items.map((name) => (
       <span key={name} data-on={name === on || undefined}>
         {name}
       </span>
@@ -178,9 +178,9 @@ const Again = ({ service, date }: { service: string; date: string }) => (
     <Button book>Book again</Button>
   </div>
 );
-const NextVisit = ({ cancel, when = next.when }: { cancel?: boolean; when?: string }) => (
+export const NextVisit = ({ cancel, when = next.when, as: H = 'h4' }: { cancel?: boolean; when?: string; as?: 'h2' | 'h4' }) => (
   <div className={s.tile}>
-    <h4>Your next visit</h4>
+    <H className={a.tileTitle}>Your next visit</H>
     <Visit service={next.service} when={when} />
     {cancel && (
       <>
@@ -251,21 +251,21 @@ export const ClientAccount = () => (
       items={[
         {
           title: 'Sign in',
-          line: 'With the email the salon already has. No password.',
+          line: 'With their mobile number. No password.',
           mark: 'Sample',
           screen: (
             <Screen tone="mint">
               <BrandLogo />
               <h3>My Meraki</h3>
-              <p>Your points, visits and gift cards in one place.</p>
+              <p>Your points and visits in one place.</p>
               <div className={s.field}>
-                Email <span>you@example.com</span>
-                <small>Use the email we have for you at the salon.</small>
+                Mobile number <span>(555) 555-0142</span>
+                <small>We’ll text you a code to sign in.</small>
               </div>
               <Button>Send my code</Button>
             </Screen>
           ),
-          notes: [['open', 'Signing in on our own site. Booking keeps its own login.']],
+          notes: [['open', 'Signing in on our own site. Booking keeps its own sign-in.']],
         },
         {
           title: 'Enter the code',
@@ -275,7 +275,7 @@ export const ClientAccount = () => (
             <Screen tone="mint">
               <BrandLogo />
               <h3>Enter your code</h3>
-              <p>If we have that email, we’ve sent a code. No code? Call your salon.</p>
+              <p>We sent it to (555) 555-0142.</p>
               <p className={s.code}>
                 {[...'482915'].map((digit, i) => (
                   <span key={i}>{digit}</span>
@@ -283,7 +283,7 @@ export const ClientAccount = () => (
               </p>
               <Button>Sign in</Button>
               <p className={s.fakeLink}>Send a new code</p>
-              <p className={s.fakeLink}>Use a different email</p>
+              <p className={s.fakeLink}>Use a different number</p>
             </Screen>
           ),
           notes: [['open', 'The one-time code. It would be ours to build.']],
@@ -303,7 +303,7 @@ export const ClientAccount = () => (
           notes: [
             ['today', 'The points number, the next visit and booking again.'],
             ['possible', 'Showing them on our own card.'],
-            ['confirm', 'A gift card balance, for the third tab.'],
+            ['confirm', 'A gift card balance. There’s no tab for it until then.'],
           ],
         },
         {

@@ -87,7 +87,7 @@ const preview: Preview = {
             'Dec 31 · Home page photo',
             ['Docs', 'Edits'],
             'Dec 31',
-            ['Docs', 'H · Rewards page ideas', 'A · Rewards on the website', 'B · Tracking points', 'C · Email and text', 'D · Social', 'E · Print and in-salon', 'F1 · HydraFacial boosters', 'F2 · Quick answers', 'F3 · Branded emails'],
+            ['Docs', 'H · Rewards page ideas', 'A · Rewards on the website', 'B · Tracking points', 'C · Email and text', 'D · Social', 'E · Print and in-salon', 'F1 · HydraFacial boosters', 'F2 · Quick answers', 'F3 · Branded emails', 'I · Customer profile'],
             'Dec 30 · Instagram profile',
             ['Try it', 'Step by step', 'Profile'],
             'Dec 29 · Instagram link page',

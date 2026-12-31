@@ -1,0 +1,98 @@
+/* The draft privacy policy: the switches on top, and the marks on new and changed lines. */
+.panel {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+  padding: 1.35rem;
+  border-radius: 24px;
+  background: var(--color-mint-50);
+  font-size: 1.0625rem;
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.switch > span {
+  flex: none;
+  width: 4.75rem;
+  font-weight: var(--weight-semibold);
+}
+
+.switch button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--color-deep-700);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-deep-700);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.switch button[aria-pressed='true'] {
+  background: var(--color-deep-700);
+  color: var(--color-white);
+}
+
+.jumps {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.2rem;
+}
+
+.jumps a {
+  color: var(--color-deep-700);
+  font-weight: var(--weight-semibold);
+}
+
+.section {
+  display: grid;
+  gap: 1rem;
+}
+
+.text [data-mark]:is(p, li) {
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid var(--color-aqua-500);
+  border-radius: 0 12px 12px 0;
+  background: var(--color-mint-50);
+}
+
+.text [data-mark='Changed']:is(p, li) {
+  border-left-color: #b7791f;
+  background: #fff8e6;
+}
+
+.mark {
+  display: inline-block;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: var(--color-deep-700);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.6;
+  vertical-align: 0.1em;
+}
+
+.mark[data-mark='Changed'] {
+  background: #7a4b06;
+}
+
+.was {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--color-slate-600);
+}
+
+@media (max-width: 47.99rem) {
+  .switch > span {
+    width: 100%;
+  }
+}

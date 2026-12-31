@@ -64,6 +64,18 @@ export const statusItems: StatusItem[] = [
     ],
   },
   {
+    title: 'Dec 31 Client account and customer profile',
+    status: 'in-progress',
+    detail:
+      'Two versions of a client account: just a phone number, or a phone number and a profile. With what the salon and the owner would see, what we would ask and why, points or a coupon, and the privacy policy page it would need.',
+    where: 'In the online library since Dec 31, 2026, as drafts. Nothing is on the live site, and the owner has not approved any of it.',
+    links: [
+      ['Compare the two', story('Dec 31 customer profile', 'Compare versions')],
+      ['What we ask, and why', story('Dec 31 customer profile', 'What we ask')],
+      ['Privacy policy, revised', story('Dec 31 customer profile', 'Privacy policy')],
+    ],
+  },
+  {
     title: 'Dec 31 Home page photo',
     status: 'completed',
     detail:

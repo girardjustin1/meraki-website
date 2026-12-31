@@ -23,7 +23,11 @@ const cards: { art: NewArt; ways: Way[] }[] = [
 
 const Label = ({ label, check }: Way) => (check ? <Ph>{label}</Ph> : label);
 
-export const RewardsPage = () => (
+/** Once clients can sign in and see points on our own site, two lines change. */
+const signedInUse = { title: 'See your points.', text: 'Sign in with your mobile number, or ask at the front desk.', check: true };
+const signedInFaq = 'Sign in to your account with your mobile number, or ask at the front desk. Online booking has its own sign-in.';
+
+export const RewardsPage = ({ withAccount }: { withAccount?: boolean }) => (
   <ShellV2 currentPath="/rewards/">
     <div className={`container ${s.heroWrap}`}>
       <header className={s.hero}>
@@ -96,20 +100,22 @@ export const RewardsPage = () => (
     <section className={`container ${c.section}`} aria-labelledby="use">
       <SectionIntro id="use" title="How to *use them*" />
       <ol className={s.use}>
-        {howToUse.map((step) => (
-          <li key={step.title}>
-            <h3>{step.title}</h3>
-            <p>
-              {step.check ? (
-                <Ph>
-                  <Rich text={step.text} />
-                </Ph>
-              ) : (
-                <Check text={step.text} />
-              )}
-            </p>
-          </li>
-        ))}
+        {howToUse
+          .map((step) => (withAccount && step.title === signedInUse.title ? signedInUse : step))
+          .map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p>
+                {step.check ? (
+                  <Ph>
+                    <Rich text={step.text} />
+                  </Ph>
+                ) : (
+                  <Check text={step.text} />
+                )}
+              </p>
+            </li>
+          ))}
       </ol>
     </section>
 
@@ -118,7 +124,7 @@ export const RewardsPage = () => (
       <p className={s.openFaqs}>
         <Ph>To confirm: the next five answers</Ph>
       </p>
-      <FaqList items={openFaqs} />
+      <FaqList items={withAccount ? openFaqs.map((faq) => (faq.question === 'How do I check my points?' ? { ...faq, answer: signedInFaq } : faq)) : openFaqs} />
     </section>
   </ShellV2>
 );

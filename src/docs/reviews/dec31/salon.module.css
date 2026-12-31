@@ -1,0 +1,229 @@
+/* The profile, from the salon's side: one client, the totals, and what we ask. */
+.who {
+  padding: 0.15rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-aqua-100);
+  color: var(--color-deep-700);
+  font-weight: var(--weight-semibold);
+}
+
+.visit {
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--color-mint-50);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1rem;
+}
+
+.facts > div {
+  display: contents;
+}
+
+.facts dt {
+  color: var(--color-slate-600);
+}
+
+.facts dd {
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.block.block {
+  margin-bottom: 0;
+}
+
+.notes.notes {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 46rem;
+  padding-left: 1.2rem;
+}
+
+.lone.lone {
+  margin-top: 0.75rem;
+  max-width: 46rem;
+}
+
+.questions,
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  max-width: 82rem;
+  padding: 0;
+  list-style: none;
+}
+
+.questions > li,
+.groups > li,
+.choices > section {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.35rem;
+  border-radius: 24px;
+  background: var(--color-white);
+}
+
+.questions h3,
+.groups h3,
+.choices h2 {
+  margin: 0;
+  color: var(--v2-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.questions > li > p,
+.groups > li > p {
+  color: var(--color-slate-600);
+  font-size: 1rem;
+}
+
+.questions dl {
+  display: grid;
+  gap: 0.7rem;
+  margin-block: 0.35rem;
+}
+
+.questions dd,
+.choices dd,
+.facts dd {
+  margin: 0;
+}
+
+.questions dd {
+  display: grid;
+  grid-template-columns: 1fr 2rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: var(--weight-semibold);
+  text-align: right;
+}
+
+.questions dd span {
+  height: 12px;
+}
+
+.questions dd i {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-deep-700);
+}
+
+.questions .few {
+  display: block;
+  color: var(--color-slate-600);
+  font-weight: 400;
+  text-align: left;
+}
+
+.questions > li > .useIt {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line-200);
+  color: var(--color-ink-900);
+}
+
+.groups > li > ul {
+  display: grid;
+  gap: 0.3rem;
+  padding-left: 1.2rem;
+}
+
+.asks {
+  width: 100%;
+  max-width: 76rem;
+  border-radius: 24px;
+  border-spacing: 0;
+  background: var(--color-white);
+  text-align: left;
+}
+
+.asks :is(th, td) {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--color-line-200);
+  vertical-align: top;
+}
+
+.asks tr:last-child > * {
+  border-bottom: 0;
+}
+
+.asks thead th {
+  color: var(--color-deep-700);
+}
+
+.asks tbody th {
+  font-weight: var(--weight-semibold);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  max-width: 82rem;
+}
+
+.choices mark {
+  justify-self: start;
+}
+
+.choices dl {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.choices dt {
+  color: var(--color-deep-700);
+  font-weight: var(--weight-semibold);
+}
+
+.pick.pick {
+  max-width: 46rem;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: 20px;
+  background: var(--color-aqua-100);
+}
+
+/* On a phone, each row is its own short list. */
+@media (max-width: 47.99rem) {
+  .asks thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .asks :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .asks tr {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-line-200);
+  }
+
+  .asks tr:last-child {
+    border: 0;
+  }
+
+  .asks tbody :is(th, td) {
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  .asks td::before {
+    color: var(--color-slate-600);
+    content: attr(data-label) ': ';
+  }
+}
