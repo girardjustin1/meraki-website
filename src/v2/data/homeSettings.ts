@@ -34,3 +34,10 @@ export const VALUE_TILE_ORDER = ['nails-and-pedicures', 'facials', 'waxing', 'la
  */
 export type GiftPosition = 'after-locations' | 'after-tiles';
 export const HOME_GIFT_POSITION: GiftPosition = 'after-locations';
+
+/**
+ * A wide photo of the Lynnfield salon between the hero and the service tiles (option, Dec 31, 2026).
+ *   false  today: the first real photo is further down, beside “The Meraki difference”.
+ *   true   the photo sits under the hero, and that section shows the next salon photo instead.
+ */
+export const HOME_PHOTO_BAND: boolean = false;

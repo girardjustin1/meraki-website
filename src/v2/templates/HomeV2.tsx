@@ -3,7 +3,7 @@ import type { ArticleSummary } from '../../journal/types';
 import { DarkBand, ChipGrid, FamilyTiles, OfferBand, FeatureBand, HeroEyebrow, HeroV2, JournalRow, LocationsSection, RatingLine, ReviewCarousel, Split } from '../components/sections';
 import { ShellV2 } from '../components/ShellV2';
 import { BookButton, CheckList, ClientTodo, MaskedImage, Pill, TextLink } from '../components/ui';
-import { HOME_GIFT_POSITION, HOME_TILE_ORDER, TILE_FROM_SERVICE, VALUE_TILE_ORDER, type GiftPosition, type TileOrder } from '../data/homeSettings';
+import { HOME_GIFT_POSITION, HOME_PHOTO_BAND, HOME_TILE_ORDER, TILE_FROM_SERVICE, VALUE_TILE_ORDER, type GiftPosition, type TileOrder } from '../data/homeSettings';
 import { careArt, giftArt, portraits } from '../data/images';
 import { mixedReviews } from '../data/reviews';
 import { benefits, locationsV2, mainFamilies } from '../data/site';
@@ -49,11 +49,13 @@ export interface HomeV2Props {
   giftPosition?: GiftPosition;
   /** Which service each tile's "from $X" quotes. Defaults to TILE_FROM_SERVICE. */
   tileFrom?: Partial<Record<string, string>>;
+  /** A wide salon photo under the hero. Defaults to HOME_PHOTO_BAND. */
+  photoBand?: boolean;
   /** Storybook: show the first-time offer band although OFFER_ENABLED is off. */
   offerPreview?: boolean;
 }
 
-export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPosition = HOME_GIFT_POSITION, tileFrom = TILE_FROM_SERVICE, offerPreview }: HomeV2Props) {
+export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPosition = HOME_GIFT_POSITION, tileFrom = TILE_FROM_SERVICE, photoBand = HOME_PHOTO_BAND, offerPreview }: HomeV2Props) {
   const lynnfield = locationsV2[0];
   const tiles = tileOrder === 'value' ? [...mainFamilies].sort((a, b) => (VALUE_TILE_ORDER.indexOf(a.slug) + 1 || 99) - (VALUE_TILE_ORDER.indexOf(b.slug) + 1 || 99)) : mainFamilies;
   const gift = (
@@ -108,6 +110,11 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
           </div>
         }
       />
+      {photoBand && (
+        <div className={`container ${t.photoBand}`}>
+          <MaskedImage image={lynnfield.photos[0]} shape="xl" ratio="21 / 9" focus="50% 72%" sizes="(max-width: 40rem) calc(100vw - 2.5rem), min(94vw, 82rem)" className={t.photoBandImage} />
+        </div>
+      )}
       {/* Dec 15, link-only batch: the most searched single services, linked by their menu names under the tiles. */}
       <FamilyTiles families={tiles} heading="A full menu of services, *head to toe*" withPrices fromService={tileFrom} serviceLinks={['signature-pedicure', 'signature-manicure', 'acrylic-nails']} />
       {!tileFrom['nails-and-pedicures'] && (
@@ -121,7 +128,7 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
       <OfferBand preview={offerPreview} />
       {giftPosition === 'after-tiles' && gift}
 
-      <Split id="difference" image={lynnfield.photos[0]} title="The Meraki *difference*">
+      <Split id="difference" image={lynnfield.photos[photoBand ? 1 : 0]} title="The Meraki *difference*">
         <p>Meraki means doing something with soul, creativity and love. For us that is a calm, spotless salon, providers who listen, and an hour that belongs to you from the moment you sit down.</p>
         <BookButton />
         <ChipGrid chips={benefits} />
