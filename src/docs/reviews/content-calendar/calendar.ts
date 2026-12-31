@@ -171,7 +171,7 @@ const plan: Post[] = [
   // Week of January 18
   google({ date: '2027-01-18', salon: 'newburyport', topic: 'Gel X', button: 'Book', photo: 'A finished Gel X set done in Newburyport.', photoAt: 'newburyport' }),
   google({ date: '2027-01-19', salon: 'lynnfield', topic: 'Gel X', button: 'Book', photo: 'A different Gel X set, done in Lynnfield.', photoAt: 'lynnfield' }),
-  social('2027-01-19', 'Reel', 'Gel X: shapes and lengths', 'A short video of one Gel X set, from sizing to finished.'),
+  social('2027-01-19', 'Reel', 'Gel X: what it costs', 'A short video of one Gel X set, from sizing to finished.'),
   social('2027-01-21', 'Carousel', 'Gel X or acrylic?', 'One real Gel X set and one real acrylic set, in the same light.'),
   social('2027-01-23', 'Photo', 'A finished Gel X set', 'One finished Gel X set, on a plain background.'),
   journal({
@@ -195,7 +195,7 @@ const plan: Post[] = [
     photoAt: 'lynnfield',
   }),
   social('2027-01-26', 'Reel', 'Which manicure to choose', 'A few seconds of each manicure.'),
-  social('2027-01-28', 'Carousel', 'First wax: what to know', 'Warm wax, clean wooden sticks and folded towels. No body photos.', {
+  social('2027-01-28', 'Carousel', 'Waxing: how long hair has to be', 'Warm wax, clean wooden sticks and folded towels. No body photos.', {
     checks: ['If this post moves, change “mid-February”: it’s two to three weeks after the post goes up.'],
   }),
   social('2027-01-30', 'Photo', 'A client review', 'The Newburyport polish wall. Already on the website.', {
