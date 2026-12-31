@@ -203,7 +203,14 @@ const plan: Post[] = [
   nextdoor({ date: '2027-01-27', when: anyDay, salon: 'lynnfield', topic: 'Hello from the Lynnfield salon', photo: 'The front of the Lynnfield salon.', photoAt: 'lynnfield' }),
 
   // Week of February 1
-  google({ date: '2027-02-01', salon: 'newburyport', topic: 'Valentine’s nails', button: 'Book', photo: 'A real red or pink set done in Newburyport.', photoAt: 'newburyport' }),
+  google({
+    date: '2027-02-01',
+    salon: 'newburyport',
+    topic: 'Valentine’s nails',
+    button: 'Book',
+    photo: 'A real red or pink gel manicure done in Newburyport.',
+    photoAt: 'newburyport',
+  }),
   google({ date: '2027-02-02', salon: 'lynnfield', topic: 'Valentine’s nails', button: 'Book', photo: 'A different set, done in Lynnfield.', photoAt: 'lynnfield' }),
   social('2027-02-02', 'Reel', 'Three real looks for Valentine’s Day', 'A short video of three finished sets.', { checks: ['Change the list to match the sets in the video.'] }),
   social('2027-02-04', 'Photo', 'Book early for Valentine’s weekend', 'A finished hand beside a red or pink polish bottle.'),
@@ -236,7 +243,7 @@ const plan: Post[] = [
   }),
   social('2027-02-09', 'Reel', 'Lashes: three sets side by side', 'A short video of the three finished lash sets.'),
   social('2027-02-11', 'Photo', 'Gift cards', 'A real gift card beside a finished manicure.', { checks: ['Goes in Stories too. Not on Google.'] }),
-  social('2027-02-13', 'Carousel', 'Last nail looks before the 14th', 'Three or four real sets finished that week.', { checks: ['Change the second line to match the photos.'] }),
+  social('2027-02-13', 'Carousel', 'Last nail looks before the 14th', 'Three or four real sets finished that week, with no nail art.'),
   nextdoor({
     date: '2027-02-12',
     when: 'Post by this day',
@@ -328,11 +335,9 @@ export const yelpTasks: YelpTask[] = [
 const onFacebook = (text: string) =>
   text.includes('The link is in our bio.')
     ? ['On Facebook, end with “Buy one online: merakispainc.com/gift-cards/”.']
-    : text.includes('Book from the link in our bio.')
-      ? ['On Facebook, write “Book online: merakispainc.com/book/” in place of “Book from the link in our bio”.']
-      : text.includes('link in our bio')
-        ? ['On Facebook, change “the link in our bio” to merakispainc.com/book/.']
-        : [];
+    : text.includes('Reserve your experience through the link in our bio.')
+      ? ['On Facebook, write “Reserve your experience: merakispainc.com/book/” in place of “Reserve your experience through the link in our bio”.']
+      : [];
 
 /** Wording that is ready moves the post along to the owner. */
 export const posts: Post[] = plan.map((post) => {
@@ -376,7 +381,7 @@ export interface Promotion {
   channels: ('instagram' | 'facebook')[];
 }
 export const promotions: Promotion[] = [
-  { date: '2027-01-02', name: 'Client Rewards: first day in the salons', where: 'In the salons only', inSalons: true, channels: [] },
+  { date: '2027-01-02', name: 'Client Rewards: first open day. Points start January 1.', where: 'In the salons only', inSalons: true, channels: [] },
   { date: '2027-01-14', name: 'Client Rewards: how it works', where: 'Instagram, Facebook and Stories', channels: ['instagram', 'facebook'] },
   { date: '2027-01-28', name: 'Client Rewards: reminder', where: 'Stories', channels: ['instagram'] },
   { date: '2027-01-30', name: 'Valentine’s promotion: announced', where: 'Instagram, Facebook and Stories', channels: ['instagram', 'facebook'] },

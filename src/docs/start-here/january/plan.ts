@@ -105,7 +105,7 @@ const rest: Record<number, Row[]> = {
     ['Owner', 'both', 'OK the wording for January 4 to 16'],
     ['Owner', 'lynnfield', 'Confirm the massage date'],
     ['Salons', 'both', 'Send the pedicure photos and video for next week'],
-    ['Front desk', 'both', 'First day of Client Rewards in the salons: check that points were added on the first few checkouts', false, '2027-01-02'],
+    ['Front desk', 'both', 'Client Rewards: first open day. Check that points were added on the first few checkouts', false, '2027-01-02'],
     ['Marketing', 'both', 'Nail repair wording on the website, and the matching lines on both Google profiles', 'ok first'],
     ['Marketing', 'both', 'Check which channels bring finished bookings'],
   ],
