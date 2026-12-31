@@ -108,11 +108,7 @@ const Summary = ({ version }: { version: Version }) => {
         <strong>
           {lines(count(sections, 'New'))} new, {lines(count(sections, 'Changed'))} changed.
         </strong>{' '}
-        {line} The parts that are new for accounts are marked. Other lines are drafts too, and may differ from{' '}
-        <a href="https://www.merakispainc.com/privacy/" target="_blank" rel="noopener">
-          our live policy
-        </a>
-        .
+        {line} The parts that are new for accounts are marked.
       </p>
       <ul className={p.jumps}>
         {sections
@@ -145,6 +141,13 @@ export function PrivacyPolicy({ version: first = 'profile', marked: start = fals
       />
       <article className={`container ${l.body}`}>
         <aside className={p.panel} aria-label="About this draft">
+          <p>
+            <strong>This whole page is a draft.</strong> Our current policy is at{' '}
+            <a href="https://www.merakispainc.com/privacy/" target="_blank" rel="noopener">
+              merakispainc.com/privacy/
+            </a>
+            .
+          </p>
           <Switch
             label="Account"
             options={[
