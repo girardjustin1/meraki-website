@@ -118,6 +118,19 @@ export const UtilityBarMobileNov24: Story = {
 };
 
 /**
+ * Dec 31, 2026. There is 34px under the buttons in the phone bar (it was 10px),
+ * so they clear the iPhone's swipe bar when the site is opened from Instagram.
+ * The list behind Call moved up with it, and the footer's last line, which the
+ * bar used to cover, now shows above it.
+ */
+export const MobileBarRoomDec31: Story = {
+  name: 'Phone bar · Room under the buttons (Dec 31)',
+  tags: ['completed'],
+  globals: mobile,
+  render: () => <ShellV2 currentPath="/">{body()}</ShellV2>,
+};
+
+/**
  * Dec 9, 2026. A page can put its own action in the phone bar in place of
  * Book now and Call. The job post uses it for "Email your application"; the
  * post asks for no phone calls, so Call is left out there. White on the dark

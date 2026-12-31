@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 31 · Room under the phone bar" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 31, 2026"
+  title={<>Room under <em>the phone bar</em></>}
+  lead="In the Instagram app on an iPhone, Book now and Call sat on top of the phone’s swipe bar. They sit clear of it now."
+  chips={['Dec 31, 2026', 'Layout only', 'Live']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 31 · Home page photo')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| On a phone | Before | Now | See it |
+| --- | --- | --- | --- |
+| Under Book now and Call | 10px | 34px | [The bar](?path=/story/design-system-site-components-·-nov-15-page-shell--mobile-bar-room-dec-31) |
+| Under a page’s own button, as on a job post | 10px | 34px | [Email your application](?path=/story/design-system-site-components-·-nov-15-page-shell--mobile-bar-own-action-dec-9) |
+| The end of the footer | The bar covered the copyright line | The copyright line shows above the bar | [The bar](?path=/story/design-system-site-components-·-nov-15-page-shell--mobile-bar-room-dec-31) |
+| The list that Call opens | Just above the bar | Moved up with the bar | [The bar](?path=/story/design-system-site-components-·-nov-15-page-shell--mobile-bar-room-dec-31) |
+
+</DocTable>
+
+Instagram’s own browser runs a page under the swipe bar and does not say so, which is why the space is a fixed one. The link page got the same change earlier in the day.
+
+<Callout title="Not changed">
+  No words, links or buttons changed. Computers and wider tablets look the same.
+</Callout>
+
+</Page>
