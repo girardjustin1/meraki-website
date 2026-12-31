@@ -128,7 +128,7 @@ export function HomeV2({ articles = [], tileOrder = HOME_TILE_ORDER, giftPositio
       <OfferBand preview={offerPreview} />
       {giftPosition === 'after-tiles' && gift}
 
-      <Split id="difference" image={lynnfield.photos[photoBand ? 1 : 0]} title="The Meraki *difference*">
+      <Split id="difference" image={lynnfield.photos[1]} title="The Meraki *difference*">
         <p>Meraki means doing something with soul, creativity and love. For us that is a calm, spotless salon, providers who listen, and an hour that belongs to you from the moment you sit down.</p>
         <BookButton />
         <ChipGrid chips={benefits} />

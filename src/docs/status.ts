@@ -45,14 +45,14 @@ const instagramProfile = 'Dec 30/Instagram profile';
 export const statusItems: StatusItem[] = [
   {
     title: 'Dec 31 Home page photo',
-    status: 'in-review',
+    status: 'completed',
     detail:
-      'The home page suggests a real photo of the Lynnfield salon to Google and to shared links, in place of an illustration. An option puts the same photo under the hero; it is switched off. The lake picture also loads in this library again.',
-    where: 'On the branch home-photo-dec31. Not on the site.',
+      'The home page suggests a real photo of the Lynnfield nail stations to Google and to shared links, in place of an illustration. The same photo now sits beside “The Meraki difference”. A large photo under the hero was tried and stays off. The lake picture also loads in this library again.',
+    where: 'Live on the site since Dec 31, 2026. Approved for release.',
     links: [
       ['What changed', docs('Project record/Dec 31 · Home page photo')],
       ['The photo and its crops', story(`${NOV15}/Home`, 'Search Photo Dec 31')],
-      ['Option: photo under the hero', story(`${NOV15}/Home`, 'Photo Band Dec 31')],
+      ['On the home page', story(`${NOV15}/Home`, 'Salon Photo Dec 31')],
     ],
   },
   {

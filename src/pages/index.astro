@@ -13,7 +13,7 @@ import { locationsV2 } from '../v2/data/site';
 const articles = await getLiveArticles();
 const origin = Astro.site!.origin;
 // The picture for a shared link and for Google's result: a real photo of the salon, already on the page (Dec 31, 2026).
-const searchPhoto = locationsV2[0].photos[0];
+const searchPhoto = locationsV2[0].photos[1];
 const jsonLd = [
   {
     '@context': 'https://schema.org',

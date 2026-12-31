@@ -119,18 +119,26 @@ export const SiteNameSchemaDec25: Story = {
 export const ReviewLineDec26: Story = { tags: ['in-review'], name: 'Home · 327 Google reviews across both salons (Dec 26)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
 export const ReviewLineMobileDec26: Story = { tags: ['in-review'], name: 'Home · 327 Google reviews across both salons (Dec 26, mobile)', globals: mobile, render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
 
-const salonPhoto = locationsV2[0].photos[0];
+const salonPhoto = locationsV2[0].photos[1];
 
-/** Dec 31: the photo the home page suggests to Google and to shared links, how it crops, and the search-engine data that names it. The visible page doesn't change. */
+/** Dec 31: the photo the home page suggests to Google and to shared links, how it crops, and the search-engine data that names it. */
 export const SearchPhotoDec31: Story = {
-  tags: ['in-review'],
+  tags: ['completed'],
   name: 'Home · Photo for search and shared links (Dec 31)',
   render: () => <SearchPhoto photo={salonPhoto} schema={homePageSchema(salonPhoto, 'https://www.merakispainc.com')} />,
 };
-/** Dec 31, option (HOME_PHOTO_BAND in src/v2/data/homeSettings.ts): the same photo wide under the hero, and the next salon photo beside “The Meraki difference”. Off on the site. */
-export const PhotoBandDec31: Story = { tags: ['in-review'], name: 'Option · Salon photo under the hero (Dec 31)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} photoBand /> };
+/** Dec 31: the same photo sits beside “The Meraki difference”, where the manicure bar photo was, so guests see the photo that search results may show. */
+export const SalonPhotoDec31: Story = { tags: ['completed'], name: 'Home · Salon photo beside The Meraki difference (Dec 31)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} /> };
+export const SalonPhotoMobileDec31: Story = {
+  tags: ['completed'],
+  name: 'Home · Salon photo beside The Meraki difference (Dec 31, mobile)',
+  globals: mobile,
+  render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} />,
+};
+/** Dec 31, option, not approved (HOME_PHOTO_BAND in src/v2/data/homeSettings.ts): the manicure bar photo wide under the hero. Off on the site. */
+export const PhotoBandDec31: Story = { tags: ['on-hold'], name: 'Option · Salon photo under the hero (Dec 31)', render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} photoBand /> };
 export const PhotoBandMobileDec31: Story = {
-  tags: ['in-review'],
+  tags: ['on-hold'],
   name: 'Option · Salon photo under the hero (Dec 31, mobile)',
   globals: mobile,
   render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} photoBand />,

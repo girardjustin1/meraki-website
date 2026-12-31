@@ -37,7 +37,6 @@ export const HOME_GIFT_POSITION: GiftPosition = 'after-locations';
 
 /**
  * A wide photo of the Lynnfield salon between the hero and the service tiles (option, Dec 31, 2026).
- *   false  today: the first real photo is further down, beside “The Meraki difference”.
- *   true   the photo sits under the hero, and that section shows the next salon photo instead.
+ * Not approved, so it stays off. “The Meraki difference” shows another photo of the salon, so nothing appears twice.
  */
 export const HOME_PHOTO_BAND: boolean = false;

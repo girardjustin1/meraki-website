@@ -8,7 +8,7 @@ const squares = [184, 104, 72];
 /** Storybook only: the photo the home page suggests for search results and shared links, and how it crops to a square. */
 export function SearchPhoto({ photo, schema }: { photo: SiteImage; schema: Record<string, unknown> }) {
   const rows: [string, string, string][] = [
-    ['Today', asset(before), 'The illustration the home page suggests today.'],
+    ['Before', asset(before), 'The illustration the home page suggested before.'],
     ['New', photo.src, photo.alt],
   ];
   return (
