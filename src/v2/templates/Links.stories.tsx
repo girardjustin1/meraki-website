@@ -5,13 +5,12 @@ import { LinksV2 } from './LinksV2';
 
 /**
  * /links/, the page behind the link in the Instagram profile (Dec 29, 2026, round 3).
- * The owner has not approved it, so it is not on the site (LINKS_LIVE in src/config/launch.mjs).
- * One page with three headlines to choose from. What it lists is in src/v2/data/linksPage.ts.
+ * The owner approved it with headline 1 on Dec 31, 2026 (LINKS_LIVE in src/config/launch.mjs). Headlines 2
+ * and 3 were not chosen, so they keep the draft line. What it lists is in src/v2/data/linksPage.ts.
  */
 const meta = {
   title: 'Site pages/Instagram links/Link page',
-  tags: ['in-review'],
-  decorators: [draftDecorator],
+  tags: ['completed'],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta;
 
@@ -20,10 +19,10 @@ type Story = StoryObj<typeof meta>;
 
 const mobile = { viewport: { value: 'mobile', isRotated: false } };
 
-/** Our pick. It starts from the post the guest has just seen. */
+/** The one on the site. It starts from the post the guest has just seen. */
 export const Headline1: Story = { name: 'Headline 1 · Saw something you like?', globals: mobile, render: () => <LinksV2 headline="1" /> };
-export const Headline2: Story = { name: 'Headline 2 · From your feed to our chair', globals: mobile, render: () => <LinksV2 headline="2" /> };
-export const Headline3: Story = { name: 'Headline 3 · An hour that belongs to you', globals: mobile, render: () => <LinksV2 headline="3" /> };
+export const Headline2: Story = { name: 'Headline 2 · From your feed to our chair', decorators: [draftDecorator], globals: mobile, render: () => <LinksV2 headline="2" /> };
+export const Headline3: Story = { name: 'Headline 3 · An hour that belongs to you', decorators: [draftDecorator], globals: mobile, render: () => <LinksV2 headline="3" /> };
 
 export const Desktop: Story = { name: 'Desktop', render: () => <LinksV2 /> };
 
