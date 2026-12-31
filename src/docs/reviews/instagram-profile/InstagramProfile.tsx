@@ -20,7 +20,7 @@ const profile = {
   link: 'merakispainc.com/links and 4 more',
 };
 
-/** The five profile links, in this order, with no tags. The first is the link page, which is not online yet. */
+/** The five profile links, in this order, with no tags. The first is the link page, on the site since Dec 31, 2026. */
 const links = [
   { title: 'Book, prices & directions', path: '/links/' },
   { title: '💅 Book Newburyport', path: '/book/?location=newburyport' },

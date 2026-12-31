@@ -148,7 +148,7 @@ const rest: Record<number, Row[]> = {
   8: [
     ['Owner', 'both', 'OK the wording for the rest of January'],
     ['Salons', 'both', 'Send photos for next week: the walk from the car, front desk, polish wall, tool pouch, treatment room'],
-    ['Owner', 'both', 'OK the Instagram profile and link page'],
+    ['Owner', 'both', 'OK the Instagram name, bio and links'],
     ['Marketing', 'both', 'Repeat the search check'],
   ],
   11: [

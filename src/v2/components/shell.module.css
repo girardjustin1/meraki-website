@@ -498,15 +498,40 @@
 }
 
 @media (max-width: 48rem) {
+  /*
+   * A floating pill (Dec 31, 2026): 64px high, 20px off the bottom, so its top is 84px up.
+   * The 20px is fixed because Instagram's browser runs the page under the iPhone's
+   * swipe bar and reports no safe area. .callSheet and .footer below allow for it.
+   */
   .mobileBar {
     position: fixed;
-    inset: auto 0 0 0;
+    inset: auto 0.75rem max(1.25rem, env(safe-area-inset-bottom));
     z-index: 45;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    /* Centered, and no wider than this on a small tablet. */
+    max-width: 28rem;
+    margin-inline: auto;
+    padding: 0.5rem;
+    border-radius: var(--v2-radius-pill);
     background: var(--v2-band);
+    /* The light ring keeps the pill visible over the footer, which is the same green. */
+    box-shadow:
+      0 0 0 1.5px rgb(255 255 255 / 0.55),
+      0 8px 24px rgb(23 38 46 / 0.35);
+  }
+
+  /* Cobalt is hard to see on the dark pill. */
+  .mobileBar :is(a, button):focus-visible {
+    outline-color: var(--color-aqua-500);
+  }
+
+  /* Opens 12px above the pill, in line with its right end. */
+  .callSheet {
+    right: max(0.75rem, calc((100% - 28rem) / 2));
+    bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 4.75rem);
+    width: min(20rem, calc(100% - 1.5rem));
   }
 
   .mobileBook {
@@ -554,7 +579,7 @@
     display: contents;
   }
 
-  /* Booking page before a salon is chosen: no Book button, so Call fills the bar. */
+  /* Booking page before a salon is chosen: no Book button, so Call fills the pill. */
   .mobileBar:not(:has(.mobileBook)) .mobileAction {
     flex: 1;
   }
@@ -601,11 +626,6 @@
 
   .navPill {
     min-height: 56px;
-  }
-
-  /* Leave room so the fixed bar never covers the last line of the footer. */
-  .footer {
-    padding-bottom: 5.5rem;
   }
 }
 
@@ -685,6 +705,16 @@
   background: var(--v2-band);
   color: var(--color-white);
   padding-bottom: 2rem;
+}
+
+/*
+ * Phones: room for the floating pill, so it never covers the last line. It has to come
+ * after the rule above, which used to win and left the line covered (Dec 31, 2026).
+ */
+@media (max-width: 48rem) {
+  .footer {
+    padding-bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 5.5rem);
+  }
 }
 
 .footer a {

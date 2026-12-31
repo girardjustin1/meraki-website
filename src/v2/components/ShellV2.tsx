@@ -210,7 +210,7 @@ function Header({ currentPath = '/', location }: Pick<ShellV2Props, 'currentPath
 }
 
 /**
- * Fixed bar on phones, so booking and calling are one tap away at any scroll
+ * Fixed on phones as a floating pill (Dec 31, 2026), so booking and calling are one tap away at any scroll
  * position. It replaces the header's location-and-booking band there; the menu
  * stays in the header, so there is one menu control.
  */

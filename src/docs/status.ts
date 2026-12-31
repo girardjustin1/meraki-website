@@ -10,7 +10,7 @@
  * These pages are public, so people are named by role (the owner, the client)
  * and tools by what they are for (the approvals board).
  */
-import { NOV15, docs, story } from './components/links';
+import { NOV15, SITE_KIT, docs, story } from './components/links';
 
 export type WorkStatus = 'in-progress' | 'in-review' | 'waiting-on-client' | 'on-hold' | 'completed';
 
@@ -76,6 +76,27 @@ export const statusItems: StatusItem[] = [
     ],
   },
   {
+    title: 'Dec 31 Floating phone bar',
+    status: 'completed',
+    detail: 'On phones, Book now and Call sit in a floating pill on every page, in place of the solid bar across the bottom of the screen. It is clear of the iPhone’s swipe bar when the site is opened from Instagram, and a light ring keeps it visible over the dark footer. The Instagram link page has a card to match, with today’s hours above its two Book buttons. Layout only.',
+    where: 'Live on the site since Dec 31, 2026. Approved for release.',
+    links: [
+      ['What changed', docs('Project record/Dec 31 · Floating phone bar')],
+      ['The pill', story(`${SITE_KIT}/Page shell`, 'Mobile Bar Pill Dec 31')],
+      ['The card on the link page', story('Site pages/Instagram links/Link page', 'Headline 1')],
+    ],
+  },
+  {
+    title: 'Dec 31 Room under the phone bar',
+    status: 'completed',
+    detail: 'On phones, the bar with Book now and Call has more room under its buttons, so they clear the iPhone’s swipe bar when the site is opened from Instagram. The copyright line at the end of the footer, which the bar used to cover, shows again. Layout only.',
+    where: 'Went live Dec 31, 2026. The floating phone bar replaced it the same day.',
+    links: [
+      ['What changed', docs('Project record/Dec 31 · Room under the phone bar')],
+      ['The bar', story(`${SITE_KIT}/Page shell`, 'Mobile Bar Room Dec 31')],
+    ],
+  },
+  {
     title: 'Dec 31 Home page photo',
     status: 'completed',
     detail:
@@ -103,8 +124,8 @@ export const statusItems: StatusItem[] = [
     title: 'Dec 30 Instagram profile',
     status: 'in-review',
     detail:
-      'A mock-up of the Instagram profile that goes with the link page, headline 1: the profile, its five links, the page and the screen before booking. It needs the owner’s OK on the wording, and photos of Meraki’s own nails.',
-    where: 'In the online library since Dec 30, 2026, as a draft. Approved for release there only: the owner has not approved the wording, and nothing on Instagram or the site has changed.',
+      'A mock-up of the Instagram profile that goes with the link page, headline 1: the profile, its five links, the page and the screen before booking. The page is approved. The name, bio and links still need the owner’s OK, and the profile needs photos of Meraki’s own nails.',
+    where: 'In the online library since Dec 30, 2026, as a draft. Approved for release there only: the owner has not approved the name, bio or links, and nothing on Instagram has changed.',
     links: [
       ['Try it', story(instagramProfile, 'Try It')],
       ['Step by step', story(instagramProfile, 'Step By Step')],
@@ -113,10 +134,10 @@ export const statusItems: StatusItem[] = [
   },
   {
     title: 'Dec 29 Instagram link page',
-    status: 'in-review',
+    status: 'completed',
     detail:
-      'A page of our own for the link in the Instagram profile. Round 3 starts from round 1, version C: a new headline, the services in a row you swipe, and wording for people coming from Instagram. Three headlines to choose from.',
-    where: 'In the online library since Dec 30, 2026, as a draft. Approved for release there only: the owner has not approved the page, so it is not on the site.',
+      'A page of our own for the link in the Instagram profile. Round 3 starts from round 1, version C: a new headline, the services in a row you swipe, and wording for people coming from Instagram. The owner approved it with headline 1, “Saw something you like?”.',
+    where: 'Live on the site since Dec 31, 2026, at merakispainc.com/links/. The link on Instagram is changed by hand. Approved for release.',
     links: [
       ['All three, side by side', story('Site pages/Instagram links/Link page', 'Side By Side')],
       ['What changed, the wording and round 1', docs('Project record/Dec 29 · Instagram link page')],

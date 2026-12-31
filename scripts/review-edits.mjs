@@ -24,9 +24,11 @@ const outDir = path.join(root, 'src/docs/reviews/edits');
 
 /** Each round: its page, its sidebar title, and the status its edits carry (see src/docs/status.ts). */
 const rounds = [
+  { file: 'Dec31PhonePill.mdx', title: 'Project record/Dec 31 · Floating phone bar', status: 'completed' },
+  { file: 'Dec31PhoneBar.mdx', title: 'Project record/Dec 31 · Room under the phone bar', status: 'completed' },
   { file: 'Dec31HomePhoto.mdx', title: 'Project record/Dec 31 · Home page photo', status: 'completed' },
   { file: 'Dec31.mdx', title: 'Project record/Dec 31', status: 'in-progress' },
-  { file: 'Dec29LinkPage.mdx', title: 'Project record/Dec 29 · Instagram link page', status: 'in-review' },
+  { file: 'Dec29LinkPage.mdx', title: 'Project record/Dec 29 · Instagram link page', status: 'completed' },
   { file: 'Dec29SeoReport.mdx', title: 'Project record/Dec 29 · SEO report, week of Dec 21–27', status: 'in-review' },
   { file: 'Dec29BookingCounts.mdx', title: 'Project record/Dec 29 · Booking counts corrected', status: 'in-review' },
   { file: 'Dec29TouchUps.mdx', title: 'Project record/Dec 29 · Five-day touch-ups', status: 'in-review' },
