@@ -17,7 +17,8 @@ import {
   type Promotion,
   type YelpTask,
 } from './calendar';
-import { ChannelTag, Photo, Shell, StatusTag, Wording, cx, salonOf } from './Shell';
+import { questionFor, sharedOn, storiesOn, storyDays, type Question } from './questions';
+import { AnswerPage, ChannelTag, Photo, Shell, StatusTag, Wording, cx, salonOf } from './Shell';
 import s from './calendar.module.css';
 
 const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -37,7 +38,8 @@ const monthWeeks = (month: string) => {
 export function Month({ month, name, day }: { month: string; name: 'January' | 'February'; day?: string }) {
   const [channel, setChannel] = useState<(typeof channelFilters)[number]['key']>('all');
   const [salon, setSalon] = useState<(typeof salonFilters)[number]['key']>('all');
-  const [open, setOpen] = useState<string | null>(day && [...posts, ...promotions, ...yelpTasks].some((p) => p.date === day && p.date.startsWith(month)) ? day : null);
+  const planned = [...posts, ...promotions, ...yelpTasks].map((p) => p.date).concat(storyDays);
+  const [open, setOpen] = useState<string | null>(day && day.startsWith(month) && planned.includes(day) ? day : null);
   const channels: string[] = channelFilters.find((f) => f.key === channel)!.channels;
   const shown = posts.filter((p) => p.date.startsWith(month) && channels.includes(p.channel) && (salon === 'all' || p.salon === 'both' || p.salon === salon));
   const on = (date: string) => shown.filter((p) => p.date === date);
@@ -47,7 +49,17 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
   const promosOn = (date: string) => promos.filter((p) => p.date === date && !p.until);
   const yelp = yelpTasks.filter((t) => t.date.startsWith(month) && (channel === 'all' || channel === 'yelp'));
   const yelpOn = (date: string) => yelp.filter((t) => t.date === date);
-  const busyDays = [...new Set([...shown, ...yelp, ...promos.filter((p) => !p.until)].map((p) => p.date))].sort();
+  // A Story goes up on Instagram and Facebook, for both salons.
+  const withStories = ['all', 'instagram', 'facebook'].includes(channel);
+  const storyDaysShown = withStories ? storyDays.filter((d) => d.startsWith(month)) : [];
+  const newStoriesOn = (date: string) => (withStories ? storiesOn(date) : []);
+  const busyDays = [...new Set([...shown, ...yelp, ...promos.filter((p) => !p.until)].map((p) => p.date).concat(storyDaysShown))].sort();
+  const notCounted = [
+    storyDaysShown.length && 'Stories',
+    channel === 'all' && 'Apple Maps',
+    channel === 'all' && 'Yelp',
+    (channel === 'all' || promos.length) && 'promotions',
+  ].filter((x) => typeof x === 'string');
 
   return (
     <Shell page={name} title={`${name} 2027`} lead="Tap a day to see its posts: the wording, the photo and where it stands.">
@@ -79,7 +91,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
               ? `${yelp.length} upkeep tasks, no posts.`
               : channel === 'apple'
                 ? `${shown.length} ${shown.length === 1 ? 'showcase' : 'showcases'}. Each one starts on the day shown.`
-                : `${counted} ${counted === 1 ? 'post' : 'posts'}. Each Instagram post is used on Facebook too.${channel === 'all' ? ' Apple Maps, Yelp and promotions aren’t counted.' : promos.length ? ' Promotions aren’t counted.' : ''}`}
+                : `${counted} ${counted === 1 ? 'post' : 'posts'}. Each Instagram post is used on Facebook too.${notCounted.length ? ` ${sentence(notCounted)} aren’t counted.` : ''}`}
         </p>
       </div>
 
@@ -92,6 +104,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
         {monthWeeks(month).map(({ start, days }) => {
           const week = weeks.find((w) => w.start === start);
           const inMonth = days.filter((d) => d !== null);
+          const question = questionFor(start);
           return (
             <section key={start} className={s.week} aria-label={`${longDate(inMonth[0])} to ${longDate(inMonth.at(-1)!)}`}>
               <h2 className={s.weekHead}>
@@ -101,6 +114,9 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                   {week && ` · ${week.season}`}
                 </span>
               </h2>
+              {question && ((question.story && withStories) || question.posts.some((p) => shown.includes(p))) && (
+                <QuestionOfTheWeek question={question} shown={shown} open={setOpen} />
+              )}
               {promos
                 .filter((p) => p.until && p.date <= inMonth.at(-1)! && p.until >= inMonth[0])
                 .map((p) => (
@@ -114,6 +130,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                   const list = on(date);
                   const promoList = promosOn(date);
                   const yelpList = yelpOn(date);
+                  const stories = newStoriesOn(date);
                   const note = dayNotes[date];
                   const top = (
                     <span className={s.date}>
@@ -121,7 +138,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                     </span>
                   );
                   const noteTag = note && <span className={cx(s.dayNote, note.due && s.due)}>{note.label}</span>;
-                  if (!list.length && !promoList.length && !yelpList.length)
+                  if (!list.length && !promoList.length && !yelpList.length && !stories.length)
                     return (
                       <li key={date} className={cx(s.day, !note && s.quiet)}>
                         {top}
@@ -142,6 +159,11 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                               </span>{' '}
                               <span>{p.topic}</span>
                               {p.when && <span className={s.any}>{p.when}</span>}
+                            </span>
+                          ))}
+                          {stories.map((q) => (
+                            <span key={q.question} className={s.chip} data-channel="social">
+                              <span className={s.chipChannel}>Story</span> <span>{q.question}</span>
                             </span>
                           ))}
                           {yelpList.map((t) => (
@@ -165,14 +187,69 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
           );
         })}
       </div>
-      {open && <DayDialog date={open} list={on(open)} promos={promosOn(open)} yelp={yelpOn(open)} days={busyDays} go={setOpen} close={() => setOpen(null)} />}
+      {open && (
+        <DayDialog date={open} list={on(open)} stories={newStoriesOn(open)} promos={promosOn(open)} yelp={yelpOn(open)} days={busyDays} go={setOpen} close={() => setOpen(null)} />
+      )}
     </Shell>
+  );
+}
+
+/** “Stories, Yelp and promotions”, with a capital first. */
+const sentence = (names: string[]) => {
+  const text = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+  return text[0].toUpperCase() + text.slice(1);
+};
+
+/** The day, with its number kept beside the month. */
+const dayText = (date: string) => longDate(date).replace(/ (\d+)$/, '\u00a0$1');
+
+function QuestionOfTheWeek({ question, shown, open }: { question: Question; shown: Post[]; open: (date: string) => void }) {
+  const { story } = question;
+  return (
+    <div className={s.question}>
+      <h3>
+        Question of the week <StatusTag status={question.status} />
+        <strong>{question.question}</strong>
+      </h3>
+      <dl>
+        <div>
+          <dt>Where we answer it</dt>
+          {story && (
+            <dd>
+              <button type="button" aria-haspopup="dialog" onClick={() => open(story)}>
+                New Story
+              </button>
+              , {dayText(story)}
+            </dd>
+          )}
+          {question.posts
+            .filter((p) => shown.includes(p))
+            .map((p) => (
+              <dd key={p.date + p.channel}>
+                {channelNames[p.channel]}
+                {p.salon !== 'both' && `, ${salonOf(p)}`}:{' '}
+                <button type="button" aria-haspopup="dialog" onClick={() => open(p.date)}>
+                  {p.topic}
+                </button>
+                , {dayText(p.date)}
+              </dd>
+            ))}
+        </div>
+        <div>
+          <dt>The full answer</dt>
+          <dd>
+            <AnswerPage question={question} />
+          </dd>
+        </div>
+      </dl>
+    </div>
   );
 }
 
 function DayDialog({
   date,
   list,
+  stories,
   promos,
   yelp,
   days,
@@ -181,6 +258,7 @@ function DayDialog({
 }: {
   date: string;
   list: Post[];
+  stories: Question[];
   promos: Promotion[];
   yelp: YelpTask[];
   days: string[];
@@ -205,6 +283,7 @@ function DayDialog({
     body.current?.scrollTo(0, 0);
   }, [date]);
   const at = days.indexOf(date);
+  const shared = sharedOn(date);
   return (
     <dialog ref={box} className={s.dialog} aria-labelledby={id} onClose={close} onClick={(e) => e.target === box.current && box.current.close()}>
       <div className={s.sheet}>
@@ -217,6 +296,10 @@ function DayDialog({
         <div className={s.sheetBody} ref={body} tabIndex={0} role="group" aria-label="What’s planned">
           {list.map((p) => (
             <PostCard key={p.channel + p.salon + p.topic} post={p} />
+          ))}
+          {shared && list.includes(shared.posts[0]) && <StoryCard question={shared} />}
+          {stories.map((q) => (
+            <StoryCard key={q.question} question={q} />
           ))}
           {yelp.map((t) => (
             <article key={t.text} className={s.choreCard}>
@@ -248,6 +331,32 @@ function DayDialog({
   );
 }
 
+/** A new Story, or the Instagram post that is shared to Stories because it answers the question. */
+function StoryCard({ question: q }: { question: Question }) {
+  return (
+    <article className={s.storyCard}>
+      <p className={s.tags}>
+        <span className={s.tag} data-channel="social">
+          Instagram + Facebook Stories
+        </span>
+        <StatusTag status={q.status} />
+      </p>
+      <h3>{q.story ? 'New Story' : 'Share the Instagram post to Stories'}</h3>
+      <p className={s.meta}>{q.extra ? 'One extra question this week' : 'The question of the week'}</p>
+      <p className={s.draft}>Draft wording, not approved</p>
+      <p className={s.storyQuestion}>{q.question}</p>
+      {q.text && <p className={s.wording}>{q.text}</p>}
+      <p className={s.link}>
+        <span>Link sticker: {q.sticker.text}</span> {q.sticker.link}
+      </p>
+      <p className={s.meta}>
+        Opens <AnswerPage question={q} />
+      </p>
+      {q.photo && <p className={s.caption}>Photo: {q.photo}</p>}
+    </article>
+  );
+}
+
 function PostCard({ post }: { post: Post }) {
   return (
     <article className={s.post}>
@@ -263,6 +372,12 @@ function PostCard({ post }: { post: Post }) {
       </p>
       {post.text && <p className={s.draft}>Draft wording, not approved</p>}
       <Wording post={post} />
+      {post.backup && (
+        <>
+          <p className={s.draft}>Backup, only if Google turns the first one down</p>
+          <p className={s.wording}>{post.backup}</p>
+        </>
+      )}
       {post.link && (
         <p className={s.link}>
           <span>Where the {post.button} button goes</span> {post.link}

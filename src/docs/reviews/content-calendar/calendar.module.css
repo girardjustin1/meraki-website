@@ -259,6 +259,136 @@
   text-align: center;
 }
 
+/* ── Question of the week ── */
+.question {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding: 0.875rem;
+  border-bottom: 1px solid var(--color-line-200);
+}
+
+.question h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.question h3 strong,
+.storyQuestion {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--v2-font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--color-deep-700);
+  line-height: 1.25;
+}
+
+.question dl {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.question dd + dd {
+  margin-top: 0.25rem;
+}
+
+.question dd,
+.questions a {
+  overflow-wrap: anywhere;
+}
+
+.question button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-deep-700);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (min-width: 56rem) {
+  .question {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+  }
+
+  .question dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.storyCard {
+  display: grid;
+  gap: 0.375rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--v2-mint);
+}
+
+.questions {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.questions th,
+.questions td {
+  padding: 0.75rem 1.5rem 0.75rem 0;
+  border-top: 1px solid var(--color-line-200);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.questions thead th {
+  padding-top: 0;
+  border: 0;
+  color: var(--color-slate-600);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.questions td:first-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 48rem) {
+  .questions,
+  .questions tbody {
+    display: block;
+  }
+
+  /* The column names are still read out. */
+  .questions thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .questions tbody tr {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--color-line-200);
+  }
+
+  .questions tbody th,
+  .questions tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .questions tbody th {
+    font-size: 1.125rem;
+  }
+}
+
 /* ── Month ── */
 .filters {
   display: grid;

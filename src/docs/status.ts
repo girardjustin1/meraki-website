@@ -55,7 +55,7 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Content calendar, January and February 2027',
     status: 'in-review',
-    detail: 'What to post each week on Google, Instagram, Facebook, Nextdoor and Apple Maps, with the channels, the photos to take and the dates to approve by. It needs the owner’s OK on the wording.',
+    detail: 'What to post each week on Google, Instagram, Facebook, Nextdoor and Apple Maps, with the channels, the photos to take and the dates to approve by. January also has a top question each week, answered in a Story or a post. It needs the owner’s OK on the wording.',
     where: 'In the online library since Dec 31, 2026, as a draft. Nothing is posted, and the owner has not approved any wording.',
     links: [
       ['Overview', story(contentCalendar, 'Overview')],

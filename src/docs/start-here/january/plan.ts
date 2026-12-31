@@ -1,4 +1,5 @@
 import { posts, weeks, yelpTasks, yelpText, type Channel, type Post } from '../../reviews/content-calendar/calendar';
+import { sharedOn, storiesOn } from '../../reviews/content-calendar/questions';
 
 /**
  * January 2027: the objectives and what to do each day. The posts come from the content calendar (calendar.ts), so the
@@ -94,6 +95,20 @@ const postTask = (p: Post, name: string): Omit<Task, 'id'> => ({
   day: p.date,
   see: 'See post',
 });
+
+/** January's top questions: a new Story, or the post that answers one, shared to Stories. */
+const storyTasks = (date: string): Omit<Task, 'id'>[] => {
+  const shared = sharedOn(date);
+  const task = (text: string): Omit<Task, 'id'> => ({
+    text,
+    who: ['Justin'],
+    where: 'both',
+    okFirst: true,
+    day: date,
+    see: 'See Story',
+  });
+  return [...storiesOn(date).map((q) => task(`New Story: ${q.question}`)), ...(shared ? [task(`Share the Instagram post to Stories: ${shared.question}`)] : [])];
+};
 
 type Row = [who: Who | 'Front desk' | 'Justin and owner', where: Where, text: string, okFirst?: 'ok first' | false, day?: string];
 const meeting = (about?: string): Row => ['Justin and owner', 'both', `10 AM meeting${about ? `: ${about}` : ''}`];
@@ -191,6 +206,7 @@ const people: Record<Row[0], Who[]> = {
 export const tasksFor = (date: string): Task[] =>
   [
     ...posts.flatMap((p) => (p.date === date && p.channel !== 'apple' ? [postTask(p, names[p.channel])] : [])),
+    ...storyTasks(date),
     ...(rest[Number(date.slice(8))] ?? []).map(([by, where, text, ok, day]): Omit<Task, 'id'> => ({
       text,
       who: people[by],

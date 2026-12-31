@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import '../../../v2/v2.css';
 import { story } from '../../components/links';
 import { channelNames, posts, salonNames, statuses, type Channel, type Post } from './calendar';
+import type { Question } from './questions';
 import s from './calendar.module.css';
 
 export const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');
@@ -76,6 +77,13 @@ export const Wording = ({ post }: { post: Post }) =>
   ) : (
     <p className={s.toCome}>{post.channel === 'journal' ? 'The article isn’t written yet.' : 'Wording to come'}</p>
   );
+
+/** The page on the website with the full answer. Opens the live site in a new tab. */
+export const AnswerPage = ({ question }: { question: Question }) => (
+  <a href={`https://www.merakispainc.com${question.page}`} target="_blank" rel="noopener">
+    merakispainc.com{question.page}
+  </a>
+);
 
 export const salonOf = (post: Post) => salonNames[post.salon];
 export const count = (channel: Channel) => posts.filter((p) => p.channel === channel).length;
