@@ -209,6 +209,16 @@
   grid-column: 1 / -1;
 }
 
+/* The same as a screen's h4, for a page that needs an h2. */
+.tileTitle {
+  margin: 0;
+  color: var(--v2-heading);
+  font-family: var(--v2-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 /* ── Tabs, visits, history ─────────────────────────────── */
 .tabs {
   display: flex;
