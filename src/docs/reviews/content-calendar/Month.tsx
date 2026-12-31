@@ -17,7 +17,8 @@ import {
   type Promotion,
   type YelpTask,
 } from './calendar';
-import { ChannelTag, Photo, Shell, StatusTag, Wording, cx, salonOf } from './Shell';
+import { questionFor, storyOn, type Question } from './questions';
+import { AnswerPage, ChannelTag, Photo, Placeholder, Shell, StatusTag, Wording, cx, salonOf } from './Shell';
 import s from './calendar.module.css';
 
 const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -92,6 +93,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
         {monthWeeks(month).map(({ start, days }) => {
           const week = weeks.find((w) => w.start === start);
           const inMonth = days.filter((d) => d !== null);
+          const question = questionFor(start);
           return (
             <section key={start} className={s.week} aria-label={`${longDate(inMonth[0])} to ${longDate(inMonth.at(-1)!)}`}>
               <h2 className={s.weekHead}>
@@ -101,6 +103,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                   {week && ` · ${week.season}`}
                 </span>
               </h2>
+              {question && shown.includes(question.post) && <QuestionOfTheWeek question={question} open={() => setOpen(question.post.date)} />}
               {promos
                 .filter((p) => p.until && p.date <= inMonth.at(-1)! && p.until >= inMonth[0])
                 .map((p) => (
@@ -170,6 +173,34 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
   );
 }
 
+function QuestionOfTheWeek({ question, open }: { question: Question; open: () => void }) {
+  return (
+    <div className={s.question}>
+      <h3>
+        Question of the week {question.placeholder && <Placeholder />}
+        <strong>{question.question}</strong>
+      </h3>
+      <dl>
+        <div>
+          <dt>The post that answers it</dt>
+          <dd>
+            <button type="button" aria-haspopup="dialog" onClick={open}>
+              {question.post.topic}
+            </button>
+            , {longDate(question.post.date).replace(/ (\d+)$/, '\u00a0$1')}
+          </dd>
+        </div>
+        <div>
+          <dt>The full answer</dt>
+          <dd>
+            <AnswerPage question={question} />
+          </dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
 function DayDialog({
   date,
   list,
@@ -205,6 +236,7 @@ function DayDialog({
     body.current?.scrollTo(0, 0);
   }, [date]);
   const at = days.indexOf(date);
+  const question = storyOn(date);
   return (
     <dialog ref={box} className={s.dialog} aria-labelledby={id} onClose={close} onClick={(e) => e.target === box.current && box.current.close()}>
       <div className={s.sheet}>
@@ -218,6 +250,15 @@ function DayDialog({
           {list.map((p) => (
             <PostCard key={p.channel + p.salon + p.topic} post={p} />
           ))}
+          {question && (
+            <article className={s.storyCard}>
+              <h3>Story: question of the week {question.placeholder && <Placeholder />}</h3>
+              <p className={s.storyQuestion}>{question.question}</p>
+              <p className={s.meta}>
+                Instagram and Facebook Stories · Links to <AnswerPage question={question} />
+              </p>
+            </article>
+          )}
           {yelp.map((t) => (
             <article key={t.text} className={s.choreCard}>
               <h3>{yelpText(t)}</h3>

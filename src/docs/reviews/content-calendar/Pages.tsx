@@ -18,7 +18,8 @@ import {
   type Salon,
   type Verdict,
 } from './calendar';
-import { ChannelTag, Photo, Section, Shell, Wording, count, cx, pageLink, salonOf } from './Shell';
+import { questions } from './questions';
+import { AnswerPage, ChannelTag, Photo, Placeholder, Section, Shell, Wording, count, cx, pageLink, salonOf } from './Shell';
 import s from './calendar.module.css';
 
 const short = (date: string) => format(date, { month: 'short', day: 'numeric' });
@@ -81,6 +82,39 @@ export function Overview() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section title="January’s top questions" note="What people ask in search, one each week. A post answers it, a Story asks it, and the page has the full answer.">
+        {/* On a phone each row stacks, so the roles keep it a table for screen readers. */}
+        <table className={s.questions} role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              {['Week', 'Question', 'Post', 'Page'].map((name) => (
+                <th key={name} role="columnheader" scope="col">
+                  {name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {questions.map((q) => (
+              <tr key={q.week} role="row">
+                <td role="cell">
+                  {short(q.week)} to {format(addDays(q.week, 6), { day: 'numeric' })}
+                </td>
+                <th role="rowheader" scope="row">
+                  {q.question} {q.placeholder && <Placeholder />}
+                </th>
+                <td role="cell">
+                  {q.post.topic}, {short(q.post.date)}
+                </td>
+                <td role="cell">
+                  <AnswerPage question={q} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Section>
 
       <Section title="Where the promotions fall" note="Placeholders beside the planned posts. They aren’t counted above, and the details come after the owner’s OK.">
