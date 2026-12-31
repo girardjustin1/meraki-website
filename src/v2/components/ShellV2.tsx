@@ -246,14 +246,21 @@ function MobileBar({ location, booking, action }: { location?: LocationSlug; boo
   );
 }
 
+/**
+ * A picture for a CSS variable. The browser reads a relative address in a variable from the stylesheet's folder, not
+ * the page's. The website's addresses start with "/", so they are left as they are; the published Storybook's start
+ * with "./" and are made complete here (Dec 31, 2026).
+ */
+const cssUrl = (src: string) => `url(${src.startsWith('.') ? new URL(src, document.baseURI).href : src})`;
+
 function ClosingCta({ title, location, action }: { title: string; location?: LocationSlug; action?: ReactNode }) {
   // Painted look: a still lake at dusk behind the card. Photo look: the earlier marble texture.
   const scenic = LOOK === 'painted';
   const scene = painted('scenery/lake-band');
   // A phone gets the 1200 px copy of the scene (Dec 8, 2026): it is on every page, and the full strip is 2400 px wide.
   const style = scenic
-    ? ({ '--closing-image': `url(${scene.src})`, '--closing-image-small': `url(${variantPath(scene.src, 1200)})` } as CSSProperties)
-    : ({ '--closing-image': `url(${asset('/images/nov15/marble.svg')})` } as CSSProperties);
+    ? ({ '--closing-image': cssUrl(scene.src), '--closing-image-small': cssUrl(variantPath(scene.src, 1200)) } as CSSProperties)
+    : ({ '--closing-image': cssUrl(asset('/images/nov15/marble.svg')) } as CSSProperties);
   return (
     <section
       className={scenic ? `${s.closing} ${s.closingScene}` : s.closing}
