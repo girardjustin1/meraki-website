@@ -4,7 +4,7 @@ import { HomeV2, homeHero } from '../v2/templates/HomeV2';
 import { site } from '../data/site';
 import { locations } from '../data/locations';
 import { getLiveArticles } from '../lib/journal';
-import { webSiteSchema } from '../lib/seo';
+import { homePageSchema, webSiteSchema } from '../lib/seo';
 import { heroPreload } from '../v2/components/sections';
 import { salonSchema } from '../v2/data/salonSchema';
 import { locationsV2 } from '../v2/data/site';
@@ -12,6 +12,8 @@ import { locationsV2 } from '../v2/data/site';
 // Only published articles (JOURNAL_LAUNCH in src/config/launch.mjs); none while the journal is hidden.
 const articles = await getLiveArticles();
 const origin = Astro.site!.origin;
+// The picture for a shared link and for Google's result: a real photo of the salon, already on the page (Dec 31, 2026).
+const searchPhoto = locationsV2[0].photos[0];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -30,11 +32,12 @@ const jsonLd = [
     subOrganization: locations.map((l) => ({ '@id': `${origin}/locations/${l.slug}/#business` })),
   },
   webSiteSchema(origin),
+  homePageSchema(searchPhoto, origin),
   // Both salons, the same nodes (and @id) as their location pages.
   ...locationsV2.map((l) => salonSchema(l, origin)),
 ];
 ---
 
-<BaseLayout title={site.name} description={site.description} jsonLd={jsonLd} preloadImage={heroPreload(homeHero.right)}>
+<BaseLayout title={site.name} description={site.description} image={searchPhoto.src} jsonLd={jsonLd} preloadImage={heroPreload(homeHero.right)}>
   <HomeV2 articles={articles} />
 </BaseLayout>

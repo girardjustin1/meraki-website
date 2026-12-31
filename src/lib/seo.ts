@@ -4,6 +4,7 @@
  * values the owner has confirmed; keep these in sync with visible page content.
  */
 import { site } from '../data/site';
+import type { SiteImage } from '../data/images';
 import type { Location } from '../data/locations';
 import type { Service } from '../data/services';
 import { jobDescriptionHtml, type Job } from '../data/jobs';
@@ -32,6 +33,23 @@ export function webSiteSchema(origin: string): JsonLd {
     alternateName: ['Meraki Spa Inc.'],
     url: abs(origin, '/'),
     publisher: { '@id': abs(origin, '/#organization') },
+  };
+}
+
+/**
+ * The home page's WebPage block (Dec 31, 2026). It names the picture Google may show beside the search result
+ * (primaryImageOfPage; the page's og:image names the same file). Google still picks the picture itself, and asks
+ * for a real, relevant one: no logo, no text and nothing generic. The image must be on the page.
+ */
+export function homePageSchema(image: SiteImage, origin: string): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': abs(origin, '/#webpage'),
+    url: abs(origin, '/'),
+    isPartOf: { '@id': abs(origin, '/#website') },
+    about: { '@id': abs(origin, '/#organization') },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(origin, image.src), width: image.width, height: image.height, caption: image.alt },
   };
 }
 
