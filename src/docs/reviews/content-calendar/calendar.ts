@@ -195,7 +195,9 @@ const plan: Post[] = [
     photoAt: 'lynnfield',
   }),
   social('2027-01-26', 'Reel', 'Which manicure to choose', 'A few seconds of each manicure.'),
-  social('2027-01-28', 'Carousel', 'First wax: what to know', 'Warm wax, clean wooden sticks and folded towels. No body photos.'),
+  social('2027-01-28', 'Carousel', 'First wax: what to know', 'Warm wax, clean wooden sticks and folded towels. No body photos.', {
+    checks: ['If this post moves, change “mid-February”: it’s two to three weeks after the post goes up.'],
+  }),
   social('2027-01-30', 'Photo', 'A client review', 'The Newburyport polish wall. Already on the website.', {
     image: polishWall,
     checks: ['The client quote needs the owner’s OK.'],

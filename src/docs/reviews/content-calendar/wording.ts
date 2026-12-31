@@ -4,6 +4,8 @@
  */
 export interface Words {
   text: string;
+  /** Google: the wording to use if Google turns the first one down. */
+  backup?: string;
   /** A carousel's slides, in order. */
   slides?: string[];
   /** Where the Google button goes. The end of the address shows which post a visit came from. */
@@ -79,7 +81,7 @@ export const wording: Record<string, Words> = {
     photo: 'A different Gel X set, done in Lynnfield, in another shape.',
   },
   'social 2027-01-19': {
-    text: 'Short and round, or long and almond?\n\nWith Gel X, you choose the length and shape at your visit. Soft-gel tips are bonded to your natural nails with gel and cured under an LED lamp. Gel color is included.\n\nA full set is $90 at both salons. Tell us your shape in the comments.',
+    text: 'How much do Gel X nails cost?\n\nA full set is $90 with gel color included, and a refill is $80. Prices are the same at both our Newburyport and Lynnfield salons.\n\nYou choose the length and shape at your visit. Soft-gel tips are bonded to your natural nails with gel and cured under an LED lamp.\n\nShort and round, or long and almond? Tell us in the comments.',
     photo: 'Tips being sized, shaped and cured, ending on the finished set. Name the shapes that are really in the video.',
   },
   'social 2027-01-21': {
@@ -98,7 +100,9 @@ export const wording: Record<string, Words> = {
     photo: 'One finished Gel X set, hands relaxed, plain background. Name the salon in the location tag.',
   },
   'google 2027-01-25': {
-    text: 'Brazilian wax in Newburyport, $70, in a private room and with no double-dipping. First time? Let the hair grow to about a quarter of an inch, roughly the length of a grain of rice. Tell us when you arrive, and we’ll explain each step before we start.',
+    text: 'Brazilian wax in Newburyport? Let the hair grow to about a quarter of an inch first, roughly the length of a grain of rice. A Brazilian is $70, in a private room and with no double-dipping. First time? Tell us when you arrive, and we’ll explain each step before we start.',
+    backup:
+      'Waxing in Newburyport? Let the hair grow to about a quarter of an inch first. We wax brows, face, body and bikini, with no double-dipping. Bikini and Brazilian waxing is done in a private room. First time? Tell us when you arrive, and we’ll explain each step before we start.',
     link: 'https://www.merakispainc.com/book/?location=newburyport&service=bikini-brazilian-waxing&utm_source=google&utm_medium=organic&utm_campaign=gbp-post-newburyport&utm_content=brazilian-wax',
     photo: 'Warm wax, clean wooden sticks and folded towels, with no person in it. Not the photo used on January 28.',
   },
@@ -117,12 +121,12 @@ export const wording: Record<string, Words> = {
   },
   'social 2027-01-28': {
     slides: [
-      'First wax? Start here.',
-      'Let the hair grow to about a quarter of an inch. After shaving, that usually takes two to three weeks.',
-      'Come with clean, dry skin. Skip lotion and oil that day.',
-      'Tell us it’s your first time. We’ll explain each step before we start.',
+      'How long does hair have to be to wax?',
+      'About a quarter of an inch, roughly the length of a grain of rice.',
+      'Do you shave? Stop now, and book your wax for two to three weeks from today.',
+      'On the day, come with clean, dry skin and skip lotion and oil. First wax? Tell us, and we’ll explain each step.',
     ],
-    text: 'Thinking about your first wax? Three things to know before you come in.\n\nIf you use retinol or acne medication, please tell us before your appointment.\n\nWaxing is on the menu at both our Newburyport and Lynnfield salons. Save this for later.',
+    text: 'How long does hair have to be to wax? About a quarter of an inch.\n\nAfter shaving, that usually takes two to three weeks. If you stop shaving today, that’s about mid-February. Go by the length, not the date.\n\nIf you use retinol or acne medication, please tell us before your appointment.\n\nWaxing is on the menu at both our Newburyport and Lynnfield salons. For the full guide, visit the journal at merakispainc.com.',
     photo: 'Warm wax, clean wooden sticks and folded towels. No body photos.',
   },
   'social 2027-01-30': {

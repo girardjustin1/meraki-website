@@ -1,5 +1,6 @@
 import {
   approvals,
+  channelNames,
   channelPlan,
   format,
   addDays,
@@ -19,7 +20,7 @@ import {
   type Verdict,
 } from './calendar';
 import { questions } from './questions';
-import { AnswerPage, ChannelTag, Photo, Placeholder, Section, Shell, Wording, count, cx, pageLink, salonOf } from './Shell';
+import { AnswerPage, ChannelTag, Photo, Section, Shell, Wording, count, cx, pageLink, salonOf } from './Shell';
 import s from './calendar.module.css';
 
 const short = (date: string) => format(date, { month: 'short', day: 'numeric' });
@@ -84,12 +85,15 @@ export function Overview() {
         </ol>
       </Section>
 
-      <Section title="January’s top questions" note="What people ask in search, one each week. A post answers it, a Story asks it, and the page has the full answer.">
+      <Section
+        title="January’s top questions"
+        note="What people ask in search. Each one is answered in a Story or a post, and the page has the full answer. The new Stories aren’t counted as posts. All of the wording is a draft until the owner OKs it."
+      >
         {/* On a phone each row stacks, so the roles keep it a table for screen readers. */}
         <table className={s.questions} role="table">
           <thead role="rowgroup">
             <tr role="row">
-              {['Week', 'Question', 'Post', 'Page'].map((name) => (
+              {['Week', 'Question', 'Where we answer it', 'Page'].map((name) => (
                 <th key={name} role="columnheader" scope="col">
                   {name}
                 </th>
@@ -98,16 +102,15 @@ export function Overview() {
           </thead>
           <tbody role="rowgroup">
             {questions.map((q) => (
-              <tr key={q.week} role="row">
+              <tr key={q.question} role="row">
                 <td role="cell">
                   {short(q.week)} to {format(addDays(q.week, 6), { day: 'numeric' })}
+                  {q.extra && ', extra'}
                 </td>
                 <th role="rowheader" scope="row">
-                  {q.question} {q.placeholder && <Placeholder />}
+                  {q.question}
                 </th>
-                <td role="cell">
-                  {q.post.topic}, {short(q.post.date)}
-                </td>
+                <td role="cell">{q.story ? `New Story, ${short(q.story)}` : q.posts.map((p) => `${channelNames[p.channel]}, ${short(p.date)}`).join('; ')}</td>
                 <td role="cell">
                   <AnswerPage question={q} />
                 </td>

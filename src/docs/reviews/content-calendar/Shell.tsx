@@ -78,9 +78,6 @@ export const Wording = ({ post }: { post: Post }) =>
     <p className={s.toCome}>{post.channel === 'journal' ? 'The article isn’t written yet.' : 'Wording to come'}</p>
   );
 
-/** Marks wording, a post or a page that is only there to show the layout. */
-export const Placeholder = () => <span className={s.placeholder}>Placeholder</span>;
-
 /** The page on the website with the full answer. Opens the live site in a new tab. */
 export const AnswerPage = ({ question }: { question: Question }) => (
   <a href={`https://www.merakispainc.com${question.page}`} target="_blank" rel="noopener">
