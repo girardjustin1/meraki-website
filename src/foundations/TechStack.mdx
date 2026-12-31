@@ -52,6 +52,6 @@ npm run build-storybook  # static Storybook into storybook-static/
 
 ## Not decided yet
 
-- **Booking platform.** Today every *Book* button goes to Meevo online booking. A custom flow depends on API access (see Pages → Book).
+- **Booking platform.** Today the *Book* buttons lead to Meevo online booking. A booking flow of our own would need a connection to the booking system, and we haven’t tested one (see Pages → Book).
 - **Domain and hosting account.** Vercel is configured (`vercel.json`); the launch switch is `SITE_ENV` (see `src/config/launch.mjs`). Staging builds are noindex; only `SITE_ENV=production` publishes to www.merakispainc.com.
 - **AI crawler policy.** `robots.txt` currently allows all crawlers. Confirm with Meraki.
