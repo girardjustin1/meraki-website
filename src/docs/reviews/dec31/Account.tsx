@@ -448,7 +448,7 @@ export const ClientAccount = () => (
     <Section title="Before anyone builds this">
       <ul className={s.beforeList}>
         <li>
-          <strong>Meevo’s connection.</strong> It needs approval and setup, and nothing has been tried yet.
+          <strong>A connection to the booking system.</strong> We haven’t tested one.
         </li>
         <li>
           <strong>Two logins.</strong> Booking would keep its own login, so clients might sign in twice.

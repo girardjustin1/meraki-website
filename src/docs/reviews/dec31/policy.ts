@@ -411,7 +411,7 @@ export const fullProfile: PolicySection[] = [
         mark: 'New',
       },
       {
-        text: '**Points and offers for sharing.** We may offer Client Rewards points, or something else, for adding some of the optional details. We’ll show you which details count, and what you’ll get, before you add them. It’s always your choice, and not sharing never affects your booking or your service.',
+        text: '**Points and offers for sharing.** We may offer Client Rewards points, or something else, for filling in some or all of your profile. We’ll show you which steps count, and what you’ll get, before you start. It’s always your choice, and not sharing never affects your booking or your service.',
         mark: 'New',
         confirm: true,
       },

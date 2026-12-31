@@ -57,6 +57,8 @@ export interface Answers {
   coming: string[];
   byEmail: boolean;
   byText: boolean;
+  /** Finished without giving a detail. It counts, but it's never shown to staff or added to the totals. */
+  none: StepKey[];
 }
 export const blank: Answers = {
   name: '',
@@ -76,6 +78,7 @@ export const blank: Answers = {
   coming: [],
   byEmail: false,
   byText: false,
+  none: [],
 };
 /** Sam again, from the rewards account. The accounts are invented: each has "sample" in its name. */
 export const samAnswers: Answers = {
@@ -96,6 +99,7 @@ export const samAnswers: Answers = {
   coming: ['A wedding'],
   byEmail: true,
   byText: false,
+  none: [],
 };
 
 export interface ProfileStep {
@@ -147,6 +151,7 @@ export const coupon = '$5 off';
 /** The same size as the other bonuses in Client Rewards, and worth about $5. */
 export const bonus = 50;
 
+/** The step holds a detail, so there's something to show. */
 export const isDone = (key: StepKey, a: Answers): boolean =>
   ({
     you: Boolean(a.name),
@@ -158,9 +163,12 @@ export const isDone = (key: StepKey, a: Answers): boolean =>
     story: Boolean(a.found || a.coming.length),
     contact: true,
   })[key];
+/** Every step can be finished without giving a personal detail. */
+export const isFinished = (key: StepKey, a: Answers) => isDone(key, a) || a.none.includes(key);
+export const instead: Partial<Record<StepKey, string>> = { town: 'I’d rather not say', social: 'I’d rather not add one', inspires: 'No one comes to mind' };
 const counted = steps.filter((step) => step.points);
-export const earned = (a: Answers) => counted.filter((step) => isDone(step.key, a)).length * each;
-export const left = (a: Answers) => counted.filter((step) => !isDone(step.key, a));
+export const earned = (a: Answers) => counted.filter((step) => isFinished(step.key, a)).length * each;
+export const left = (a: Answers) => counted.filter((step) => !isFinished(step.key, a));
 /** “Soft pink and red”. Only the first keeps its capital. */
 export const list = (items: string[], between = items.length === 2 ? ' and ' : ', ') => items.map((item, i) => (i ? item[0].toLowerCase() + item.slice(1) : item)).join(between);
 
