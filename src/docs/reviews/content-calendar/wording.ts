@@ -26,11 +26,11 @@ export const wording: Record<string, Words> = {
     link: 'https://www.merakispainc.com/book/?location=lynnfield&service=signature-pedicure&utm_source=google&utm_medium=organic&utm_campaign=gbp-post-lynnfield&utm_content=new-year-pedicure',
   },
   'social 2027-01-05': {
-    text: 'Your first pedicure of 2027.\n\nHere’s what goes into a Signature Pedicure: a warm soak, nail and cuticle care, an orange scrub, a callus buff and a massage, then polish in the color you choose.\n\nAt both our Newburyport and Lynnfield salons. Book from the link in our bio.',
+    text: 'Your first pedicure of 2027.\n\nHere’s what goes into a Signature Pedicure: a warm soak, nail and cuticle care, an orange scrub, a callus buff and a massage, then polish in the color you choose.\n\nAt both our Newburyport and Lynnfield salons. Reserve your experience through the link in our bio.',
     photo: 'One Signature Pedicure from soak to polish, 10 to 15 seconds, feet and hands only.',
   },
   'nextdoor 2027-01-06': {
-    text: 'Hello, neighbors. If you’re coming to see us for the first time, here’s a tip: the doors in our plaza don’t show suite numbers, so look for Meraki on the door. You can park anywhere in the lot.\n\nWe’re a nail salon at 25 Storey Ave in Newburyport, open seven days, and until 7 PM on weekdays. Walk-ins are welcome. If you have a day and time in mind, it’s best to book ahead.',
+    text: 'Hello, neighbors. If you’re coming to see us for the first time, here’s a tip: the doors in our plaza don’t show suite numbers, so look for Meraki on the door. You can park anywhere in the lot.\n\nWe’re a nail salon at 25 Storey Ave in Newburyport, open seven days, and until 7 PM on weekdays. If you have a day and time in mind, it’s best to book ahead.',
     photo: 'The Newburyport door with the Meraki name showing.',
   },
   'social 2027-01-07': {
@@ -50,7 +50,7 @@ export const wording: Record<string, Words> = {
     link: 'https://www.merakispainc.com/book/?location=lynnfield&service=facials&utm_source=google&utm_medium=organic&utm_campaign=gbp-post-lynnfield&utm_content=facials-hydrafacials',
   },
   'social 2027-01-12': {
-    text: 'First time here? This is how to find us.\n\nNewburyport: 25 Storey Ave. Park anywhere in the plaza lot, then look for Meraki on the door.\n\nLynnfield: 28 Broadway, on Route 1 South, next to Nova Adventure Park. Parking is free for guests.\n\nSave this for your first visit.',
+    text: 'First time here? This is how to find us.\n\nNewburyport: 25 Storey Ave. Park anywhere in the plaza lot, then look for Meraki on the door.\n\nLynnfield: 28 Broadway, on Route 1 South, next to Nova Adventure Park. Complimentary parking for guests.\n\nSave this for your first visit.',
     photo: 'Walking from the car to the door at each salon, a few seconds each. In Lynnfield, film Meraki’s own parking and door.',
   },
   'social 2027-01-14': {
@@ -61,11 +61,11 @@ export const wording: Record<string, Words> = {
       'Tell us about any allergies or health conditions before we start.',
       'Sit back. Your time is reserved just for you.',
     ],
-    text: 'New to Meraki Spa? Here’s how a first visit goes.\n\nTools are individually packaged, sealed and sterilized in a medical-grade autoclave. Files and buffers are used once, then thrown away.\n\nBook from the link in our bio.',
+    text: 'New to Meraki Spa? Here’s how a first visit goes.\n\nTools are individually packaged, sealed and sterilized in a medical-grade autoclave. Files and buffers are used once, then thrown away.\n\nReserve your experience through the link in our bio.',
     photo: 'The front desk, the polish wall, a sealed tool pouch and a manicure in progress, one for each slide after the first.',
   },
   'social 2027-01-16': {
-    text: 'Facials and HydraFacials, at our Lynnfield salon only.\n\nChoose from six facials, starting with a 25-minute Express Facial, or book a Signature or Platinum HydraFacial.\n\nOur esthetician’s appointments are limited each week, so book ahead from the link in our bio.',
+    text: 'Facials and HydraFacials, in Lynnfield only.\n\nChoose from six facials, starting with a 25-minute Express Facial, or book a Signature or Platinum HydraFacial.\n\nOur esthetician’s appointments are limited each week, so plan ahead. Reserve your experience through the link in our bio.',
     photo: 'The Lynnfield treatment room, made up and ready, with no client in it.',
   },
   'google 2027-01-18': {
@@ -74,7 +74,7 @@ export const wording: Record<string, Words> = {
     photo: 'One finished Gel X set done in Newburyport, close up.',
   },
   'google 2027-01-19': {
-    text: 'Gel X nails in Lynnfield, as long or as short as you like. Choose your length and shape at your visit, and your technician can help you decide. A full set is $90 with gel color. When your nails grow out, book a refill instead of a new set. Parking is free for guests.',
+    text: 'Gel X nails in Lynnfield, as long or as short as you like. Choose your length and shape at your visit, and your technician can help you decide. A full set is $90 with gel color. When your nails grow out, book a refill instead of a new set. Complimentary parking for guests.',
     link: 'https://www.merakispainc.com/book/?location=lynnfield&service=gel-x-full-set&utm_source=google&utm_medium=organic&utm_campaign=gbp-post-lynnfield&utm_content=gel-x-jan',
     photo: 'A different Gel X set, done in Lynnfield, in another shape.',
   },
@@ -112,7 +112,7 @@ export const wording: Record<string, Words> = {
     photo: 'A few seconds of each manicure, with its name on the screen.',
   },
   'nextdoor 2027-01-27': {
-    text: 'Hello from your neighbors at 28 Broadway. We’re the nail salon on Route 1 South, next to Nova Adventure Park, and parking is free for guests.\n\nIf you’ve been meaning to stop in, we do manicures, pedicures, lashes and waxing, plus facials, which we offer only in Lynnfield. We’re open seven days, and walk-ins are welcome. If you have a time in mind, booking ahead is best.',
+    text: 'Hello from your neighbors at 28 Broadway. We’re the nail salon on Route 1 South, next to Nova Adventure Park, and parking is complimentary for guests.\n\nIf you’ve been meaning to stop in, we do manicures, pedicures, lashes and waxing, plus facials, which we offer only in Lynnfield. We’re open seven days. If you have a day and time in mind, booking ahead is best.',
     photo: 'The front of the Lynnfield salon.',
   },
   'social 2027-01-28': {
@@ -126,13 +126,13 @@ export const wording: Record<string, Words> = {
     photo: 'Warm wax, clean wooden sticks and folded towels. No body photos.',
   },
   'social 2027-01-30': {
-    text: 'From our Google reviews:\n\n“All of the technicians take their time, are highly skilled and very helpful. I have been to both locations and they are so clean and have a huge assortment of polish colors as well as options.”\n\nLaura D., October 2024\n\nThank you, Laura. Book your next visit from the link in our bio.',
+    text: 'From our Google reviews:\n\n“All of the technicians take their time, are highly skilled and very helpful. I have been to both locations and they are so clean and have a huge assortment of polish colors as well as options.”\n\nLaura D., October 2024\n\nThank you, Laura. Reserve your experience through the link in our bio.',
     photo: 'The polish wall at either salon.',
   },
   'google 2027-02-01': {
-    text: 'Valentine’s nails in Newburyport: a red or pink gel manicure, a French finish, or nail art on a nail or two. Bring a photo of the look you want, so we can agree on the shape, color and design. Valentine’s Day is a Sunday this year, and spots fill quickly, so book ahead.',
+    text: 'Valentine’s nails in Newburyport: a gel manicure in a classic red, a soft pink or the color you choose. It’s $45, and the gel is cured before you leave. Have a shade in mind? Bring a photo. Valentine’s Day is a Sunday this year, and spots fill quickly, so book ahead.',
     link: 'https://www.merakispainc.com/book/?location=newburyport&service=nails-and-pedicures&utm_source=google&utm_medium=organic&utm_campaign=gbp-post-newburyport&utm_content=valentines-nails',
-    photo: 'A real Valentine’s or red set done in Newburyport.',
+    photo: 'A real red or pink gel manicure done in Newburyport, one color, no design.',
   },
   'google 2027-02-02': {
     text: 'Valentine’s nails in Lynnfield: choose a gel manicure, dip powder or a Gel X set, then add a French finish or nail art. We’re open Saturday, February 13, from 9 AM to 6 PM, and Sunday, February 14, from 10 AM to 5 PM. Book early to get the time you’d like.',
@@ -140,7 +140,7 @@ export const wording: Record<string, Words> = {
     photo: 'A different set from the Newburyport post, done in Lynnfield.',
   },
   'social 2027-02-02': {
-    text: 'Three looks for Valentine’s Day.\n\n1. Red gel, short and simple\n2. A French finish\n3. A little nail art\n\nWhich one is yours? Tell us 1, 2 or 3.',
+    text: 'Three looks for Valentine’s Day.\n\n1. Red gel, short and simple\n2. A soft pink\n3. A longer Gel X set\n\nWhich one is yours? Tell us 1, 2 or 3.',
     photo: 'Three finished sets, a few seconds each, numbered on the screen.',
   },
   'nextdoor 2027-02-03': {
@@ -148,12 +148,12 @@ export const wording: Record<string, Words> = {
     photo: 'A finished Valentine’s set done in Newburyport.',
   },
   'social 2027-02-04': {
-    text: 'Valentine’s Day is a Sunday this year.\n\nIf you’d like your nails done for the weekend, book early. Spots fill quickly.\n\nWe’re open Saturday, February 13, from 9 to 6, and Sunday, February 14, from 10 to 5, at both salons. Book from the link in our bio.',
+    text: 'Valentine’s Day is a Sunday this year.\n\nIf you’d like your nails done for the weekend, book early. Spots fill quickly.\n\nWe’re open Saturday, February 13, from 9 to 6, and Sunday, February 14, from 10 to 5, at both salons. Reserve your experience through the link in our bio.',
     photo: 'A red or pink polish bottle beside a finished hand.',
   },
   'social 2027-02-06': {
-    text: 'Have a photo of nails you love? Bring it.\n\nIt’s the fastest way to agree on the shape, the color and any design time. Nail art is priced separately, and we’ll confirm the price with you before we start.\n\nSave a few ideas now, and show us at your visit.',
-    photo: 'A client’s phone with a nail photo on the table, beside the matching finished set. Both are Meraki’s own work.',
+    text: 'Have a photo of nails you love? Bring it.\n\nIt’s the fastest way to agree on the shape and the color. If you’d like any extras, we’ll confirm the price with you before we start.\n\nSave a few ideas now, and show us at your visit.',
+    photo: 'A client’s phone with a nail photo, beside the matching finished set, one color, no design. Both are Meraki’s own work.',
   },
   'google 2027-02-08': {
     text: 'Lash extensions in Newburyport, in three sets: classic for a natural look, light volume for soft fullness, and Russian volume for the fullest look. Full sets start at $175, and any of the three is a good place to start. Come with clean lashes and no mascara.',
@@ -161,7 +161,7 @@ export const wording: Record<string, Words> = {
     photo: 'A real lash set done at Meraki, close up, no filter.',
   },
   'google 2027-02-09': {
-    text: 'First visit to a nail salon in Lynnfield? Come 15 minutes early to check in and choose your color. Tell us about any allergies before we start, and we’ll confirm the price of any extras with you first. We’re on Route 1 South, next to Nova Adventure Park. Parking is free for guests.',
+    text: 'First visit to a nail salon in Lynnfield? Come 15 minutes early to check in and choose your color. Tell us about any allergies before we start, and we’ll confirm the price of any extras with you first. We’re on Route 1 South, next to Nova Adventure Park. Complimentary parking for guests.',
     link: 'https://www.merakispainc.com/book/?location=lynnfield&utm_source=google&utm_medium=organic&utm_campaign=gbp-post-lynnfield&utm_content=what-to-expect',
     photo: 'The Lynnfield front desk or nail stations, clean and bright, with no faces.',
   },
@@ -170,16 +170,16 @@ export const wording: Record<string, Words> = {
     photo: 'The three finished sets, one after another, each with its name on the screen.',
   },
   'social 2027-02-11': {
-    text: 'Not sure what they’d like? Let them choose.\n\nA Meraki gift card is good for any service on our menu, at either salon. Buy it online and send it by email in minutes.\n\nThe link is in our bio.',
+    text: 'Not sure what they’d like? Let them choose.\n\nA Meraki gift card is good for any service on our menu, at either salon. Buy it online and send it in minutes.\n\nThe link is in our bio.',
     photo: 'A real gift card with a finished manicure beside it.',
   },
   'nextdoor 2027-02-12': {
-    text: 'Home for school vacation week? We’re open our regular hours at 28 Broadway in Lynnfield, including Presidents’ Day: 9:30 AM to 7 PM, Monday to Friday.\n\nKids are welcome too. Our junior and mini menu has manicures, pedicures and polish, with no minimum age. We recommend that a parent or guardian stays with them. Parking is free for guests.',
+    text: 'Home for school vacation week? We’re open our regular hours at 28 Broadway in Lynnfield, including Presidents’ Day: 9:30 AM to 7 PM, Monday to Friday.\n\nKids are welcome too. Our junior and mini menu has manicures, pedicures and polish, with no minimum age. We recommend that a parent or guardian stays with them. Complimentary parking for guests.',
     photo: 'A child’s finished polish, hands only, with a parent’s OK.',
   },
   'social 2027-02-13': {
-    text: 'A few Valentine’s nails from this week.\n\nReds, pinks and a little nail art, all done at our Newburyport and Lynnfield salons.\n\nSend this to the friend who’d pick the red.',
-    photo: 'Three or four real sets finished that week.',
+    text: 'A few Valentine’s nails from this week.\n\nReds and pinks, all done at our Newburyport and Lynnfield salons.\n\nSend this to the friend who’d pick the red.',
+    photo: 'Three or four real sets finished that week, with no nail art.',
   },
   'google 2027-02-15': {
     text: 'Gel pedicure in Newburyport, ready for your trip: pick a color, and the gel is cured before you leave, so there’s no drying time. It’s $65. Prefer regular polish? A Signature Pedicure comes with a warm soak, an orange scrub, a callus buff and a massage.',
@@ -192,7 +192,7 @@ export const wording: Record<string, Words> = {
     photo: 'A finished gel pedicure done in Lynnfield, in a different color.',
   },
   'social 2027-02-16': {
-    text: 'Sandals in your suitcase? Start with your toes.\n\nWith a Gel Pedicure, the gel is cured before you leave, so there’s no drying time.\n\nGel Pedicures are $65 at both our Newburyport and Lynnfield salons. Book from the link in our bio.',
+    text: 'Sandals in your suitcase? Start with your toes.\n\nWith a Gel Pedicure, the gel is cured before you leave, so there’s no drying time.\n\nGel Pedicures are $65 at both our Newburyport and Lynnfield salons. Reserve your experience through the link in our bio.',
     photo: 'Gel polish going on and curing under the lamp, ending on the finished toes.',
   },
   'social 2027-02-18': {
@@ -221,7 +221,7 @@ export const wording: Record<string, Words> = {
     photo: 'One real brow lamination done in Lynnfield, brows only, no filter.',
   },
   'social 2027-02-23': {
-    text: 'Brow lamination, at our Lynnfield salon only.\n\nWe set your brow hairs in a brushed-up shape, so your brows look fuller and more even. It works with your own hairs, and the shape lasts about six to eight weeks.\n\nIt’s $80. Book Lynnfield from the link in our bio.',
+    text: 'Brow lamination, in Lynnfield only.\n\nWe set your brow hairs in a brushed-up shape, so your brows look fuller and more even. It works with your own hairs, and the shape lasts about six to eight weeks.\n\nIt’s $80. Reserve your experience through the link in our bio.',
     photo: 'Brows before, during and after, same light and angle, client’s OK on file.',
   },
   'social 2027-02-25': {
@@ -249,7 +249,7 @@ export const wording: Record<string, Words> = {
   },
   'apple 2027-02-01 newburyport': {
     heading: 'Valentine’s nails in Newburyport',
-    text: 'A red or pink gel manicure, a French finish, or nail art on a nail or two. Bring a photo of the look you want.',
+    text: 'A gel manicure in red, pink or the color you choose, cured before you leave. Have a shade in mind? Bring a photo.',
     link: 'https://www.merakispainc.com/book/?location=newburyport',
     photo: 'A real red gel manicure done in Newburyport. One or two hands, plain background.',
     alt: 'Red gel manicure done at Meraki Spa in Newburyport',

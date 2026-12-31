@@ -294,11 +294,11 @@ export const setupChecklist: ChecklistSection[] = [
       },
       {
         id: 'meevo-api',
-        title: 'Ask Meevo about API or integration access',
-        detail: 'Needed only if the new site should show live availability or book in place. Decides whether we keep linking to Meevo or build deeper.',
+        title: 'Connection to the booking system',
+        detail: 'Needed only if the site should show open times or take bookings itself. For now, guests finish booking on Meevo.',
         owner: 'Together',
         status: 'todo',
-        how: 'Meraki asks its Meevo account rep about developer/API access; Justin joins the call.',
+        how: 'Decide later. We haven’t tested a connection.',
       },
       {
         id: 'sms',

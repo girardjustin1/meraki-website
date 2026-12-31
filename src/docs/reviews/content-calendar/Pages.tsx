@@ -92,7 +92,7 @@ export function Overview() {
                 {p.until && ` to ${format(p.until, { day: 'numeric' })}`}
               </dt>
               <dd>
-                {p.name}. <span className={s.note}>{p.inSalons ? 'In the salons only, not a post.' : `${p.where}. ${promotionStatus(p)}.`}</span>
+                {p.name.replace(/\.$/, '')}. <span className={s.note}>{p.inSalons ? 'In the salons only, not a post.' : `${p.where}. ${promotionStatus(p)}.`}</span>
               </dd>
             </div>
           ))}
