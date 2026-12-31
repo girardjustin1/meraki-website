@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Dec 31 · Home page photo" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Dec 31, 2026"
+  title={
+    <>
+      A real photo <em>for Google to show</em>
+    </>
+  }
+  lead="Google can show a small photo beside a search result. The home page now suggests a real photo of the Lynnfield salon. Until now it suggested an illustration."
+  chips={['Dec 31, 2026', 'No new words', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>
+        Where it stands
+      </Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| Where                              | Today                                               | New                                                          | See it                                                                                              |
+| ---------------------------------- | --------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| The photo for Google and for links | The swan illustration                               | The Lynnfield manicure bar, a photo already on the home page | [The photo and its crops](?path=/story/prototypes-nov-15-2026-·-new-site-home--search-photo-dec-31) |
+| The search-engine data             | Named no main picture                               | Names the same photo                                         | On the same page                                                                                    |
+| This library                       | The lake behind the closing band was missing online | It loads. The website always showed it correctly             | The foot of any page                                                                                |
+
+</DocTable>
+
+The words and pictures guests see on the home page stay the same.
+
+## An option: the photo under the hero
+
+A real photo near the top may help Google choose it, and shows guests the salon sooner. The hero stays as it is. The section further down shows a second photo of the same salon, so nothing appears twice. The service tiles move down by the height of the photo.
+
+It is switched off, so it can wait or be left out. [Computer](?path=/story/prototypes-nov-15-2026-·-new-site-home--photo-band-dec-31), [phone](?path=/story/prototypes-nov-15-2026-·-new-site-home--photo-band-mobile-dec-31).
+
+<Callout title="Google decides">These are suggestions. Google picks the picture itself, and may show another one or none.</Callout>
+
+</Page>
