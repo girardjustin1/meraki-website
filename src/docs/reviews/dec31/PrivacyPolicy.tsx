@@ -108,7 +108,11 @@ const Summary = ({ version }: { version: Version }) => {
         <strong>
           {lines(count(sections, 'New'))} new, {lines(count(sections, 'Changed'))} changed.
         </strong>{' '}
-        {line} The parts that are new for accounts are marked.
+        {line} The parts that are new for accounts are marked. Other lines are drafts too, and may differ from{' '}
+        <a href="https://www.merakispainc.com/privacy/" target="_blank" rel="noopener">
+          our live policy
+        </a>
+        .
       </p>
       <ul className={p.jumps}>
         {sections

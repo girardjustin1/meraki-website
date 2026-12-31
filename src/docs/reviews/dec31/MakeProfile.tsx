@@ -264,10 +264,10 @@ const StepScreen = ({
             )
           ) : reward === 'points' ? (
             <Ph>{filled ? `+${each} points` : `Worth ${each} points`}</Ph>
-          ) : filled ? (
-            `Counted toward your ${reward === 'coupon' ? 'coupon' : prize(reward)}`
+          ) : reward === 'coupon' ? (
+            `${filled ? 'Counted' : 'Counts'} toward your coupon`
           ) : (
-            `Counts toward your ${reward === 'coupon' ? 'coupon' : prize(reward)}`
+            <Ph>{`${filled ? 'Counted' : 'Counts'} toward your ${prize(reward)}`}</Ph>
           )}
         </p>
       </footer>
@@ -348,13 +348,21 @@ const End = ({
           {a.name ? `Thank you, ${a.name}` : 'Thank you'}
         </H>
         <p>
-          {got
-            ? reward !== 'coupon'
-              ? 'Your profile is ready.'
-              : 'Here’s your coupon. Show it at the front desk.'
-            : reward === 'points'
-              ? 'Your profile is ready. Add to it any time to earn points.'
-              : `Your profile is ready. Fill in the rest to get ${reward === 'coupon' ? 'your coupon' : prize(reward)}.`}
+          {got ? (
+            reward !== 'coupon' ? (
+              'Your profile is ready.'
+            ) : (
+              'Here’s your coupon. Show it at the front desk.'
+            )
+          ) : reward === 'points' ? (
+            'Your profile is ready. Add to it any time to earn points.'
+          ) : reward === 'coupon' ? (
+            'Your profile is ready. Fill in the rest to get your coupon.'
+          ) : (
+            <>
+              Your profile is ready. <Ph>{`Fill in the rest to get ${prize(reward)}.`}</Ph>
+            </>
+          )}
         </p>
       </header>
       {reward !== 'coupon' ? (
