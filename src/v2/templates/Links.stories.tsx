@@ -40,6 +40,16 @@ export const OneSalonClosed: Story = {
   render: () => <LinksV2 oneOff={{ newburyport: [{ date: todayInMassachusetts() }], lynnfield: [] }} />,
 };
 
+/**
+ * Dec 31, 2026. On phones, the two Book buttons float in a card with today's hours above them, like
+ * the booking pill on the other pages. This is a day when both salons are closed, the longest message.
+ */
+export const BookCardDec31: Story = {
+  name: 'Floating Book card, both salons closed (Dec 31)',
+  globals: mobile,
+  render: () => <LinksV2 oneOff={{ newburyport: [{ date: todayInMassachusetts() }], lynnfield: [{ date: todayInMassachusetts() }] }} />,
+};
+
 const id = 'site-pages-instagram-links-link-page';
 /** The three headlines next to each other, live, each in a 375 x 667 phone window. */
 export const SideBySide: Story = {

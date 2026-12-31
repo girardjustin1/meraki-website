@@ -78,11 +78,12 @@ export const statusItems: StatusItem[] = [
   {
     title: 'Dec 31 Floating phone bar',
     status: 'completed',
-    detail: 'On phones, Book now and Call sit in a floating pill on every page, in place of the solid bar across the bottom of the screen. It is clear of the iPhone’s swipe bar when the site is opened from Instagram, and a light ring keeps it visible over the dark footer. The Instagram link page keeps its own bar. Layout only.',
+    detail: 'On phones, Book now and Call sit in a floating pill on every page, in place of the solid bar across the bottom of the screen. It is clear of the iPhone’s swipe bar when the site is opened from Instagram, and a light ring keeps it visible over the dark footer. The Instagram link page has a card to match, with today’s hours above its two Book buttons. Layout only.',
     where: 'Live on the site since Dec 31, 2026. Approved for release.',
     links: [
       ['What changed', docs('Project record/Dec 31 · Floating phone bar')],
       ['The pill', story(`${SITE_KIT}/Page shell`, 'Mobile Bar Pill Dec 31')],
+      ['The card on the link page', story('Site pages/Instagram links/Link page', 'Headline 1')],
     ],
   },
   {
