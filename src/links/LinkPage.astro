@@ -2,10 +2,10 @@
 // The page behind the link in the Instagram profile. It is for people who tap that link, not for
 // search, so it is noindex and out of the sitemap (astro.config.mjs).
 //
-// src/integrations/links-page.mjs adds it to the site. Until the owner approves it (LINKS_LIVE in
-// src/config/launch.mjs), only the review build has it, marked as a draft. The three headlines also
-// have an address each for review: /links/1/ to /links/3/. Production never has those, only /links/
-// with the chosen one (LINKS_HEADLINE).
+// src/integrations/links-page.mjs adds it to the site. The owner approved it on Dec 31, 2026
+// (LINKS_LIVE in src/config/launch.mjs). The three headlines also have an address each for review:
+// /links/1/ to /links/3/, where the two that were not chosen are marked as drafts. Production never
+// has those, only /links/ with the chosen one (LINKS_HEADLINE).
 import { LINKS_LIVE } from '../config/launch.mjs';
 import { DraftMark } from '../docs/components/DraftMark';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -25,7 +25,7 @@ const { headline } = Astro.props as { headline: LinksHeadline };
 ---
 
 <BaseLayout title="Our two salons" description="Addresses, hours and directions for Lynnfield and Newburyport." noindex>
-  {!LINKS_LIVE && <DraftMark />}
+  {(!LINKS_LIVE || headline !== LINKS_HEADLINE) && <DraftMark />}
   <LinksV2 headline={headline} />
   <script>
     import { showToday } from '../v2/linksToday';

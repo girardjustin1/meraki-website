@@ -11,13 +11,13 @@ export default {
   title: 'Project record/Dec 29 · Instagram link page/Edits',
   // Pinned to the folder's first sidebar path ("Reviews/…"), so links to these stories still work.
   id: 'reviews-dec-29-·-instagram-link-page-edits',
-  tags: ['in-review'],
+  tags: ['completed'],
 } satisfies Meta;
 
-export const OneSalonClosed = { ...reshow(LinksStories, 'OneSalonClosed'), name: 'Link page · One salon closed today (example)', tags: ['in-review'] };
-export const Featured = { ...reshow(LinksStories, 'Featured'), name: 'Link page · Featured link filled (example)', tags: ['in-review'] };
-export const Headline1 = { ...reshow(LinksStories, 'Headline1'), name: 'Headline 1 · Saw something you like?', tags: ['in-review'] };
-export const Headline2 = { ...reshow(LinksStories, 'Headline2'), name: 'Headline 2 · From your feed to our chair', tags: ['in-review'] };
-export const Headline3 = { ...reshow(LinksStories, 'Headline3'), name: 'Headline 3 · An hour that belongs to you', tags: ['in-review'] };
-export const Desktop = { ...reshow(LinksStories, 'Desktop'), name: 'Link page · Desktop', tags: ['in-review'] };
-export const SideBySide = { ...reshow(LinksStories, 'SideBySide'), name: 'Link page · All three, side by side', tags: ['in-review'] };
+export const OneSalonClosed = { ...reshow(LinksStories, 'OneSalonClosed'), name: 'Link page · One salon closed today (example)', tags: ['completed'] };
+export const Featured = { ...reshow(LinksStories, 'Featured'), name: 'Link page · Featured link filled (example)', tags: ['completed'] };
+export const Headline1 = { ...reshow(LinksStories, 'Headline1'), name: 'Headline 1 · Saw something you like?', tags: ['completed'] };
+export const Headline2 = { ...reshow(LinksStories, 'Headline2'), name: 'Headline 2 · From your feed to our chair', tags: ['completed'] };
+export const Headline3 = { ...reshow(LinksStories, 'Headline3'), name: 'Headline 3 · An hour that belongs to you', tags: ['completed'] };
+export const Desktop = { ...reshow(LinksStories, 'Desktop'), name: 'Link page · Desktop', tags: ['completed'] };
+export const SideBySide = { ...reshow(LinksStories, 'SideBySide'), name: 'Link page · All three, side by side', tags: ['completed'] };

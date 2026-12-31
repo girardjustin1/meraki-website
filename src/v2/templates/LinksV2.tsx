@@ -136,7 +136,8 @@ export const Reviews = ({ reviews = linkReviews, id = 'links-reviews' }: { revie
       </h2>
       <Arrows what="review" />
     </div>
-    <ul className={s.quotes} data-carousel-track>
+    {/* Nothing inside a review takes the focus, so the row does: arrow keys then scroll it. */}
+    <ul className={s.quotes} data-carousel-track tabIndex={0} aria-labelledby={id}>
       {reviews.map((r) => (
         <li key={r.id} className={s.quote}>
           <Stars rating={r.rating} label={`${r.rating} out of 5 stars`} />
@@ -248,14 +249,14 @@ export function LinksV2({ headline = LINKS_HEADLINE, featured = featuredLink, on
           </span>
         </footer>
       </main>
-      <div className={s.bar}>
+      <nav className={s.bar} aria-label="Book">
         <p data-today={JSON.stringify(todayData(oneOff))} hidden />
         <div>
           {linkSalons.map((l) => (
             <BookButton key={l.slug} location={l.slug} label={`Book ${l.name}`} button="links-page" />
           ))}
         </div>
-      </div>
+      </nav>
       {/* Explains Meevo before a guest leaves for it, as on every page (BOOK_INTERSTITIAL in src/data/site.ts). */}
       <HandoffDialog />
     </div>
