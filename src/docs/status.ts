@@ -41,8 +41,28 @@ const round = 'Reviews/Nov 23 · Launch readiness';
 const services = `${NOV15}/Services`;
 /** The path the Instagram profile stories are pinned to. They sit in Project record today. */
 const instagramProfile = 'Dec 30/Instagram profile';
+/** The path the content calendar's stories are pinned to. */
+const contentCalendar = 'Content calendar Jan–Feb 2027';
 
 export const statusItems: StatusItem[] = [
+  {
+    title: 'January 2027 checklist',
+    status: 'in-review',
+    detail: 'What to do each day in January, for both salons, with the five objectives on top. The posts come from the content calendar. Targets are proposals.',
+    where: 'In the online library since Dec 31, 2026, as a draft. The owner has not approved it.',
+    links: [['The checklist', story('January 2027 checklist', 'Checklist')]],
+  },
+  {
+    title: 'Content calendar, January and February 2027',
+    status: 'in-review',
+    detail: 'What to post each week on Google, Instagram, Facebook, Nextdoor and Apple Maps, with the channels, the photos to take and the dates to approve by. It needs the owner’s OK on the wording.',
+    where: 'In the online library since Dec 31, 2026, as a draft. Nothing is posted, and the owner has not approved any wording.',
+    links: [
+      ['Overview', story(contentCalendar, 'Overview')],
+      ['January', story(contentCalendar, 'January')],
+      ['February', story(contentCalendar, 'February')],
+    ],
+  },
   {
     title: 'Dec 31 Home page photo',
     status: 'completed',

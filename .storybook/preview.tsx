@@ -29,7 +29,7 @@ const preview: Preview = {
         //   Archive         the Nov 13 prototype, the first-design components, the kickoff checklist
         order: [
           'Start Here',
-          ['Overview', 'What’s inside'],
+          ['January 2027 checklist', 'Content calendar Jan–Feb 2027', ['Overview', 'January', 'February', 'Channels', 'Recommendations', 'Post previews'], 'Overview', 'What’s inside'],
           'SEO progress',
           [
             'Start here',
