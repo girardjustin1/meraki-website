@@ -178,7 +178,7 @@ export const wording: Record<string, Words> = {
     photo: 'A real gift card with a finished manicure beside it.',
   },
   'nextdoor 2027-02-12': {
-    text: 'Home for school vacation week? We’re open our regular hours at 28 Broadway in Lynnfield, including Presidents’ Day: 9:30 AM to 7 PM, Monday to Friday.\n\nKids are welcome too. Our junior and mini menu has manicures, pedicures and polish, with no minimum age. We recommend that a parent or guardian stays with them. Complimentary parking for guests.',
+    text: 'Home for school vacation week? We’re open our regular hours at 28 Broadway in Lynnfield, including Presidents’ Day: 9:30 AM to 7 PM, Monday to Friday.\n\nKids are welcome too. Our junior and mini menu has manicures, pedicures and polish: Junior for ages 10 to 14, and Sweet Mini for ages 9 and under. We recommend that a parent or guardian stays with them. Complimentary parking for guests.',
     photo: 'A child’s finished polish, hands only, with a parent’s OK.',
   },
   'social 2027-02-13': {
