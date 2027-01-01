@@ -48,14 +48,14 @@ export const statusItems: StatusItem[] = [
   {
     title: 'January 2027 checklist',
     status: 'in-review',
-    detail: 'What to do each day in January, for both salons, with the five objectives on top. The posts come from the content calendar. Targets are proposals.',
+    detail: 'What to do each day in January, for both salons, with the five objectives on top. The posts come from the content calendar, and Google review replies are on the list every day from January 2. Targets are proposals.',
     where: 'In the online library since Dec 31, 2026, as a draft. The owner has not approved it.',
     links: [['The checklist', story('January 2027 checklist', 'Checklist')]],
   },
   {
     title: 'Content calendar, January and February 2027',
     status: 'in-review',
-    detail: 'What to post each week on Google, Instagram, Facebook, Nextdoor and Apple Maps, with the channels, the photos to take and the dates to approve by. January also has a top question each week, answered in a Story or a post. It needs the owner’s OK on the wording.',
+    detail: 'What to post each week on Google, Instagram, Facebook, Nextdoor and Apple Maps, with the channels, the photos to take and the dates to approve by. January also has a top question each week, answered in a Story or a post. Google review replies are marked as a daily action, not a post. It needs the owner’s OK on the wording.',
     where: 'In the online library since Dec 31, 2026, as a draft. Nothing is posted, and the owner has not approved any wording.',
     links: [
       ['Overview', story(contentCalendar, 'Overview')],

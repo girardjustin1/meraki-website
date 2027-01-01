@@ -616,6 +616,25 @@
   border: 1px solid var(--color-slate-400);
 }
 
+/* The same small box with no frame around it, because it is there every day. */
+.daily {
+  display: grid;
+  grid-template-columns: 0.5rem minmax(0, 1fr);
+  gap: 0.375rem;
+  color: var(--color-slate-600);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.daily::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.25em;
+  border: 1.5px solid var(--color-slate-600);
+  border-radius: 2px;
+}
+
 .choreCard {
   display: grid;
   gap: 0.375rem;
@@ -714,6 +733,11 @@
   .chipChannel,
   .any {
     font-size: 0.8125rem;
+  }
+
+  .daily {
+    align-self: center;
+    font-size: 0.9375rem;
   }
 
   .dayNote {
