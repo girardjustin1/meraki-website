@@ -12,9 +12,9 @@ export default {
   title: 'Project record/Jan 1 · Phone bar after the hero/Edits',
   // Pinned to the folder's first sidebar path ("Reviews/…"), so links to these stories still work.
   id: 'reviews-jan-1-·-phone-bar-after-the-hero-edits',
-  tags: ['in-review'],
+  tags: ['completed'],
 } satisfies Meta;
 
-export const BarAfterHeroJan1 = { ...reshow(HomeStories, 'BarAfterHeroJan1'), name: 'Home · Phone bar waits for the hero (Jan 1, mobile)', tags: ['in-review'] };
-export const BarAfterHeroScrolledJan1 = { ...reshow(HomeStories, 'BarAfterHeroScrolledJan1'), name: 'Home · Phone bar, past the hero (Jan 1, mobile)', tags: ['in-review'] };
-export const LocationsStoriesBarAfterHeroJan1 = { ...reshow(LocationsStories, 'BarAfterHeroJan1'), name: 'Lynnfield · Phone bar waits for the hero (Jan 1, mobile)', tags: ['in-review'] };
+export const BarAfterHeroJan1 = { ...reshow(HomeStories, 'BarAfterHeroJan1'), name: 'Home · Phone bar waits for the hero (Jan 1, mobile)', tags: ['completed'] };
+export const BarAfterHeroScrolledJan1 = { ...reshow(HomeStories, 'BarAfterHeroScrolledJan1'), name: 'Home · Phone bar, past the hero (Jan 1, mobile)', tags: ['completed'] };
+export const LocationsStoriesBarAfterHeroJan1 = { ...reshow(LocationsStories, 'BarAfterHeroJan1'), name: 'Lynnfield · Phone bar waits for the hero (Jan 1, mobile)', tags: ['completed'] };

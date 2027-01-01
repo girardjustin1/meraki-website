@@ -77,9 +77,9 @@ export const statusItems: StatusItem[] = [
   },
   {
     title: 'Jan 1 Phone bar after the hero',
-    status: 'in-review',
+    status: 'completed',
     detail: 'On phones, the floating bar with Book now and Call stays away while a page’s own opening buttons are on screen or still to come, and slides up once they have scrolled off the top. Two Book now buttons no longer show at once. Pages that open without buttons, such as articles and FAQs, keep the bar all the time. Layout only.',
-    where: 'On a local branch since Jan 1, 2027. Not on the live site yet.',
+    where: 'Live on the site since Jan 1, 2027. Approved for release.',
     links: [
       ['What changed', docs('Project record/Jan 1 · Phone bar after the hero')],
       ['Home, at the top', story(`${NOV15}/Home`, 'Bar After Hero Jan 1')],
