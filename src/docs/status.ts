@@ -76,6 +76,17 @@ export const statusItems: StatusItem[] = [
     ],
   },
   {
+    title: 'Jan 1 Phone bar after the hero',
+    status: 'completed',
+    detail: 'On phones, the floating bar with Book now and Call stays away while a page’s own opening buttons are on screen or still to come, and slides up once they have scrolled off the top. Two Book now buttons no longer show at once. Pages that open without buttons, such as articles and FAQs, keep the bar all the time. Layout only.',
+    where: 'Live on the site since Jan 1, 2027. Approved for release.',
+    links: [
+      ['What changed', docs('Project record/Jan 1 · Phone bar after the hero')],
+      ['Home, at the top', story(`${NOV15}/Home`, 'Bar After Hero Jan 1')],
+      ['Home, past the hero', story(`${NOV15}/Home`, 'Bar After Hero Scrolled Jan 1')],
+    ],
+  },
+  {
     title: 'Dec 31 Floating phone bar',
     status: 'completed',
     detail: 'On phones, Book now and Call sit in a floating pill on every page, in place of the solid bar across the bottom of the screen. It is clear of the iPhone’s swipe bar when the site is opened from Instagram, and a light ring keeps it visible over the dark footer. The Instagram link page has a card to match, with today’s hours above its two Book buttons. Layout only.',

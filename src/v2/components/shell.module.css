@@ -522,6 +522,31 @@
       0 8px 24px rgb(23 38 46 / 0.35);
   }
 
+  /*
+   * Where a page opens with its own buttons, the pill waits below the screen until
+   * they have scrolled away (Jan 1, 2027; HERO_ACTIONS in mobileBar.ts, set by
+   * enhance.ts). Hidden, it cannot be tapped or reached with the keyboard. It stays
+   * up while the list that Call opens is showing. Without scripts it always shows.
+   */
+  @media (scripting: enabled) {
+    .shell:has([data-hero-actions]) .mobileBar {
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.35s;
+    }
+
+    .shell:has([data-hero-actions]):not(:has(.callSheet:popover-open)) .mobileBar:not([data-shown]) {
+      visibility: hidden;
+      transform: translateY(calc(100% + max(1.25rem, env(safe-area-inset-bottom)) + 1rem));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shell:has([data-hero-actions]) .mobileBar {
+      transition: none;
+    }
+  }
+
   /* Cobalt is hard to see on the dark pill. */
   .mobileBar :is(a, button):focus-visible {
     outline-color: var(--color-aqua-500);

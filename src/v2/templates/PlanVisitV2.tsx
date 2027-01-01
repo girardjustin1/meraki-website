@@ -55,7 +55,12 @@ export function PageHead({ crumbs, title, lead, actions, image, ratio = '3 / 2',
             <Accent text={title} />
           </h1>
           <p className={c.panelLead}>{lead}</p>
-          {actions && <div className={c.panelActions}>{actions}</div>}
+          {/* The phone bar waits until these have scrolled away (HERO_ACTIONS in mobileBar.ts). */}
+          {actions && (
+            <div className={c.panelActions} data-hero-actions="">
+              {actions}
+            </div>
+          )}
           {children}
         </div>
         {image && <MaskedImage image={image} shape="card" ratio={ratio} priority className={c.panelMedia} />}

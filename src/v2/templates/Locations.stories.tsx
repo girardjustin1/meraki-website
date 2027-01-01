@@ -207,3 +207,6 @@ export const LynnfieldTouchUpsDec29: Story = {
   name: 'Lynnfield · Gel touch-ups within 5 days (Dec 29)',
   render: () => <LocationPageV2 location={lynnfield} articles={salonGuides(lynnfield, sampleArticlesV2)} />,
 };
+
+/** Jan 1, 2027. A salon page: the phone bar stays away until Book now and the phone number have scrolled off the top. */
+export const BarAfterHeroJan1: Story = { tags: ['completed'], name: 'Lynnfield · Phone bar waits for the hero (Jan 1, mobile)', globals: mobile, render: () => <LocationPageV2 location={lynnfield} /> };

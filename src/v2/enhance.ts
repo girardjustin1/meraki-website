@@ -6,6 +6,7 @@
  *   - Storybook: ShellV2 runs it in an effect.
  */
 import { trackClicks } from '../lib/analytics';
+import { BAR_SHOWN, HERO_ACTIONS } from './components/mobileBar';
 import { openHandoff } from './handoff';
 
 export interface MapPin {
@@ -205,6 +206,20 @@ function copyButtons(root: ParentNode) {
   });
 }
 
+/** Brings up the phone bar once the page's opening buttons have scrolled off the top, and puts it away again on the way back up. */
+function mobileBar(root: ParentNode) {
+  const bar = root.querySelector<HTMLElement>('[data-mobile-bar]');
+  const actions = root.querySelector<HTMLElement>(HERO_ACTIONS);
+  if (!bar || !actions || done.has(bar)) return;
+  done.add(bar);
+  /*
+   * The margin stretches the watched area far below the screen, so buttons that
+   * are still further down the page count as in view. Leaving it then means one
+   * thing, scrolled off the top, even when a link jumps straight past them.
+   */
+  new IntersectionObserver((entries) => bar.toggleAttribute(BAR_SHOWN, !entries[entries.length - 1].isIntersecting), { rootMargin: '0px 0px 100000px 0px' }).observe(actions);
+}
+
 export function enhance(root: ParentNode = document) {
   // Staging and Storybook have no GA4 tag: log events to the console instead (see BaseLayout).
   if (typeof window !== 'undefined' && !window.gtag) window.gtag = (...args: unknown[]) => console.info('[analytics]', ...args);
@@ -213,4 +228,5 @@ export function enhance(root: ParentNode = document) {
   carousels(root);
   maps(root);
   copyButtons(root);
+  mobileBar(root);
 }
