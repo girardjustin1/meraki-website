@@ -22,7 +22,7 @@ export interface FeedbackNote {
   ours: string;
 }
 
-const privacyFirst = 'Hold it until the new privacy wording is live on the website. Their calendar calls that wording approved, but there’s no approval on the privacy card yet.';
+const privacyFirst = 'Yes, once the updated privacy page is live. We need the owner’s OK on the privacy card first.';
 
 export const feedback: FeedbackNote[] = [
   {
@@ -77,7 +77,7 @@ export const feedback: FeedbackNote[] = [
     salon: 'lynnfield',
     title: 'Story: a gift for first visits to Lynnfield',
     theirs: 'A Story about the first-visit offer, on the same day as our polish or gel post.',
-    ours: 'Hold it until Justin OKs the launch and the front desk is set up for it.',
+    ours: 'Yes, once Justin OKs the launch and the front desk is set up for it.',
   },
   {
     date: '2027-01-08',
@@ -86,7 +86,7 @@ export const feedback: FeedbackNote[] = [
     salon: 'both',
     title: 'The nail repair policy',
     theirs: 'A new post about the January to March repair policy.',
-    ours: 'Hold it until the wording is approved and the website says the same, because the website still says 5 days. Add that clients need to tell the salon within the 10 days, and that any further repairs are charged.',
+    ours: 'Yes, once the wording is approved and the website matches it. Add that clients need to tell the salon within the 10 days, and that any further repairs are charged.',
   },
   {
     date: '2027-01-10',
@@ -228,9 +228,9 @@ export const feedback: FeedbackNote[] = [
 /** Notes about the whole month, not one day. */
 export const monthNotes: [title: string, text: string][] = [
   ['More posts each week', 'Their calendar has 20 Instagram and Facebook posts and 9 Stories. Ours has 12 and 3. If that’s too many, keep the offers and the Lynnfield nail art reel, and drop the rest.'],
-  ['Who posts them', 'Their page says our team schedules every approved post, including their 14. Justin needs to agree to that.'],
+  ['Who posts them', 'Their page says our team schedules every approved post, including their 14. Justin will confirm.'],
   ['No video for our four reels', 'Their list of photos to take doesn’t cover the videos for January 5, 12, 19 and 26. Add them to the shoots that are already planned.'],
-  ['“Beauty salon” or “nail salon”', 'Their captions say “beauty salon”. Four of our Google and Nextdoor posts say “nail salon”, and Justin chose to keep it. The owner’s team says that’s still being decided.'],
+  ['“Beauty salon” or “nail salon”', 'Their captions say “beauty salon”. Four of our Google and Nextdoor posts say “nail salon”, and Justin chose to keep it. The owner is still deciding on those four.'],
   ['The logo', 'Use the “meraki” wordmark in new pictures, and leave the swan out.'],
   ['What stays as planned', 'Google, Nextdoor, the journal, Apple Maps, Yelp and the review replies aren’t in their calendar. They stay with us.'],
 ];
