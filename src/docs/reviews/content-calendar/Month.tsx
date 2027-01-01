@@ -20,6 +20,7 @@ import {
   type Promotion,
   type YelpTask,
 } from './calendar';
+import { monthNotes, noteKinds, notesIn, type FeedbackNote } from './feedback';
 import { questionFor, sharedOn, storiesOn, storyDays, type Question } from './questions';
 import { AnswerPage, ChannelTag, Photo, Shell, StatusTag, Wording, cx, salonOf } from './Shell';
 import s from './calendar.module.css';
@@ -41,7 +42,9 @@ const monthWeeks = (month: string) => {
 export function Month({ month, name, day }: { month: string; name: 'January' | 'February'; day?: string }) {
   const [channel, setChannel] = useState<(typeof channelFilters)[number]['key']>('all');
   const [salon, setSalon] = useState<(typeof salonFilters)[number]['key']>('all');
-  const planned = [...posts, ...promotions, ...yelpTasks].map((p) => p.date).concat(storyDays);
+  const [withNotes, setWithNotes] = useState(true);
+  const allNotes = notesIn(month);
+  const planned = [...posts, ...promotions, ...yelpTasks, ...allNotes].map((p) => p.date).concat(storyDays);
   const [open, setOpen] = useState<string | null>(day && day.startsWith(month) && planned.includes(day) ? day : null);
   const channels: string[] = channelFilters.find((f) => f.key === channel)!.channels;
   const shown = posts.filter((p) => p.date.startsWith(month) && channels.includes(p.channel) && (salon === 'all' || p.salon === 'both' || p.salon === salon));
@@ -56,8 +59,12 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
   const withStories = ['all', 'instagram', 'facebook'].includes(channel);
   const storyDaysShown = withStories ? storyDays.filter((d) => d.startsWith(month)) : [];
   const newStoriesOn = (date: string) => (withStories ? storiesOn(date) : []);
+  const notes = withNotes
+    ? allNotes.filter((n) => (channel === 'all' || channels.includes(n.channel)) && (salon === 'all' || n.salon === 'both' || n.salon === salon))
+    : [];
+  const notesOn = (date: string) => notes.filter((n) => n.date === date);
   const withReplies = channel === 'all' || channel === 'google';
-  const busyDays = [...new Set([...shown, ...yelp, ...promos.filter((p) => !p.until)].map((p) => p.date).concat(storyDaysShown))].sort();
+  const busyDays = [...new Set([...shown, ...yelp, ...notes, ...promos.filter((p) => !p.until)].map((p) => p.date).concat(storyDaysShown))].sort();
   const notCounted = [
     storyDaysShown.length && 'Stories',
     channel === 'all' && 'Apple Maps',
@@ -89,6 +96,13 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
             </button>
           ))}
         </div>
+        {allNotes.length > 0 && (
+          <div>
+            <button type="button" className={s.noteToggle} aria-pressed={withNotes} onClick={() => setWithNotes(!withNotes)}>
+              Yellow notes ({allNotes.length})
+            </button>
+          </div>
+        )}
         <p role="status">
           {channel === 'promotions'
             ? `${promos.length} placeholders. They aren’t counted as posts.`
@@ -99,6 +113,8 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                 : `${counted} ${counted === 1 ? 'post' : 'posts'}. Each Instagram post is used on Facebook too.${notCounted.length ? ` ${sentence(notCounted)} aren’t counted.` : ''}`}
         </p>
       </div>
+
+      {withNotes && allNotes.length > 0 && <NotesKey month={name} notes={allNotes} />}
 
       <div className={s.month}>
         <div className={s.weekdays} aria-hidden="true">
@@ -137,6 +153,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                   const yelpList = yelpOn(date);
                   const stories = newStoriesOn(date);
                   const note = dayNotes[date];
+                  const yellow = notesOn(date);
                   const reply = withReplies && repliesOn(date) && <span className={s.daily}>{replyText}</span>;
                   const top = (
                     <span className={s.date}>
@@ -144,7 +161,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                     </span>
                   );
                   const noteTag = note && <span className={cx(s.dayNote, note.due && s.due)}>{note.label}</span>;
-                  if (!list.length && !promoList.length && !yelpList.length && !stories.length)
+                  if (!list.length && !promoList.length && !yelpList.length && !stories.length && !yellow.length)
                     return (
                       <li key={date} className={cx(s.day, !note && !reply && s.quiet)}>
                         {top}
@@ -186,6 +203,11 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
                               <span className={s.promoStatus}>{promotionStatus(p)}</span>
                             </span>
                           ))}
+                          {yellow.map((n) => (
+                            <span key={n.title} className={s.sticky}>
+                              <span className={s.stickyKind}>{noteKinds[n.kind]}</span> <span>{n.title}</span>
+                            </span>
+                          ))}
                           {reply}
                         </span>
                       </button>
@@ -204,6 +226,7 @@ export function Month({ month, name, day }: { month: string; name: 'January' | '
           stories={newStoriesOn(open)}
           promos={promosOn(open)}
           yelp={yelpOn(open)}
+          notes={notesOn(open)}
           replies={withReplies && repliesOn(open)}
           days={busyDays}
           go={setOpen}
@@ -272,6 +295,7 @@ function DayDialog({
   stories,
   promos,
   yelp,
+  notes,
   replies,
   days,
   go,
@@ -282,6 +306,7 @@ function DayDialog({
   stories: Question[];
   promos: Promotion[];
   yelp: YelpTask[];
+  notes: FeedbackNote[];
   replies: boolean;
   days: string[];
   go: (date: string) => void;
@@ -316,6 +341,9 @@ function DayDialog({
           </button>
         </header>
         <div className={s.sheetBody} ref={body} tabIndex={0} role="group" aria-label="What’s planned">
+          {notes.map((n) => (
+            <NoteCard key={n.title} note={n} />
+          ))}
           {list.map((p) => (
             <PostCard key={p.channel + p.salon + p.topic} post={p} />
           ))}
@@ -357,6 +385,51 @@ function DayDialog({
         </footer>
       </div>
     </dialog>
+  );
+}
+
+/** What the yellow notes are, how many there are, and the ones about the whole month. */
+function NotesKey({ month, notes }: { month: 'January' | 'February'; notes: FeedbackNote[] }) {
+  const n = (kind: FeedbackNote['kind']) => notes.filter((x) => x.kind === kind).length;
+  return (
+    <aside className={s.notesKey} aria-label="Yellow notes">
+      <h2>Yellow notes: the owner’s calendar beside ours</h2>
+      <p>
+        {month === 'January'
+          ? `All 15 of our Instagram posts and Stories are in the owner’s calendar, with the same wording on the same days. It adds 14 more. The notes mark what’s different: ${n('add')} to add, ${n('change')} to change and ${n('hold')} on hold.`
+          : 'The owner’s team paused the February offers. The other February posts haven’t been compared yet, because their calendar only covers January.'}{' '}
+        Tap a day to read its note.
+      </p>
+      {month === 'January' && (
+        <dl>
+          {monthNotes.map(([title, text]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </aside>
+  );
+}
+
+function NoteCard({ note }: { note: FeedbackNote }) {
+  return (
+    <article className={s.noteCard}>
+      <p className={s.stickyKind}>{noteKinds[note.kind]}</p>
+      <h3>{note.title}</h3>
+      <dl>
+        <div>
+          <dt>The owner’s calendar</dt>
+          <dd>{note.theirs}</dd>
+        </div>
+        <div>
+          <dt>Our suggestion</dt>
+          <dd>{note.ours}</dd>
+        </div>
+      </dl>
+    </article>
   );
 }
 
