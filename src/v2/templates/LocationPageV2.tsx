@@ -141,7 +141,8 @@ export function LocationPageV2({ location, articles = [] }: { location: Location
           </p>
           <CheckList items={content.bullets} />
           <RatingLine location={location} />
-          <div className={t.actions}>
+          {/* The phone bar waits until these have scrolled away (HERO_ACTIONS in mobileBar.ts). */}
+          <div className={t.actions} data-hero-actions="">
             <BookButton location={slug} button="location-hero" />
             <Pill href={location.tel} variant="outline" className={t.phone} aria-label={`Call Meraki Spa ${name} on ${location.phone}`}>
               <PhoneIcon />

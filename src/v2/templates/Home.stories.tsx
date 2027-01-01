@@ -143,3 +143,19 @@ export const PhotoBandMobileDec31: Story = {
   globals: mobile,
   render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} photoBand />,
 };
+
+/** Jan 1, 2027. On phones the hero's own buttons show on their own: the floating bar waits until they have scrolled away. Scroll down to bring it up. */
+export const BarAfterHeroJan1: Story = {
+  tags: ['in-review'],
+  name: 'Home · Phone bar waits for the hero (Jan 1, mobile)',
+  globals: mobile,
+  render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} />,
+};
+/** Jan 1, 2027. The same page, scrolled past the hero's buttons: the bar is up. */
+export const BarAfterHeroScrolledJan1: Story = {
+  tags: ['in-review'],
+  name: 'Home · Phone bar, past the hero (Jan 1, mobile)',
+  globals: mobile,
+  render: () => <HomeV2 articles={liveSampleArticles().slice(0, 3)} />,
+  play: () => window.scrollTo({ top: 900, behavior: 'instant' }),
+};

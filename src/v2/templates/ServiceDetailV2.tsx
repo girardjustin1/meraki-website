@@ -154,7 +154,8 @@ export function ServiceDetailV2({ service, articles = [], copyOverride }: Servic
                 </>
               )}
             </dl>
-            <div className={t.detailActions}>
+            {/* With a Book now here, the phone bar waits until it has scrolled away (HERO_ACTIONS in mobileBar.ts). */}
+            <div className={t.detailActions} data-hero-actions={target ? '' : undefined}>
               {target && <BookButton {...target} button="service-page" />}
               <Pill href={paused ? hub : menuHref} variant="outline">
                 {paused ? 'About massage' : menuLabel}

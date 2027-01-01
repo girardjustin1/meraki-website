@@ -84,6 +84,8 @@ const preview: Preview = {
             'Status board',
             'How to review',
             'Process & roadmap',
+            'Jan 1 · Phone bar after the hero',
+            ['Docs', 'Edits'],
             'Dec 31 · Floating phone bar',
             ['Docs', 'Edits'],
             'Dec 31 · Room under the phone bar',

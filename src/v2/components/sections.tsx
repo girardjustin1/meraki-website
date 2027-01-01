@@ -79,7 +79,10 @@ export function HeroV2({ title, lead, actions, left, right, above, below, strip 
           <Accent text={title} />
         </h1>
         <p className={s.heroLead}>{lead}</p>
-        <div className={s.heroActions}>{actions}</div>
+        {/* The phone bar waits until these have scrolled away (HERO_ACTIONS in mobileBar.ts). */}
+        <div className={s.heroActions} data-hero-actions="">
+          {actions}
+        </div>
         {below}
       </div>
       <MaskedImage image={right} shape="capsule" priority sizes={HERO_SIZES} className={cx(s.heroSide, s.heroRight)} />

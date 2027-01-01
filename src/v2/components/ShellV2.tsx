@@ -210,14 +210,15 @@ function Header({ currentPath = '/', location }: Pick<ShellV2Props, 'currentPath
 }
 
 /**
- * Fixed on phones as a floating pill (Dec 31, 2026), so booking and calling are one tap away at any scroll
- * position. It replaces the header's location-and-booking band there; the menu
- * stays in the header, so there is one menu control.
+ * Fixed on phones as a floating pill (Dec 31, 2026), so booking and calling are one
+ * tap away. It replaces the header's location-and-booking band there; the menu
+ * stays in the header, so there is one menu control. Where a page opens with its
+ * own buttons, it waits until they have scrolled away (HERO_ACTIONS in mobileBar.ts).
  */
 function MobileBar({ location, booking, action }: { location?: LocationSlug; booking?: boolean; action?: ShellV2Props['mobileAction'] }) {
   if (action)
     return (
-      <div className={s.mobileBar}>
+      <div className={s.mobileBar} data-mobile-bar="">
         {/* White on the dark bar, not cobalt: cobalt is kept for booking. */}
         <a className={`${s.mobileBook} ${s.mobileOwn}`} href={url(action.href)}>
           {action.label}
@@ -225,7 +226,7 @@ function MobileBar({ location, booking, action }: { location?: LocationSlug; boo
       </div>
     );
   return (
-    <div className={s.mobileBar}>
+    <div className={s.mobileBar} data-mobile-bar="">
       {/*
         On the booking page itself Book now would only reload the page. There the
         chooser fills this slot with "Book now" for the salon once one is chosen

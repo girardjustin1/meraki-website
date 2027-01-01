@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DocTable, Page, PageHeader, docs } from '../components';
+
+<Meta title="Project record/Jan 1 · Phone bar after the hero" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Working round · Jan 1, 2027"
+  title={<>The phone bar <em>waits its turn</em></>}
+  lead="On phones, a page’s own opening buttons show on their own. The floating bar with Book now and Call slides up once they have scrolled away."
+  chips={['Jan 1, 2027', 'Layout only', 'In review']}
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={docs('Project record/Status board')}>Where it stands</Cta>
+      <Cta href={docs('Project record/Dec 31 · Floating phone bar')}>The round before</Cta>
+    </CtaRow>
+  }
+/>
+
+## What changed
+
+<DocTable>
+
+| On a phone | Before | Now | See it |
+| --- | --- | --- | --- |
+| The top of a page with its own buttons | Two Book now buttons on screen at once | Only the page’s own buttons | [Home](?path=/story/prototypes-nov-15-2026-·-new-site-home--bar-after-hero-jan-1) |
+| After scrolling past them | The bar was already there | The bar slides up, and goes away again on the way back to the top | [Home, past the hero](?path=/story/prototypes-nov-15-2026-·-new-site-home--bar-after-hero-scrolled-jan-1) |
+| A salon page or a single service | The bar was there from the start | It waits for that page’s Book now, which sits lower down | [Lynnfield](?path=/story/prototypes-nov-15-2026-·-new-site-locations--bar-after-hero-jan-1) |
+
+</DocTable>
+
+<Callout title="Where the bar always shows">
+  Articles, FAQs, policies, the salon list, the sitemap and the booking page open without booking buttons of their own, so the bar stays there from the start.
+</Callout>
+
+<Callout title="Not changed">
+  No words, links or buttons changed. Computers look the same, and the Instagram link page keeps its own card. For guests who turn motion off, the bar appears without sliding. With scripts turned off, it always shows.
+</Callout>
+
+</Page>
